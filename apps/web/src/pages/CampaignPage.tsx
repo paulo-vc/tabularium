@@ -198,7 +198,7 @@ function PlayerView({ campaign, userId }: { campaign: Campaign; userId: string }
                   derived={linkedSheet.derived}
                 />
               ) : (
-                <p className="font-heading text-2xl tracking-wide uppercase">{linked.name}</p>
+                <p className="font-heading text-2xl">{linked.name}</p>
               ))}
             {sheetId && linked === null && !choosing && (
               <p className="text-destructive text-sm">

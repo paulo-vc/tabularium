@@ -11,6 +11,7 @@ import { EyeOffIcon } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 import type { DiceStage } from '@/lib/dice3d/stage';
+import { Astrolabe } from '@/components/Astrolabe';
 import { useServices } from '@/app/services-context';
 import { onChatOpen, openRollHistory } from './ChatDock';
 import { useLiveSession } from './use-live-session';
@@ -121,14 +122,25 @@ export function DiceTray() {
         chatOpen && 'sm:right-[calc(min(26rem,100vw-2rem)+2rem)]',
       )}
     >
-      <canvas
-        ref={canvas}
-        aria-hidden
-        className={cn(
-          'h-40 w-full [mask-image:radial-gradient(closest-side,black_80%,transparent)] drop-shadow-[0_6px_10px_rgb(0_0_0/0.35)] transition-opacity duration-500',
-          diceVisible ? 'opacity-100' : 'opacity-0',
-        )}
-      />
+      <div className="relative h-40 w-full">
+        {/* Os anéis do astrolábio giram atrás dos dados e param junto com eles. */}
+        <Astrolabe
+          key={rolling?.id}
+          spinning={diceVisible}
+          className={cn(
+            'text-primary absolute top-1/2 left-1/2 size-36 -translate-x-1/2 -translate-y-1/2 transition-opacity duration-500',
+            diceVisible ? 'opacity-40' : 'opacity-0',
+          )}
+        />
+        <canvas
+          ref={canvas}
+          aria-hidden
+          className={cn(
+            'relative h-40 w-full [mask-image:radial-gradient(closest-side,black_80%,transparent)] drop-shadow-[0_6px_10px_rgb(0_0_0/0.35)] transition-opacity duration-500',
+            diceVisible ? 'opacity-100' : 'opacity-0',
+          )}
+        />
+      </div>
       {results.length > 0 && (
         <ol aria-label="Últimas rolagens" className="flex w-full flex-col items-end gap-1.5">
           {results.map((entry) => (
@@ -186,7 +198,7 @@ function ResultCard({ entry, onOpen }: { entry: RollEntry; onOpen?: (() => void)
           {outcome.label}
         </span>
       )}
-      <span className="row-span-3 flex items-center gap-1.5 self-center text-2xl font-bold tabular-nums">
+      <span className="font-heading row-span-3 flex items-center gap-1.5 self-center text-3xl">
         {entry.secret && (
           <EyeOffIcon aria-label="Secreta" className="text-muted-foreground size-4" />
         )}
@@ -200,7 +212,7 @@ function ResultCard({ entry, onOpen }: { entry: RollEntry; onOpen?: (() => void)
     </>
   );
   const className =
-    'bg-background/95 animate-in fade-in slide-in-from-right-4 grid w-full grid-cols-[1fr_auto] gap-x-3 rounded-xl border px-3 py-2 shadow-lg backdrop-blur duration-300';
+    'bg-background/95 animate-in fade-in slide-in-from-right-4 grid w-full grid-cols-[1fr_auto] gap-x-3 rounded-xl border px-3 py-2 shadow-lg duration-300';
   return (
     // No celular, só o mais recente (os outros cobririam a tela).
     <li role="status" className="pointer-events-auto w-full max-sm:[&:nth-child(n+2)]:hidden">

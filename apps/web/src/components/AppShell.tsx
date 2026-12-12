@@ -2,6 +2,7 @@ import { SettingsIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link, useRoute } from 'wouter';
 import { cn } from '@/lib/utils';
+import { Astrolabe } from './Astrolabe';
 import { ChatDock } from './live/ChatDock';
 import { CutsceneOverlay } from './live/CutsceneOverlay';
 import { DiceTray } from './live/DiceTray';
@@ -44,11 +45,11 @@ function NavLink({ href, also, children }: { href: string; also?: string; childr
       href={href}
       aria-current={active ? 'page' : undefined}
       className={cn(
-        // Aba ativa: texto em ouro e um traço dourado embaixo, colado no filete do cabeçalho.
-        'relative px-1.5 py-1.5 text-sm font-medium tracking-wide transition-colors pointer-coarse:py-2.5 sm:px-3',
-        'after:absolute after:inset-x-2 after:-bottom-[calc(0.75rem+1px)] after:h-0.5 after:rounded-full after:transition-opacity',
+        // Aba ativa: texto claro e um traço de latão embaixo, sobre a régua do cabeçalho.
+        'relative px-1.5 py-1.5 text-sm font-medium transition-colors pointer-coarse:py-2.5 sm:px-3',
+        'after:absolute after:inset-x-2 after:-bottom-[calc(0.75rem+1px)] after:h-0.5 after:transition-opacity',
         active
-          ? 'text-primary after:bg-primary after:opacity-100 after:shadow-[0_0_10px_var(--primary)]'
+          ? 'text-foreground after:bg-primary after:opacity-100'
           : 'text-muted-foreground hover:text-foreground after:opacity-0',
       )}
     >
@@ -69,14 +70,10 @@ export function AppShell({ children }: { children: ReactNode }) {
             aria-label="Tabularium RPG"
             className="group flex shrink-0 items-center gap-2.5 font-semibold"
           >
-            <img
-              src="icon.svg"
-              alt=""
-              className="size-8 rounded-lg shadow-[0_0_14px_-2px_color-mix(in_oklch,var(--primary)_45%,transparent)] transition-transform group-hover:rotate-[-8deg]"
-            />
+            <Astrolabe className="text-primary size-8 transition-transform duration-500 group-hover:rotate-[-30deg]" />
             {/* Em telas estreitas, só o ícone: o menu e o indicador de sessão precisam do espaço. */}
-            <span className="font-brand marca hidden text-2xl leading-none font-bold tracking-[0.14em] uppercase sm:inline">
-              Tabularium RPG
+            <span className="font-brand marca hidden text-2xl leading-none font-normal tracking-[0.04em] sm:inline">
+              Tabularium
             </span>
           </Link>
           <nav aria-label="Principal" className="flex min-w-0 gap-0.5 sm:gap-1">
