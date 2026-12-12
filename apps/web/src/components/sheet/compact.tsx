@@ -6,7 +6,7 @@ import {
   type PrimitiveValue,
 } from '@tabula/domain';
 import { CircleCheckIcon, CircleIcon } from 'lucide-react';
-import { useId } from 'react';
+import { useId, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { FieldControl, NumberInput, PrimitiveInput, type Derived } from './fields';
 import { formatNumber } from './format';
@@ -26,29 +26,62 @@ function BigComputed({
   field,
   derived,
   size = 'lg',
+  seal = false,
 }: {
   field: FieldOf<'computed'>;
   derived: Derived;
   size?: 'lg' | 'md';
+  /** Valor dentro do selo hexagonal (modificador de atributo). */
+  seal?: boolean;
 }) {
   const text = derived?.ok ? formatNumber(derived.value, field.signed) : '—';
+  const output = (
+    <output
+      aria-label={field.label}
+      title={derived && !derived.ok ? derived.error.message : `Calculado: ${field.formula}`}
+      className={cn(
+        'font-semibold tabular-nums',
+        seal ? 'text-[length:inherit]' : size === 'lg' ? 'text-2xl' : 'text-base',
+        derived && !derived.ok && 'text-destructive',
+      )}
+    >
+      {text}
+    </output>
+  );
   return (
     <span className="inline-flex items-center gap-0.5">
-      <output
-        aria-label={field.label}
-        title={derived && !derived.ok ? derived.error.message : `Calculado: ${field.formula}`}
-        className={cn(
-          'font-semibold tabular-nums',
-          size === 'lg' ? 'text-2xl' : 'text-base',
-          derived && !derived.ok && 'text-destructive',
-        )}
-      >
-        {text}
-      </output>
+      {seal ? (
+        <Seal className={cn('h-[42px] w-[46px]', text.length > 2 ? 'text-xs' : 'text-base')}>
+          {output}
+        </Seal>
+      ) : (
+        output
+      )}
       {field.signed && derived?.ok && (
         <CheckButton label={field.label} modifier={derived.value} fieldId={field.id} />
       )}
       <BonusMark field={field} />
+    </span>
+  );
+}
+
+/**
+ * Selo hexagonal de contorno duplo (o d20 da ficha impressa), no preenchimento do sistema e com
+ * a tinta dele. Sem sistema com cor, fica no tom do texto do app.
+ */
+export function Seal({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string | undefined;
+}) {
+  return (
+    <span className={cn('relative grid shrink-0 place-items-center', className)}>
+      <span aria-hidden className="selo-hex absolute inset-0 bg-(--sistema,var(--primary))" />
+      <span aria-hidden className="selo-hex bg-card absolute inset-[2px]" />
+      <span aria-hidden className="selo-hex absolute inset-[4px] bg-(--sistema,var(--primary))" />
+      <span className="relative text-(--sistema-tinta,var(--primary-foreground))">{children}</span>
     </span>
   );
 }
@@ -75,18 +108,32 @@ export function StatTile({
   const { field } = main;
 
   const body = (() => {
-    if (field.type === 'computed') return <BigComputed field={field} derived={main.derived} />;
+    if (field.type === 'computed')
+      return <BigComputed field={field} derived={main.derived} seal={secondary !== undefined} />;
     if (field.type === 'number') {
       const current = currentOf(field, main.value);
       return (
         <>
-          <NumberInput
-            id={`${id}-main`}
-            field={field}
-            label={field.label}
-            value={current as PrimitiveValue}
-            onChange={(value) => main.onChange(value as FieldValue)}
-          />
+          {field.rollsDice ? (
+            // Atributo que é a quantidade de dados (Ordem Paranormal): o valor no selo.
+            <Seal className="h-[42px] w-[46px] [&_input]:h-8 [&_input]:w-9 [&_input]:!border-transparent [&_input]:!bg-transparent [&_input]:p-0 [&_input]:text-center [&_input]:text-lg [&_input]:font-semibold [&_input]:text-inherit [&_input]:shadow-none">
+              <NumberInput
+                id={`${id}-main`}
+                field={field}
+                label={field.label}
+                value={current as PrimitiveValue}
+                onChange={(value) => main.onChange(value as FieldValue)}
+              />
+            </Seal>
+          ) : (
+            <NumberInput
+              id={`${id}-main`}
+              field={field}
+              label={field.label}
+              value={current as PrimitiveValue}
+              onChange={(value) => main.onChange(value as FieldValue)}
+            />
+          )}
           {/* Atributo que é a quantidade de dados (Ordem Paranormal): rola daqui mesmo. */}
           {field.rollsDice && <CheckButton label={field.label} modifier={0} fieldId={field.id} />}
           <BonusNote field={field} base={typeof current === 'number' ? current : undefined} />
@@ -225,11 +272,17 @@ function CircleTile({
   const current = currentOf(field, main.value);
   return (
     <div className="flex flex-col items-center gap-0.5 text-center">
-      <div className="border-primary/70 bg-card relative flex aspect-square w-[78%] max-w-24 flex-col items-center justify-center rounded-full border-2 shadow-[0_0_0_4px_var(--color-background)]">
+      <div className="relative flex aspect-[23/21] w-[72%] max-w-22 flex-col items-center justify-center text-(--sistema-tinta,var(--primary-foreground))">
+        {/* Selo hexagonal de contorno duplo, na cor do sistema. */}
+        <span aria-hidden className="selo-hex absolute inset-0 bg-(--sistema,var(--primary))" />
+        <span aria-hidden className="selo-hex bg-card absolute inset-[2px]" />
+        <span aria-hidden className="selo-hex absolute inset-[4px] bg-(--sistema,var(--primary))" />
         {field.type === 'computed' ? (
-          <BigComputed field={field} derived={main.derived} />
+          <span className="relative">
+            <BigComputed field={field} derived={main.derived} />
+          </span>
         ) : field.type === 'number' ? (
-          <div className="w-14 [&_input]:h-9 [&_input]:!border-transparent [&_input]:!bg-transparent [&_input]:p-0 [&_input]:text-center [&_input]:text-2xl [&_input]:font-semibold [&_input]:shadow-none">
+          <div className="relative w-14 [&_input]:h-9 [&_input]:!border-transparent [&_input]:!bg-transparent [&_input]:p-0 [&_input]:text-center [&_input]:text-2xl [&_input]:font-semibold [&_input]:text-inherit [&_input]:shadow-none">
             <NumberInput
               field={field}
               label={field.label}
@@ -238,12 +291,14 @@ function CircleTile({
             />
           </div>
         ) : (
-          <FieldControl {...main} />
+          <div className="relative">
+            <FieldControl {...main} />
+          </div>
         )}
         {/* O valor secundário (o 16 do +3) num selo na borda de baixo, como na ficha impressa:
             o bloco não cresce e não invade o vizinho. */}
         {secondary && (
-          <div className="absolute top-full left-1/2 -translate-x-1/2 -translate-y-1/2 [&_.w-16]:w-12 [&_input]:h-6 [&_input]:rounded-full [&_input]:!bg-card [&_input]:px-1 [&_input]:text-center [&_input]:text-xs">
+          <div className="text-foreground absolute top-full left-1/2 -translate-x-1/2 -translate-y-1/2 [&_.w-16]:w-12 [&_input]:h-6 [&_input]:rounded-full [&_input]:!bg-card [&_input]:px-1 [&_input]:text-center [&_input]:text-xs">
             <SecondaryValue {...secondary} />
           </div>
         )}
@@ -414,9 +469,14 @@ export function FieldLine({ cells }: { cells: CompactFieldProps[] }) {
         </span>
       ))}
       <span
-        className={cn('min-w-0 flex-1 truncate text-sm', trained && 'text-primary font-medium')}
+        className={cn(
+          'flex min-w-0 flex-1 items-center gap-2 text-sm',
+          trained && 'text-primary font-medium',
+        )}
       >
-        {name}
+        <span className="truncate">{name}</span>
+        {/* Pontilhado guia: leva o olho do nome até o total, como na ficha impressa. */}
+        <span aria-hidden className="guia" />
       </span>
       {others.map((cell) => (
         <div key={cell.field.id} className={cn(cell.field.type === 'select' ? 'w-36' : 'w-16')}>

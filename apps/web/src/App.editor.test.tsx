@@ -169,7 +169,7 @@ describe('criador de sistemas', () => {
 });
 
 describe('criador de sistemas: refinamentos', () => {
-  it('estilo da ficha e seção sempre à vista', async () => {
+  it('sigilo da ficha e seção sempre à vista', async () => {
     const { user, draft } = await openBlankEditor();
     await user.click(screen.getByRole('checkbox', { name: 'Sempre à vista' }));
     await waitFor(async () =>
@@ -177,8 +177,8 @@ describe('criador de sistemas: refinamentos', () => {
     );
 
     await user.click(screen.getByRole('tab', { name: 'Informações' }));
-    await user.click(screen.getByRole('combobox', { name: 'Estilo da ficha' }));
-    await user.click(await screen.findByRole('option', { name: /Dossiê/ }));
+    await user.click(screen.getByRole('combobox', { name: 'Sigilo da ficha' }));
+    await user.click(await screen.findByRole('option', { name: /Círculo ritual/ }));
     await waitFor(async () =>
       expect((await services.editor.get(draft.id))?.template.style).toBe('sombrio'),
     );
