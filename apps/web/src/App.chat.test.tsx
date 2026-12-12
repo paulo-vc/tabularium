@@ -83,7 +83,7 @@ function renderApp(services: Services, hash: string) {
 describe('chat da sessão', () => {
   it('fora da sessão, o chat não aparece', async () => {
     renderApp(player, '#/');
-    await screen.findByRole('heading', { name: /fichas/i });
+    await screen.findByRole('heading', { name: 'Início' });
     expect(screen.queryByRole('button', { name: /Abrir chat/ })).not.toBeInTheDocument();
   });
 

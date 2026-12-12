@@ -61,36 +61,61 @@ export function EditorSteps({
     },
   ];
 
+  // A etapa atual é a primeira que falta; ela leva a marca "agora".
+  const current = steps.findIndex((step) => !step.done);
   return (
-    <nav aria-label="Etapas do sistema" className="rounded-lg border p-3">
-      <div className="flex items-start gap-2">
-        <ol className="grid flex-1 gap-2 sm:grid-cols-4">
-          {steps.map((step, index) => (
-            <li key={step.title}>
-              <button
-                type="button"
-                title={step.detail}
-                className="hover:bg-accent flex w-full items-start gap-2 rounded-md p-1.5 text-left"
-                onClick={() => onGo(step.tab)}
-              >
-                <span
-                  className={cn(
-                    'grid size-6 shrink-0 place-items-center rounded-full border text-xs tabular-nums',
-                    step.done
-                      ? 'bg-primary border-primary text-primary-foreground'
-                      : 'text-muted-foreground',
-                  )}
+    <nav aria-label="Etapas do sistema" className="bg-card rounded-xl border px-3 py-2.5">
+      <div className="flex items-center gap-2">
+        <ol className="flex flex-1 flex-wrap items-center gap-x-1 gap-y-2">
+          {steps.map((step, index) => {
+            const now = index === current;
+            return (
+              <li key={step.title} className="flex items-center gap-1">
+                {index > 0 && <span aria-hidden className="bg-border hidden h-px w-6 sm:block" />}
+                <button
+                  type="button"
+                  title={step.detail}
+                  className="hover:bg-secondary/60 flex items-center gap-2 rounded-sm px-1.5 py-1 text-left"
+                  onClick={() => onGo(step.tab)}
                 >
-                  {step.done ? <CheckIcon className="size-3.5" /> : index + 1}
-                  <span className="sr-only">{step.done ? ' (feito)' : ''}</span>
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-sm font-medium">{step.title}</span>
-                  <span className="text-muted-foreground block text-xs">{step.detail}</span>
-                </span>
-              </button>
-            </li>
-          ))}
+                  {/* Selo hexagonal: cheio quando feito, com traço quando é a vez, apagado depois. */}
+                  <span
+                    className={cn(
+                      'selo-hex grid size-7 shrink-0 place-items-center',
+                      step.done || now ? 'bg-foreground' : 'bg-border',
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        'selo-hex grid size-[1.375rem] place-items-center font-mono text-xs',
+                        step.done
+                          ? 'bg-foreground text-background'
+                          : now
+                            ? 'bg-card text-foreground'
+                            : 'bg-card text-muted-foreground',
+                      )}
+                    >
+                      {step.done ? <CheckIcon className="size-3.5" /> : index + 1}
+                    </span>
+                  </span>
+                  <span
+                    className={cn(
+                      'text-sm',
+                      now ? 'text-foreground font-semibold' : 'text-muted-foreground',
+                    )}
+                  >
+                    {step.title}
+                    <span className="sr-only">{step.done ? ' (feito)' : ''}</span>
+                  </span>
+                  {now && (
+                    <span className="border-foreground/40 rounded-sm border px-1 text-[0.625rem] font-semibold tracking-[0.1em] uppercase">
+                      agora
+                    </span>
+                  )}
+                </button>
+              </li>
+            );
+          })}
         </ol>
         <Button
           size="icon"

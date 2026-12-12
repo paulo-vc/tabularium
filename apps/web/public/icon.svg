@@ -1,13 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- O astrolábio: anéis de latão com escala em volta de um d20, sobre o carvão do app. -->
-  <rect width="512" height="512" rx="96" fill="#12100d"/>
-  <g transform="translate(256 256) scale(3.6)" fill="none" stroke="#d4af37" stroke-linejoin="round">
-    <circle r="56" stroke-width="3"/>
-    <circle r="48" stroke-width="9" stroke-dasharray="1.2 5.1"/>
-    <line x1="0" y1="-58" x2="0" y2="-40" stroke-width="3"/>
-    <circle r="38" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.6"/>
-    <polygon points="0,-27 23.4,-13.5 23.4,13.5 0,27 -23.4,13.5 -23.4,-13.5" stroke-width="4.5"/>
-    <polygon points="0,-13 11.5,7 -11.5,7" stroke-width="3"/>
-    <path d="M0,-27 L0,-13 M23.4,-13.5 L0,-13 M-23.4,-13.5 L0,-13 M23.4,13.5 L11.5,7 M-23.4,13.5 L-11.5,7 M0,27 L11.5,7 M0,27 L-11.5,7" stroke-width="2"/>
+  <!-- A marca v2: hexágono com a face de um d20, em traço claro sobre o grafite do app. -->
+  <rect width="512" height="512" rx="96" fill="#121110"/>
+  <g transform="translate(256 256) scale(13)" fill="none" stroke="#ece8e1" stroke-linejoin="round">
+    <polygon points="0,-12 10.4,-6 10.4,6 0,12 -10.4,6 -10.4,-6" stroke-width="1.6"/>
+    <polygon points="0,-5 4.6,3 -4.6,3" stroke-width="1.2"/>
   </g>
 </svg>

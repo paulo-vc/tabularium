@@ -234,7 +234,7 @@ function PlayerView({ campaign, userId }: { campaign: Campaign; userId: string }
         <DangerZone
           campaign={campaign}
           title="Sair da campanha"
-          description="A campanha sai deste dispositivo. Sua ficha continua em Minhas fichas."
+          description="A campanha sai deste dispositivo. Sua ficha continua em Fichas."
           action="Sair"
           icon={<LogOutIcon />}
         />

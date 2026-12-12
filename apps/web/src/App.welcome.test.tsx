@@ -54,16 +54,16 @@ describe('primeira experiência', () => {
   it('"Pular" mostra a tela de sempre, e as boas-vindas não voltam', async () => {
     const user = renderApp();
     await user.click(await screen.findByRole('button', { name: 'Pular' }));
-    expect(await screen.findByRole('heading', { name: 'Minhas fichas' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Início' })).toBeInTheDocument();
     cleanup();
     renderApp();
-    expect(await screen.findByRole('heading', { name: 'Minhas fichas' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Início' })).toBeInTheDocument();
   });
 
   it('com fichas no aparelho, não há boas-vindas', async () => {
     await services.sheets.create({ name: 'Lia', templateId: 'dnd5e-srd' });
     renderApp();
-    expect(await screen.findByRole('heading', { name: 'Minhas fichas' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Início' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Boas-vindas ao Tabularium' })).toBeNull();
   });
 });

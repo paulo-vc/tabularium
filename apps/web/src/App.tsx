@@ -10,6 +10,7 @@ import { CampaignsPage } from '@/pages/CampaignsPage';
 import { CommunityPage } from '@/pages/CommunityPage';
 import { EditorPage } from '@/pages/EditorPage';
 import { HomePage } from '@/pages/HomePage';
+import { SheetsPage } from '@/pages/SheetsPage';
 import { InvitePage } from '@/pages/InvitePage';
 import { PlayerSheetPage } from '@/pages/PlayerSheetPage';
 import { SheetPage } from '@/pages/SheetPage';
@@ -30,6 +31,7 @@ export function App({ services }: { services: Services }) {
           <AppShell>
             <Switch>
               <Route path="/" component={HomePage} />
+              <Route path="/fichas" component={SheetsPage} />
               <Route path="/sistemas" component={SystemsPage} />
               <Route path="/sistemas/comunidade" component={CommunityPage} />
               <Route path="/sistemas/editor/:id">

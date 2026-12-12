@@ -33,7 +33,7 @@ describe('voltar à mesa na semana seguinte', () => {
     window.location.hash = '#/';
     const user = userEvent.setup();
     render(<App services={gm} />);
-    await user.click(await screen.findByRole('link', { name: 'A Mina Perdida' }));
+    await user.click(await screen.findByRole('link', { name: /A Mina Perdida/ }));
     expect(window.location.hash).toBe(`#/campanhas/${campaign.id}`);
   });
 

@@ -28,8 +28,8 @@ export default defineConfig({
         short_name: 'Tabularium',
         description: 'Fichas de RPG de mesa com sessão ao vivo para o Mestre.',
         lang: 'pt-BR',
-        theme_color: '#0b1124',
-        background_color: '#0b1124',
+        theme_color: '#121110',
+        background_color: '#121110',
         display: 'standalone',
         start_url: './',
         icons: [

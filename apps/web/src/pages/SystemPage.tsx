@@ -148,18 +148,11 @@ function SystemBestiary({ creatures }: { creatures: readonly Creature[] }) {
       <div className="text-muted-foreground flex flex-col items-center gap-2 rounded-lg border border-dashed py-12 text-center text-sm">
         <SkullIcon className="size-6" />
         <p>Este sistema não traz criaturas.</p>
-        <p className="max-w-sm">
-          Cada campanha tem o próprio bestiário, na tela da campanha, onde o Mestre cria as dele.
-        </p>
       </div>
     );
   }
   return (
     <div className="space-y-3">
-      <p className="text-muted-foreground text-sm">
-        Criaturas que vêm com o sistema. Na campanha, você as coloca no combate ou copia para o
-        bestiário da campanha e ajusta.
-      </p>
       <ul className="grid gap-2 md:grid-cols-2">
         {creatures.map((creature) => {
           const open = openId === creature.id;

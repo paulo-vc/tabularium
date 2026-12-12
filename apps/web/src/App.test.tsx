@@ -42,8 +42,9 @@ async function storedValue(sheetId: string, fieldId: string) {
 
 describe('lista de fichas', () => {
   it('mostra o estado vazio e cria uma ficha pelo diálogo', async () => {
+    window.location.hash = '#/fichas';
     const user = renderApp();
-    expect(await screen.findByText(/ainda não tem fichas/)).toBeInTheDocument();
+    expect(await screen.findByText('Nenhuma ficha ainda.')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Nova ficha' }));
     const dialog = await screen.findByRole('dialog');
@@ -161,7 +162,7 @@ describe('ficha', () => {
     const confirm = await screen.findByRole('alertdialog');
     await user.click(within(confirm).getByRole('button', { name: 'Excluir' }));
 
-    await waitFor(() => expect(window.location.hash).toBe('#/'));
+    await waitFor(() => expect(window.location.hash).toBe('#/fichas'));
     expect(await db.sheets.get(sheet.id)).toBeUndefined();
   });
 
