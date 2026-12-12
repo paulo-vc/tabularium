@@ -272,20 +272,25 @@ const LayoutSchema = z.array(LayoutNodeSchema).max(LIMITS.layoutNodes);
 
 // ---------- Template ----------
 
-/** Estilos de ficha: o visual do tipo de jogo (medieval, terror). */
-export const SHEET_STYLES = ['medieval', 'sombrio'] as const;
+/**
+ * Estilos de ficha: o material da folha (o "fólio") do tipo de jogo. Os nomes guardados são os
+ * de antes (`medieval`, `sombrio`) para os sistemas já publicados continuarem valendo.
+ */
+export const SHEET_STYLES = ['medieval', 'sombrio', 'futurista', 'desgastado'] as const;
 export type SheetStyle = (typeof SHEET_STYLES)[number];
 export const SHEET_STYLE_LABELS: Record<SheetStyle | 'liso', string> = {
   liso: 'Liso (o do app)',
-  medieval: 'Medieval (molduras e ornamentos)',
-  sombrio: 'Sombrio (terror, dossiê)',
+  medieval: 'Pergaminho (fantasia, medieval)',
+  sombrio: 'Dossiê (terror, investigação, atual)',
+  futurista: 'Vidro (ficção científica)',
+  desgastado: 'Chapa (pós-apocalipse, faroeste)',
 };
 
-/** Fonte dos títulos na ficha do sistema: a condensada do app, uma serifada ou de máquina. */
+/** Fonte dos títulos na ficha do sistema: a de inscrição do app, uma de livro ou de máquina. */
 export const HEADING_FONTS = ['condensada', 'serifa', 'maquina'] as const;
 export type HeadingFont = (typeof HEADING_FONTS)[number];
 export const HEADING_FONT_LABELS: Record<HeadingFont, string> = {
-  condensada: 'Condensada (a do app)',
+  condensada: 'Inscrição (a do app)',
   serifa: 'Serifada (livro antigo)',
   maquina: 'Máquina de escrever (dossiê)',
 };

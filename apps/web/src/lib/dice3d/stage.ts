@@ -39,7 +39,7 @@ function labelTexture(text: string, ink: string): Texture | null {
   const context = canvas.getContext('2d');
   if (!context) return null;
   context.fillStyle = ink;
-  context.font = `bold ${text.length > 2 ? 48 : text.length > 1 ? 64 : 84}px Geist Variable, system-ui, sans-serif`;
+  context.font = `bold ${text.length > 2 ? 48 : text.length > 1 ? 64 : 84}px IBM Plex Sans Variable, system-ui, sans-serif`;
   context.textAlign = 'center';
   context.textBaseline = 'middle';
   context.fillText(text, 64, 64);

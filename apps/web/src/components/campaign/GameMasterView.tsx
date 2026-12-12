@@ -280,7 +280,7 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
             aria-label="Jogadores da mesa"
             className="space-y-4 xl:sticky xl:top-20 xl:col-start-3 xl:row-start-1 xl:max-h-[calc(100dvh-6rem)] xl:overflow-y-auto"
           >
-            <h2 className="font-heading text-primary flex items-center gap-2 text-lg tracking-wide uppercase">
+            <h2 className="font-heading text-primary flex items-center gap-2 text-lg">
               <UsersIcon className="size-5" /> Jogadores
               {online > 0 && <Badge variant="secondary">{online}</Badge>}
             </h2>

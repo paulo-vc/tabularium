@@ -67,7 +67,7 @@ export function CodexText({
               <Tag
                 key={index}
                 className={cn(
-                  'font-heading tracking-wide uppercase',
+                  'font-heading',
                   block.level === 1 && 'pt-1 text-lg',
                   block.level === 2 && 'pt-1 text-base',
                   block.level === 3 && 'text-muted-foreground text-sm',

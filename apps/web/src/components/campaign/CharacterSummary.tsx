@@ -30,7 +30,7 @@ export function CharacterSummary({
     <div className="flex items-center gap-4">
       <CharacterPortrait portrait={sheet.portrait} name={sheet.name} className="size-16 text-2xl" />
       <div className="min-w-0 flex-1 space-y-2">
-        <p className="font-heading truncate text-2xl tracking-wide uppercase">{sheet.name}</p>
+        <p className="font-heading truncate text-2xl">{sheet.name}</p>
         {resources.map((field) => {
           const value = (sheet.values[field.id] ?? defaultValue(field)) as ResourceValue;
           const computed = derived.resourceMax[field.id];

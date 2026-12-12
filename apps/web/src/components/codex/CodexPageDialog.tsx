@@ -34,9 +34,7 @@ export function CodexPageDialog({
       {shown && (
         <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-lg">
           <DialogHeader>
-            <DialogTitle className="font-heading text-2xl tracking-wide uppercase">
-              {shown.title}
-            </DialogTitle>
+            <DialogTitle className="font-heading text-2xl">{shown.title}</DialogTitle>
             <DialogDescription className="flex items-center gap-1.5">
               <BookOpenIcon className="size-3.5" /> Códice
               {shown.category && <span>· {shown.category}</span>}

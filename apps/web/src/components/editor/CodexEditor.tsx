@@ -250,7 +250,7 @@ export function CodexEditor({ template, apply }: { template: SystemTemplate; app
               aria-label="Prévia da página"
               className={cn('min-w-0 rounded-lg border p-4', !showPreview && 'max-xl:hidden')}
             >
-              <p className="font-heading mb-3 text-2xl tracking-wide uppercase">{selected.title}</p>
+              <p className="font-heading mb-3 text-2xl">{selected.title}</p>
               {selected.body.trim() ? (
                 <CodexText
                   text={selected.body}

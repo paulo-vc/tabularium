@@ -192,7 +192,7 @@ export function CircleSection({
       </svg>
       <span
         aria-hidden
-        className="font-heading text-primary absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center text-sm tracking-widest uppercase"
+        className="font-heading text-primary absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center text-sm tracking-wide"
       >
         {title}
       </span>
