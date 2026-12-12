@@ -68,7 +68,7 @@ export function SettingsPage() {
       {/* O endereço do app já usa "#": o índice rola até a seção em vez de mudar o endereço. */}
       <nav
         aria-label="Seções das configurações"
-        className="sticky top-20 hidden flex-col gap-0.5 lg:flex"
+        className="sticky top-6 hidden flex-col gap-0.5 lg:flex"
       >
         {SECTIONS.map((section) => (
           <button

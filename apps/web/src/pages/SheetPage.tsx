@@ -270,7 +270,7 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
             {/* Em telas largas, o painel vira uma coluna fixa à esquerda da ficha. */}
             <div className="space-y-4 xl:grid xl:grid-cols-[22rem_minmax(0,1fr)] xl:items-start xl:gap-6 xl:space-y-0 xl:has-[>:first-child:empty]:grid-cols-1">
               {/* Em telas largas, a coluna da esquerda é fixa: PV, defesa e as seções sempre à vista. */}
-              <div className="space-y-4 empty:hidden xl:sticky xl:top-20 xl:max-h-[calc(100dvh-6rem)] xl:overflow-y-auto">
+              <div className="space-y-4 empty:hidden max-xl:contents xl:sticky xl:top-6 xl:max-h-[calc(100dvh-7.5rem)] xl:overflow-y-auto">
                 <SheetVitals
                   compiled={compiled}
                   values={values}

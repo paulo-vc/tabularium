@@ -2,6 +2,7 @@ import { findCodexPage, type CodexPage } from '@tabula/domain';
 import { BookOpenIcon, XIcon } from 'lucide-react';
 import { useState } from 'react';
 import { Badge } from '@/components/ui/badge';
+import { Carimbo, isGrave } from '@/components/Carimbo';
 import {
   Dialog,
   DialogContent,
@@ -55,7 +56,8 @@ export function CodexPageDialog({
 
 /**
  * Condições como etiquetas. As que têm página no códice abrem a página ao toque; com
- * `onRemove`, cada uma ganha o X para tirar.
+ * `onRemove`, cada uma ganha o X para tirar. Estados graves (morrendo, inconsciente) viram
+ * carimbo.
  */
 export function ConditionTags({
   conditions,
@@ -78,12 +80,8 @@ export function ConditionTags({
       <span className={cn('flex flex-wrap gap-1', className)}>
         {conditions.map((condition) => {
           const page = findCodexPage(pages, condition);
-          return (
-            <Badge
-              key={condition}
-              variant="secondary"
-              className={cn('gap-0.5 font-normal', onRemove ? 'pr-0.5' : '', !page && 'px-1.5')}
-            >
+          const content = (
+            <>
               {page ? (
                 <button
                   type="button"
@@ -116,6 +114,17 @@ export function ConditionTags({
                   <XIcon className="size-3" />
                 </button>
               )}
+            </>
+          );
+          return isGrave(condition) ? (
+            <Carimbo key={condition}>{content}</Carimbo>
+          ) : (
+            <Badge
+              key={condition}
+              variant="secondary"
+              className={cn('gap-0.5 font-normal', onRemove ? 'pr-0.5' : '', !page && 'px-1.5')}
+            >
+              {content}
             </Badge>
           );
         })}

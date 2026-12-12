@@ -19,6 +19,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { formatNumber } from '@/components/sheet/format';
 import { CharacterPortrait } from '@/components/sheet/Portrait';
 import { barColor } from '@/components/sheet/SheetVitals';
+import { Carimbo, graveConditions } from '@/components/Carimbo';
 import { describeConnection } from './connection';
 
 const okValue = (result: Result<number, EvaluationError> | undefined) =>
@@ -54,7 +55,9 @@ export function ResourceSummary({
           {max !== undefined && (
             <span className="text-muted-foreground font-normal"> / {formatNumber(max)}</span>
           )}
-          {value.temp ? <span className="text-sky-500"> +{formatNumber(value.temp)}</span> : null}
+          {value.temp ? (
+            <span className="text-(--info,#1f6f94)"> +{formatNumber(value.temp)}</span>
+          ) : null}
         </span>
       </div>
       <div
@@ -141,6 +144,7 @@ export function PlayerCard({
     [compiled, values, bonuses],
   );
   const pulsing = usePulseOnChange(values);
+  const graves = compiled && values ? graveConditions(compiled, values) : [];
 
   return (
     <Card
@@ -159,6 +163,12 @@ export function PlayerCard({
             />
           )}
           {player.sheet?.name ?? 'Ficha ainda não recebida'}
+          {/* Depois da hachura do título: o Mestre vê de longe quem está fora de jogo. */}
+          {graves.map((grave) => (
+            <Carimbo key={grave} className="order-2">
+              {grave}
+            </Carimbo>
+          ))}
         </CardTitle>
         <CardDescription className="flex items-center gap-2">
           {player.displayName}
@@ -168,7 +178,7 @@ export function PlayerCard({
               aria-hidden
               className={cn(
                 'size-2 rounded-full',
-                player.online ? 'bg-(--sucesso,#5fbf85)' : 'bg-muted-foreground',
+                player.online ? 'bg-(--sucesso,#2f7a4e)' : 'bg-muted-foreground',
               )}
             />
             {player.online ? 'Online' : 'Offline'}

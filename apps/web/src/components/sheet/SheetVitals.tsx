@@ -20,6 +20,7 @@ import {
   PencilIcon,
   SwordIcon,
   TagIcon,
+  TriangleAlertIcon,
 } from 'lucide-react';
 import { useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
@@ -166,25 +167,25 @@ function ResourceEditor({
   );
 }
 
-/** Matiz de cada cor de barra (o mesmo das cores de destaque). */
-const BAR_HUE: Record<BarColor, number> = {
-  vermelho: 25,
-  laranja: 50,
-  ambar: 78,
-  verde: 152,
-  ciano: 205,
-  cobalto: 262,
-  violeta: 300,
-  magenta: 340,
+/**
+ * Cor de cada barra: os tons Grafite das cores de destaque, escuros o bastante para o número
+ * branco em cima (≥ 4,9:1).
+ */
+const BAR_FILL: Record<BarColor, string> = {
+  vermelho: '#c43f33',
+  laranja: '#b0541c',
+  ambar: '#8a6512',
+  verde: '#2b7343',
+  ciano: '#1f6f94',
+  cobalto: '#4a6cc0',
+  violeta: '#8259c2',
+  magenta: '#b8487f',
 };
 
-/**
- * Cor da barra: a do recurso (Vida vermelha, Sanidade violeta…) ou, sem cor, de verde a
- * vermelho conforme esvazia. Escura o bastante para o número branco em cima.
- */
+/** Cor da barra: a do recurso (Vida vermelha, Sanidade violeta…) ou, sem cor, de verde a vermelho conforme esvazia. */
 export function barColor(color: BarColor | undefined, percent: number): string {
-  const hue = color ? BAR_HUE[color] : percent > 50 ? 152 : percent > 25 ? 70 : 25;
-  return `oklch(0.5 0.15 ${hue})`;
+  if (color) return BAR_FILL[color];
+  return BAR_FILL[percent > 50 ? 'verde' : percent > 25 ? 'ambar' : 'vermelho'];
 }
 
 /** Botão dentro da barra (« ‹ › »): grande para o dedo, discreto no meio do combate. */
@@ -227,6 +228,9 @@ function ResourceVital({
   const parsed = parseNumber(amount);
   const valid = parsed !== null && parsed > 0;
   const percent = max && max > 0 ? Math.max(0, Math.min(100, (value.current / max) * 100)) : 0;
+  // Zerada, a barra vira hachura; baixa (25% ou menos), o rótulo ganha o alerta.
+  const empty = value.current <= 0;
+  const low = !empty && max !== undefined && max > 0 && percent <= 25;
   const apply = (kind: 'dano' | 'cura') => {
     if (!valid) return;
     onChange(applyToResource(value, parsed, kind, max));
@@ -236,17 +240,26 @@ function ResourceVital({
   return (
     <div className={cn('min-w-56 flex-1 space-y-1 xl:min-w-0 xl:flex-none', className)}>
       <div className="flex items-baseline justify-between gap-2">
-        <span className="text-muted-foreground text-xs font-medium tracking-wide uppercase">
+        <span className="text-muted-foreground flex items-center gap-1.5 text-xs font-medium tracking-wide uppercase">
+          {low && (
+            <TriangleAlertIcon aria-hidden className="size-3.5 shrink-0 text-(--aviso,#8a6512)" />
+          )}
           {field.label}
+          {low && <span className="sr-only"> (baixa)</span>}
         </span>
         {value.temp ? (
-          <span className="text-xs text-sky-400 tabular-nums">
+          <span className="text-xs text-(--info,#1f6f94) tabular-nums">
             +{formatNumber(value.temp)} temp.
           </span>
         ) : null}
       </div>
       {/* A barra é o controle: « −5, ‹ −1, o valor (abre o ajuste exato), › +1, » +5. */}
-      <div className="bg-foreground/55 dark:bg-muted relative flex h-8 items-center overflow-hidden rounded-md border pointer-coarse:h-11">
+      <div
+        className={cn(
+          'bg-foreground/55 dark:bg-muted relative flex h-8 items-center overflow-hidden rounded-md border pointer-coarse:h-11',
+          empty && 'hachura',
+        )}
+      >
         {/* O medidor fica só no preenchimento: dentro de um meter, os botões sumiriam do leitor de tela. */}
         <div
           role="meter"
@@ -547,7 +560,7 @@ export function SheetVitals({
     <>
       <section
         aria-label="Resumo do personagem"
-        className="painel-ficha bg-background/95 z-[5] -mx-4 border-b px-4 py-3 backdrop-blur md:sticky md:top-14 xl:static xl:mx-0 xl:rounded-xl xl:border xl:p-4"
+        className="painel-ficha bg-background/95 z-[5] -mx-4 border-b px-4 py-3 backdrop-blur md:sticky md:top-0 xl:static xl:mx-0 xl:rounded-xl xl:border xl:p-4"
       >
         <div className="flex flex-wrap items-center gap-x-4 gap-y-3 xl:flex-col xl:items-stretch">
           {bars.map((field, index) => {
@@ -709,7 +722,7 @@ function ThumbBar({
                 <span
                   className={cn(
                     'text-sm font-semibold tabular-nums',
-                    percent <= 25 ? 'text-red-500' : percent <= 50 && 'text-amber-500',
+                    percent <= 25 ? 'text-destructive' : percent <= 50 && 'text-(--aviso,#8a6512)',
                   )}
                 >
                   {formatNumber(value.current)}
