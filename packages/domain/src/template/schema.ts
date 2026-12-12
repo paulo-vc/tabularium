@@ -273,17 +273,18 @@ const LayoutSchema = z.array(LayoutNodeSchema).max(LIMITS.layoutNodes);
 // ---------- Template ----------
 
 /**
- * Estilos de ficha: o material da folha (o "fólio") do tipo de jogo. Os nomes guardados são os
- * de antes (`medieval`, `sombrio`) para os sistemas já publicados continuarem valendo.
+ * Estilos de ficha: o sigilo (desenho em marca d'água) do tipo de jogo; os painéis são os mesmos
+ * para todos. Os nomes guardados são os de antes (`medieval`, `sombrio`) para os sistemas já
+ * publicados continuarem valendo.
  */
 export const SHEET_STYLES = ['medieval', 'sombrio', 'futurista', 'desgastado'] as const;
 export type SheetStyle = (typeof SHEET_STYLES)[number];
 export const SHEET_STYLE_LABELS: Record<SheetStyle | 'liso', string> = {
-  liso: 'Liso (o do app)',
-  medieval: 'Pergaminho (fantasia, medieval)',
-  sombrio: 'Dossiê (terror, investigação, atual)',
-  futurista: 'Vidro (ficção científica)',
-  desgastado: 'Chapa (pós-apocalipse, faroeste)',
+  liso: 'Sem sigilo',
+  medieval: 'Rosa dos ventos (fantasia, medieval)',
+  sombrio: 'Círculo ritual (terror, investigação, atual)',
+  futurista: 'Mira (ficção científica)',
+  desgastado: 'Engrenagem (pós-apocalipse, faroeste)',
 };
 
 /** Fonte dos títulos na ficha do sistema: a de inscrição do app, uma de livro ou de máquina. */
