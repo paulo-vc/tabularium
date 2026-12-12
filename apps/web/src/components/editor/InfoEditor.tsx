@@ -46,16 +46,16 @@ function setOptional<
   return (value ? { ...rest, [key]: value } : rest) as SystemTemplate;
 }
 
-/** Matiz de cada cor de destaque (o mesmo de `[data-destaque]` no index.css), para a amostra. */
-const ACCENT_HUE: Record<SystemAccent, number> = {
-  cobalto: 262,
-  violeta: 300,
-  magenta: 340,
-  vermelho: 25,
-  laranja: 50,
-  ambar: 78,
-  verde: 152,
-  ciano: 205,
+/** Preenchimento de cada cor de destaque no escuro (o mesmo de `[data-destaque]` no index.css), para a amostra. */
+const ACCENT_FILL: Record<SystemAccent, string> = {
+  cobalto: '#4a6cc0',
+  violeta: '#8259c2',
+  magenta: '#b8487f',
+  vermelho: '#c43f33',
+  laranja: '#c8662e',
+  ambar: '#c79a2e',
+  verde: '#3f9b5c',
+  ciano: '#4a9fc4',
 };
 
 /** Ícone do sistema: escolher uma imagem (reduzida a 128 px) ou tirar. */
@@ -151,8 +151,8 @@ export function InfoEditor({
             {SYSTEM_ACCENTS.map((accent) => (
               <SelectItem key={accent} value={accent}>
                 <span
-                  className="size-3 rounded-full"
-                  style={{ background: `oklch(0.65 0.17 ${ACCENT_HUE[accent]})` }}
+                  className="size-3 rounded-[2px]"
+                  style={{ background: ACCENT_FILL[accent] }}
                   aria-hidden
                 />
                 {ACCENT_LABELS[accent]}
@@ -191,7 +191,7 @@ export function InfoEditor({
         </p>
       </div>
       <div className="space-y-1.5">
-        <Label htmlFor={`${base}-estilo`}>Estilo da ficha</Label>
+        <Label htmlFor={`${base}-estilo`}>Sigilo da ficha</Label>
         <Select
           value={template.style ?? 'liso'}
           onValueChange={(value) =>
@@ -213,8 +213,8 @@ export function InfoEditor({
           </SelectContent>
         </Select>
         <p className="text-muted-foreground text-xs">
-          A moldura dos blocos: medieval (pergaminho emoldurado) para fantasia, sombrio para terror
-          e investigação.
+          O desenho em marca d'água no painel da personagem, conforme o tipo de jogo. Os painéis são
+          os mesmos em todos os sistemas.
         </p>
       </div>
       <label className="flex items-start gap-2 text-sm">
