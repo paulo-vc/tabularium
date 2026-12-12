@@ -398,11 +398,14 @@ html {
  * ficha; a moldura do app (carvão e latão) continua a mesma. Cada fólio redefine as cores só
  * dentro dos blocos da ficha, então campos, botões e marcadores se ajustam sozinhos. A cor
  * do sistema (`--matiz`) pinta só os detalhes: rubrica, carimbo, brilho do vidro, faixa.
+ * Vale só na ficha (`.ficha`) e no card de jogador do painel do Mestre (`.folio`): o resto da
+ * campanha é a mesa, e fica na moldura.
  * Nada de textura fotográfica: o material vem de tipografia, pauta, grade e forma.
  */
 
 /* Pergaminho (fantasia, medieval): velino claro, tinta sépia, títulos em itálico rubricado. */
-[data-estilo='medieval'] [data-slot='card']:not(.ficha-moldura *) {
+[data-estilo='medieval']
+  :is(.ficha [data-slot='card'], [data-slot='card'].folio):not(.ficha-moldura *) {
   --card: #e9dfc7;
   --card-foreground: #2a2118;
   --foreground: #2a2118;
@@ -424,7 +427,7 @@ html {
   border-color: var(--border);
   box-shadow: 0 14px 30px -22px oklch(0 0 0 / 80%);
 }
-[data-estilo='medieval'] [data-slot='card-title']:not(.ficha-moldura *) {
+[data-estilo='medieval'] :is(.ficha, .folio) [data-slot='card-title']:not(.ficha-moldura *) {
   font-family: var(--font-livro);
   font-style: italic;
   font-size: 1.375rem;
@@ -432,7 +435,8 @@ html {
 }
 
 /* Dossiê (terror, investigação, atual): pasta parda com aba, títulos datilografados. */
-[data-estilo='sombrio'] [data-slot='card']:not(.ficha-moldura *) {
+[data-estilo='sombrio']
+  :is(.ficha [data-slot='card'], [data-slot='card'].folio):not(.ficha-moldura *) {
   --card: #d6cbae;
   --card-foreground: #1d1a16;
   --foreground: #1d1a16;
@@ -456,7 +460,7 @@ html {
   clip-path: polygon(0 0.75rem, 9rem 0.75rem, 9.75rem 0, 100% 0, 100% 100%, 0 100%);
   padding-top: calc(var(--card-spacing) + 0.75rem);
 }
-[data-estilo='sombrio'] [data-slot='card-title']:not(.ficha-moldura *) {
+[data-estilo='sombrio'] :is(.ficha, .folio) [data-slot='card-title']:not(.ficha-moldura *) {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   font-weight: 500;
@@ -470,7 +474,8 @@ html {
 }
 
 /* Vidro (ficção científica): placa de vidro fumê, grade fina e cantoneiras na cor do sistema. */
-[data-estilo='futurista'] [data-slot='card']:not(.ficha-moldura *) {
+[data-estilo='futurista']
+  :is(.ficha [data-slot='card'], [data-slot='card'].folio):not(.ficha-moldura *) {
   --card: #101412;
   --card-foreground: #d7ece9;
   --foreground: #d7ece9;
@@ -526,7 +531,7 @@ html {
     no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat,
     repeat;
 }
-[data-estilo='futurista'] [data-slot='card-title']:not(.ficha-moldura *) {
+[data-estilo='futurista'] :is(.ficha, .folio) [data-slot='card-title']:not(.ficha-moldura *) {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   font-weight: 500;
@@ -536,7 +541,8 @@ html {
 }
 
 /* Chapa (pós-apocalipse, faroeste): metal gasto, rebites, faixa de perigo e estêncil. */
-[data-estilo='desgastado'] [data-slot='card']:not(.ficha-moldura *) {
+[data-estilo='desgastado']
+  :is(.ficha [data-slot='card'], [data-slot='card'].folio):not(.ficha-moldura *) {
   --card: #3a352d;
   --card-foreground: #ece2d0;
   --foreground: #ece2d0;
@@ -576,7 +582,7 @@ html {
     calc(100% - 6px) calc(100% - 6px);
   background-repeat: no-repeat;
 }
-[data-estilo='desgastado'] [data-slot='card-title']:not(.ficha-moldura *) {
+[data-estilo='desgastado'] :is(.ficha, .folio) [data-slot='card-title']:not(.ficha-moldura *) {
   font-family: var(--font-estencil);
   font-size: 1.5rem;
   font-weight: 800;

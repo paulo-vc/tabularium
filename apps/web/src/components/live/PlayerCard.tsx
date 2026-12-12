@@ -148,7 +148,11 @@ export function PlayerCard({
       role="article"
       aria-label={`Jogador ${player.displayName}`}
       data-online={player.online}
-      className={cn('fio-dourado relative', pulsing && 'fio-pulsa', !player.online && 'opacity-70')}
+      className={cn(
+        'folio fio-dourado relative',
+        pulsing && 'fio-pulsa',
+        !player.online && 'opacity-70',
+      )}
     >
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
