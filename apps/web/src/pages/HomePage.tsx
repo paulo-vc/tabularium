@@ -1,173 +1,231 @@
-import {
-  compileTemplate,
-  computeDerived,
-  conditionallyHidden,
-  type CharacterSheet,
-  type ResourceValue,
-  type SystemTemplate,
-} from '@tabula/domain';
+import { roleOf, type Campaign } from '@tabula/domain';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { FileUpIcon, ScrollTextIcon, UsersIcon, SparklesIcon } from 'lucide-react';
-import { useMemo, useState } from 'react';
-import { Link, useLocation } from 'wouter';
+import { ChevronRightIcon } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
+import { Link } from 'wouter';
 import { Welcome, welcomeSeen } from './Welcome';
+import { ExampleButton } from './SheetsPage';
+import { NewCampaignDialog } from './CampaignsPage';
 import { useServices } from '@/app/services-context';
-import { NewSheetDialog } from '@/components/NewSheetDialog';
-import { CharacterPortrait } from '@/components/sheet/Portrait';
-import { useImport } from '@/components/use-import';
-import { Button } from '@/components/ui/button';
-import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { BackupReminder } from '@/components/BackupSection';
+import { NewSystemDialog } from '@/components/editor/NewSystemDialog';
+import { NewSheetDialog } from '@/components/NewSheetDialog';
+import { SheetCard, useSheetAtTable } from '@/components/SheetCard';
 import { SystemIcon } from '@/components/SystemIcon';
-import { ResourceSummary } from '@/components/live/PlayerCard';
+import { useLiveSession } from '@/components/live/use-live-session';
+import { useDeviceId } from '@/components/use-device';
+import { systemTheme } from '@/components/use-system-accent';
+import { Button } from '@/components/ui/button';
 
-/** Cria a ficha de exemplo e a abre. */
-function ExampleButton() {
-  const { sheets } = useServices();
-  const [, navigate] = useLocation();
-  return (
-    <Button
-      variant="link"
-      onClick={() =>
-        void sheets.createExample().then((sheet) => sheet && navigate(`/fichas/${sheet.id}`))
-      }
-    >
-      <SparklesIcon /> Ver uma ficha de exemplo
-    </Button>
-  );
-}
-
-/** Os dois primeiros recursos da ficha (PV, PE…) em barras finas, na cor de cada um. */
-function SheetCardVitals({
-  sheet,
-  template,
+/** Título de seção do Início: nome, hachura até o fim da linha e uma ação opcional. */
+function Section({
+  title,
+  action,
+  children,
 }: {
-  sheet: CharacterSheet;
-  template: SystemTemplate | undefined;
+  title: string;
+  action?: ReactNode;
+  children: ReactNode;
 }) {
-  const compiled = useMemo(() => {
-    const result = template ? compileTemplate(template) : undefined;
-    return result?.ok ? result.value : undefined;
-  }, [template]);
-  const derived = useMemo(
-    () => (compiled ? computeDerived(compiled, sheet.values, sheet.bonuses) : undefined),
-    [compiled, sheet.values, sheet.bonuses],
-  );
-  if (!compiled || !derived) return null;
-  const hidden = conditionallyHidden(compiled, sheet.values);
-  // Os recursos que o sistema põe no resumo do Mestre (PV, PE…); sem resumo, o primeiro.
-  const summary = compiled.template.layouts.gmSummary;
-  const all = compiled.template.fields.filter(
-    (field) => field.type === 'resource' && !hidden.has(field.id),
-  );
-  const resources = (
-    summary?.length ? all.filter((field) => summary.includes(field.id)) : all.slice(0, 1)
-  ).slice(0, 2);
-  if (resources.length === 0) return null;
   return (
-    <div className="grid grid-cols-2 gap-x-4 gap-y-2 px-4 pb-4">
-      {resources.map((field) => {
-        const value = sheet.values[field.id] as ResourceValue | undefined;
-        const max = derived.resourceMax[field.id];
-        if (!value || typeof value !== 'object' || !('current' in value)) return null;
-        return (
-          <div key={field.id} className={resources.length === 1 ? 'col-span-2' : 'grid'}>
-            <ResourceSummary field={field} value={value} max={max?.ok ? max.value : value.max} />
-          </div>
-        );
-      })}
-    </div>
+    <section className="space-y-3">
+      <h2 className="font-heading flex items-center gap-3 text-sm font-semibold tracking-[0.12em] uppercase">
+        {title}
+        <span aria-hidden className="hachura h-1.5 flex-1" />
+        {action}
+      </h2>
+      {children}
+    </section>
   );
 }
 
-const dateFormat = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+/** A sessão ao vivo deste aparelho, em destaque no topo do Início. */
+function LiveBanner({ campaigns }: { campaigns: Campaign[] }) {
+  const live = useLiveSession();
+  if (live.kind === 'nenhuma') return null;
+  const campaign = campaigns.find((c) => c.id === live.campaignId);
+  const connected = live.kind === 'mestre' || live.status.state === 'conectado';
+  const online = live.kind === 'mestre' ? live.players.filter((p) => p.online).length : undefined;
+  return (
+    <section
+      aria-label="Sessão ao vivo"
+      className="bg-card flex flex-wrap items-center gap-x-6 gap-y-3 rounded-xl border p-5"
+    >
+      <div className="mr-auto min-w-0 space-y-1">
+        <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.12em] text-(--sucesso,#2f7a4e) uppercase">
+          <span aria-hidden className="size-2 rounded-full bg-current" />
+          {connected ? 'Ao vivo' : 'Conectando'} · {live.kind === 'mestre' ? 'Mestre' : 'Jogador'}
+        </p>
+        <h2 className="font-heading truncate text-2xl font-semibold tracking-wide uppercase">
+          {campaign?.name ?? 'Campanha'}
+        </h2>
+        {online !== undefined && (
+          <p className="text-muted-foreground text-sm">
+            {online === 1 ? '1 jogador na mesa' : `${online} jogadores na mesa`}
+          </p>
+        )}
+      </div>
+      <Button asChild>
+        <Link href={`/campanhas/${live.campaignId}`}>Abrir a mesa</Link>
+      </Button>
+    </section>
+  );
+}
 
+/**
+ * Início: a sessão ao vivo, as fichas mais recentes, as campanhas e os sistemas instalados.
+ * Num aparelho vazio, abre nas boas-vindas.
+ */
 export function HomePage() {
   const { catalog, sheetRepository, campaignRepository } = useServices();
   const sheets = useLiveQuery(() => sheetRepository.list(), [sheetRepository]);
   const campaigns = useLiveQuery(() => campaignRepository.list(), [campaignRepository]);
-  const [skipped, setSkipped] = useState(welcomeSeen);
   const templates = useLiveQuery(() => catalog.list(), [catalog]);
-  const importFile = useImport();
-  const templateOf = (id: string) => templates?.find((t) => t.id === id);
-  const templateName = (id: string) => templateOf(id)?.name ?? id;
+  const live = useLiveSession();
+  const deviceId = useDeviceId();
+  const atTable = useSheetAtTable();
+  const [skipped, setSkipped] = useState(welcomeSeen);
 
   // Primeira vez: aparelho vazio e as boas-vindas ainda não vistas.
   if (!skipped && sheets?.length === 0 && campaigns?.length === 0) {
     return <Welcome onSkip={() => setSkipped(true)} />;
   }
 
+  const templateOf = (id: string) => templates?.find((t) => t.id === id);
+  const recent = [...(sheets ?? [])].sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 3);
+  const campaignOf = (sheetId: string) =>
+    campaigns?.find((c) => c.members.some((member) => member.sheetId === sheetId));
+  const sheetCount = (templateId: string) =>
+    sheets?.filter((sheet) => sheet.templateRef.id === templateId).length ?? 0;
+  const empty = sheets?.length === 0 && campaigns?.length === 0;
+
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold tracking-tight">Minhas fichas</h1>
-        <div className="flex gap-2">
-          <Button variant="outline" onClick={importFile}>
-            <FileUpIcon /> Importar
-          </Button>
-          <NewSheetDialog />
-        </div>
+      <div className="flex flex-wrap items-center gap-3">
+        <h1 className="mr-auto text-2xl">Início</h1>
+        <NewSheetDialog />
+        <NewCampaignDialog />
       </div>
 
       <BackupReminder />
 
-      {sheets?.length === 0 && (
-        <div className="flex flex-col items-center gap-3 rounded-lg border border-dashed py-16 text-center">
-          <ScrollTextIcon className="text-muted-foreground size-10" />
-          {/* Quem só mestra chega aqui ao abrir o app: o caminho para as campanhas fica à mão. */}
-          <p className="text-muted-foreground">
-            {campaigns && campaigns.length > 0
-              ? 'Você ainda não tem fichas. Para mestrar, abra a campanha:'
-              : 'Você ainda não tem fichas. Crie uma nova ou importe um arquivo.'}
-          </p>
-          {campaigns && campaigns.length > 0 && (
-            <div className="flex flex-wrap justify-center gap-2">
-              {campaigns.slice(0, 3).map((campaign) => (
-                <Button key={campaign.id} variant="outline" asChild>
-                  <Link href={`/campanhas/${campaign.id}`}>
-                    <UsersIcon /> {campaign.name}
-                  </Link>
-                </Button>
-              ))}
-            </div>
-          )}
+      {empty && (
+        <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed py-16 text-center">
+          <p className="text-muted-foreground">Nenhuma ficha ou campanha ainda.</p>
           <ExampleButton />
         </div>
       )}
 
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {sheets?.map((sheet) => (
-          <li key={sheet.id} data-destaque={templateOf(sheet.templateRef.id)?.accent}>
-            <Link href={`/fichas/${sheet.id}`} className="block rounded-xl focus-visible:outline-2">
-              {/* Um filete na cor do sistema, à esquerda. */}
-              <Card className="hover:border-primary/50 border-l-primary/70 h-full border-l-2 transition-colors">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-3">
-                    <CharacterPortrait
-                      portrait={sheet.portrait}
-                      name={sheet.name}
-                      className="size-10"
-                    />
-                    <span className="min-w-0 truncate">{sheet.name}</span>
-                  </CardTitle>
-                  <CardDescription>
-                    <span className="flex items-center gap-1.5">
-                      <SystemIcon
-                        icon={templateOf(sheet.templateRef.id)?.icon}
-                        name={templateName(sheet.templateRef.id)}
-                        className="size-4 text-[0.65rem]"
+      {!empty && (
+        <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
+          <div className="min-w-0 space-y-6">
+            {campaigns && <LiveBanner campaigns={campaigns} />}
+
+            {recent.length > 0 && (
+              <Section
+                title="Continuar de onde parou"
+                action={
+                  <Link
+                    href="/fichas"
+                    className="text-muted-foreground hover:text-foreground font-sans text-xs font-medium tracking-normal normal-case underline-offset-2 hover:underline"
+                  >
+                    Ver todas as fichas
+                  </Link>
+                }
+              >
+                <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                  {recent.map((sheet) => (
+                    <li key={sheet.id}>
+                      <SheetCard
+                        sheet={sheet}
+                        template={templateOf(sheet.templateRef.id)}
+                        campaign={campaignOf(sheet.id)}
+                        atTable={atTable === sheet.id}
                       />
-                      {templateName(sheet.templateRef.id)}
-                    </span>
-                    Alterada em {dateFormat.format(sheet.updatedAt)}
-                  </CardDescription>
-                </CardHeader>
-                <SheetCardVitals sheet={sheet} template={templateOf(sheet.templateRef.id)} />
-              </Card>
-            </Link>
-          </li>
-        ))}
-      </ul>
+                    </li>
+                  ))}
+                </ul>
+              </Section>
+            )}
+
+            {campaigns && campaigns.length > 0 && (
+              <Section title="Campanhas">
+                <ul className="bg-card divide-y rounded-xl border">
+                  {campaigns.map((campaign) => {
+                    const template = templateOf(campaign.templateRef.id);
+                    const isLive = live.kind !== 'nenhuma' && live.campaignId === campaign.id;
+                    const role =
+                      deviceId && roleOf(campaign, deviceId) === 'mestre' ? 'Mestre' : 'Jogador';
+                    return (
+                      <li key={campaign.id}>
+                        <Link
+                          href={`/campanhas/${campaign.id}`}
+                          className="hover:bg-secondary/50 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-4 py-3 transition-colors sm:grid-cols-[minmax(0,1fr)_auto_5.5rem_auto]"
+                        >
+                          <span className="flex min-w-0 items-center gap-2.5 font-medium">
+                            <SystemIcon
+                              icon={template?.icon}
+                              name={campaign.templateName}
+                              className="size-5 text-[0.7rem]"
+                            />
+                            <span className="truncate">{campaign.name}</span>
+                          </span>
+                          <span className="hidden text-sm whitespace-nowrap sm:block">
+                            {isLive ? (
+                              <span className="flex items-center gap-1.5 text-(--sucesso,#2f7a4e)">
+                                <span aria-hidden className="size-1.5 rounded-full bg-current" />
+                                Ao vivo agora
+                              </span>
+                            ) : (
+                              <span className="text-muted-foreground truncate">
+                                {campaign.templateName}
+                              </span>
+                            )}
+                          </span>
+                          <span className="text-muted-foreground hidden text-xs font-semibold tracking-[0.1em] uppercase sm:block">
+                            {role}
+                          </span>
+                          <ChevronRightIcon className="text-muted-foreground size-4" />
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </Section>
+            )}
+          </div>
+
+          <aside className="space-y-6">
+            <Section title="Sistemas">
+              <ul className="space-y-1">
+                {templates?.map((template) => (
+                  <li key={template.id} {...systemTheme(template)}>
+                    <Link
+                      href={`/sistemas/${template.id}`}
+                      className="hover:bg-secondary/50 flex items-center gap-3 rounded-sm px-2 py-2 transition-colors"
+                    >
+                      <SystemIcon
+                        icon={template.icon}
+                        name={template.name}
+                        className="size-7 text-xs"
+                      />
+                      <span className="min-w-0">
+                        <span className="block truncate text-sm font-medium">{template.name}</span>
+                        <span className="text-muted-foreground block text-xs">
+                          {sheetCount(template.id) === 1
+                            ? '1 ficha'
+                            : `${sheetCount(template.id)} fichas`}
+                        </span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <NewSystemDialog />
+            </Section>
+          </aside>
+        </div>
+      )}
     </div>
   );
 }

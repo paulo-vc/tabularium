@@ -51,9 +51,7 @@ export function CampaignsPage() {
       {campaigns?.length === 0 && (
         <div className="flex flex-col items-center gap-3 rounded-lg border border-dashed py-16 text-center">
           <UsersIcon className="text-muted-foreground size-10" />
-          <p className="text-muted-foreground max-w-md">
-            Crie uma campanha para mestrar, ou entre na de alguém com o convite que o Mestre enviou.
-          </p>
+          <p className="text-muted-foreground">Nenhuma campanha ainda.</p>
         </div>
       )}
 

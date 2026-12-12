@@ -44,9 +44,6 @@ export function CommunityPage() {
           <ArrowLeftIcon className="size-4" /> Sistemas
         </Link>
         <h1 className="text-2xl font-bold tracking-tight">Sistemas da comunidade</h1>
-        <p className="text-muted-foreground text-sm">
-          Sistemas feitos por outros jogadores. Depois de instalados, funcionam sem internet.
-        </p>
       </div>
 
       <div className="relative max-w-md">

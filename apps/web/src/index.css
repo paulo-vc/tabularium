@@ -446,6 +446,19 @@ html {
     transparent 1px 4px
   );
 }
+/* Trilho lateral: a hachura gravada na borda direita, como no cabeçalho. */
+.trilho::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 7px;
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--color-border) 0 1px,
+    transparent 1px 4px
+  );
+  pointer-events: none;
+}
 .marca {
   color: var(--foreground);
   letter-spacing: 0.06em;

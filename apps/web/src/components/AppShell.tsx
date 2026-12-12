@@ -1,8 +1,20 @@
-import { SettingsIcon } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { useLiveQuery } from 'dexie-react-hooks';
+import {
+  HouseIcon,
+  LayersIcon,
+  PanelLeftCloseIcon,
+  PanelLeftOpenIcon,
+  ScrollTextIcon,
+  SettingsIcon,
+  UsersIcon,
+  type LucideIcon,
+} from 'lucide-react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useRoute } from 'wouter';
 import { cn } from '@/lib/utils';
-import { Astrolabe } from './Astrolabe';
+import { useServices } from '@/app/services-context';
+import { Marca } from './Marca';
+import { useMediaQuery } from './use-media-query';
 import { ChatDock } from './live/ChatDock';
 import { CutsceneOverlay } from './live/CutsceneOverlay';
 import { DiceTray } from './live/DiceTray';
@@ -16,8 +28,188 @@ import { UpdateNotice } from './UpdateNotice';
 import { guideUrl, newIssueUrl } from '@/app/updates';
 import { openExternal } from '@/lib/open-external';
 
-/** `also`: outras rotas que pertencem à mesma seção (ex.: uma ficha pertence a "Fichas"). */
-/** Engrenagem no cabeçalho: abre as Configurações (som, dados, música, tema…). */
+const TRILHO = 'tabula:trilho';
+
+interface Destino {
+  href: string;
+  /** Outras rotas que pertencem à mesma seção (ex.: uma ficha pertence a "Fichas"). */
+  also?: string;
+  label: string;
+  icon: LucideIcon;
+}
+
+const DESTINOS: readonly Destino[] = [
+  { href: '/', label: 'Início', icon: HouseIcon },
+  { href: '/fichas', also: '/fichas/*', label: 'Fichas', icon: ScrollTextIcon },
+  { href: '/campanhas', also: '/campanhas/*', label: 'Campanhas', icon: UsersIcon },
+  { href: '/sistemas', also: '/sistemas/*', label: 'Sistemas', icon: LayersIcon },
+];
+
+const DESTINO_CONFIG: Destino = {
+  href: '/configuracoes',
+  label: 'Configurações',
+  icon: SettingsIcon,
+};
+
+function useAtivo(href: string, also?: string) {
+  const [exact] = useRoute(href);
+  const [nested] = useRoute(also ?? href);
+  return exact || nested;
+}
+
+/** Item do trilho lateral (PC). Recolhido, só o ícone, com o nome no `title`. */
+function ItemTrilho({
+  destino: { href, also, label, icon: Icon },
+  aberto,
+}: {
+  destino: Destino;
+  aberto: boolean;
+}) {
+  const active = useAtivo(href, also);
+  return (
+    <Link
+      href={href}
+      aria-current={active ? 'page' : undefined}
+      aria-label={aberto ? undefined : label}
+      title={aberto ? undefined : label}
+      className={cn(
+        'flex h-10 items-center gap-3 rounded-sm px-2.5 text-[0.9375rem] transition-colors',
+        active
+          ? 'bg-secondary text-foreground font-semibold'
+          : 'text-muted-foreground hover:text-foreground hover:bg-secondary/60',
+        !aberto && 'justify-center px-0',
+      )}
+    >
+      <Icon className="size-[1.125rem] shrink-0" strokeWidth={1.8} />
+      {aberto && label}
+    </Link>
+  );
+}
+
+/** A sessão ao vivo no trilho: onde está e o caminho de volta para a mesa. */
+function SessaoNoTrilho({ aberto }: { aberto: boolean }) {
+  const live = useLiveSession();
+  const { campaignRepository } = useServices();
+  const campaignId = live.kind === 'nenhuma' ? undefined : live.campaignId;
+  const campaign = useLiveQuery(
+    async () => (campaignId ? campaignRepository.get(campaignId) : undefined),
+    [campaignRepository, campaignId],
+  );
+  if (live.kind === 'nenhuma') return null;
+  const connected = live.kind === 'mestre' || live.status.state === 'conectado';
+  const online = live.kind === 'mestre' ? live.players.filter((p) => p.online).length : undefined;
+  const href = `/campanhas/${live.campaignId}`;
+  const ponto = (
+    <span
+      aria-hidden
+      className={cn(
+        'size-2 shrink-0 rounded-full',
+        connected ? 'bg-(--sucesso,#2f7a4e)' : 'animate-pulse bg-amber-500',
+      )}
+    />
+  );
+  const estado = connected ? 'Ao vivo' : 'Conectando…';
+  if (!aberto) {
+    return (
+      <Link
+        href={href}
+        aria-label={`${estado}: abrir a mesa`}
+        title={`${estado}: abrir a mesa`}
+        className="hover:bg-secondary/60 mt-5 grid h-10 place-items-center rounded-sm border"
+      >
+        {ponto}
+      </Link>
+    );
+  }
+  return (
+    <div className="mt-5 rounded-sm border px-3 py-3.5 text-[0.8125rem]">
+      <p className="flex items-center gap-2 font-semibold">
+        {ponto}
+        {estado}
+      </p>
+      <p className="text-muted-foreground mt-1.5 leading-snug">
+        {campaign?.name ?? 'Campanha'}
+        {online !== undefined && ` · ${online} na mesa`}
+      </p>
+      <Link
+        href={href}
+        className="mt-2.5 inline-block font-semibold underline underline-offset-[3px]"
+      >
+        Abrir a mesa
+      </Link>
+    </div>
+  );
+}
+
+/**
+ * Trilho lateral (PC e tablet): a marca, os destinos, a sessão ao vivo e as Configurações. Abre
+ * em cerca de 13 rem ou recolhe em 64 px; na ficha e na campanha fica sempre recolhido, para a
+ * folha ter a largura toda.
+ */
+function Trilho() {
+  const [escolha, setEscolha] = useState(() => localStorage.getItem(TRILHO) !== 'recolhido');
+  const [naFicha] = useRoute('/fichas/*');
+  const [naCampanha] = useRoute('/campanhas/*');
+  const fixo = naFicha || naCampanha;
+  const aberto = escolha && !fixo;
+  const alternar = () => {
+    const proximo = !escolha;
+    setEscolha(proximo);
+    localStorage.setItem(TRILHO, proximo ? 'aberto' : 'recolhido');
+  };
+  return (
+    <nav
+      aria-label="Principal"
+      className={cn(
+        'trilho sticky top-0 flex h-dvh shrink-0 flex-col gap-1 px-3 py-5 print:hidden',
+        aberto ? 'w-52' : 'w-16 px-2',
+      )}
+    >
+      <Link
+        href="/"
+        aria-label="Tabularium RPG"
+        className={cn(
+          'flex items-center gap-2.5 px-2.5 pt-1 pb-5',
+          !aberto && 'justify-center px-0',
+        )}
+      >
+        <Marca className="text-foreground size-7 shrink-0" />
+        {aberto && (
+          <span className="font-heading marca text-xl leading-none font-semibold uppercase">
+            Tabularium
+          </span>
+        )}
+      </Link>
+      {DESTINOS.map((destino) => (
+        <ItemTrilho key={destino.href} destino={destino} aberto={aberto} />
+      ))}
+      <SessaoNoTrilho aberto={aberto} />
+      <span className="mt-auto" />
+      <ItemTrilho destino={DESTINO_CONFIG} aberto={aberto} />
+      {!fixo && (
+        <button
+          type="button"
+          onClick={alternar}
+          aria-label={aberto ? 'Recolher o menu' : 'Abrir o menu'}
+          title={aberto ? 'Recolher o menu' : 'Abrir o menu'}
+          className={cn(
+            'text-muted-foreground hover:text-foreground hover:bg-secondary/60 flex h-10 items-center gap-3 rounded-sm px-2.5 text-sm',
+            !aberto && 'justify-center px-0',
+          )}
+        >
+          {aberto ? (
+            <PanelLeftCloseIcon className="size-[1.125rem]" strokeWidth={1.8} />
+          ) : (
+            <PanelLeftOpenIcon className="size-[1.125rem]" strokeWidth={1.8} />
+          )}
+          {aberto && 'Recolher'}
+        </button>
+      )}
+    </nav>
+  );
+}
+
+/** Engrenagem no topo do celular: abre as Configurações (som, dados, música, tema…). */
 function SettingsLink() {
   const [active] = useRoute('/configuracoes');
   return (
@@ -27,7 +219,7 @@ function SettingsLink() {
       title="Configurações"
       aria-current={active ? 'page' : undefined}
       className={cn(
-        'hover:bg-accent grid size-8 shrink-0 pointer-coarse:size-9 place-items-center rounded-md transition-colors',
+        'hover:bg-accent grid size-9 shrink-0 place-items-center rounded-md transition-colors',
         active && 'bg-accent',
       )}
     >
@@ -36,94 +228,124 @@ function SettingsLink() {
   );
 }
 
-function NavLink({ href, also, children }: { href: string; also?: string; children: ReactNode }) {
-  const [exact] = useRoute(href);
-  const [nested] = useRoute(also ?? href);
-  const active = exact || nested;
+function ItemBarra({ destino: { href, also, label, icon: Icon } }: { destino: Destino }) {
+  const active = useAtivo(href, also);
   return (
     <Link
       href={href}
       aria-current={active ? 'page' : undefined}
       className={cn(
-        // Aba ativa: texto em destaque e um traço embaixo, colado na hachura do cabeçalho.
-        'relative z-10 px-1.5 py-1.5 text-sm font-medium tracking-wide transition-colors pointer-coarse:py-2.5 sm:px-3',
-        'after:absolute after:inset-x-2 after:-bottom-[calc(0.75rem+1px)] after:h-0.5 after:rounded-full after:transition-opacity',
-        active
-          ? 'text-foreground after:bg-foreground after:opacity-100'
-          : 'text-muted-foreground hover:text-foreground after:opacity-0',
+        'relative flex h-14 flex-1 flex-col items-center justify-center gap-1 text-[0.6875rem] font-medium',
+        active ? 'text-foreground' : 'text-muted-foreground',
+        // O destino atual ganha um traço no alto, como a aba ativa.
+        active && 'before:bg-foreground before:absolute before:inset-x-5 before:top-0 before:h-0.5',
       )}
     >
-      {children}
+      <Icon className="size-5" strokeWidth={1.8} />
+      {label}
     </Link>
+  );
+}
+
+/**
+ * Barra inferior do celular, com os quatro destinos. Na ficha ela sai: lá fica a barra de ações
+ * da própria ficha. A altura vai para `--barra-polegar`, para o chat e a música subirem.
+ */
+function BarraInferior() {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    const root = document.documentElement;
+    const update = () => root.style.setProperty('--barra-polegar', `${element.offsetHeight}px`);
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    update();
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty('--barra-polegar');
+    };
+  }, []);
+  return (
+    <nav
+      ref={ref}
+      aria-label="Principal"
+      className="bg-background/95 fixed inset-x-0 bottom-0 z-30 flex border-t pb-[env(safe-area-inset-bottom)] backdrop-blur print:hidden"
+    >
+      {DESTINOS.map((destino) => (
+        <ItemBarra key={destino.href} destino={destino} />
+      ))}
+    </nav>
+  );
+}
+
+function Rodape({ inSession }: { inSession: boolean }) {
+  return (
+    <footer
+      className={cn(
+        'text-muted-foreground mx-auto flex w-full max-w-7xl flex-wrap gap-x-4 gap-y-1 px-4 pb-6 text-xs print:hidden',
+        inSession && 'pb-20',
+      )}
+    >
+      <span>Tabularium RPG {__APP_VERSION__}</span>
+      <a
+        href={guideUrl}
+        className="hover:text-foreground underline-offset-2 hover:underline"
+        onClick={(event) => {
+          event.preventDefault();
+          void openExternal(guideUrl);
+        }}
+      >
+        Guia de uso
+      </a>
+      <a
+        href={newIssueUrl}
+        className="hover:text-foreground underline-offset-2 hover:underline"
+        onClick={(event) => {
+          event.preventDefault();
+          void openExternal(newIssueUrl);
+        }}
+      >
+        Reportar um problema
+      </a>
+    </footer>
   );
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
   // Na sessão, o botão do chat fica fixo no canto: o rodapé ganha espaço para não ficar embaixo dele.
   const inSession = useLiveSession().kind !== 'nenhuma';
+  // A partir do tablet, o trilho lateral; no celular, o topo enxuto e a barra inferior.
+  const largo = useMediaQuery('(min-width: 768px)');
+  const [naFicha] = useRoute('/fichas/*');
+  const [naFichaDeJogador] = useRoute('/campanhas/:id/jogadores/:sheetId');
+  const comBarra = !largo && !naFicha && !naFichaDeJogador;
   return (
-    <div className="bg-background text-foreground flex min-h-dvh flex-col print:block print:bg-white">
-      <header className="cabecalho sticky top-0 z-10 backdrop-blur print:hidden">
-        <div className="mx-auto flex h-14 max-w-7xl items-center gap-1.5 px-4 sm:gap-5">
-          <Link
-            href="/"
-            aria-label="Tabularium RPG"
-            className="group flex shrink-0 items-center gap-2.5 font-semibold"
-          >
-            <Astrolabe className="text-foreground size-8 transition-transform duration-500 group-hover:rotate-[-30deg]" />
-            {/* Em telas estreitas, só o ícone: o menu e o indicador de sessão precisam do espaço. */}
-            <span className="font-brand marca hidden text-2xl leading-none font-semibold uppercase sm:inline">
-              Tabularium
-            </span>
-          </Link>
-          <nav aria-label="Principal" className="flex min-w-0 gap-0.5 sm:gap-1">
-            <NavLink href="/" also="/fichas/*">
-              Fichas
-            </NavLink>
-            <NavLink href="/campanhas" also="/campanhas/*">
-              Campanhas
-            </NavLink>
-            <NavLink href="/sistemas" also="/sistemas/*">
-              Sistemas
-            </NavLink>
-          </nav>
-          <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
-            <LiveSessionIndicator />
-            <SettingsLink />
-          </div>
-        </div>
-      </header>
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 print:max-w-none print:p-0">
-        {children}
-      </main>
-      <footer
-        className={cn(
-          'text-muted-foreground mx-auto flex w-full max-w-7xl flex-wrap gap-x-4 gap-y-1 px-4 pb-6 text-xs print:hidden',
-          inSession && 'pb-20',
+    <div className="bg-background text-foreground flex min-h-dvh print:block print:bg-white">
+      {largo && <Trilho />}
+      <div className="flex min-w-0 flex-1 flex-col">
+        {!largo && (
+          <header className="cabecalho sticky top-0 z-10 backdrop-blur print:hidden">
+            <div className="flex h-14 items-center gap-2 px-4">
+              <Link href="/" aria-label="Tabularium RPG" className="flex items-center gap-2.5">
+                <Marca className="text-foreground size-7" />
+                <span className="font-heading marca text-xl leading-none font-semibold uppercase">
+                  Tabularium
+                </span>
+              </Link>
+              <div className="ml-auto flex shrink-0 items-center gap-1">
+                <LiveSessionIndicator />
+                <SettingsLink />
+              </div>
+            </div>
+          </header>
         )}
-      >
-        <span>Tabularium RPG {__APP_VERSION__}</span>
-        <a
-          href={guideUrl}
-          className="hover:text-foreground underline-offset-2 hover:underline"
-          onClick={(event) => {
-            event.preventDefault();
-            void openExternal(guideUrl);
-          }}
-        >
-          Guia de uso
-        </a>
-        <a
-          href={newIssueUrl}
-          className="hover:text-foreground underline-offset-2 hover:underline"
-          onClick={(event) => {
-            event.preventDefault();
-            void openExternal(newIssueUrl);
-          }}
-        >
-          Reportar um problema
-        </a>
-      </footer>
+        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 print:max-w-none print:p-0 md:px-6">
+          {children}
+        </main>
+        <Rodape inSession={inSession || comBarra} />
+      </div>
+      {comBarra && <BarraInferior />}
       {/* Avisos e o chat não saem na impressão. */}
       <div className="print:hidden">
         <UpdateNotice />

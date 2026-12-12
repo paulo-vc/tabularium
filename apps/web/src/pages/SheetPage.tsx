@@ -117,7 +117,7 @@ function Message({
       <p className="text-muted-foreground">{text}</p>
       <div className="flex justify-center gap-2">
         <Button variant="outline" asChild>
-          <Link href="/">Voltar às fichas</Link>
+          <Link href="/fichas">Voltar às fichas</Link>
         </Button>
         {children}
       </div>
@@ -320,7 +320,7 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
               variant="destructive"
               onClick={async () => {
                 await services.sheets.delete(id);
-                navigate('/');
+                navigate('/fichas');
               }}
             >
               Excluir

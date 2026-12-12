@@ -90,7 +90,7 @@ describe('cópia de segurança', () => {
     window.location.hash = '#/';
     const user = userEvent.setup();
     render(<App services={services} />);
-    await screen.findByRole('heading', { name: 'Minhas fichas' });
+    await screen.findByRole('heading', { name: 'Início' });
     // Sem fichas nem campanhas, nada a lembrar.
     expect(screen.queryByRole('note')).toBeNull();
     cleanup();

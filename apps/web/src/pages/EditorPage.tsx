@@ -207,7 +207,7 @@ export function EditorPage({ id }: { id: string }) {
         </p>
       ) : (
         <p className="text-muted-foreground text-sm" role="status">
-          Rascunho salvo automaticamente neste aparelho.
+          Rascunho salvo
         </p>
       )}
 

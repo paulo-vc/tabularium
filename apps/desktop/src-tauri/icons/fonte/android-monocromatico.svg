@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Ícone temático do Android 13+: o astrolábio simplificado numa cor só (o sistema pinta na
-       cor do tema). Sem a escala fina, que some em ícone pequeno. -->
-  <g transform="translate(256 256) scale(2.85)" fill="none" stroke="#ffffff" stroke-linejoin="round">
-    <circle r="54" stroke-width="6"/>
-    <polygon points="0,-27 23.4,-13.5 23.4,13.5 0,27 -23.4,13.5 -23.4,-13.5" stroke-width="6"/>
-    <polygon points="0,-13 11.5,7 -11.5,7" stroke-width="4.5"/>
+  <!-- Ícone temático do Android 13+: a marca numa cor só (o sistema pinta na cor do tema), com
+       traço mais grosso para ícone pequeno. -->
+  <g transform="translate(256 256) scale(10)" fill="none" stroke="#ffffff" stroke-linejoin="round">
+    <polygon points="0,-12 10.4,-6 10.4,6 0,12 -10.4,6 -10.4,-6" stroke-width="2.2"/>
+    <polygon points="0,-5 4.6,3 -4.6,3" stroke-width="1.8"/>
   </g>
 </svg>
