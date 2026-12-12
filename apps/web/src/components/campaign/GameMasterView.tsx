@@ -228,7 +228,7 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
         <aside
           aria-label="Combate e rolagens"
           className={cn(
-            'space-y-4 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto xl:col-start-1 xl:row-start-1',
+            'space-y-4 lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto xl:col-start-1 xl:row-start-1',
             !side && 'max-lg:hidden',
           )}
         >
@@ -251,7 +251,7 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
         {wide && active && (
           <aside
             aria-label="Jogadores da mesa"
-            className="space-y-4 xl:sticky xl:top-20 xl:col-start-3 xl:row-start-1 xl:max-h-[calc(100dvh-6rem)] xl:overflow-y-auto"
+            className="space-y-4 xl:sticky xl:top-6 xl:col-start-3 xl:row-start-1 xl:max-h-[calc(100dvh-3rem)] xl:overflow-y-auto"
           >
             <h2 className="font-heading text-primary flex items-center gap-2 text-lg tracking-wide uppercase">
               <UsersIcon className="size-5" /> Jogadores

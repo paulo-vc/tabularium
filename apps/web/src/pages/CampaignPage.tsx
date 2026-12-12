@@ -242,7 +242,7 @@ function PlayerView({ campaign, userId }: { campaign: Campaign; userId: string }
 
       <aside
         aria-label="Combate e rolagens"
-        className="space-y-4 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto xl:col-start-1 xl:row-start-1"
+        className="space-y-4 lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto xl:col-start-1 xl:row-start-1"
       >
         <PlayerInitiative campaignId={campaign.id} initiativeRoll={initiativeRoll} codex={codex} />
         <RollLog campaignId={campaign.id} isGameMaster={false} />

@@ -97,7 +97,7 @@ export function CodexReader({ pages }: { pages: readonly CodexPage[] }) {
           aria-label={shown.title}
           className={cn(
             // Em telas largas, a página acompanha a rolagem da lista, logo abaixo do cabeçalho.
-            'min-w-0 scroll-mt-20 rounded-lg border p-4 sm:p-5 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:self-start lg:overflow-y-auto',
+            'min-w-0 scroll-mt-20 rounded-lg border p-4 sm:p-5 lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)] lg:self-start lg:overflow-y-auto',
             !open && 'max-lg:hidden',
           )}
         >

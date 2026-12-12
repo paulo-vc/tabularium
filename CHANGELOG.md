@@ -16,6 +16,11 @@ As mudanças de cada versão, para quem usa o Tabularium RPG. Detalhes técnicos
   - **Criador de sistemas:** as etapas viram selos hexagonais (feita, a de agora e as que faltam), sem os textos de explicação.
   - **Ícone novo:** um hexágono com a face de um d20, em traço claro sobre o grafite, no app, no computador e no Android.
   - **Menos texto:** saem as explicações óbvias das campanhas vazias, do bestiário do sistema e dos sistemas da comunidade.
+- **Cara nova, acabamento:**
+  - **Carimbo de estado grave:** Morrendo, Inconsciente e Enlouquecendo aparecem como carimbo, na ficha, no combate e no card do jogador na mesa do Mestre. As outras condições continuam como etiqueta.
+  - **Barras de recurso:** cores nos tons Grafite, com o número sempre legível. Com 25% ou menos, o nome ganha um alerta; zerada, a barra fica hachurada.
+  - **Ficha cabe na tela:** no PC, a ficha de D&D não rola mais a página (o rodapé sai da ficha), e as colunas fixas da ficha, da campanha e das configurações sobem até o topo, sem o espaço do cabeçalho antigo. No tablet, o painel de vida fica preso no topo ao rolar a ficha.
+  - **Tema claro:** sucesso, aviso, informação e o traço ganham tons próprios para o papel.
 - **Celular: atributos enxutos.** Na ficha, os atributos mostram só o modificador e o botão de rolar, e as abas aparecem sem rolar a tela; "Editar valores" abre os números de baixo.
 - **Lista de fichas mais informativa:** cada cartão mostra a barra de PV (e o segundo recurso do sistema, como PE) e um filete na cor do sistema.
 - **Só o que existe:** recursos ainda zerados em sequência, como os espaços de magia de quem não conjura, mostram só o primeiro, para preencher; os próximos surgem conforme os anteriores ganham valor.

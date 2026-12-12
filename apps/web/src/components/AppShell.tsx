@@ -343,7 +343,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 print:max-w-none print:p-0 md:px-6">
           {children}
         </main>
-        <Rodape inSession={inSession || comBarra} />
+        {/* Na ficha, o rodapé sai: a folha ocupa a tela toda, sem rolar no PC. */}
+        {!naFicha && !naFichaDeJogador && <Rodape inSession={inSession || comBarra} />}
       </div>
       {comBarra && <BarraInferior />}
       {/* Avisos e o chat não saem na impressão. */}

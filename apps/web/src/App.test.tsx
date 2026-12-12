@@ -128,6 +128,21 @@ describe('ficha', () => {
     await waitFor(async () => expect(await storedValue(sheet.id, 'condicoes')).toEqual([]));
   });
 
+  it('estado grave aparece como carimbo, não como etiqueta', async () => {
+    const { user } = await openNewSheet();
+    const vitals = screen.getByRole('region', { name: 'Resumo do personagem' });
+    await user.click(within(vitals).getByRole('button', { name: 'Condições' }));
+    const dialog = within(await screen.findByRole('dialog', { name: 'Condições' }));
+    await user.click(dialog.getByRole('button', { name: 'Inconsciente' }));
+    await user.click(dialog.getByRole('button', { name: 'Envenenado' }));
+    await user.keyboard('{Escape}');
+
+    const grave = within(vitals).getByRole('button', { name: 'Remover Inconsciente' });
+    expect(grave.closest('.carimbo')).not.toBeNull();
+    const comum = within(vitals).getByRole('button', { name: 'Remover Envenenado' });
+    expect(comum.closest('.carimbo')).toBeNull();
+  });
+
   it('adiciona, edita e remove itens de uma lista', async () => {
     const { user, sheet } = await openNewSheet();
     await user.click(screen.getByRole('tab', { name: 'Inventário' }));
