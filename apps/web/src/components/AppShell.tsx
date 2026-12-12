@@ -44,11 +44,11 @@ function NavLink({ href, also, children }: { href: string; also?: string; childr
       href={href}
       aria-current={active ? 'page' : undefined}
       className={cn(
-        // Aba ativa: texto em ouro e um traço dourado embaixo, colado no filete do cabeçalho.
-        'relative px-1.5 py-1.5 text-sm font-medium tracking-wide transition-colors pointer-coarse:py-2.5 sm:px-3',
+        // Aba ativa: texto em destaque e um traço embaixo, colado na hachura do cabeçalho.
+        'relative z-10 px-1.5 py-1.5 text-sm font-medium tracking-wide transition-colors pointer-coarse:py-2.5 sm:px-3',
         'after:absolute after:inset-x-2 after:-bottom-[calc(0.75rem+1px)] after:h-0.5 after:rounded-full after:transition-opacity',
         active
-          ? 'text-primary after:bg-primary after:opacity-100 after:shadow-[0_0_10px_var(--primary)]'
+          ? 'text-foreground after:bg-foreground after:opacity-100'
           : 'text-muted-foreground hover:text-foreground after:opacity-0',
       )}
     >
@@ -72,7 +72,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <img
               src="icon.svg"
               alt=""
-              className="size-8 rounded-lg shadow-[0_0_14px_-2px_color-mix(in_oklch,var(--primary)_45%,transparent)] transition-transform group-hover:rotate-[-8deg]"
+              className="size-8 rounded-lg transition-transform group-hover:rotate-[-8deg]"
             />
             {/* Em telas estreitas, só o ícone: o menu e o indicador de sessão precisam do espaço. */}
             <span className="font-brand marca hidden text-2xl leading-none font-bold tracking-[0.14em] uppercase sm:inline">

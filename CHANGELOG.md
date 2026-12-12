@@ -4,6 +4,7 @@ As mudanças de cada versão, para quem usa o Tabularium RPG. Detalhes técnicos
 
 ## Próxima versão
 
+- **Cara nova, primeira parte (Grafite):** o carvão e dourado dão lugar a um escuro neutro e quente, e o app fica sem cor própria fora da ficha: o botão principal é claro e a cor só aparece para identificar o sistema. As fontes mudam para Barlow (texto), Barlow Condensed (títulos) e JetBrains Mono (números), os cantos ficam mais retos, o foco do teclado vira um anel claro bem visível, o brilho do topo vira um grão leve de papel e o cabeçalho ganha uma linha de hachura. As fichas, a sessão ao vivo e as outras telas recebem o desenho novo nas próximas partes.
 - **Celular: atributos enxutos.** Na ficha, os atributos mostram só o modificador e o botão de rolar, e as abas aparecem sem rolar a tela; "Editar valores" abre os números de baixo.
 - **Lista de fichas mais informativa:** cada cartão mostra a barra de PV (e o segundo recurso do sistema, como PE) e um filete na cor do sistema.
 - **Só o que existe:** recursos ainda zerados em sequência, como os espaços de magia de quem não conjura, mostram só o primeiro, para preencher; os próximos surgem conforme os anteriores ganham valor.
