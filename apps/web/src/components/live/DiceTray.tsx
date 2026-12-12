@@ -198,7 +198,7 @@ function ResultCard({ entry, onOpen }: { entry: RollEntry; onOpen?: (() => void)
           {outcome.label}
         </span>
       )}
-      <span className="font-heading row-span-3 flex items-center gap-1.5 self-center text-3xl">
+      <span className="row-span-3 flex items-center gap-1.5 self-center text-2xl font-bold tabular-nums">
         {entry.secret && (
           <EyeOffIcon aria-label="Secreta" className="text-muted-foreground size-4" />
         )}

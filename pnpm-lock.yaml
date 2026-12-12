@@ -238,13 +238,13 @@ importers:
       '@fontsource-variable/big-shoulders-stencil-display':
         specifier: ^5.3.1
         version: 5.3.1
-      '@fontsource-variable/ibm-plex-sans':
+      '@fontsource-variable/jetbrains-mono':
         specifier: ^5.3.1
         version: 5.3.1
-      '@fontsource/ibm-plex-mono':
-        specifier: ^5.3.2
-        version: 5.3.2
-      '@fontsource/libre-caslon-display':
+      '@fontsource/barlow':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/barlow-condensed':
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource/libre-caslon-text':
@@ -1192,14 +1192,14 @@ packages:
   '@fontsource-variable/big-shoulders-stencil-display@5.3.1':
     resolution: {integrity: sha512-6Z0PtRcoDXfb4Rxc9rfUoPnLsR1a7bM2zxgUMl60KxuIa4+ZmSTVQ+LVVFEwHBmlzwHVBvHGJDkfEi0INT57Tg==}
 
-  '@fontsource-variable/ibm-plex-sans@5.3.1':
-    resolution: {integrity: sha512-q1+RXYULMId4Bi579nef8g5v1frmpfniMguOQrVzENha/xDrXlwP2WNl6hkZuNm0lLfHKHIaxVpZX85TKnaoyw==}
+  '@fontsource-variable/jetbrains-mono@5.3.1':
+    resolution: {integrity: sha512-vMT6GZLekHGSS+WxmiIcIiA7rStudDPKVMNezDVonS/8cVB12vyF0bhGAHWWBJuTq4c8VYf36/N+eMLhlPsQBg==}
 
-  '@fontsource/ibm-plex-mono@5.3.2':
-    resolution: {integrity: sha512-FTiS2Eikv25AeMo5qslJhEAV4VWzREQE37VzgXCd3ekccNCGaegEhJdj+rPTvAIxNbshImF1GzOcLFQR9d6T/w==}
+  '@fontsource/barlow-condensed@5.3.1':
+    resolution: {integrity: sha512-SEowCWoitdlMlYn4zSME7DcmpLwU5KFOnoyetqwJ7FowreqvUlBVIF1vD4csKU8zEcRMOlcE8yBmf0nuJKXBrg==}
 
-  '@fontsource/libre-caslon-display@5.3.1':
-    resolution: {integrity: sha512-5Nc28Fl9cfQ88xfA0WxKARu708b+TNDLxMwBRG+9dVh+Hg520FG3U1K2aBnT8TKR9G8YJIaWd1sxFOtkLKlNiA==}
+  '@fontsource/barlow@5.3.1':
+    resolution: {integrity: sha512-DCT5hgbBgsoRyDKOyUfEppybRNfS8VNpyUSt6VhHmkqR1ZcFu4Iq+XJmXY+tnBnnRSDuACs0makE/TT04WMoaA==}
 
   '@fontsource/libre-caslon-text@5.3.1':
     resolution: {integrity: sha512-avwhEHOaj5FuB4negxYOcmOKw9qehZw/KVqZKbxhT5cQEm7XRzttv3f5+eJKVPlxYvMcOW3pCDZPle9K69XzIw==}
@@ -6176,11 +6176,11 @@ snapshots:
 
   '@fontsource-variable/big-shoulders-stencil-display@5.3.1': {}
 
-  '@fontsource-variable/ibm-plex-sans@5.3.1': {}
+  '@fontsource-variable/jetbrains-mono@5.3.1': {}
 
-  '@fontsource/ibm-plex-mono@5.3.2': {}
+  '@fontsource/barlow-condensed@5.3.1': {}
 
-  '@fontsource/libre-caslon-display@5.3.1': {}
+  '@fontsource/barlow@5.3.1': {}
 
   '@fontsource/libre-caslon-text@5.3.1': {}
 

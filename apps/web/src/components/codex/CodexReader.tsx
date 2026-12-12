@@ -109,7 +109,7 @@ export function CodexReader({ pages }: { pages: readonly CodexPage[] }) {
             <ArrowLeftIcon className="size-4" /> Todas as páginas
           </button>
           <header className="mb-3 flex flex-wrap items-center gap-2">
-            <h2 className="font-heading text-2xl">{shown.title}</h2>
+            <h2 className="font-heading text-2xl tracking-wide uppercase">{shown.title}</h2>
             {shown.category && <Badge variant="secondary">{shown.category}</Badge>}
             {shown.gmOnly && (
               <Badge variant="outline">

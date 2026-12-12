@@ -2,30 +2,35 @@
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 /*
- * "Arquivo Entre Mundos": títulos e números de jogo numa serifa de inscrição, texto numa sem
- * serifa de documento técnico, rótulos e escalas em mono. As fontes vão no app (sem internet).
+ * Grafite: Barlow no texto, Barlow Condensed nos títulos (caixa alta, de etiqueta impressa) e
+ * JetBrains Mono nos números e fórmulas.
  */
-@import '@fontsource/libre-caslon-display';
+@import '@fontsource/barlow/400.css';
+@import '@fontsource/barlow/500.css';
+@import '@fontsource/barlow/600.css';
+@import '@fontsource/barlow/400-italic.css';
+@import '@fontsource/barlow-condensed/500.css';
+@import '@fontsource/barlow-condensed/600.css';
+@import '@fontsource/barlow-condensed/700.css';
+@import '@fontsource-variable/jetbrains-mono';
+/* Ficha (até a parte 2 da v2): serifa de livro no fólio de pergaminho, estêncil no de chapa e
+ * a condensada da one-shot. */
 @import '@fontsource/libre-caslon-text/400.css';
 @import '@fontsource/libre-caslon-text/400-italic.css';
 @import '@fontsource/libre-caslon-text/700.css';
-@import '@fontsource-variable/ibm-plex-sans';
-@import '@fontsource/ibm-plex-mono/400.css';
-@import '@fontsource/ibm-plex-mono/500.css';
-/* Só no fólio de chapa (pós-apocalipse) e na one-shot, que tem o visual dela. */
 @import '@fontsource-variable/big-shoulders-stencil-display';
 @import '@fontsource-variable/big-shoulders-display';
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-heading: 'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif;
-  --font-sans: 'IBM Plex Sans Variable', 'IBM Plex Sans', system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-heading: 'Barlow Condensed', 'Barlow', sans-serif;
+  --font-sans: 'Barlow', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
   --font-brand: var(--font-heading);
   --font-livro: 'Libre Caslon Text', Georgia, serif;
-  --font-estencil: 'Big Shoulders Stencil Display Variable', 'IBM Plex Sans Variable', sans-serif;
-  --font-condensada: 'Big Shoulders Display Variable', 'IBM Plex Sans Variable', sans-serif;
+  --font-estencil: 'Big Shoulders Stencil Display Variable', 'Barlow', sans-serif;
+  --font-condensada: 'Big Shoulders Display Variable', 'Barlow', sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -57,43 +62,44 @@
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  /* Cantos de instrumento: 2 px nos controles, 4 px nos painéis (rounded-xl). */
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.5);
+  --radius-lg: calc(var(--radius) * 0.5);
+  --radius-xl: var(--radius);
+  --radius-2xl: calc(var(--radius) * 1.5);
+  --radius-3xl: calc(var(--radius) * 2);
+  --radius-4xl: calc(var(--radius) * 2.5);
 }
 
 :root {
   color-scheme: light;
-  /* Claro: papel quente e o dourado envelhecido mais escuro, para contraste. */
+  /* Claro: papel quente. Fora da ficha o app não tem cor: o destaque é a própria tinta. */
   --background: oklch(0.965 0.006 85);
   --foreground: oklch(0.22 0.014 60);
   --card: oklch(0.99 0.004 85);
   --card-foreground: oklch(0.22 0.014 60);
   --popover: oklch(0.99 0.004 85);
   --popover-foreground: oklch(0.22 0.014 60);
-  --primary: oklch(0.52 0.1 80);
-  --primary-foreground: oklch(0.99 0.004 85);
+  --primary: oklch(0.24 0.01 60);
+  --primary-foreground: oklch(0.97 0.006 85);
   --secondary: oklch(0.93 0.008 85);
   --secondary-foreground: oklch(0.26 0.016 60);
   --muted: oklch(0.93 0.008 85);
   --muted-foreground: oklch(0.48 0.016 60);
-  --accent: oklch(0.92 0.03 85);
-  --accent-foreground: oklch(0.3 0.06 80);
+  --accent: oklch(0.91 0.01 80);
+  --accent-foreground: oklch(0.22 0.014 60);
   --destructive: oklch(0.56 0.21 25);
   --border: oklch(0.87 0.012 85);
   --input: oklch(0.85 0.014 85);
-  --ring: oklch(0.6 0.11 82);
+  --ring: oklch(0.24 0.01 60);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  /* Cantos quase retos (2 px): papel e latão de arquivo, não bolha. */
-  --radius: 0.125rem;
+  /* Cantos retos: o app tem ar de instrumento, não de bolha. */
+  --radius: 0.25rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -107,40 +113,46 @@
 .dark {
   color-scheme: dark;
   /*
-   * Escuro (o padrão): carvão quente, como madeira escura de mesa à luz de vela (nada de azul),
-   * e um único destaque, o dourado envelhecido (#d4af37), no que é interativo e importante.
+   * Escuro (o padrão): Grafite, neutro e quente (nada de azul). Fora da ficha o app não tem cor
+   * própria: o destaque é o tom do texto, e a cor só aparece para identificar o sistema.
+   * Contraste: texto 14,2:1 e apoio 6,9:1 sobre o painel.
    */
-  --background: #12100d;
-  --foreground: #ece4d2;
-  --card: #1b1814;
-  --card-foreground: #ece4d2;
-  --popover: #221e19;
-  --popover-foreground: #ece4d2;
-  --primary: #d4af37;
-  --primary-foreground: #1b1814;
-  --secondary: #26211b;
-  --secondary-foreground: #ece4d2;
-  --muted: #221e19;
-  --muted-foreground: #a69d8c;
-  --accent: #2c261e;
-  --accent-foreground: #f3e9cc;
-  --destructive: oklch(0.66 0.19 25);
-  --border: #352e25;
-  --input: #3f372c;
-  --ring: #d4af37;
+  --background: #121110;
+  --foreground: #ece8e1;
+  --card: #1b1a18;
+  --card-foreground: #ece8e1;
+  --popover: #262421;
+  --popover-foreground: #ece8e1;
+  --primary: #ece8e1;
+  --primary-foreground: #121110;
+  --secondary: #262421;
+  --secondary-foreground: #ece8e1;
+  --muted: #1b1a18;
+  --muted-foreground: #a8a299;
+  --accent: #262421;
+  --accent-foreground: #ece8e1;
+  --destructive: #ee6b5a;
+  --border: #3a3733;
+  --input: #3a3733;
+  --ring: #ece8e1;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --sidebar: #1b1814;
-  --sidebar-foreground: #ece4d2;
-  --sidebar-primary: #d4af37;
-  --sidebar-primary-foreground: #1b1814;
-  --sidebar-accent: #2c261e;
-  --sidebar-accent-foreground: #ece4d2;
-  --sidebar-border: #352e25;
-  --sidebar-ring: #d4af37;
+  --sidebar: #121110;
+  --sidebar-foreground: #ece8e1;
+  --sidebar-primary: #ece8e1;
+  --sidebar-primary-foreground: #121110;
+  --sidebar-accent: #262421;
+  --sidebar-accent-foreground: #ece8e1;
+  --sidebar-border: #3a3733;
+  --sidebar-ring: #ece8e1;
+  /* Traço: divisórias e desenho (hachura, cantoneiras). Nunca texto. */
+  --traco: #5a5650;
+  --sucesso: #5fbf85;
+  --aviso: #e2a93b;
+  --info: #62afd9;
 }
 
 /* Impressão da ficha: folha A4 e fundo branco, mesmo com o app no tema escuro. */
@@ -171,14 +183,30 @@
       height: 2rem;
     }
   }
-  /* Títulos de página: a serifa de inscrição, grande e sem negrito (a fonte só tem um peso). */
+  /* Títulos de página: condensada em caixa alta, como etiqueta impressa. */
   main h1 {
-    @apply font-heading font-normal tracking-tight;
+    @apply font-heading font-semibold tracking-wide uppercase;
   }
   /* Números da mesa (valores da ficha, totais, contadores) em fonte mono: alinham e se leem
      de relance. */
   .tabular-nums {
     font-family: var(--font-mono);
+  }
+}
+
+/* Escuro: um grão bem leve, como papel impresso, fixo (não repinta ao rolar). */
+.dark body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+@media print {
+  .dark body::before {
+    display: none;
   }
 }
 
@@ -214,7 +242,7 @@ body {
 /*
  * Tema do sistema (`theme` no arquivo do sistema), dentro da ficha e da campanha dele: a cor
  * de destaque (mesma claridade e saturação para os dois temas, trocando só o matiz) e a fonte
- * dos títulos. O resto do app continua grafite e dourado.
+ * dos títulos. O resto do app continua grafite, sem cor própria.
  */
 [data-destaque='cobalto'] {
   --matiz: 262;
@@ -264,7 +292,7 @@ body {
 
 /*
  * Ficha como painéis de uma ficha impressa: cada bloco com o título na cor de destaque (a do
- * sistema, ou o dourado) e um filete dela no alto.
+ * sistema, ou o tom do texto) e um filete dela no alto.
  */
 .ficha [data-slot='card'] {
   border-top: 2px solid color-mix(in oklch, var(--primary) 55%, transparent);
@@ -288,27 +316,9 @@ html {
 }
 
 /*
- * Régua: a linha de latão com marcas de escala, como num instrumento de medição (a cada 8 px
- * uma marca curta, a cada 64 px uma longa). Divide o cabeçalho e as seções.
+ * Cabeçalho do app: faixa lisa do fundo, com uma linha de hachura gravada embaixo. O nome vai
+ * na cor do texto, em caixa alta.
  */
-.regua {
-  background:
-    linear-gradient(var(--border), var(--border)) bottom / 100% 1px no-repeat,
-    repeating-linear-gradient(
-        90deg,
-        color-mix(in oklch, var(--primary) 38%, transparent) 0 1px,
-        transparent 1px 8px
-      )
-      bottom / 100% 5px no-repeat,
-    repeating-linear-gradient(
-        90deg,
-        color-mix(in oklch, var(--primary) 70%, transparent) 0 1px,
-        transparent 1px 64px
-      )
-      bottom / 100% 9px no-repeat;
-}
-
-/* Cabeçalho do app: carvão liso, a régua embaixo e o nome em latão. */
 .cabecalho {
   background: color-mix(in oklch, var(--background) 94%, transparent);
 }
@@ -316,25 +326,73 @@ html {
   content: '';
   position: absolute;
   inset: auto 0 -1px;
-  height: 9px;
-  pointer-events: none;
-  background:
-    linear-gradient(var(--border), var(--border)) bottom / 100% 1px no-repeat,
-    repeating-linear-gradient(
-        90deg,
-        color-mix(in oklch, var(--primary) 38%, transparent) 0 1px,
-        transparent 1px 8px
-      )
-      bottom / 100% 5px no-repeat,
-    repeating-linear-gradient(
-        90deg,
-        color-mix(in oklch, var(--primary) 70%, transparent) 0 1px,
-        transparent 1px 64px
-      )
-      bottom / 100% 9px no-repeat;
+  height: 5px;
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--color-border) 0 1px,
+    transparent 1px 4px
+  );
 }
 .marca {
-  color: var(--primary);
+  color: var(--foreground);
+  letter-spacing: 0.06em;
+}
+
+/*
+ * Desenho de material impresso (Grafite), só em títulos, bordas e marcas d'água; nunca dentro
+ * de campos ou botões.
+ */
+/* Hachura gravada: faixa ao lado dos títulos e na borda do trilho. */
+@utility hachura {
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in oklch, var(--color-border) 100%, var(--foreground) 4%) 0 1px,
+    transparent 1px 4px
+  );
+}
+/* Cantoneiras de registro: marcas em L nos quatro cantos de um painel. */
+@utility cantoneiras {
+  --cor-cantoneira: var(--traco, var(--color-border));
+  background-image:
+    linear-gradient(var(--cor-cantoneira), var(--cor-cantoneira)),
+    linear-gradient(var(--cor-cantoneira), var(--cor-cantoneira)),
+    linear-gradient(var(--cor-cantoneira), var(--cor-cantoneira)),
+    linear-gradient(var(--cor-cantoneira), var(--cor-cantoneira)),
+    linear-gradient(var(--cor-cantoneira), var(--cor-cantoneira)),
+    linear-gradient(var(--cor-cantoneira), var(--cor-cantoneira)),
+    linear-gradient(var(--cor-cantoneira), var(--cor-cantoneira)),
+    linear-gradient(var(--cor-cantoneira), var(--cor-cantoneira));
+  background-size:
+    9px 1px,
+    1px 9px,
+    9px 1px,
+    1px 9px,
+    9px 1px,
+    1px 9px,
+    9px 1px,
+    1px 9px;
+  background-position:
+    4px 4px,
+    4px 4px,
+    calc(100% - 4px) 4px,
+    calc(100% - 4px) 4px,
+    4px calc(100% - 4px),
+    4px calc(100% - 4px),
+    calc(100% - 4px) calc(100% - 4px),
+    calc(100% - 4px) calc(100% - 4px);
+  background-repeat: no-repeat;
+}
+/* Selo hexagonal (o d20); as outras formas de dado vêm com os componentes da ficha. */
+@utility selo-hex {
+  clip-path: polygon(25% 3%, 75% 3%, 100% 50%, 75% 97%, 25% 97%, 0 50%);
+}
+/* Pontilhado guia: leva o olho do nome até o número (num span flexível entre os dois). */
+@utility guia {
+  flex: 1;
+  min-width: 0.375rem;
+  align-self: center;
+  border-bottom: 1px dotted var(--traco, var(--color-border));
+  margin-top: 0.375rem;
 }
 
 /*

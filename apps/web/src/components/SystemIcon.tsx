@@ -29,7 +29,7 @@ export function SystemIcon({
     <span
       aria-hidden
       className={cn(
-        'bg-primary/15 text-primary font-heading grid size-6 shrink-0 place-items-center rounded-full text-sm uppercase',
+        'bg-primary/15 text-primary font-heading grid size-6 shrink-0 place-items-center rounded-md text-sm font-bold uppercase',
         className,
       )}
     >

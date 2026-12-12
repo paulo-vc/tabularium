@@ -45,11 +45,11 @@ function NavLink({ href, also, children }: { href: string; also?: string; childr
       href={href}
       aria-current={active ? 'page' : undefined}
       className={cn(
-        // Aba ativa: texto claro e um traço de latão embaixo, sobre a régua do cabeçalho.
-        'relative px-1.5 py-1.5 text-sm font-medium transition-colors pointer-coarse:py-2.5 sm:px-3',
-        'after:absolute after:inset-x-2 after:-bottom-[calc(0.75rem+1px)] after:h-0.5 after:transition-opacity',
+        // Aba ativa: texto em destaque e um traço embaixo, colado na hachura do cabeçalho.
+        'relative z-10 px-1.5 py-1.5 text-sm font-medium tracking-wide transition-colors pointer-coarse:py-2.5 sm:px-3',
+        'after:absolute after:inset-x-2 after:-bottom-[calc(0.75rem+1px)] after:h-0.5 after:rounded-full after:transition-opacity',
         active
-          ? 'text-foreground after:bg-primary after:opacity-100'
+          ? 'text-foreground after:bg-foreground after:opacity-100'
           : 'text-muted-foreground hover:text-foreground after:opacity-0',
       )}
     >
@@ -70,9 +70,9 @@ export function AppShell({ children }: { children: ReactNode }) {
             aria-label="Tabularium RPG"
             className="group flex shrink-0 items-center gap-2.5 font-semibold"
           >
-            <Astrolabe className="text-primary size-8 transition-transform duration-500 group-hover:rotate-[-30deg]" />
+            <Astrolabe className="text-foreground size-8 transition-transform duration-500 group-hover:rotate-[-30deg]" />
             {/* Em telas estreitas, só o ícone: o menu e o indicador de sessão precisam do espaço. */}
-            <span className="font-brand marca hidden text-2xl leading-none font-normal tracking-[0.04em] sm:inline">
+            <span className="font-brand marca hidden text-2xl leading-none font-semibold uppercase sm:inline">
               Tabularium
             </span>
           </Link>

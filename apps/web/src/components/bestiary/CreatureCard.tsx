@@ -26,7 +26,7 @@ export function CreatureCard({
     <div className={cn('space-y-3', className)}>
       {header && (
         <div>
-          <p className="font-heading text-xl">{creature.name}</p>
+          <p className="font-heading text-xl tracking-wide uppercase">{creature.name}</p>
           {creature.kind && <p className="text-muted-foreground text-sm italic">{creature.kind}</p>}
         </div>
       )}

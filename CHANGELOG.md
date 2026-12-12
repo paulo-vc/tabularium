@@ -4,7 +4,8 @@ As mudanças de cada versão, para quem usa o Tabularium RPG. Detalhes técnicos
 
 ## Próxima versão
 
-- **Visual novo, "Arquivo Entre Mundos":** o app virou a mesa de um arquivo que guarda os registros de todos os mundos. Títulos numa serifa de inscrição, texto mais legível, cantos retos e uma régua de latão no cabeçalho; sem brilhos nem degradês. O ícone e o logo agora são um astrolábio, que gira atrás dos dados quando alguém rola.
+- **Cara nova, primeira parte (Grafite):** o carvão e latão dão lugar a um escuro neutro e quente, e o app fica sem cor própria fora da ficha: o botão principal é claro e a cor só aparece para identificar o sistema. As fontes mudam para Barlow (texto), Barlow Condensed (títulos) e JetBrains Mono (números), os cantos ficam mais retos, o foco do teclado vira um anel claro bem visível, o brilho do topo vira um grão leve de papel e o cabeçalho ganha uma linha de hachura. As fichas, a sessão ao vivo e as outras telas recebem o desenho novo nas próximas partes.
+- **Astrolábio:** o ícone e o logo agora são um astrolábio, que gira atrás dos dados quando alguém rola.
 - **Fólios por gênero:** o estilo do sistema troca o material da folha da ficha: **Pergaminho** (fantasia), **Dossiê** (terror e cenários atuais), e os novos **Vidro** (ficção científica) e **Chapa** (pós-apocalipse e faroeste). A cor do sistema pinta só os detalhes.
 - **Fio dourado na mesa do Mestre:** cada jogador fica preso à mesa por um fio no alto do card, que pulsa quando a ficha dele muda e fica tracejado quando a pessoa cai.
 - **Celular: atributos enxutos.** Na ficha, os atributos mostram só o modificador e o botão de rolar, e as abas aparecem sem rolar a tela; "Editar valores" abre os números de baixo.
