@@ -13,6 +13,13 @@
 @import '@fontsource/barlow-condensed/600.css';
 @import '@fontsource/barlow-condensed/700.css';
 @import '@fontsource-variable/jetbrains-mono';
+/* Ficha (até a parte 2 da v2): serifa de livro no fólio de pergaminho, estêncil no de chapa e
+ * a condensada da one-shot. */
+@import '@fontsource/libre-caslon-text/400.css';
+@import '@fontsource/libre-caslon-text/400-italic.css';
+@import '@fontsource/libre-caslon-text/700.css';
+@import '@fontsource-variable/big-shoulders-stencil-display';
+@import '@fontsource-variable/big-shoulders-display';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -21,6 +28,9 @@
   --font-sans: 'Barlow', sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
   --font-brand: var(--font-heading);
+  --font-livro: 'Libre Caslon Text', Georgia, serif;
+  --font-estencil: 'Big Shoulders Stencil Display Variable', 'Barlow', sans-serif;
+  --font-condensada: 'Big Shoulders Display Variable', 'Barlow', sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -173,9 +183,9 @@
       height: 2rem;
     }
   }
-  /* Títulos de página: a fonte condensada, em caixa alta, como um letreiro. */
+  /* Títulos de página: condensada em caixa alta, como etiqueta impressa. */
   main h1 {
-    @apply font-heading tracking-wide uppercase;
+    @apply font-heading font-semibold tracking-wide uppercase;
   }
   /* Números da mesa (valores da ficha, totais, contadores) em fonte mono: alinham e se leem
      de relance. */
@@ -272,12 +282,12 @@ body {
   --ring: oklch(0.72 0.15 var(--matiz));
 }
 [data-titulos='serifa'] :is(.font-heading, h1, h2, h3) {
-  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
-  letter-spacing: 0.02em;
+  font-family: var(--font-livro);
+  letter-spacing: 0.01em;
 }
 [data-titulos='maquina'] :is(.font-heading, h1, h2, h3) {
-  font-family: 'Courier New', Courier, ui-monospace, monospace;
-  letter-spacing: 0.06em;
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
 }
 
 /*
@@ -386,17 +396,163 @@ html {
 }
 
 /*
- * Estilo do sistema (`style` no arquivo do sistema). Só a moldura muda; o conteúdo, os
- * controles e as cores de leitura continuam os mesmos.
- *
- * Medieval: blocos como pergaminho emoldurado — moldura dupla, cantos marcados na cor do
- * sistema e o título entre losangos.
+ * O astrolábio (logo, bandeja de dados): ao rolar, os dois anéis giram em sentidos opostos e
+ * param; com "reduzir movimento", ficam parados.
  */
-[data-estilo='medieval'] [data-slot='card'] {
-  /* Cantos quase retos: os cantos marcados ficam dentro da moldura. */
-  border-radius: 0.25rem;
-  border-top-width: 1px;
-  border-color: color-mix(in oklch, var(--primary) 32%, var(--border));
+@keyframes astrolabio-gira {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 300deg;
+  }
+}
+@keyframes astrolabio-volta {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: -200deg;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .astrolabio-gira .astrolabio-anel-externo {
+    animation: astrolabio-gira 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .astrolabio-gira .astrolabio-anel-interno {
+    animation: astrolabio-volta 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+/*
+ * Fio dourado (painel do Mestre): cada jogador preso à mesa por um fio de latão no alto do
+ * card. Pulsa uma vez quando a ficha muda; tracejado e apagado quando a pessoa cai.
+ */
+.fio-dourado::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--primary);
+}
+.fio-dourado[data-online='false']::before {
+  background: repeating-linear-gradient(90deg, var(--muted-foreground) 0 8px, transparent 8px 16px);
+  opacity: 0.6;
+}
+@keyframes fio-pulsa {
+  from {
+    height: 5px;
+    background: #f1d77a;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fio-dourado.fio-pulsa::before {
+    animation: fio-pulsa 900ms ease-out;
+  }
+}
+
+/*
+ * Fólios: o estilo do sistema (`style` no arquivo do sistema) troca o MATERIAL da folha da
+ * ficha; a moldura do app (carvão e latão) continua a mesma. Cada fólio redefine as cores só
+ * dentro dos blocos da ficha, então campos, botões e marcadores se ajustam sozinhos. A cor
+ * do sistema (`--matiz`) pinta só os detalhes: rubrica, carimbo, brilho do vidro, faixa.
+ * Vale só na ficha (`.ficha`) e no card de jogador do painel do Mestre (`.folio`): o resto da
+ * campanha é a mesa, e fica na moldura.
+ * Nada de textura fotográfica: o material vem de tipografia, pauta, grade e forma.
+ */
+
+/* Pergaminho (fantasia, medieval): velino claro, tinta sépia, títulos em itálico rubricado. */
+[data-estilo='medieval']
+  :is(.ficha [data-slot='card'], [data-slot='card'].folio):not(.ficha-moldura *) {
+  --card: #e9dfc7;
+  --card-foreground: #2a2118;
+  --foreground: #2a2118;
+  --background: #efe6d0;
+  --muted: #ddd1b4;
+  --muted-foreground: #5c4c37;
+  --secondary: #ddd1b4;
+  --secondary-foreground: #2a2118;
+  --accent: #dccfae;
+  --accent-foreground: #2a2118;
+  --border: #c4b493;
+  --input: #b3a283;
+  --primary: oklch(0.43 0.14 var(--matiz, 25));
+  --primary-foreground: #f6efdd;
+  --ring: oklch(0.43 0.14 var(--matiz, 25));
+  color-scheme: light;
+  background-color: var(--card);
+  color: var(--card-foreground);
+  border-color: var(--border);
+  box-shadow: 0 14px 30px -22px oklch(0 0 0 / 80%);
+}
+[data-estilo='medieval'] :is(.ficha, .folio) [data-slot='card-title']:not(.ficha-moldura *) {
+  font-family: var(--font-livro);
+  font-style: italic;
+  font-size: 1.375rem;
+  letter-spacing: 0;
+}
+
+/* Dossiê (terror, investigação, atual): pasta parda com aba, títulos datilografados. */
+[data-estilo='sombrio']
+  :is(.ficha [data-slot='card'], [data-slot='card'].folio):not(.ficha-moldura *) {
+  --card: #d6cbae;
+  --card-foreground: #1d1a16;
+  --foreground: #1d1a16;
+  --background: #ddd3b8;
+  --muted: #cbbf9f;
+  --muted-foreground: #4d4434;
+  --secondary: #cbbf9f;
+  --secondary-foreground: #1d1a16;
+  --accent: #c7ba98;
+  --accent-foreground: #1d1a16;
+  --border: #9a8d6e;
+  --input: #8f8264;
+  --primary: oklch(0.46 0.16 var(--matiz, 25));
+  --primary-foreground: #f4ecd8;
+  --ring: oklch(0.46 0.16 var(--matiz, 25));
+  color-scheme: light;
+  background-color: var(--card);
+  color: var(--card-foreground);
+  border: 0;
+  /* A aba da pasta, no alto à esquerda. */
+  clip-path: polygon(0 0.75rem, 9rem 0.75rem, 9.75rem 0, 100% 0, 100% 100%, 0 100%);
+  padding-top: calc(var(--card-spacing) + 0.75rem);
+}
+[data-estilo='sombrio'] :is(.ficha, .folio) [data-slot='card-title']:not(.ficha-moldura *) {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+[data-estilo='sombrio']
+  .ficha-linhas
+  :is([data-slot='input'], [data-slot='select-trigger']):not(li *) {
+  border-bottom-style: dashed;
+}
+
+/* Vidro (ficção científica): placa de vidro fumê, grade fina e cantoneiras na cor do sistema. */
+[data-estilo='futurista']
+  :is(.ficha [data-slot='card'], [data-slot='card'].folio):not(.ficha-moldura *) {
+  --card: #101412;
+  --card-foreground: #d7ece9;
+  --foreground: #d7ece9;
+  --background: #0c0f0e;
+  --muted: #17201e;
+  --muted-foreground: #8fb3af;
+  --secondary: #17201e;
+  --secondary-foreground: #d7ece9;
+  --accent: #1b2a28;
+  --accent-foreground: #e6f4f2;
+  --border: #2c3a37;
+  --input: #36504c;
+  --primary: oklch(0.8 0.11 var(--matiz, 205));
+  --primary-foreground: #0c0f0e;
+  --ring: oklch(0.8 0.11 var(--matiz, 205));
+  color-scheme: dark;
+  color: var(--card-foreground);
+  border-color: var(--border);
+  background-color: var(--card);
   background-image:
     linear-gradient(var(--primary), var(--primary)),
     linear-gradient(var(--primary), var(--primary)),
@@ -405,143 +561,124 @@ html {
     linear-gradient(var(--primary), var(--primary)),
     linear-gradient(var(--primary), var(--primary)),
     linear-gradient(var(--primary), var(--primary)),
-    linear-gradient(var(--primary), var(--primary)),
-    radial-gradient(
-      120% 80% at 50% 0%,
-      color-mix(in oklch, var(--primary) 7%, transparent),
-      transparent 70%
-    );
+    linear-gradient(var(--primary), var(--primary)), linear-gradient(#1c2624 1px, transparent 1px),
+    linear-gradient(90deg, #1c2624 1px, transparent 1px);
   background-size:
-    10px 2px,
-    2px 10px,
-    10px 2px,
-    2px 10px,
-    10px 2px,
-    2px 10px,
-    10px 2px,
-    2px 10px,
-    100% 100%;
+    14px 1px,
+    1px 14px,
+    14px 1px,
+    1px 14px,
+    14px 1px,
+    1px 14px,
+    14px 1px,
+    1px 14px,
+    28px 28px,
+    28px 28px;
   background-position:
-    3px 3px,
-    3px 3px,
-    calc(100% - 3px) 3px,
-    calc(100% - 3px) 3px,
-    3px calc(100% - 3px),
-    3px calc(100% - 3px),
-    calc(100% - 3px) calc(100% - 3px),
-    calc(100% - 3px) calc(100% - 3px),
+    6px 6px,
+    6px 6px,
+    calc(100% - 6px) 6px,
+    calc(100% - 6px) 6px,
+    6px calc(100% - 6px),
+    6px calc(100% - 6px),
+    calc(100% - 6px) calc(100% - 6px),
+    calc(100% - 6px) calc(100% - 6px),
+    0 0,
     0 0;
-  background-repeat: no-repeat;
-  box-shadow: 0 10px 30px -18px oklch(0 0 0 / 70%);
+  background-repeat:
+    no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat,
+    repeat;
 }
-[data-estilo='medieval'] [data-slot='card-title'] {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  letter-spacing: 0.06em;
-  font-variant: small-caps;
-}
-/* O título entre dois losangos, como num brasão; só nos títulos de texto puro (com ícone,
-   etiqueta ou botão dentro, os losangos sobram). */
-[data-estilo='medieval']
-  [data-slot='card-title']:not(:has(svg, button, span, [data-slot='badge']))::before,
-[data-estilo='medieval']
-  [data-slot='card-title']:not(:has(svg, button, span, [data-slot='badge']))::after {
-  content: '';
-  width: 0.4rem;
-  height: 0.4rem;
-  flex: none;
-  rotate: 45deg;
-  background: currentColor;
-  opacity: 0.75;
+[data-estilo='futurista'] :is(.ficha, .folio) [data-slot='card-title']:not(.ficha-moldura *) {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--primary);
 }
 
-/*
- * Sombrio (terror, investigação): blocos quase pretos, com uma luz baixa na cor do sistema
- * vazando do canto, filete fino e título espaçado e esmaecido, como papel de arquivo velho.
- */
-[data-estilo='sombrio'] [data-slot='card'] {
-  border-top: 1px solid color-mix(in oklch, var(--primary) 45%, transparent);
-  border-color: color-mix(in oklch, var(--primary) 16%, var(--border));
-  background:
-    radial-gradient(
-      90% 60% at 0% 0%,
-      color-mix(in oklch, var(--primary) 10%, transparent),
-      transparent 65%
-    ),
-    linear-gradient(180deg, color-mix(in oklch, var(--card) 85%, black), var(--card));
-  box-shadow:
-    inset 0 0 40px -10px oklch(0 0 0 / 55%),
-    0 12px 32px -20px oklch(0 0 0 / 80%);
+/* Chapa (pós-apocalipse, faroeste): metal gasto, rebites, faixa de perigo e estêncil. */
+[data-estilo='desgastado']
+  :is(.ficha [data-slot='card'], [data-slot='card'].folio):not(.ficha-moldura *) {
+  --card: #3a352d;
+  --card-foreground: #ece2d0;
+  --foreground: #ece2d0;
+  --background: #2f2b25;
+  --muted: #453f36;
+  --muted-foreground: #cbbb9c;
+  --secondary: #453f36;
+  --secondary-foreground: #ece2d0;
+  --accent: #4a4339;
+  --accent-foreground: #f4ead8;
+  --border: #5a5245;
+  --input: #6b6253;
+  --primary: oklch(0.75 0.14 var(--matiz, 60));
+  --primary-foreground: #1f1b16;
+  --ring: oklch(0.75 0.14 var(--matiz, 60));
+  color-scheme: dark;
+  color: var(--card-foreground);
+  border-color: var(--border);
+  background-color: var(--card);
+  background-image:
+    repeating-linear-gradient(135deg, var(--primary) 0 10px, transparent 10px 20px),
+    radial-gradient(circle, #7a6f5e 3px, transparent 3.5px),
+    radial-gradient(circle, #7a6f5e 3px, transparent 3.5px),
+    radial-gradient(circle, #7a6f5e 3px, transparent 3.5px),
+    radial-gradient(circle, #7a6f5e 3px, transparent 3.5px);
+  background-size:
+    100% 6px,
+    12px 12px,
+    12px 12px,
+    12px 12px,
+    12px 12px;
+  background-position:
+    0 0,
+    6px 14px,
+    calc(100% - 6px) 14px,
+    6px calc(100% - 6px),
+    calc(100% - 6px) calc(100% - 6px);
+  background-repeat: no-repeat;
 }
-:root:not(.dark) [data-estilo='sombrio'] [data-slot='card-title'] {
-  text-shadow: none;
-}
-:root:not(.dark) [data-estilo='sombrio'] [data-slot='card'] {
-  background:
-    radial-gradient(
-      90% 60% at 0% 0%,
-      color-mix(in oklch, var(--primary) 8%, transparent),
-      transparent 65%
-    ),
-    var(--card);
-  box-shadow: none;
-}
-[data-estilo='sombrio'] [data-slot='card-title'] {
-  letter-spacing: 0.14em;
+[data-estilo='desgastado'] :is(.ficha, .folio) [data-slot='card-title']:not(.ficha-moldura *) {
+  font-family: var(--font-estencil);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  text-shadow: 0 0 14px color-mix(in oklch, var(--primary) 45%, transparent);
 }
-[data-estilo='sombrio'] [data-slot='card-title']::after {
-  content: '';
-  display: block;
-  margin-top: 0.4rem;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    color-mix(in oklch, var(--primary) 60%, transparent),
-    transparent
-  );
-}
-/* O fundo da tela também escurece nas bordas, como luz de lanterna. */
-.dark [data-estilo='sombrio']::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(ellipse at 50% 30%, transparent 40%, oklch(0 0 0 / 45%) 100%);
-}
+
 @media print {
   [data-estilo] [data-slot='card'] {
+    --card-foreground: #111;
+    --foreground: #111;
+    --muted-foreground: #444;
+    --border: #999;
     background: none;
     box-shadow: none;
+    clip-path: none;
+    color: #111;
   }
-  [data-estilo]::before {
-    display: none;
+  [data-estilo] [data-slot='card-title'] {
+    color: #111;
   }
 }
 
-/* O painel lateral da ficha (tela larga) ganha a borda na cor do sistema, como os blocos. */
+/* O painel lateral da ficha (tela larga) continua moldura: carvão, com a borda do sistema. */
 @media (min-width: 80rem) {
   [data-estilo] .painel-ficha {
     border-color: color-mix(in oklch, var(--primary) 30%, var(--border));
-    background: linear-gradient(
-      180deg,
-      color-mix(in oklch, var(--primary) 6%, var(--card)),
-      var(--card)
-    );
-    box-shadow: 0 10px 30px -18px oklch(0 0 0 / 70%);
   }
 }
 
-/* Botões e etiquetas dentro de um título não herdam a letra do título do estilo. */
+/* Botões e etiquetas dentro de um título não herdam a letra do título do fólio. */
 [data-estilo] [data-slot='card-title'] :is(button, a, [data-slot='badge']) {
-  font-variant: normal;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 0.875rem;
+  font-weight: 500;
   letter-spacing: normal;
   text-transform: none;
-  text-shadow: none;
-  font-family: var(--font-sans);
 }
 
 /* Movimento curto: a aba que entra e o número que acabou de mudar. */

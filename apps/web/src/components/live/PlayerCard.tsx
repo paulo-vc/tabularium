@@ -11,7 +11,7 @@ import {
   type SheetValues,
 } from '@tabula/domain';
 import type { ConnectionInfo, HostPlayer } from '@tabula/sync';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'wouter';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -102,6 +102,25 @@ function valueText(field: FieldDef, value: FieldValue | undefined): string {
   }
 }
 
+/**
+ * Liga por um instante quando `value` muda (não na primeira vez): o fio dourado do card pulsa
+ * quando a ficha do jogador chega alterada.
+ */
+function usePulseOnChange(value: unknown): boolean {
+  const [pulsing, setPulsing] = useState(false);
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    setPulsing(true);
+    const timer = setTimeout(() => setPulsing(false), 900);
+    return () => clearTimeout(timer);
+  }, [value]);
+  return pulsing;
+}
+
 /** Card de um jogador no painel do Mestre, atualizado em tempo real. */
 export function PlayerCard({
   player,
@@ -122,12 +141,18 @@ export function PlayerCard({
     () => (compiled && values ? computeDerived(compiled, values, bonuses) : undefined),
     [compiled, values, bonuses],
   );
+  const pulsing = usePulseOnChange(values);
 
   return (
     <Card
       role="article"
       aria-label={`Jogador ${player.displayName}`}
-      className={cn(!player.online && 'opacity-70')}
+      data-online={player.online}
+      className={cn(
+        'folio fio-dourado relative',
+        pulsing && 'fio-pulsa',
+        !player.online && 'opacity-70',
+      )}
     >
       <CardHeader>
         <CardTitle className="flex items-center gap-2">

@@ -59,7 +59,7 @@ export function OneShotSheet({
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1
-            className="os-nome font-heading text-4xl tracking-wide uppercase"
+            className="os-nome font-condensada text-4xl tracking-wide uppercase"
             data-texto={character.nome}
           >
             {character.nome}
@@ -210,7 +210,7 @@ function Tracker({
   return (
     <div className="os-contador rounded-lg border p-3">
       <div className="mb-2 flex items-baseline justify-between">
-        <span className="font-heading text-lg tracking-widest uppercase">{label}</span>
+        <span className="font-condensada text-lg tracking-widest uppercase">{label}</span>
         <span className="font-mono text-sm" aria-live="polite">
           <span key={value.current} className="valor-mudou inline-block text-base font-semibold">
             {value.current}
@@ -254,7 +254,7 @@ function ImpetoTracker({
   return (
     <div className="os-contador rounded-lg border p-3">
       <div className="mb-2 flex items-baseline justify-between gap-6">
-        <span className="font-heading text-lg tracking-widest uppercase">Ímpeto</span>
+        <span className="font-condensada text-lg tracking-widest uppercase">Ímpeto</span>
         <span className="font-mono text-sm">
           <span key={filled} className="valor-mudou inline-block text-base font-semibold">
             {filled}

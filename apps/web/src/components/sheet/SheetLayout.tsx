@@ -555,7 +555,7 @@ export function SheetLayout({
   if (part === 'lateral') {
     if (sideNodes.length === 0) return null;
     return (
-      <div className="ficha space-y-4" aria-label="Sempre à vista">
+      <div className="ficha ficha-moldura space-y-4" aria-label="Sempre à vista">
         {sideNodes
           .filter((node) => hasContent([node]))
           .map((node) => (
@@ -567,7 +567,7 @@ export function SheetLayout({
   // Sem painel lateral (tela menor), as seções fixas ficam acima das abas.
   const fixedAbove =
     part !== 'principal' && sideNodes.length > 0 ? (
-      <div className="ficha grid items-start gap-4 lg:grid-cols-2">
+      <div className="ficha ficha-moldura grid items-start gap-4 lg:grid-cols-2">
         {renderTop(sideNodes)}
         {!roomy &&
           sideNodes.some((node) =>

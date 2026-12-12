@@ -2,6 +2,7 @@ import { SettingsIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link, useRoute } from 'wouter';
 import { cn } from '@/lib/utils';
+import { Astrolabe } from './Astrolabe';
 import { ChatDock } from './live/ChatDock';
 import { CutsceneOverlay } from './live/CutsceneOverlay';
 import { DiceTray } from './live/DiceTray';
@@ -69,14 +70,10 @@ export function AppShell({ children }: { children: ReactNode }) {
             aria-label="Tabularium RPG"
             className="group flex shrink-0 items-center gap-2.5 font-semibold"
           >
-            <img
-              src="icon.svg"
-              alt=""
-              className="size-8 rounded-lg transition-transform group-hover:rotate-[-8deg]"
-            />
+            <Astrolabe className="text-foreground size-8 transition-transform duration-500 group-hover:rotate-[-30deg]" />
             {/* Em telas estreitas, só o ícone: o menu e o indicador de sessão precisam do espaço. */}
-            <span className="font-brand marca hidden text-2xl leading-none font-bold tracking-[0.14em] uppercase sm:inline">
-              Tabularium RPG
+            <span className="font-brand marca hidden text-2xl leading-none font-semibold uppercase sm:inline">
+              Tabularium
             </span>
           </Link>
           <nav aria-label="Principal" className="flex min-w-0 gap-0.5 sm:gap-1">

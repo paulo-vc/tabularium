@@ -178,7 +178,7 @@ describe('criador de sistemas: refinamentos', () => {
 
     await user.click(screen.getByRole('tab', { name: 'Informações' }));
     await user.click(screen.getByRole('combobox', { name: 'Estilo da ficha' }));
-    await user.click(await screen.findByRole('option', { name: /Sombrio/ }));
+    await user.click(await screen.findByRole('option', { name: /Dossiê/ }));
     await waitFor(async () =>
       expect((await services.editor.get(draft.id))?.template.style).toBe('sombrio'),
     );

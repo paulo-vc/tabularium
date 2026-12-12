@@ -35,7 +35,7 @@ export function CharacterPicker({
       <div className="space-y-1 text-center">
         <p className="text-muted-foreground text-xs tracking-[0.3em] uppercase">{pack.nome}</p>
         <h2
-          className="os-nome font-heading text-3xl tracking-wide uppercase"
+          className="os-nome font-condensada text-3xl tracking-wide uppercase"
           data-texto="Quem é você?"
         >
           Quem é você?
@@ -71,7 +71,7 @@ export function CharacterPicker({
                   draggable={false}
                 />
                 <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/80 to-transparent p-3 pt-10">
-                  <span className="os-carta-nome font-heading block text-xl tracking-wide uppercase">
+                  <span className="os-carta-nome font-condensada block text-xl tracking-wide uppercase">
                     {character.nome}
                   </span>
                   <span className="block text-[11px] tracking-widest text-white/70 uppercase">
@@ -93,7 +93,7 @@ export function CharacterPicker({
           style={{ '--os-cor': chosen.cor } as CSSProperties}
         >
           <p
-            className="os-nome font-heading text-6xl tracking-wide uppercase"
+            className="os-nome font-condensada text-6xl tracking-wide uppercase"
             data-texto={chosen.nome}
           >
             {chosen.nome}
