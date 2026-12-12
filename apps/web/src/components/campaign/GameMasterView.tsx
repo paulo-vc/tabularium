@@ -70,15 +70,15 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
     [catalog, campaign.templateRef.id],
   );
   const [tab, setTab] = useState<Tab>('jogadores');
-  // Telas largas: os jogadores ficam numa coluna à direita, fora da aba Jogadores.
+  // Telas largas: a aba Jogadores vira a Mesa e leva também o diário.
   const wide = useMediaQuery('(min-width: 80rem)');
   const active = live.kind === 'mestre' && live.campaignId === campaign.id;
   const online = active ? live.players.filter((p) => p.online).length : 0;
   const inCombat = active && live.initiative !== null;
   const side = SIDE.includes(tab);
   // No computador, as abas da direita não existem: o painel da esquerda mostra os jogadores.
-  // Em telas largas, os jogadores têm a coluna deles: a primeira aba vira a "Mesa" e leva o
-  // diário (as notas do Mestre), em vez de ficar quase vazia; a aba Diário some.
+  // Em telas largas, a primeira aba vira a "Mesa": os jogadores em volta da mesa e, embaixo,
+  // o diário (as notas do Mestre); a aba Diário some.
   const main: Tab = side || (wide && tab === 'diario') ? 'jogadores' : tab;
 
   const tabs: TabItem<Tab>[] = [
@@ -177,10 +177,10 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
       <GameMasterSessionBar campaign={campaign} />
       <TabBar label="Partes da campanha" tabs={tabs} active={tab} onChange={setTab} />
       {/*
-        Telas largas: combate e rolagens à esquerda, a mesa (abas) no centro e os jogadores à
-        direita, tudo à vista. Telas médias: mesa e, ao lado, combate e rolagens. Celular: abas.
+        Telas largas: combate e rolagens à esquerda e, no centro, a mesa redonda com os
+        jogadores e o diário. Telas médias: mesa e, ao lado, combate e rolagens. Celular: abas.
       */}
-      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_24rem] xl:grid-cols-[22rem_minmax(0,1fr)_19rem]">
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_24rem] xl:grid-cols-[22rem_minmax(0,1fr)]">
         <div
           role="tabpanel"
           className={cn('min-w-0 space-y-4 xl:col-start-2 xl:row-start-1', side && 'max-lg:hidden')}
@@ -188,11 +188,8 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
           {main === 'jogadores' && (
             <>
               <InviteCard campaign={campaign} compact={online > 0} />
-              {wide ? (
-                <GameMasterJournal campaignId={campaign.id} />
-              ) : (
-                <GameMasterPlayers campaign={campaign} />
-              )}
+              <GameMasterPlayers campaign={campaign} />
+              {wide && <GameMasterJournal campaignId={campaign.id} />}
             </>
           )}
           {main === 'bestiario' && <CampaignBestiary campaign={campaign} template={template} />}
@@ -247,19 +244,6 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
             <RollLog campaignId={campaign.id} isGameMaster />
           </div>
         </aside>
-
-        {wide && active && (
-          <aside
-            aria-label="Jogadores da mesa"
-            className="space-y-4 xl:sticky xl:top-6 xl:col-start-3 xl:row-start-1 xl:max-h-[calc(100dvh-3rem)] xl:overflow-y-auto"
-          >
-            <h2 className="font-heading text-primary flex items-center gap-2 text-lg tracking-wide uppercase">
-              <UsersIcon className="size-5" /> Jogadores
-              {online > 0 && <Badge variant="secondary">{online}</Badge>}
-            </h2>
-            <GameMasterPlayers campaign={campaign} />
-          </aside>
-        )}
       </div>
     </div>
   );

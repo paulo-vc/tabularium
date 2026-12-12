@@ -98,6 +98,45 @@ describe('painel do Mestre', () => {
   });
 });
 
+describe('mesa redonda', () => {
+  const original = window.matchMedia;
+  afterEach(() => {
+    window.matchMedia = original;
+  });
+
+  it('com espaço, a jogadora aparece em volta da mesa e o card dela ao lado', async () => {
+    // Tela de tablet: cabe a mesa redonda (640 px), ainda sem a coluna larga.
+    window.matchMedia = (query: string) =>
+      ({ ...original(query), matches: query === '(min-width: 40rem)' }) as MediaQueryList;
+    const { campaign, sheet } = await setUpTable();
+    const user = renderApp(gm, `#/campanhas/${campaign.id}`);
+    await user.click(await screen.findByRole('button', { name: 'Iniciar sessão' }));
+    await player.session.joinAsPlayer(campaign.id);
+
+    const seats = () => within(screen.getByRole('group', { name: 'Lugares da mesa' }));
+    await until(() =>
+      expect(seats().getByRole('button', { name: 'Lia, conectado' })).toBeInTheDocument(),
+    );
+    expect(screen.getByText('1 jogador · 1 conectado')).toBeInTheDocument();
+    expect(seats().getByRole('button', { name: 'Lia, conectado' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(screen.getByRole('article', { name: 'Jogador Ana' })).toBeInTheDocument();
+
+    // Estado grave: o lugar mostra a condição no lugar de "conectado".
+    await player.sheets.setValue(sheet.id, 'condicoes', ['inconsciente']);
+    await until(() =>
+      expect(seats().getByRole('button', { name: 'Lia, inconsciente' })).toBeInTheDocument(),
+    );
+
+    await player.session.stop();
+    await until(() =>
+      expect(seats().getByRole('button', { name: 'Lia, offline' })).toBeInTheDocument(),
+    );
+  });
+});
+
 describe('jogadora', () => {
   it('entra na sessão e vê o status mudar quando o Mestre abre', async () => {
     const { campaign } = await setUpTable();
