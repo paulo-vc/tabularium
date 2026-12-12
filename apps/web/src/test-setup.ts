@@ -11,7 +11,6 @@ configure({ asyncUtilTimeout: 3000 });
 // delas limpam isto).
 beforeEach(() => {
   localStorage.setItem('tabula:boas-vindas', '1');
-  localStorage.setItem('tabula:dicas-vistas', JSON.stringify(['mestre-sessao', 'jogador-sessao']));
   localStorage.setItem('tabula:editor-etapas', '1');
 });
 

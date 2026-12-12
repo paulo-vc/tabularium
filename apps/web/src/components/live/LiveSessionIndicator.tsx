@@ -27,7 +27,7 @@ export function LiveSessionIndicator() {
       className={cn(
         'flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium pointer-coarse:py-2',
         connected
-          ? 'border-emerald-500/40 text-emerald-600 dark:text-emerald-400'
+          ? 'border-(--sucesso,#2f7a4e)/40 text-(--sucesso,#2f7a4e)'
           : 'border-amber-500/40 text-amber-600 dark:text-amber-400',
       )}
     >

@@ -350,7 +350,7 @@ body {
  * em caixa alta seguido de uma faixa de hachura gravada. A cor do sistema fica nos detalhes
  * (selos, treino, aba atual), não no painel.
  */
-.ficha [data-slot='card'] {
+:is(.ficha, .mesa) [data-slot='card'] {
   --cor-cantoneira: var(--traco, var(--border));
   background-image:
     linear-gradient(var(--cor-cantoneira), var(--cor-cantoneira)),
@@ -381,15 +381,16 @@ body {
     calc(100% - 4px) calc(100% - 4px);
   background-repeat: no-repeat;
 }
-.ficha [data-slot='card-title'] {
+:is(.ficha, .mesa) [data-slot='card-title'] {
   flex: 1;
   display: flex;
   align-items: center;
   gap: 0.625rem;
   min-width: 0;
 }
-.ficha [data-slot='card-title']::after {
+:is(.ficha, .mesa) [data-slot='card-title']::after {
   content: '';
+  order: 1;
   flex: 1;
   min-width: 1.5rem;
   height: 7px;
@@ -399,11 +400,16 @@ body {
     transparent 1px 4px
   );
 }
+/* Botões no título vão para o fim, depois da hachura. */
+:is(.ficha, .mesa) [data-slot='card-title'] > [data-slot='button'] {
+  order: 2;
+  margin-left: 0;
+}
 @media print {
-  .ficha [data-slot='card'] {
+  :is(.ficha, .mesa) [data-slot='card'] {
     background-image: none;
   }
-  .ficha [data-slot='card-title']::after {
+  :is(.ficha, .mesa) [data-slot='card-title']::after {
     display: none;
   }
 }
@@ -532,28 +538,28 @@ html {
 }
 
 /*
- * Fio dourado (painel do Mestre): cada jogador preso à mesa por um fio de latão no alto do
+ * Fio (painel do Mestre): cada jogador preso à mesa por um fio na cor do sistema, no alto do
  * card. Pulsa uma vez quando a ficha muda; tracejado e apagado quando a pessoa cai.
  */
-.fio-dourado::before {
+.fio::before {
   content: '';
   position: absolute;
   inset: 0 0 auto;
   height: 2px;
-  background: var(--primary);
+  background: var(--sistema, var(--primary));
 }
-.fio-dourado[data-online='false']::before {
+.fio[data-online='false']::before {
   background: repeating-linear-gradient(90deg, var(--muted-foreground) 0 8px, transparent 8px 16px);
   opacity: 0.6;
 }
 @keyframes fio-pulsa {
   from {
     height: 5px;
-    background: #f1d77a;
+    background: var(--sistema-texto, var(--foreground));
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .fio-dourado.fio-pulsa::before {
+  .fio.fio-pulsa::before {
     animation: fio-pulsa 900ms ease-out;
   }
 }

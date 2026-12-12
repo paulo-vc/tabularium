@@ -1,5 +1,5 @@
 import { TabulaDatabase } from '@tabula/storage';
-import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { App } from './App';
@@ -65,25 +65,5 @@ describe('primeira experiência', () => {
     renderApp();
     expect(await screen.findByRole('heading', { name: 'Minhas fichas' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Boas-vindas ao Tabularium' })).toBeNull();
-  });
-
-  it('a dica do Mestre aparece na campanha e, fechada, não volta', async () => {
-    const campaign = await services.campaigns.create({
-      name: 'A Mina Perdida',
-      templateId: 'dnd5e-srd',
-      gmName: 'Paulo',
-    });
-    window.location.hash = `#/campanhas/${campaign.id}`;
-    const user = renderApp();
-    const tip = await screen.findByRole('complementary', { name: 'Como funciona a mesa' });
-    expect(tip).toHaveTextContent('Iniciar sessão');
-    await user.click(within(tip).getByRole('button', { name: /fechar a dica/ }));
-    await waitFor(() =>
-      expect(screen.queryByRole('complementary', { name: 'Como funciona a mesa' })).toBeNull(),
-    );
-    cleanup();
-    renderApp();
-    await screen.findByRole('heading', { name: 'A Mina Perdida' });
-    expect(screen.queryByRole('complementary', { name: 'Como funciona a mesa' })).toBeNull();
   });
 });

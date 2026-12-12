@@ -269,10 +269,6 @@ export function GameMasterInitiative({
       <Card>
         <CardHeader>
           <RoundTitle tracker={null} />
-          <CardDescription>
-            Monte a ordem de turno com os jogadores da sessão e os inimigos. Os jogadores veem a
-            ordem e quando é a vez deles.
-          </CardDescription>
         </CardHeader>
         <CardContent>
           <Button onClick={start}>
@@ -306,11 +302,6 @@ export function GameMasterInitiative({
     <Card>
       <CardHeader>
         <RoundTitle tracker={tracker} />
-        <CardDescription>
-          {tracker.phase === 'preparando'
-            ? 'Defina as iniciativas e comece. Ocultos aparecem só para você.'
-            : 'Os jogadores veem a ordem, sem os ocultos.'}
-        </CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">
         <div className="flex flex-wrap items-center gap-2">

@@ -34,7 +34,6 @@ import { CharacterSummary } from '@/components/campaign/CharacterSummary';
 import { GameMasterView } from '@/components/campaign/GameMasterView';
 import { useImport } from '@/components/use-import';
 import { Badge } from '@/components/ui/badge';
-import { Tip } from '@/components/Tip';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -78,7 +77,7 @@ export function CampaignPage({ id }: { id: string }) {
         </Button>
         <h1 className="text-2xl font-bold tracking-tight">{campaign.name}</h1>
         <Badge variant="secondary">{campaign.templateName}</Badge>
-        <Badge>{role === 'mestre' ? 'Você é o Mestre' : `Mestre: ${campaign.gmName}`}</Badge>
+        {role !== 'mestre' && <Badge>Mestre: {campaign.gmName}</Badge>}
         {role !== 'mestre' && (playerPages ?? 0) > 0 && (
           <Button variant="outline" size="sm" className="ml-auto" asChild>
             <Link href={`/campanhas/${campaign.id}/codice`}>
@@ -152,17 +151,10 @@ function PlayerView({ campaign, userId }: { campaign: Campaign; userId: string }
     // Como na tela do Mestre: combate e rolagens numa coluna fixa ao lado (à esquerda em telas
     // largas); no centro, a sessão, o personagem em destaque e o diário.
     <div
-      className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_24rem] xl:grid-cols-[22rem_minmax(0,1fr)]"
+      className="mesa grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_24rem] xl:grid-cols-[22rem_minmax(0,1fr)]"
       {...theme}
     >
       <div className="min-w-0 space-y-4 xl:col-start-2 xl:row-start-1">
-        <Tip id="jogador-sessao" title="Como entrar na mesa">
-          <p>
-            Escolha (ou crie) a sua ficha aqui. Quando o Mestre iniciar a sessão, toque em{' '}
-            <strong>Entrar na sessão</strong>: a ficha vai junto, e o que você mudar nela aparece
-            para o Mestre na hora.
-          </p>
-        </Tip>
         <PlayerSession campaign={campaign} hasSheet={Boolean(linked)} />
         <Card>
           <CardHeader className="flex flex-wrap items-start justify-between gap-2">
@@ -170,10 +162,11 @@ function PlayerView({ campaign, userId }: { campaign: Campaign; userId: string }
               <CardTitle>
                 <h2>Seu personagem</h2>
               </CardTitle>
-              <CardDescription>
-                O Mestre acompanha esta ficha durante a sessão. Ela precisa ser do sistema{' '}
-                <strong>{campaign.templateName}</strong>.
-              </CardDescription>
+              {(!linked || choosing) && (
+                <CardDescription>
+                  Uma ficha de <strong>{campaign.templateName}</strong>.
+                </CardDescription>
+              )}
             </div>
             {linked && !choosing && (
               <div className="flex gap-2">
