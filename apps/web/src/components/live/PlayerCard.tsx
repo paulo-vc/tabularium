@@ -15,7 +15,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'wouter';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { formatNumber } from '@/components/sheet/format';
 import { CharacterPortrait } from '@/components/sheet/Portrait';
@@ -148,21 +147,10 @@ export function PlayerCard({
       role="article"
       aria-label={`Jogador ${player.displayName}`}
       data-online={player.online}
-      className={cn(
-        'folio fio-dourado relative',
-        pulsing && 'fio-pulsa',
-        !player.online && 'opacity-70',
-      )}
+      className={cn('folio fio relative', pulsing && 'fio-pulsa', !player.online && 'opacity-70')}
     >
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <span
-            className={cn(
-              'size-2.5 rounded-full',
-              player.online ? 'bg-emerald-500' : 'bg-zinc-500',
-            )}
-            aria-hidden
-          />
           {player.sheet && (
             <CharacterPortrait
               portrait={player.sheet.portrait}
@@ -174,9 +162,17 @@ export function PlayerCard({
         </CardTitle>
         <CardDescription className="flex items-center gap-2">
           {player.displayName}
-          <Badge variant={player.online ? 'secondary' : 'outline'}>
+          {/* Um indicador só: o ponto e a palavra juntos. */}
+          <span className="flex items-center gap-1.5 text-xs">
+            <span
+              aria-hidden
+              className={cn(
+                'size-2 rounded-full',
+                player.online ? 'bg-(--sucesso,#5fbf85)' : 'bg-muted-foreground',
+              )}
+            />
             {player.online ? 'Online' : 'Offline'}
-          </Badge>
+          </span>
           {player.online && connection && (
             <span className="text-xs" title="Caminho e atraso da conexão com este jogador">
               {describeConnection(connection)}

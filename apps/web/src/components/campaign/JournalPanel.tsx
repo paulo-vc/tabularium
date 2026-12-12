@@ -18,7 +18,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import {
   Dialog,
@@ -183,10 +183,6 @@ export function GameMasterJournal({ campaignId }: { campaignId: string }) {
             <PlusIcon /> Nova entrada
           </Button>
         </CardTitle>
-        <CardDescription>
-          Resumos das sessões para a mesa e anotações só suas. As entradas compartilhadas chegam aos
-          jogadores quando a sessão está aberta.
-        </CardDescription>
       </CardHeader>
       <CardContent>
         {entries?.length === 0 && (
@@ -280,13 +276,10 @@ export function PlayerJournal({ campaignId }: { campaignId: string }) {
           <BookOpenIcon className="size-4" />
           <h2>Diário da campanha</h2>
         </CardTitle>
-        <CardDescription>
-          O que o Mestre compartilhou. Fica neste aparelho, para ler mesmo fora da sessão.
-        </CardDescription>
       </CardHeader>
       <CardContent>
         {entries?.length === 0 ? (
-          <p className="text-muted-foreground text-sm">O Mestre ainda não compartilhou nada.</p>
+          <p className="text-muted-foreground text-sm">Nada compartilhado ainda.</p>
         ) : (
           <ul className="space-y-2" aria-label="Entradas do diário">
             {entries?.map((entry) => (

@@ -55,7 +55,6 @@ describe('Mestre', () => {
     await user.click(within(dialog).getByRole('button', { name: 'Criar campanha' }));
 
     expect(await screen.findByRole('heading', { name: 'A Mina Perdida' })).toBeInTheDocument();
-    expect(screen.getByText('Você é o Mestre')).toBeInTheDocument();
     // Em jsdom o endereço é http://localhost: há link e código.
     expect((screen.getByLabelText('Link') as HTMLInputElement).value).toContain('#/convite/');
     expect(screen.getByLabelText('Ou o código curto')).toHaveTextContent(

@@ -60,13 +60,11 @@ export function GameMasterSessionBar({ campaign }: { campaign: Campaign }) {
       className="bg-card flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border px-4 py-3"
     >
       {active ? (
-        <span className="flex items-center gap-1.5 text-sm font-medium text-emerald-600 dark:text-emerald-400">
+        <span className="flex items-center gap-1.5 text-sm font-medium text-(--sucesso,#2f7a4e)">
           <RadioIcon className="size-4" /> Ao vivo · {online} online
         </span>
       ) : (
-        <span className="text-muted-foreground text-sm">
-          Sessão fechada. Abra quando o jogo começar: os jogadores entram pela campanha deles.
-        </span>
+        <span className="text-muted-foreground text-sm">Sessão fechada</span>
       )}
       {active ? (
         <Button
@@ -113,14 +111,8 @@ export function GameMasterPlayers({ campaign }: { campaign: Campaign }) {
   );
   const players = active ? live.players : [];
 
-  if (!active) {
-    return (
-      <p className="text-muted-foreground py-6 text-center text-sm">
-        Os jogadores aparecem aqui quando a sessão estiver aberta, com a ficha de cada um em tempo
-        real.
-      </p>
-    );
-  }
+  // Sessão fechada: a barra da sessão já diz; aqui não aparece nada.
+  if (!active) return null;
   if (players.length === 0) {
     return (
       <div className="text-muted-foreground flex flex-col items-center gap-2 py-6 text-center text-sm">
@@ -148,7 +140,7 @@ export function GameMasterPlayers({ campaign }: { campaign: Campaign }) {
 const PLAYER_STATUS: Record<ClientStatus['state'], string> = {
   'procurando-mestre': 'Procurando o Mestre… A sessão precisa estar aberta do lado do Mestre.',
   sincronizando: 'Mestre encontrado. Sincronizando sua ficha…',
-  conectado: 'Conectado. Suas alterações aparecem para o Mestre em tempo real.',
+  conectado: 'Conectado.',
   recusado: 'O Mestre recusou a entrada.',
 };
 
@@ -176,13 +168,8 @@ export function PlayerSession({ campaign, hasSheet }: { campaign: Campaign; hasS
       ? null
       : searchingSince !== null && status.state !== 'recusado'
         ? `(${describeDuration(Math.max(0, now - searchingSince))})`
-        : status.state === 'conectado'
-          ? [
-              live.connectedInMs !== null && `Conectou em ${describeDuration(live.connectedInMs)}`,
-              live.connection && describeConnection(live.connection),
-            ]
-              .filter(Boolean)
-              .join(' · ')
+        : status.state === 'conectado' && live.connection
+          ? describeConnection(live.connection)
           : null;
 
   return (
@@ -206,13 +193,7 @@ export function PlayerSession({ campaign, hasSheet }: { campaign: Campaign; hasS
             </Button>
           )}
         </CardTitle>
-        <CardDescription>
-          {!hasSheet
-            ? 'Escolha ou crie sua ficha para entrar na sessão.'
-            : active
-              ? `Sua ficha vai junto: ${campaign.gmName} vê o que você mudar nela.`
-              : `Quando ${campaign.gmName} abrir a sessão, entre para compartilhar sua ficha.`}
-        </CardDescription>
+        {!hasSheet && <CardDescription>Escolha sua ficha para entrar.</CardDescription>}
       </CardHeader>
       {status && (
         <CardContent>
@@ -220,7 +201,7 @@ export function PlayerSession({ campaign, hasSheet }: { campaign: Campaign; hasS
             role="status"
             className={cn(
               'flex items-start gap-2 text-sm',
-              status.state === 'conectado' && 'text-emerald-600 dark:text-emerald-400',
+              status.state === 'conectado' && 'text-(--sucesso,#2f7a4e)',
               (status.state === 'recusado' || failed) && 'text-amber-600 dark:text-amber-400',
             )}
           >

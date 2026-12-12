@@ -35,7 +35,6 @@ import { GameMasterPlayers, GameMasterSessionBar } from '@/components/live/Sessi
 import { useLiveSession } from '@/components/live/use-live-session';
 import { TabBar, type TabItem } from '@/components/TabBar';
 import { Badge } from '@/components/ui/badge';
-import { Tip } from '@/components/Tip';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -106,7 +105,7 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
       label: (
         <>
           <SwordsIcon className="size-4" /> Combate
-          {inCombat && <span className="size-2 rounded-full bg-emerald-500" aria-hidden />}
+          {inCombat && <span className="size-2 rounded-full bg-(--sucesso,#2f7a4e)" aria-hidden />}
         </>
       ),
     },
@@ -174,7 +173,7 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
   ];
 
   return (
-    <div className="space-y-4" {...systemTheme(template)}>
+    <div className="mesa space-y-4" {...systemTheme(template)}>
       <GameMasterSessionBar campaign={campaign} />
       <TabBar label="Partes da campanha" tabs={tabs} active={tab} onChange={setTab} />
       {/*
@@ -188,20 +187,6 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
         >
           {main === 'jogadores' && (
             <>
-              <Tip id="mestre-sessao" title="Como funciona a mesa">
-                <p>
-                  1. Mande o convite (link ou código curto) para os jogadores. Cada um entra na
-                  campanha e escolhe a ficha.
-                </p>
-                <p>
-                  2. Quando o jogo começar, toque em <strong>Iniciar sessão</strong>. Os jogadores
-                  entram pela campanha deles, e você vê as fichas mudando ao vivo aqui.
-                </p>
-                <p>
-                  3. Na sessão: combate, rolagens, imagens e música ficam nas abas; o chat, no botão
-                  do canto da tela.
-                </p>
-              </Tip>
               <InviteCard campaign={campaign} compact={online > 0} />
               {wide ? (
                 <GameMasterJournal campaignId={campaign.id} />
@@ -222,9 +207,6 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
                   <CardTitle>
                     <h2>Capa</h2>
                   </CardTitle>
-                  <CardDescription>
-                    Aparece no topo da campanha e na lista, e chega aos jogadores na sessão.
-                  </CardDescription>
                 </CardHeader>
                 <CardContent>
                   <CampaignCoverEditor campaign={campaign} />
@@ -259,23 +241,14 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
                 bestiary={{ campaign: campaign.bestiary ?? [], system: template?.bestiary ?? [] }}
                 codex={template?.codex}
               />
-            ) : (
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <SwordsIcon className="size-5" /> Combate
-                  </CardTitle>
-                  <CardDescription>Abra a sessão para conduzir o combate.</CardDescription>
-                </CardHeader>
-              </Card>
-            )}
+            ) : null}
           </div>
           <div className={cn(tab === 'combate' && 'max-lg:hidden')}>
             <RollLog campaignId={campaign.id} isGameMaster />
           </div>
         </aside>
 
-        {wide && (
+        {wide && active && (
           <aside
             aria-label="Jogadores da mesa"
             className="space-y-4 xl:sticky xl:top-20 xl:col-start-3 xl:row-start-1 xl:max-h-[calc(100dvh-6rem)] xl:overflow-y-auto"
@@ -324,7 +297,6 @@ function InviteDetails({ campaign, compact }: { campaign: Campaign; compact: boo
   if (compact && !open) {
     return (
       <div className="flex flex-wrap items-center gap-2 text-sm">
-        <span className="text-muted-foreground">Falta alguém?</span>
         <Button size="sm" variant="outline" onClick={() => setOpen(true)}>
           <UserPlusIcon /> Convidar jogadores
         </Button>
@@ -342,10 +314,7 @@ function InviteDetails({ campaign, compact }: { campaign: Campaign; compact: boo
         <CardTitle>
           <h2>Convidar jogadores</h2>
         </CardTitle>
-        <CardDescription>
-          Envie o convite pelo chat do grupo. Quem tiver o convite entra na mesa: compartilhe só com
-          seus jogadores.
-        </CardDescription>
+        <CardDescription>Compartilhe só com seus jogadores.</CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">
         {link && (
@@ -378,15 +347,11 @@ function InviteDetails({ campaign, compact }: { campaign: Campaign; compact: boo
                 <CopyIcon /> Copiar
               </Button>
             </div>
-            <p className="text-muted-foreground text-xs">
-              Para ditar ou digitar no celular, em Campanhas → Entrar com convite. Funciona com a
-              sessão aberta.
-            </p>
           </div>
         )}
         <details className="group text-sm">
           <summary className="text-muted-foreground hover:text-foreground cursor-pointer text-xs">
-            Código completo (funciona sem a sessão aberta)
+            Código completo (vale com a sessão fechada)
           </summary>
           <div className="mt-2 flex gap-2">
             <Input

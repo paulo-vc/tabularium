@@ -7,7 +7,7 @@ import { useServices } from '@/app/services-context';
 import { useDiceTray } from './DiceTray';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -62,9 +62,6 @@ export function RollLog({
         <CardTitle className="flex items-center gap-2">
           <DicesIcon className="size-5" /> Rolagens
         </CardTitle>
-        <CardDescription>
-          As rolagens feitas durante a sessão aparecem para toda a mesa.
-        </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <form onSubmit={submit} className="flex flex-wrap items-end gap-2">
