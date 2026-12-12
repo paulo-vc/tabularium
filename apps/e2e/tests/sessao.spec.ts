@@ -182,7 +182,8 @@ test.describe('mesa ao vivo, de ponta a ponta', () => {
     await joinWithInvite(player, await inviteLink(gm), 'Ana', 'Lia');
     await startTable(gm, player, 'Ana');
 
-    await gm.getByRole('tab', { name: /Diário/ }).click();
+    // Em telas largas (≥ 80rem, como a do teste) o diário fica na aba Mesa e a aba Diário some.
+    await gm.getByRole('tab', { name: /Mesa/ }).click();
     const write = async (title: string, text: string, shared: boolean) => {
       await gm.getByRole('button', { name: 'Nova entrada' }).click();
       const dialog = gm.getByRole('dialog', { name: 'Nova entrada' });
