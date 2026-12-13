@@ -11,7 +11,8 @@ export { generateGmKeyPair, type GmKeyPair } from './identity';
 export { chunkImage, hashImage } from './image-transfer';
 export { chunkBytes, hashBytes } from './file-transfer';
 export { MemoryNetwork, MemoryTransport } from './memory-transport';
-export { MAX_MESSAGE_BYTES, PROTOCOL_VERSION } from './protocol';
+export { MAX_MESSAGE_BYTES, PROTOCOL_VERSION, SEAL_LIMIT } from './protocol';
+export { openSeal, sealRoll, SealOpeningSchema, type SealOpening } from './seal';
 export { type SheetSnapshot } from './sheet-doc';
 export {
   MAX_EARLY_MESSAGES,

@@ -78,6 +78,13 @@ export const RollEntrySchema = z.object({
     .string()
     .regex(/^[a-z]{1,20}$/)
     .optional(),
+  /** O pedido do Mestre que esta rolagem responde ("Furtividade, todos"). */
+  requestId: IdSchema.optional(),
+  /**
+   * Rolagem lacrada: ficou escondida da mesa até o Mestre revelar, e o resultado foi conferido
+   * com o lacre. No aparelho de quem rolou, `lacrada` enquanto o Mestre não revela.
+   */
+  sealed: z.enum(['lacrada', 'revelada']).optional(),
 });
 export type RollEntry = z.infer<typeof RollEntrySchema>;
 

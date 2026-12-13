@@ -13,6 +13,8 @@ import {
   type Cutscene,
   type PublicTracker,
   type RollEntry,
+  type RollRequest,
+  type RollSeal,
 } from '@tabula/domain';
 import * as encoding from 'lib0/encoding';
 import * as syncProtocol from 'y-protocols/sync';
@@ -26,6 +28,7 @@ import {
   encodeWhisper,
   encodeImageRequest,
   encodeTrackRequest,
+  encodeSeal,
   PROTOCOL_VERSION,
   syncEncoder,
   type Hello,
@@ -36,6 +39,7 @@ import { newChallenge, verifyChallenge } from './identity';
 import { FileAssembler } from './file-transfer';
 import { ImageAssembler } from './image-transfer';
 import { BONUSES, readBonuses, reconcile, VALUES } from './sheet-doc';
+import type { SealOpening } from './seal';
 import { generateWhisperKeys, openWhisper, sealWhisper } from './whisper';
 import type { ConnectionInfo, SyncTransport } from './transport';
 
@@ -100,6 +104,16 @@ export interface ClientCallbacks {
   onCutscene?: (cutscene: Cutscene | null) => void;
   /** Chegou, completa e conferida, a imagem pedida com `requestImage`. */
   onImage?: (hash: string, data: Uint8Array) => void;
+  /** Dados lacrados ligados ou desligados pelo Mestre. */
+  onSealMode?: (on: boolean) => void;
+  /** O Mestre pediu uma rolagem a este jogador. */
+  onRequest?: (request: RollRequest) => void;
+  /** O Mestre encerrou a rolagem pedida. */
+  onRequestEnd?: (id: string) => void;
+  /** Lacres da mesa (rolagens escondidas até o Mestre revelar): novos ou ao entrar. */
+  onSeals?: (seals: RollSeal[]) => void;
+  /** O Mestre mandou revelar lacres deste jogador: responda com `openSeals`. */
+  onRevealAsked?: (ids: string[]) => void;
   /** Campanha sem chave do Mestre: a primeira provada foi fixada e deve ser gravada. */
   onGmKeyLearned?: (gmKey: string) => void;
 }
@@ -292,6 +306,23 @@ export class SessionClient {
   }
 
   /**
+   * Envia o lacre de uma rolagem ao Mestre (o resultado fica neste aparelho até a revelação).
+   * @returns `false` se não está conectado.
+   */
+  seal(seal: RollSeal): boolean {
+    if (this.gmPeer === null || this.current.state !== 'conectado' || this.stopped) return false;
+    this.transport.send(this.gmPeer, encodeSeal({ kind: 'lacres', seals: [seal] }));
+    return true;
+  }
+
+  /** Abre lacres que o Mestre mandou revelar. */
+  openSeals(openings: SealOpening[]): boolean {
+    if (this.gmPeer === null || this.stopped || openings.length === 0) return false;
+    this.transport.send(this.gmPeer, encodeSeal({ kind: 'abrir', openings }));
+    return true;
+  }
+
+  /**
    * Envia uma mensagem do chat ao Mestre, que a repassa à mesa (ou só a lê, num sussurro).
    * @returns `false` se não está conectado.
    */
@@ -392,6 +423,17 @@ export class SessionClient {
 
     if (message.type === 'log') {
       this.callbacks.onRolls?.(message.entries);
+      return;
+    }
+
+    if (message.type === 'seal') {
+      const seal = message.seal;
+      if (seal.kind === 'modo') this.callbacks.onSealMode?.(seal.on);
+      else if (seal.kind === 'pedido' && seal.request.to.includes(this.me.userId)) {
+        this.callbacks.onRequest?.(seal.request);
+      } else if (seal.kind === 'fim-pedido') this.callbacks.onRequestEnd?.(seal.id);
+      else if (seal.kind === 'lacres') this.callbacks.onSeals?.(seal.seals);
+      else if (seal.kind === 'revelar') this.callbacks.onRevealAsked?.(seal.ids);
       return;
     }
 

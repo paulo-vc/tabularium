@@ -22,6 +22,7 @@ import { MusicPlayer } from './live/MusicPlayer';
 import { GmChangeNotice } from './live/GmChangeNotice';
 import { LiveSessionIndicator } from './live/LiveSessionIndicator';
 import { RollNotice } from './live/RollNotice';
+import { RollRequestNotice } from './live/RollRequestNotice';
 import { SessionNotices } from './live/SessionNotices';
 import { useLiveSession } from './live/use-live-session';
 import { UpdateNotice } from './UpdateNotice';
@@ -357,6 +358,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <RollNotice />
         <DiceTray />
         <SessionNotices />
+        <RollRequestNotice />
       </div>
     </div>
   );

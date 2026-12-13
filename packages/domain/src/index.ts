@@ -91,6 +91,7 @@ export * from './template/editing';
 export * from './dice/custom';
 export * from './dice/dice';
 export * from './dice/log';
+export * from './dice/request';
 export * from './dice/visual';
 export * from './initiative/tracker';
 export * from './bestiary/schema';

@@ -17,7 +17,7 @@ Antes da 1.0 (em 2026-10), sem usuários a proteger, saiu o que existia só por 
 | Cópia de segurança                   | `format: tabula/backup`, `version: 1` | `storage/backup.ts`                                                      |
 | Convite (link e código)              | formato binário `2`, convite `v: 1`   | `app/invite-codec.ts`, `app/invite-link.ts`                              |
 | Código curto do convite              | 20 caracteres (base32 de Crockford)   | `sync/invite-lobby.ts`                                                   |
-| Protocolo da sessão                  | `PROTOCOL_VERSION = 1`                | `sync/protocol.ts` (mensagens 0 a 19) e sala do convite (`0xC8`, `0xC9`) |
+| Protocolo da sessão                  | `PROTOCOL_VERSION = 1`                | `sync/protocol.ts` (mensagens 0 a 20) e sala do convite (`0xC8`, `0xC9`) |
 | Banco local (IndexedDB)              | versão 11                             | `storage/database.ts`                                                    |
 
 `apps/web/src/app/formats.test.ts` trava os bytes do convite e do código curto: se um deles mudar, o teste quebra.
@@ -28,4 +28,5 @@ Antes da 1.0 (em 2026-10), sem usuários a proteger, saiu o que existia só por 
 - **Mudança incompatível pede versão nova** (`formatVersion`, `version`, `PROTOCOL_VERSION` ou o número do formato do convite), e a versão nova continua lendo a anterior. Quem recebe uma versão mais nova do que conhece mostra "atualize o app", nunca um erro genérico.
 - **Banco local:** cada mudança é uma chamada nova a `this.version(n)`, com a migração dos dados; versões anteriores nunca são editadas.
 - **Códice, bestiário e criaturas no combate** (depois da 1.0): `codex`, `bestiary` e `creatureStats` no sistema, `bestiary` na campanha e `hp`/`creature` nos participantes do combate são opcionais. Os jogadores recebem `condition` (o estado da criatura) no lugar do PV; versões anteriores ignoram o campo e só não mostram o estado.
+- **Dados lacrados** (mensagem 20, depois da 1.1): o modo da mesa, a rolagem pedida, os lacres (SHA-256 da rolagem com um segredo de 128 bits) e a abertura conferida pelo Mestre. Na rolagem, `requestId` e `sealed` são opcionais. Versões anteriores ignoram a mensagem: um jogador na 1.1 rola às claras e não vê o pedido. Por isso a mesa toda deve estar na mesma versão para usar os lacres.
 - **Rolagens com dados do sistema** (`custom` no termo) são recusadas pelas versões anteriores à v0.4.2; a mesa deve estar toda numa versão que as conheça.

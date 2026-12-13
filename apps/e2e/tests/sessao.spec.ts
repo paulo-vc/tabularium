@@ -76,6 +76,42 @@ test.describe('mesa ao vivo, de ponta a ponta', () => {
     await expect(playerLog).not.toContainText('1d1 + 10');
   });
 
+  test('dados lacrados: o Mestre pede, só a jogadora vê o resultado, e ele revela', async ({
+    browser,
+  }) => {
+    const gm = await newDevice(browser);
+    const player = await newDevice(browser);
+    await createCampaign(gm);
+    await joinWithInvite(player, await inviteLink(gm), 'Ana', 'Lia');
+    await startTable(gm, player, 'Ana');
+
+    await gm.getByRole('button', { name: 'Pedir rolagem' }).first().click();
+    await gm.getByRole('combobox', { name: 'Teste' }).click();
+    await gm.getByRole('option', { name: 'Furtividade' }).click();
+    await gm.getByRole('button', { name: 'Pedir a 1 jogador' }).click();
+
+    // A jogadora rola pelo cartão do pedido; só ela vê o número.
+    const request = player.getByRole('region', { name: 'Rolagem pedida: Furtividade (Des)' });
+    await request.getByRole('button', { name: /Rolar Furtividade/ }).click();
+    await expect(request).toContainText('Esperando o Mestre revelar.');
+    const sealed = player.getByRole('list', { name: 'Rolagens lacradas' }).getByRole('listitem');
+    await expect(sealed).toContainText('só você vê');
+    // O número no selo é o primeiro do item.
+    const total = /\d+/.exec(await sealed.innerText())?.[0];
+    expect(total).toBeDefined();
+
+    const panel = gm.getByRole('list', { name: 'Quem rola Furtividade (Des)' });
+    await expect(panel).toContainText('Lacrada');
+    await expect(gm.getByRole('list', { name: 'Registro de rolagens' })).toHaveCount(0);
+
+    await gm.getByRole('button', { name: 'Revelar a rolagem de Lia' }).first().click();
+    const gmLog = gm.getByRole('list', { name: 'Registro de rolagens' });
+    await expect(gmLog.getByRole('listitem').first()).toContainText('conferida com o lacre');
+    await expect(gmLog.getByRole('listitem').first()).toContainText(total ?? '?');
+    await expect(panel).not.toContainText('Lacrada');
+    await expect(player.getByRole('list', { name: 'Rolagens lacradas' })).toHaveCount(0);
+  });
+
   test('combate: a ordem chega à jogadora sem o inimigo oculto, e ela vê a própria vez', async ({
     browser,
   }) => {

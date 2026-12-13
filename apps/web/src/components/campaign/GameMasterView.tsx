@@ -15,7 +15,7 @@ import {
   UserPlusIcon,
   UsersIcon,
 } from 'lucide-react';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { encodeInvite } from '@/app/invite-link';
@@ -31,6 +31,7 @@ import { DangerZone } from '@/components/campaign/DangerZone';
 import { GameMasterJournal } from '@/components/campaign/JournalPanel';
 import { GameMasterInitiative } from '@/components/live/InitiativePanel';
 import { RollLog } from '@/components/live/RollLog';
+import { GameMasterSeals, RequestRollDialog } from '@/components/live/SealPanels';
 import { GameMasterPlayers, GameMasterSessionBar } from '@/components/live/SessionPanels';
 import { useLiveSession } from '@/components/live/use-live-session';
 import { TabBar, type TabItem } from '@/components/TabBar';
@@ -70,6 +71,12 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
     [catalog, campaign.templateRef.id],
   );
   const [tab, setTab] = useState<Tab>('jogadores');
+  // Pedir rolagem: aberto pela barra da sessão (todos) ou pelo card de um jogador (só ele).
+  const [requesting, setRequesting] = useState<{ to?: string[] } | null>(null);
+  const compiled = useMemo(
+    () => (template ? catalog.compile(template) : undefined),
+    [catalog, template],
+  );
   // Telas largas: a aba Jogadores vira a Mesa e leva também o diário.
   const wide = useMediaQuery('(min-width: 80rem)');
   const active = live.kind === 'mestre' && live.campaignId === campaign.id;
@@ -174,7 +181,18 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
 
   return (
     <div className="mesa space-y-4" {...systemTheme(template)}>
-      <GameMasterSessionBar campaign={campaign} />
+      <GameMasterSessionBar campaign={campaign} onRequestRoll={() => setRequesting({})} />
+      {active && (
+        <RequestRollDialog
+          campaignId={campaign.id}
+          compiled={compiled}
+          players={live.players}
+          open={requesting !== null}
+          preset={requesting?.to}
+          theme={systemTheme(template)}
+          onOpenChange={(open) => !open && setRequesting(null)}
+        />
+      )}
       <TabBar label="Partes da campanha" tabs={tabs} active={tab} onChange={setTab} />
       {/*
         Telas largas: combate e rolagens à esquerda e, no centro, a mesa redonda com os
@@ -188,7 +206,10 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
           {main === 'jogadores' && (
             <>
               <InviteCard campaign={campaign} compact={online > 0} />
-              <GameMasterPlayers campaign={campaign} />
+              <GameMasterPlayers
+                campaign={campaign}
+                onRequestRoll={(userId) => setRequesting({ to: [userId] })}
+              />
               {wide && <GameMasterJournal campaignId={campaign.id} />}
             </>
           )}
@@ -229,6 +250,13 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
             !side && 'max-lg:hidden',
           )}
         >
+          <div className={cn('space-y-4', tab === 'combate' && 'max-lg:hidden')}>
+            <GameMasterSeals
+              campaignId={campaign.id}
+              compiled={compiled}
+              checkDice={template?.checkDice ?? '1d20'}
+            />
+          </div>
           <div className={cn(tab === 'rolagens' && 'max-lg:hidden')}>
             {active ? (
               <GameMasterInitiative
