@@ -13,10 +13,12 @@ import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { useServices } from '@/app/services-context';
+import { useMediaQuery } from '@/components/use-media-query';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { describeConnection, describeDuration, useNow } from './connection';
 import { PlayerCard } from './PlayerCard';
+import { RoundTable, seatOrder } from './RoundTable';
 import { useLiveSession } from './use-live-session';
 
 /** Mensagem para quando a conexão direta falha (sem relay, ADR 0008). */
@@ -110,6 +112,13 @@ export function GameMasterPlayers({ campaign }: { campaign: Campaign }) {
     [catalog, template],
   );
   const players = active ? live.players : [];
+  // A partir de 640 px, os jogadores ficam em volta da mesa; no celular, em cards.
+  const roomy = useMediaQuery('(min-width: 40rem)');
+  const [chosen, setChosen] = useState<string | null>(null);
+  // Sem escolha, o card ao lado é o do primeiro conectado, na ordem da mesa.
+  const seated = seatOrder(players);
+  const selected =
+    players.find((p) => p.sheetId === chosen) ?? seated.find((p) => p.online) ?? seated[0];
 
   // Sessão fechada: a barra da sessão já diz; aqui não aparece nada.
   if (!active) return null;
@@ -121,8 +130,29 @@ export function GameMasterPlayers({ campaign }: { campaign: Campaign }) {
       </div>
     );
   }
+  if (roomy && selected) {
+    return (
+      <div className="@container">
+        <div className="grid items-start gap-4 @3xl:grid-cols-[minmax(0,1fr)_19rem]">
+          <RoundTable
+            players={players}
+            compiled={compiled}
+            tracker={live.initiative}
+            selectedId={selected.sheetId}
+            onSelect={setChosen}
+          />
+          <PlayerCard
+            player={selected}
+            compiled={compiled}
+            campaignId={campaign.id}
+            connection={live.connections[selected.sheetId]}
+          />
+        </div>
+      </div>
+    );
+  }
   return (
-    <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
+    <ul className="grid gap-3 sm:grid-cols-2">
       {players.map((player) => (
         <li key={player.sheetId}>
           <PlayerCard

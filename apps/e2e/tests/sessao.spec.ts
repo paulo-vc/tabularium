@@ -249,6 +249,11 @@ test.describe('mesa ao vivo, de ponta a ponta', () => {
     await joinWithInvite(bia, link, 'Bia', 'Mira');
     await startTable(gm, ana, 'Ana');
     await bia.getByRole('button', { name: 'Entrar na sessão' }).click();
+    // Na mesa redonda, o card ao lado é o do lugar escolhido.
+    await gm
+      .getByRole('group', { name: 'Lugares da mesa' })
+      .getByRole('button', { name: /^Mira, (conectado|ficha mudou)$/ })
+      .click();
     await expect(
       gm.getByRole('article', { name: 'Jogador Bia' }).getByText('Online'),
     ).toBeVisible();
