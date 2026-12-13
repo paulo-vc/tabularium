@@ -2,38 +2,78 @@
 
 As mudanças de cada versão, para quem usa o Tabularium RPG. Detalhes técnicos ficam nos PRs e em [`docs/`](docs/).
 
-## Próxima versão
+## v1.2.0
 
-- **Cara nova, primeira parte (Grafite):** o carvão e latão dão lugar a um escuro neutro e quente, e o app fica sem cor própria fora da ficha: o botão principal é claro e a cor só aparece para identificar o sistema. As fontes mudam para Barlow (texto), Barlow Condensed (títulos) e JetBrains Mono (números), os cantos ficam mais retos, o foco do teclado vira um anel claro bem visível, o brilho do topo vira um grão leve de papel e o cabeçalho ganha uma linha de hachura. As fichas, a sessão ao vivo e as outras telas recebem o desenho novo nas próximas partes.
-- **Astrolábio nos dados:** um astrolábio gira atrás dos dados quando alguém rola.
-- **Cara nova, segunda parte (fichas):** todos os sistemas usam os mesmos painéis em grafite, com cantoneiras nos cantos e o título seguido de uma faixa de hachura; os fólios claros saem. A cor do sistema fica nos detalhes, em tons novos ajustados para leitura: os atributos ganham um selo hexagonal de contorno duplo, as perícias treinadas ficam na cor e um pontilhado leva do nome ao total. O estilo da ficha vira o **sigilo**, um desenho em marca d'água no painel da personagem: rosa dos ventos (fantasia), círculo ritual (terror e investigação), mira (ficção científica) e engrenagem (pós-apocalipse). O D&D 5e passa a dourado, com títulos condensados.
-- **Fio na mesa do Mestre:** cada jogador fica preso à mesa por um fio no alto do card, na cor do sistema, que pulsa quando a ficha dele muda e fica tracejado quando a pessoa cai.
-- **Cara nova, terceira parte (sessão ao vivo) e tela mais limpa:** a campanha e a sessão, do Mestre e do jogador, usam os painéis em grafite da ficha. Saem os textos que só repetiam o que a tela já mostra: as dicas de "Como funciona a mesa" e "Como entrar na mesa", o selo "Você é o Mestre", as explicações embaixo de Combate, Rolagens, Diário, Capa e Sessão, e o "Falta alguém?". No card do jogador, o ponto verde e "Online" viram um indicador só; com a sessão fechada, a coluna dos jogadores some.
-- **Cara nova, quarta parte (telas do app):**
-  - **Menu lateral:** no PC e no tablet, o cabeçalho dá lugar a um menu à esquerda, com Início, Fichas, Campanhas, Sistemas, a sessão ao vivo (com "Abrir a mesa") e as Configurações. Ele recolhe para só os ícones, e fica recolhido na ficha e na campanha. No celular, uma barra embaixo leva aos quatro destinos; na ficha fica a barra de ações da própria ficha.
-  - **Início:** tela nova, com a sessão ao vivo em destaque, as fichas mais recentes, as campanhas (com o papel e quem está ao vivo) e os sistemas instalados. A lista de fichas passa para Fichas.
-  - **Fichas:** busca por nome, filtro por sistema com a contagem, ordem (mais recentes ou nome) e um card tracejado de "Nova ficha". O card de ficha mostra a campanha, os recursos, o sistema e quando mudou, ou "Na mesa" se ela está na sessão, com o sigilo do sistema em marca d'água.
-  - **Criador de sistemas:** as etapas viram selos hexagonais (feita, a de agora e as que faltam), sem os textos de explicação.
-  - **Ícone novo:** um hexágono com a face de um d20, em traço claro sobre o grafite, no app, no computador e no Android.
-  - **Menos texto:** saem as explicações óbvias das campanhas vazias, do bestiário do sistema e dos sistemas da comunidade.
-- **Cara nova, acabamento:**
-  - **Carimbo de estado grave:** Morrendo, Inconsciente e Enlouquecendo aparecem como carimbo, na ficha, no combate e no card do jogador na mesa do Mestre. As outras condições continuam como etiqueta.
-  - **Barras de recurso:** cores nos tons Grafite, com o número sempre legível. Com 25% ou menos, o nome ganha um alerta; zerada, a barra fica hachurada.
-  - **Ficha cabe na tela:** no PC, a ficha de D&D não rola mais a página (o rodapé sai da ficha), e as colunas fixas da ficha, da campanha e das configurações sobem até o topo, sem o espaço do cabeçalho antigo. No tablet, o painel de vida fica preso no topo ao rolar a ficha.
-  - **Tema claro:** sucesso, aviso, informação e o traço ganham tons próprios para o papel.
-- **Mesa redonda:** na sessão, o Mestre vê a mesa de cima, com ele no centro e cada jogador num lugar em volta, ligado por um fio. O fio e o medalhão mostram o estado de relance: na vez (na cor do sistema), ficha que acabou de mudar (fio grosso e contorno duplo), caído ou com estado grave (tracejado, com o nome da condição) e offline. Cada um tem lugar fixo, pelo nome do personagem, e tocar num lugar mostra o card daquele jogador ao lado. No computador, a mesa fica no centro, acima do diário, e a coluna de jogadores da direita sai; no celular continuam os cards.
+O app inteiro ganha uma cara nova, a **Grafite**: um escuro neutro, sem cor própria, em que a cor aparece só para identificar o sistema. Vêm junto um menu lateral, a tela de Início, a lista de fichas com busca e filtro, o carimbo de estado grave e a **mesa redonda** do Mestre, que mostra de relance quem está na vez, quem caiu e quem acabou de mudar a ficha. E a mesa ganha os **dados lacrados**: rolagens que ninguém vê, nem o Mestre, até ele revelar.
+
+> **Ao atualizar:** no computador, a atualização chega sozinha; no Android, baixe o APK novo na página da versão. Fichas, campanhas e sistemas continuam como estavam. A mesa toda precisa atualizar para usar os dados lacrados: quem ficar na 1.1 não recebe o pedido de rolagem e rola às claras.
+
+### Cara nova
+
+- **Grafite:** o carvão e dourado da 1.1 dão lugar a um escuro neutro e quente. Fora da ficha, o app fica sem cor própria: o botão principal é claro, e a cor só aparece para identificar o sistema. As fontes mudam para Barlow (texto), Barlow Condensed (títulos) e JetBrains Mono (números). Os cantos ficam mais retos, o foco do teclado vira um anel claro bem visível, o fundo ganha um grão leve de papel e os títulos dos painéis ganham uma faixa de hachura. No tema claro, os mesmos painéis vão sobre papel, com tons próprios para sucesso, aviso e informação.
+- **Ícone novo:** um hexágono com a face de um d20, em traço claro sobre o grafite, no computador e no Android.
+- **Tela mais limpa:** saem os textos que só repetiam o que a tela já mostra:
+  - as dicas de "Como funciona a mesa" e "Como entrar na mesa";
+  - o selo "Você é o Mestre";
+  - as explicações embaixo de Combate, Rolagens, Diário, Capa e Sessão;
+  - o "Falta alguém?";
+  - as explicações das campanhas vazias, do bestiário do sistema e dos sistemas da comunidade.
+- **Movimento:** a aba da ficha entra com uma transição curta, e o número de uma barra pulsa ao levar dano ou cura. Quando alguém rola, um astrolábio gira atrás dos dados. Tudo isso fica desligado para quem pede menos movimento no sistema.
+
+### Telas do app
+
+- **Menu lateral:** no computador e no tablet, o cabeçalho dá lugar a um menu à esquerda com Início, Fichas, Campanhas, Sistemas, a sessão ao vivo (com "Abrir a mesa") e as Configurações. O menu recolhe para só os ícones e fica recolhido na ficha e na campanha. No celular, uma barra embaixo leva aos quatro destinos; na ficha, fica a barra de ações da própria ficha.
+- **Início:** tela nova, com a sessão ao vivo em destaque, as fichas mais recentes, as campanhas (com o seu papel e quem está ao vivo) e os sistemas instalados.
+- **Fichas:** a lista sai do Início e ganha tela própria, com busca por nome, filtro por sistema (com a contagem), ordem por mais recentes ou por nome e um card tracejado de "Nova ficha". Cada card mostra:
+  - a campanha;
+  - as barras dos dois primeiros recursos (como PV e PE);
+  - o sistema e quando a ficha mudou, ou "Na mesa" se ela está na sessão;
+  - o sigilo do sistema em marca d'água.
+- **Configurações com índice:** no computador, uma lista à esquerda pula até cada seção.
+- **Criador de sistemas:** as etapas viram selos hexagonais (a feita, a de agora e as que faltam), sem os textos de explicação, e os controles de cada seção cabem numa linha.
+
+### Ficha
+
+- **Painéis em grafite:** todos os sistemas usam os mesmos painéis, com cantoneiras nos cantos e o título seguido de uma faixa de hachura. A cor do sistema fica nos detalhes, em tons ajustados para leitura. Os atributos ganham um selo hexagonal de contorno duplo, as perícias treinadas ficam na cor e um pontilhado leva do nome ao total.
+- **Sigilo:** o estilo da ficha vira um desenho em marca d'água no painel da personagem:
+  - rosa dos ventos, para fantasia;
+  - círculo ritual, para terror e investigação;
+  - mira, para ficção científica;
+  - engrenagem, para pós-apocalipse.
+- **Carimbo de estado grave:** Morrendo, Inconsciente e Enlouquecendo aparecem como carimbo na ficha, no combate e na mesa do Mestre. As outras condições continuam como etiqueta.
+- **Barras de recurso:** ganham cores nos tons da Grafite, com o número sempre legível. Com 25% ou menos, o nome ganha um alerta; zerada, a barra fica hachurada.
+- **Cabe na tela:** no computador, a ficha de D&D não rola mais a página, e as colunas fixas da ficha, da campanha e das configurações sobem até o topo. No tablet, o painel de vida fica preso no topo ao rolar a ficha.
+- **Celular: atributos enxutos.** Os atributos mostram só o modificador e o botão de rolar, e as abas aparecem sem rolar a tela; "Editar valores" abre os números.
+- **Só o que existe:** de uma sequência de recursos ainda zerados, como os espaços de magia de quem não conjura, aparece só o primeiro, para preencher. Os próximos surgem conforme os anteriores ganham valor.
+- **Acertos:**
+  - as colunas das listas (como Qtd. e Peso do inventário) ficam alinhadas entre a primeira linha e as outras;
+  - botões e etiquetas dentro de um título não pegam mais a letra do título;
+  - os blocos do painel da ficha ficam centrados;
+  - o Deslocamento fica sem a caixinha.
+
+### Mesa
+
 - **Dados lacrados:** o Mestre pode deixar uma rolagem escondida de todos, inclusive dele, até decidir mostrar.
   - **Pedir rolagem:** o Mestre escolhe o teste da ficha (Furtividade, Percepção…), quem rola, a DT (que só ele vê) e se vai lacrada. Pode entrar no pedido também, para uma disputa. O pedido chega ao jogador num cartão, com o botão que já rola pela ficha.
   - **Modo da mesa:** com **Dados lacrados** ligado na barra da sessão, toda rolagem dos jogadores vira lacre.
   - **Só quem rolou vê:** o jogador vê o próprio resultado. O Mestre e a mesa veem o selo com o cadeado, no painel, na mesa redonda e no registro.
-  - **Revelar:** todos de uma vez, ou um a um (pela linha, pelo card do jogador ou por "Revelar os dele"). O resultado vai a todos com a marca "conferida com o lacre": o app guarda só uma impressão digital da rolagem (SHA-256) e confere na hora de revelar, então ninguém espia antes nem troca o número depois. Quem fecha o app antes guarda o lacre e revela ao voltar.
-- **Celular: atributos enxutos.** Na ficha, os atributos mostram só o modificador e o botão de rolar, e as abas aparecem sem rolar a tela; "Editar valores" abre os números de baixo.
-- **Lista de fichas mais informativa:** cada cartão mostra a barra de PV (e o segundo recurso do sistema, como PE) e um filete na cor do sistema.
-- **Só o que existe:** recursos ainda zerados em sequência, como os espaços de magia de quem não conjura, mostram só o primeiro, para preencher; os próximos surgem conforme os anteriores ganham valor.
-- **Campanha do Mestre:** em telas largas, a primeira aba vira "Mesa" e traz o diário e as notas no centro (os jogadores já têm a coluna deles). No combate, o formulário de criatura ficou alinhado em grade, e "Encerrar combate" é um botão.
-- **Configurações com índice:** no computador, uma lista à esquerda pula até cada seção.
-- **Movimento:** a aba da ficha entra com uma transição curta, e o número de uma barra pulsa ao levar dano ou cura (desligado para quem pede menos movimento no sistema).
-- **Acertos:** as colunas das listas (como Qtd. e Peso do inventário) ficam alinhadas entre a primeira linha e as outras; botões e etiquetas dentro de um título não pegam mais a letra do título; os losangos do estilo medieval ficam só nos títulos de texto; o rodapé fica no fim da janela nas páginas curtas; os blocos do painel da ficha ficam centrados e sem a caixinha no Deslocamento; e os controles de cada seção, no criador de sistemas, cabem numa linha.
+  - **Revelar:** todos de uma vez ou um a um (pela linha, pelo card do jogador ou por "Revelar os dele"). O resultado vai a todos com a marca "conferida com o lacre": o app guarda só uma impressão digital da rolagem e confere na hora de revelar, então ninguém espia antes nem troca o número depois. Quem fecha o app antes guarda o lacre e revela ao voltar.
+- **Mesa redonda:** na sessão, o Mestre vê a mesa de cima, com ele no centro e cada jogador num lugar em volta, ligado por um fio. O fio e o medalhão mostram o estado de cada um:
+  - na vez: na cor do sistema;
+  - ficha que acabou de mudar: fio grosso e contorno duplo;
+  - caído ou com estado grave: tracejado, com o nome da condição;
+  - offline: apagado.
+
+  Cada jogador tem lugar fixo, pela ordem do nome do personagem, e tocar num lugar mostra o card dele ao lado.
+
+- **Card do jogador:** no celular, a mesa continua em cards. Cada card fica preso à mesa por um fio no alto, na cor do sistema, que pulsa quando a ficha muda e fica tracejado quando a pessoa cai. O ponto verde e o "Online" viram um indicador só.
+- **Campanha do Mestre:** em telas largas, combate e rolagens ficam à esquerda, e a primeira aba, "Mesa", traz no centro o convite, a mesa redonda e o diário. Com a sessão fechada, os jogadores somem da tela. No combate, o formulário de criatura fica alinhado em grade, e "Encerrar combate" vira um botão.
+- **Sessão na Grafite:** a campanha e a sessão, do Mestre e do jogador, usam os painéis da ficha.
+
+### Sistemas
+
+- **D&D 5e:** passa ao âmbar, com títulos condensados e a rosa dos ventos.
+- **Criador de sistemas:** o "estilo da ficha" vira a escolha do sigilo, com dois novos: mira e engrenagem. Os sistemas que eram "medieval" ou "sombrio" ficam com a rosa dos ventos e o círculo ritual. Um sistema com mira ou engrenagem só abre a partir da 1.2.
 
 ## v1.1.0
 

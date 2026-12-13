@@ -33,6 +33,8 @@ O que está em andamento e as ideias para depois. As fases já entregues ficam e
 
 Entregue na v1.1.0: textura dos dados, resultado da dualidade, códice do sistema e bestiário (com as regras e criaturas do SRD no D&D 5e), condições no combate com duração, descanso, vantagem e crítico, e o visual novo (carvão e dourado, cada sistema com a sua cara, fichas que abrem no combate).
 
+Entregue na v1.2.0: a cara nova Grafite em todo o app (menu lateral, Início, Fichas com busca e filtro, sigilos, carimbo de estado grave e ícone novo), a mesa redonda do Mestre e os dados lacrados (rolagem pedida e modo da mesa, com revelação conferida).
+
 ### Decisões tomadas
 
 - Desktop e Android; o site deixa de ser distribuído (desligado em 2026-10-28, [ADR 0010](adr/0010-distribuicao-desktop-e-android.md)); sem iOS.
