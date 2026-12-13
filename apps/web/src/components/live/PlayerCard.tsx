@@ -11,7 +11,7 @@ import {
   type SheetValues,
 } from '@tabula/domain';
 import type { ConnectionInfo, HostPlayer } from '@tabula/sync';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'wouter';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -129,6 +129,8 @@ export function PlayerCard({
   compiled,
   campaignId,
   connection,
+  actions,
+  footer,
 }: {
   player: HostPlayer;
   /** Caminho e latência da conexão com o jogador (quando online e medida). */
@@ -136,6 +138,10 @@ export function PlayerCard({
   compiled: CompiledTemplate | undefined;
   /** Com a campanha, o card leva à ficha completa (o Mestre pode alterá-la). */
   campaignId?: string;
+  /** Botões ao lado de "Abrir ficha" (ex.: pedir rolagem a este jogador). */
+  actions?: ReactNode;
+  /** Embaixo do card (ex.: os lacres deste jogador). */
+  footer?: ReactNode;
 }) {
   const values = player.sheet?.values;
   const bonuses = player.sheet?.bonuses;
@@ -221,12 +227,16 @@ export function PlayerCard({
             })}
           </dl>
           {campaignId && (
-            <Button variant="outline" size="sm" className="mt-3" asChild>
-              <Link href={`/campanhas/${campaignId}/jogadores/${player.sheetId}`}>
-                Abrir ficha de {player.sheet.name}
-              </Link>
-            </Button>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Button variant="outline" size="sm" asChild>
+                <Link href={`/campanhas/${campaignId}/jogadores/${player.sheetId}`}>
+                  Abrir ficha de {player.sheet.name}
+                </Link>
+              </Button>
+              {actions}
+            </div>
           )}
+          {footer && <div className="mt-3">{footer}</div>}
         </CardContent>
       )}
     </Card>

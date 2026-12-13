@@ -24,12 +24,17 @@ import {
   type PublicTracker,
   RollEntrySchema,
   type RollEntry,
+  RollRequestSchema,
+  type RollRequest,
+  RollSealSchema,
+  type RollSeal,
   SystemTemplateSchema,
   type SystemTemplate,
 } from '@tabula/domain';
 import * as decoding from 'lib0/decoding';
 import * as encoding from 'lib0/encoding';
 import { z } from 'zod';
+import { SealOpeningSchema, type SealOpening } from './seal';
 import { SealedWhisperSchema, WhisperKeySchema, type SealedWhisper } from './whisper';
 
 /**
@@ -55,6 +60,8 @@ import { SealedWhisperSchema, WhisperKeySchema, type SealedWhisper } from './whi
  *   TRACK_PART       [17][hash][i][n][bytes]  uma parte da trilha (até 256 KB)
  *   WHISPER_PEERS    [18][json]       jogadores online e as chaves de sussurro deles (do Mestre)
  *   WHISPER          [19][json]       sussurro entre jogadores, cifrado (o Mestre só repassa)
+ *   SEAL             [20][json]       dados lacrados: modo da mesa, pedido de rolagem, lacres,
+ *                                     pedido de revelação e abertura (ver `SealMessage`)
  *
  * Topologia em estrela: jogadores só conversam com o Mestre; cada ficha é um documento
  * separado, sincronizado apenas entre o dono e o Mestre (jogadores não recebem as fichas
@@ -86,6 +93,7 @@ const MessageType = {
   TrackPart: 17,
   WhisperPeers: 18,
   Whisper: 19,
+  Seal: 20,
 } as const;
 
 const base = {
@@ -156,7 +164,35 @@ export type IncomingMessage =
   | { type: 'track-request'; hash: string }
   | { type: 'track-part'; hash: string; index: number; total: number; data: Uint8Array }
   | { type: 'whisper-peers'; peers: WhisperPeer[] }
-  | { type: 'whisper'; whisper: SealedWhisper };
+  | { type: 'whisper'; whisper: SealedWhisper }
+  | { type: 'seal'; seal: SealMessage };
+
+/** Quantos lacres abertos a mesa guarda (os mais antigos saem). */
+export const SEAL_LIMIT = 100;
+
+/**
+ * Dados lacrados (mensagem 20). Do Mestre: `modo` (as rolagens dos jogadores viram lacres),
+ * `pedido` e `fim-pedido` (rolagem pedida), `lacres` (os lacres da mesa) e `revelar` (a quem
+ * rolou: mande a abertura). Do jogador: `lacres` (o próprio, ao rolar) e `abrir`. Versões
+ * antigas ignoram a mensagem: um jogador da 1.1 rola às claras.
+ */
+export const SealMessageSchema = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('modo'), on: z.boolean() }),
+  z.object({ kind: z.literal('pedido'), request: RollRequestSchema }),
+  z.object({ kind: z.literal('fim-pedido'), id: IdSchema }),
+  z.object({ kind: z.literal('lacres'), seals: z.array(RollSealSchema).min(1).max(SEAL_LIMIT) }),
+  z.object({ kind: z.literal('revelar'), ids: z.array(IdSchema).min(1).max(SEAL_LIMIT) }),
+  z.object({
+    kind: z.literal('abrir'),
+    openings: z.array(SealOpeningSchema).min(1).max(SEAL_LIMIT),
+  }),
+]);
+export type SealMessage = z.infer<typeof SealMessageSchema>;
+export type { RollRequest, RollSeal, SealOpening };
+
+export function encodeSeal(message: SealMessage): Uint8Array {
+  return encodeJson(MessageType.Seal, message);
+}
 
 /** Outro jogador online a quem dá para sussurrar. */
 export const WhisperPeerSchema = z.object({
@@ -385,6 +421,10 @@ export function decodeMessage(data: Uint8Array): IncomingMessage | null {
       case MessageType.Whisper: {
         const whisper = SealedWhisperSchema.safeParse(parseJson(decoding.readVarString(decoder)));
         return whisper.success ? { type: 'whisper', whisper: whisper.data } : null;
+      }
+      case MessageType.Seal: {
+        const seal = SealMessageSchema.safeParse(parseJson(decoding.readVarString(decoder)));
+        return seal.success ? { type: 'seal', seal: seal.data } : null;
       }
       case MessageType.Chat: {
         const chat = ChatSchema.safeParse(parseJson(decoding.readVarString(decoder)));

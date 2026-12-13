@@ -13,6 +13,7 @@ import { cn } from '@/lib/utils';
 import { graveConditions } from '@/components/Carimbo';
 import { barColor, vitalFields } from '@/components/sheet/SheetVitals';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { SealMark, type SeatMark } from './SealPanels';
 
 /** Estado de um lugar da mesa, do mais urgente ao mais calmo. */
 export type SeatState = 'offline' | 'caiu' | 'na-vez' | 'mudou' | 'conectado';
@@ -157,6 +158,31 @@ const MEDALLION: Record<SeatState, string> = {
   offline: 'border-dashed border-(--traco,var(--border)) text-muted-foreground',
 };
 
+/** Com os dados lacrados (ou uma rolagem pedida), o lugar diz como está o lacre do jogador. */
+const MARK_LINE: Record<SeatMark['tone'], { stroke: string; width: number; dash?: string }> = {
+  lacrada: { stroke: 'var(--sistema-texto, var(--foreground))', width: 2 },
+  passou: { stroke: 'var(--sucesso, #2f7a4e)', width: 2 },
+  falhou: { stroke: 'var(--destructive)', width: 2 },
+  rolou: { stroke: 'var(--foreground)', width: 2 },
+  aguardando: { stroke: 'var(--traco, var(--border))', width: 2, dash: '6 6' },
+};
+
+const MARK_MEDALLION: Record<SeatMark['tone'], string> = {
+  lacrada: 'border-solid border-(--sistema-texto,var(--foreground))',
+  passou: 'border-solid border-(--sucesso,#2f7a4e)',
+  falhou: 'border-solid border-destructive',
+  rolou: 'border-solid border-foreground',
+  aguardando: 'border-dashed border-(--traco,var(--border)) text-muted-foreground',
+};
+
+const MARK_TAG: Record<SeatMark['tone'], string> = {
+  lacrada: 'text-(--sistema-texto,var(--foreground))',
+  passou: 'text-(--sucesso,#2f7a4e)',
+  falhou: 'text-destructive',
+  rolou: 'text-foreground',
+  aguardando: 'text-muted-foreground',
+};
+
 /** Marcas do anel em volta da mesa, como num mostrador (maiores a cada 30°). */
 function Ticks() {
   return (
@@ -213,12 +239,15 @@ export function RoundTable({
   tracker,
   selectedId,
   onSelect,
+  marks = {},
 }: {
   players: readonly HostPlayer[];
   compiled: CompiledTemplate | undefined;
   tracker: Tracker | null;
   selectedId: string | null;
   onSelect: (sheetId: string) => void;
+  /** Dados lacrados e rolagem pedida: o que cada lugar mostra (por ficha). */
+  marks?: Readonly<Record<string, SeatMark>>;
 }) {
   const changed = useRecentlyChanged(players);
   const seats = seatOrder(players).map((player) =>
@@ -261,7 +290,10 @@ export function RoundTable({
             />
             <Ticks />
             {seats.map((seat, index) => {
-              const line = LINE[seat.state];
+              const mark = marks[seat.player.sheetId];
+              // Fora de jogo (offline, caído) continua valendo; senão, o lacre manda.
+              const line =
+                mark && seat.state !== 'offline' ? MARK_LINE[mark.tone] : LINE[seat.state];
               const { x, y } = positions[index] ?? { x: CX, y: CY };
               return (
                 <line
@@ -297,12 +329,14 @@ export function RoundTable({
                 : null;
             const dim = seat.state === 'caiu' || seat.state === 'offline';
             const accent = seat.state === 'na-vez' || seat.state === 'mudou';
+            const mark = seat.state === 'offline' ? undefined : marks[seat.player.sheetId];
+            const tag = mark ? `${mark.tag}` : seat.tag;
             return (
               <button
                 key={seat.player.sheetId}
                 type="button"
                 aria-pressed={selected}
-                aria-label={`${seat.name}, ${seat.tag.toLowerCase()}`}
+                aria-label={`${seat.name}, ${tag.toLowerCase()}`}
                 onClick={() => onSelect(seat.player.sheetId)}
                 className="group absolute flex w-[120px] -translate-x-1/2 flex-col items-center gap-1.5 rounded-sm outline-none"
                 style={{ left: `${(x / W) * 100}%`, top: `calc(${(y / H) * 100}% - 34px)` }}
@@ -311,7 +345,7 @@ export function RoundTable({
                   className={cn(
                     'font-heading grid size-[68px] place-items-center overflow-hidden rounded-full border-2 text-2xl font-semibold transition-colors group-focus-visible:ring-2 group-focus-visible:ring-ring group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-background',
                     selected ? 'bg-secondary' : 'bg-background group-hover:bg-secondary/60',
-                    MEDALLION[seat.state],
+                    mark ? MARK_MEDALLION[mark.tone] : MEDALLION[seat.state],
                   )}
                 >
                   {seat.player.sheet?.portrait ? (
@@ -324,6 +358,9 @@ export function RoundTable({
                     initials(seat.name)
                   )}
                 </span>
+                {mark?.tone === 'lacrada' && (
+                  <SealMark className="absolute top-11 left-[calc(50%+12px)] h-7 w-[30px]" />
+                )}
                 <span
                   className={cn(
                     'max-w-full truncate text-sm font-semibold',
@@ -349,10 +386,14 @@ export function RoundTable({
                 <span
                   className={cn(
                     'font-mono text-[10px] tracking-[0.1em] uppercase',
-                    accent ? 'text-(--sistema-texto,var(--foreground))' : 'text-muted-foreground',
+                    mark
+                      ? MARK_TAG[mark.tone]
+                      : accent
+                        ? 'text-(--sistema-texto,var(--foreground))'
+                        : 'text-muted-foreground',
                   )}
                 >
-                  {seat.tag}
+                  {tag}
                 </span>
               </button>
             );

@@ -29,6 +29,7 @@ import {
   type DieRoller,
   type RollEntry,
   type RollLogRepository,
+  type RollRequest,
   type Campaign,
   type CharacterSheet,
   type CompiledTemplate,
@@ -64,6 +65,7 @@ import {
   serveInviteLobby,
   shortInviteCode,
   type InviteLobbyResult,
+  sealRoll,
 } from '@tabula/sync';
 import { liveQuery, type Subscription } from 'dexie';
 import type { TemplateCatalog } from './catalog';
@@ -71,6 +73,19 @@ import { ensureGmIdentity } from './gm-identity';
 import type { FileService, ImportResult } from './files';
 import type { Clock } from './sheets';
 import { TransportPool, type TransportFactory } from './transport-pool';
+import {
+  GM_SEALS_KEY,
+  NO_PLAYER_SEALS,
+  playerSealsKey,
+  readGmSeals,
+  readMine,
+  writeGmSeals,
+  writeMine,
+  type GmRequest,
+  type GmSeals,
+  type PlayerSeals,
+  type StoredMine,
+} from './seal-state';
 
 export type { TransportFactory };
 
@@ -90,6 +105,8 @@ export type LiveSession =
       cutscene: Cutscene | null;
       /** Música que toca na mesa, ou `null`. */
       music: MusicState | null;
+      /** Dados lacrados: o modo, a rolagem pedida e os lacres fechados. */
+      seals: GmSeals;
     }
   | {
       kind: 'jogador';
@@ -134,6 +151,8 @@ export type LiveSession =
       } | null;
       /** Última alteração feita pelo Mestre na ficha (IDs dos campos), para avisar o jogador. */
       gmChange?: { fieldIds: string[]; count: number };
+      /** Dados lacrados: o modo, o pedido do Mestre e os lacres da mesa. */
+      seals: PlayerSeals;
     };
 
 /** Resultado de pedir o sistema ao Mestre: instalado, recusado pela instalação, ou sem resposta. */
@@ -192,6 +211,13 @@ export class LiveSessionManager {
     fetchMusic?: () => void;
     /** Só na sessão do Mestre: toca, pausa ou para a música da mesa. */
     setMusic?: (music: { state: MusicState; data: Uint8Array } | null) => void;
+    /**
+     * Rolagem que não vai à mesa agora (lacrada): guarda e devolve como ficou; `null` segue
+     * o caminho de sempre.
+     */
+    holdRoll?: (entry: RollEntry) => RollEntry | null;
+    /** Só na sessão do Mestre: muda os dados lacrados (modo, pedido, revelação). */
+    changeSeals?: (change: (seals: GmSeals) => GmSeals, reveal?: readonly string[]) => void;
   } | null = null;
   private readonly rollListeners = new Set<(entry: RollEntry) => void>();
   private readonly ownRollListeners = new Set<(entry: RollEntry) => void>();
@@ -287,8 +313,21 @@ export class LiveSessionManager {
     const records = await this.states.list(campaignId);
     let initiative = readInitiative(records.find((r) => r.key === INITIATIVE_KEY)?.state);
     host.setTurnOrder(initiative && publicView(initiative));
+    // Dados lacrados: o modo, o pedido aberto e os lacres que continuam fechados.
+    let seals = readGmSeals(records.find((r) => r.key === GM_SEALS_KEY)?.state);
+    host.seedSeals(seals.open);
+    host.setSealMode(seals.mode);
+    if (seals.request) host.openRequest(seals.request.request);
+    if (seals.revealing.length > 0) host.reveal(seals.revealing);
+    const sealsNow = (): GmSeals => ({ ...seals, open: host.seals(), revealing: host.revealing() });
     const stopRolls = host.onRoll((entry) => {
       this.recordRolls(campaignId, [entry]);
+      // Resposta ao pedido: entra no painel da rolagem pedida.
+      if (entry.requestId !== undefined && entry.requestId === seals.request?.request.id) {
+        seals = { ...seals, request: answered(seals.request, entry) };
+        publish();
+        this.scheduleSave();
+      }
       // Iniciativa rolada pelo jogador na ficha: entra na ordem de turno (o Mestre corrige,
       // se quiser). Vale para quem já está no combate.
       if (entry.purpose !== 'iniciativa' || !initiative) return;
@@ -312,6 +351,7 @@ export class LiveSessionManager {
         connections,
         cutscene,
         music: music?.state ?? null,
+        seals: sealsNow(),
       });
     let cutscene: Cutscene | null = null;
     let music: { state: MusicState; data: Uint8Array } | null = null;
@@ -360,6 +400,12 @@ export class LiveSessionManager {
           state: new TextEncoder().encode(JSON.stringify(initiative)),
           updatedAt: this.clock.now(),
         },
+        {
+          campaignId,
+          key: GM_SEALS_KEY,
+          state: writeGmSeals(sealsNow()),
+          updatedAt: this.clock.now(),
+        },
       ]);
 
     this.active = {
@@ -399,6 +445,51 @@ export class LiveSessionManager {
         host.setMusic(next?.state ?? null, next?.data);
         publish();
       },
+      // A rolagem do Mestre num pedido lacrado em que ele rola junto: fica guardada até revelar.
+      holdRoll: (entry) => {
+        const request = seals.request;
+        if (!request?.gm || entry.requestId !== request.request.id) return null;
+        if (!request.request.sealed) {
+          // Pedido às claras: a rolagem do Mestre vai à mesa como sempre e entra no painel.
+          seals = { ...seals, request: answered(request, entry) };
+          publish();
+          this.scheduleSave();
+          return null;
+        }
+        const held: RollEntry = { ...entry, secret: false, sealed: 'lacrada' };
+        seals = { ...seals, request: { ...request, gmEntry: held } };
+        publish();
+        this.scheduleSave();
+        return held;
+      },
+      changeSeals: (change, reveal = []) => {
+        const before = seals;
+        seals = change(sealsNow());
+        if (seals.mode !== before.mode) host.setSealMode(seals.mode);
+        const previous = before.request?.request.id;
+        if (previous !== undefined && previous !== seals.request?.request.id) {
+          host.endRequest(previous);
+        }
+        if (seals.request && seals.request.request.id !== previous) {
+          host.openRequest(seals.request.request);
+        }
+        // A rolagem do Mestre no pedido também se revela (vai à mesa, como as outras).
+        const gmEntry = seals.request?.gmEntry;
+        if (gmEntry && reveal.includes(gmEntry.id) && seals.request) {
+          const shown: RollEntry = { ...gmEntry, sealed: 'revelada' };
+          seals = {
+            ...seals,
+            request: { ...answered(seals.request, shown), gmEntry: undefined },
+          };
+          host.roll(shown);
+          void this.rollLog.add(campaignId, [shown]);
+          for (const listener of this.ownRollListeners) listener(shown);
+        }
+        const ids = reveal.filter((id) => id !== gmEntry?.id);
+        if (ids.length > 0) host.reveal(ids);
+        publish();
+        this.scheduleSave();
+      },
     };
     host.start();
     publish();
@@ -430,6 +521,19 @@ export class LiveSessionManager {
     type PlayerMusic = Extract<LiveSession, { kind: 'jogador' }>['music'];
     let music: PlayerMusic = null;
     let peers: { userId: string; displayName: string }[] = [];
+    // Dados lacrados: as rolagens lacradas deste jogador (com o que abre cada lacre) ficam
+    // guardadas, para revelar mesmo depois de fechar o app.
+    const sealsKey = playerSealsKey(sheetId);
+    let mine: StoredMine[] = readMine(
+      (await this.states.list(campaignId)).find((r) => r.key === sealsKey)?.state,
+    );
+    let seals: PlayerSeals = { ...NO_PLAYER_SEALS, mine: mine.map((m) => m.entry) };
+    const setMine = (next: StoredMine[]) => {
+      mine = next;
+      seals = { ...seals, mine: mine.map((m) => m.entry) };
+      publish();
+      this.scheduleSave();
+    };
 
     // O Mestre alterou a ficha: grava na ficha local o que for válido para o sistema.
     const applyGmChanges = async (changes: RemoteChanges) => {
@@ -465,7 +569,42 @@ export class LiveSessionManager {
             })
             .catch((error: unknown) => console.error('Falha ao gravar os bônus do Mestre', error));
         },
-        onRolls: (entries) => this.recordRolls(campaignId, entries),
+        onRolls: (entries) => {
+          this.recordRolls(campaignId, entries);
+          // Lacres que se abriram (os meus e os dos outros) saem da lista de lacres.
+          const ids = new Set(entries.map((entry) => entry.id));
+          if (mine.some((m) => ids.has(m.entry.id))) {
+            setMine(mine.filter((m) => !ids.has(m.entry.id)));
+          }
+          if (seals.table.some((seal) => ids.has(seal.id))) {
+            seals = { ...seals, table: seals.table.filter((seal) => !ids.has(seal.id)) };
+            publish();
+          }
+        },
+        onSealMode: (on) => {
+          seals = { ...seals, mode: on };
+          publish();
+        },
+        onRequest: (request) => {
+          seals = { ...seals, request: { request, answered: false } };
+          publish();
+        },
+        onRequestEnd: (id) => {
+          if (seals.request?.request.id !== id) return;
+          seals = { ...seals, request: null };
+          publish();
+        },
+        onSeals: (list) => {
+          const known = new Set(seals.table.map((seal) => seal.id));
+          const fresh = list.filter((seal) => seal.authorId !== userId && !known.has(seal.id));
+          if (fresh.length === 0) return;
+          seals = { ...seals, table: [...seals.table, ...fresh] };
+          publish();
+        },
+        // O Mestre revelou: manda o que abre os lacres pedidos (o Mestre confere e mostra).
+        onRevealAsked: (ids) => {
+          client.openSeals(mine.filter((m) => ids.includes(m.entry.id)).map((m) => m.opening));
+        },
         onChat: (messages) => this.recordChat(campaignId, messages),
         onWhisperPeers: (list) => {
           peers = list;
@@ -610,6 +749,7 @@ export class LiveSessionManager {
         cutscene,
         music,
         ...(gmChange && { gmChange }),
+        seals,
       });
     // Tempo até conectar (e reconectar), para o jogador ver o progresso e relatar demoras.
     const unsubscribe = client.subscribe(() => {
@@ -617,12 +757,16 @@ export class LiveSessionManager {
       if (connected && searchingSince !== null) {
         connectedInMs = this.clock.now() - searchingSince;
         searchingSince = null;
+        // Lacres que não chegaram ao Mestre (rolados sem conexão) seguem agora.
+        for (const m of mine) client.seal(m.seal);
       } else if (!connected && searchingSince === null) {
         searchingSince = this.clock.now();
         connection = null;
-        // Sem o Mestre, a imagem que ele mostrava fecha e a música para.
+        // Sem o Mestre, a imagem que ele mostrava fecha e a música para; o modo e o pedido
+        // voltam com ele (e os lacres da mesa, de novo).
         cutscene = null;
         music = null;
+        seals = { ...NO_PLAYER_SEALS, mine: seals.mine };
       }
       publish();
     });
@@ -646,6 +790,7 @@ export class LiveSessionManager {
     const save = () =>
       this.states.save([
         { campaignId, key, state: client.exportState(), updatedAt: this.clock.now() },
+        { campaignId, key: sealsKey, state: writeMine(mine), updatedAt: this.clock.now() },
       ]);
 
     this.active = {
@@ -666,6 +811,24 @@ export class LiveSessionManager {
         message.to !== undefined && message.toName !== undefined && message.to !== campaign.gmId
           ? client.whisper({ ...message, to: message.to, toName: message.toName })
           : client.chat(message),
+      // Lacrada (o modo da mesa, ou o pedido lacrado): só o lacre vai ao Mestre.
+      holdRoll: (entry) => {
+        const request = seals.request?.request;
+        const answering = request !== undefined && entry.requestId === request.id;
+        if (!seals.mode && !(answering && request.sealed)) {
+          if (answering) {
+            seals = { ...seals, request: { request, answered: true } };
+            publish();
+          }
+          return null;
+        }
+        const { seal, opening } = sealRoll(entry, entry.requestId);
+        const held: RollEntry = { ...entry, sealed: 'lacrada' };
+        if (answering) seals = { ...seals, request: { request, answered: true } };
+        client.seal(seal);
+        setMine([...mine, { entry: held, seal, opening }]);
+        return held;
+      },
       fetchMusic: () => {
         if (!music || music.ready) return;
         music = { ...music, skipped: false };
@@ -745,6 +908,8 @@ export class LiveSessionManager {
     dice?: readonly CustomDie[] | undefined;
     /** Fora da sessão, a campanha de onde se rola: valem os dados do sistema dela. */
     campaignId?: string | undefined;
+    /** A rolagem responde ao pedido do Mestre (ver `RollEntry.requestId`). */
+    requestId?: string | undefined;
   }): Promise<Result<RollEntry, Issue>> {
     const active = this.active;
     const campaignId = active?.campaignId ?? input.campaignId;
@@ -774,13 +939,88 @@ export class LiveSessionManager {
       ...(input.purpose && { purpose: input.purpose }),
       ...(diceColor && { diceColor }),
       ...(diceFinish && { diceFinish }),
+      ...(input.requestId !== undefined && active && { requestId: input.requestId }),
     };
+    const held = entry.secret ? null : (active?.holdRoll?.(entry) ?? null);
+    if (held) {
+      for (const listener of this.ownRollListeners) listener(held);
+      return ok(held);
+    }
     if (active) {
       active.shareRoll(entry);
       await this.rollLog.add(active.campaignId, [entry]);
     }
     for (const listener of this.ownRollListeners) listener(entry);
     return ok(entry);
+  }
+
+  /** O Mestre liga ou desliga os dados lacrados: as rolagens dos jogadores viram lacres. */
+  setSealMode(campaignId: string, on: boolean): Result<void, Issue> {
+    return this.changeSeals(campaignId, (seals) => ({ ...seals, mode: on }));
+  }
+
+  /**
+   * O Mestre pede uma rolagem (um teste da ficha) a alguns jogadores. Lacrada: cada um vê só o
+   * próprio resultado até o Mestre revelar. Substitui o pedido anterior, se houver.
+   */
+  requestRoll(
+    campaignId: string,
+    input: {
+      label: string;
+      fieldId?: string | undefined;
+      to: string[];
+      sealed: boolean;
+      dc?: number | undefined;
+      gm: boolean;
+      lowerIsBetter?: boolean | undefined;
+    },
+  ): Result<void, Issue> {
+    const label = input.label.trim().slice(0, 120);
+    if (!label) return failure('pedido-sem-teste', 'Escolha o teste que a mesa vai rolar.');
+    if (input.to.length === 0 && !input.gm) {
+      return failure('pedido-sem-ninguem', 'Escolha quem rola.');
+    }
+    const request: RollRequest = {
+      id: this.newId(),
+      at: this.clock.now(),
+      label,
+      ...(input.fieldId !== undefined && { fieldId: input.fieldId }),
+      sealed: input.sealed,
+      // Só o Mestre no pedido: o pedido não vai a ninguém, mas precisa de um destino.
+      to: input.to.length > 0 ? input.to : [this.active?.author.id ?? 'mestre'],
+    };
+    const next: GmRequest = {
+      request,
+      dc: input.dc,
+      gm: input.gm,
+      lowerIsBetter: input.lowerIsBetter,
+      answers: [],
+    };
+    return this.changeSeals(campaignId, (seals) => ({ ...seals, request: next }));
+  }
+
+  /** O Mestre encerra a rolagem pedida (os lacres dela continuam, para revelar depois). */
+  endRequest(campaignId: string): Result<void, Issue> {
+    return this.changeSeals(campaignId, (seals) => ({ ...seals, request: null }));
+  }
+
+  /** O Mestre revela lacres: cada um aparece para a mesa quando quem rolou o abre. */
+  revealSeals(campaignId: string, ids: readonly string[]): Result<void, Issue> {
+    if (ids.length === 0) return ok(undefined);
+    return this.changeSeals(campaignId, (seals) => seals, ids);
+  }
+
+  private changeSeals(
+    campaignId: string,
+    change: (seals: GmSeals) => GmSeals,
+    reveal?: readonly string[],
+  ): Result<void, Issue> {
+    const snapshot = this.snapshot;
+    if (snapshot.kind !== 'mestre' || snapshot.campaignId !== campaignId) {
+      return failure('sem-sessao', 'Abra a sessão para usar os dados lacrados.');
+    }
+    this.active?.changeSeals?.(change, reveal);
+    return ok(undefined);
   }
 
   /** Registro de rolagens de uma campanha, da mais antiga para a mais recente. */
@@ -1119,4 +1359,12 @@ export function acceptedBonuses(compiled: CompiledTemplate, bonuses: readonly Bo
     if (targets.length > 0) accepted.push({ ...bonus, targets });
   }
   return accepted;
+}
+
+/** A resposta ao pedido entra (ou substitui a anterior de quem rolou). */
+function answered(request: GmRequest, entry: RollEntry): GmRequest {
+  return {
+    ...request,
+    answers: [...request.answers.filter((a) => a.authorId !== entry.authorId), entry],
+  };
 }

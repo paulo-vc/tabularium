@@ -13,6 +13,8 @@ import {
   type Cutscene,
   type PublicTracker,
   type RollEntry,
+  type RollRequest,
+  type RollSeal,
   type SystemTemplate,
 } from '@tabula/domain';
 import * as encoding from 'lib0/encoding';
@@ -39,11 +41,15 @@ import {
   encodeJournalPut,
   encodeCutscene,
   encodeImagePart,
+  encodeSeal,
   PROTOCOL_VERSION,
+  SEAL_LIMIT,
   syncEncoder,
   type Hello,
   type Reject,
+  type SealMessage,
 } from './protocol';
+import { openSeal, type SealOpening } from './seal';
 import { deepEqual, readSheet, VALUES, writeBonuses, type SheetSnapshot } from './sheet-doc';
 import type { ConnectionInfo, SyncTransport } from './transport';
 import { RateLimiter } from './rate-limit';
@@ -133,6 +139,14 @@ export class SessionHost {
   private cutscene: { info: Cutscene; data: Uint8Array } | null = null;
   /** Quantas vezes cada participante pediu a imagem atual (contra pedidos sem fim). */
   private readonly imageRequests = new Map<string, number>();
+  /** Dados lacrados ligados: as rolagens dos jogadores viram lacres. */
+  private sealMode = false;
+  /** Rolagens pedidas pelo Mestre e ainda abertas (enviadas a quem rola). */
+  private readonly requests = new Map<string, RollRequest>();
+  /** Lacres ainda fechados, do mais antigo ao mais novo. */
+  private openSeals: RollSeal[] = [];
+  /** Lacres que o Mestre mandou revelar (quem rolou ainda não mandou a abertura). */
+  private readonly toReveal = new Set<string>();
   private stopped = false;
   private failures = 0;
 
@@ -258,6 +272,120 @@ export class SessionHost {
     if (entry.secret || this.stopped) return;
     this.remember(entry);
     this.broadcast(entry, null);
+  }
+
+  /** Liga ou desliga os dados lacrados da mesa: as rolagens dos jogadores viram lacres. */
+  setSealMode(on: boolean): void {
+    if (this.stopped || this.sealMode === on) return;
+    this.sealMode = on;
+    const message = encodeSeal({ kind: 'modo', on });
+    for (const peerId of this.sheetOfPeer.keys()) this.send(peerId, message);
+  }
+
+  /** Pede uma rolagem a alguns jogadores (os online recebem já; os outros, ao entrar). */
+  openRequest(request: RollRequest): void {
+    if (this.stopped) return;
+    this.requests.set(request.id, request);
+    this.sendTo(request.to, encodeSeal({ kind: 'pedido', request }));
+  }
+
+  /** Encerra a rolagem pedida: o pedido some da tela de quem ainda não rolou. */
+  endRequest(id: string): void {
+    const request = this.requests.get(id);
+    if (!request || this.stopped) return;
+    this.requests.delete(id);
+    this.sendTo(request.to, encodeSeal({ kind: 'fim-pedido', id }));
+  }
+
+  /** Lacres ainda fechados de sessões anteriores (o Mestre os guarda para revelar depois). */
+  seedSeals(seals: readonly RollSeal[]): void {
+    this.openSeals = seals.slice(-SEAL_LIMIT);
+  }
+
+  /** Lacres ainda fechados, do mais antigo ao mais novo. */
+  seals(): RollSeal[] {
+    return this.openSeals;
+  }
+
+  /** Lacres que o Mestre já mandou revelar e esperam quem rolou (offline, por exemplo). */
+  revealing(): string[] {
+    return [...this.toReveal];
+  }
+
+  /**
+   * O Mestre revela lacres: pede a abertura a quem rolou. Cada lacre se abre para a mesa
+   * quando a abertura chega e confere; quem está offline abre ao voltar.
+   */
+  reveal(ids: readonly string[]): void {
+    if (this.stopped) return;
+    const wanted = this.openSeals.filter((seal) => ids.includes(seal.id));
+    for (const seal of wanted) this.toReveal.add(seal.id);
+    const authors = new Set(wanted.map((seal) => seal.authorId));
+    for (const authorId of authors) this.askToOpen(authorId);
+    this.notify();
+  }
+
+  /** Pede a abertura dos lacres de um jogador que o Mestre mandou revelar (se ele está online). */
+  private askToOpen(userId: string): void {
+    const ids = this.openSeals
+      .filter((seal) => seal.authorId === userId && this.toReveal.has(seal.id))
+      .map((seal) => seal.id);
+    const peerId = [...this.entries.values()].find((e) => e.userId === userId)?.peerId;
+    if (ids.length > 0 && peerId) this.send(peerId, encodeSeal({ kind: 'revelar', ids }));
+  }
+
+  /** Envia a mensagem aos jogadores online da lista (pelo ID do jogador). */
+  private sendTo(userIds: readonly string[], message: Uint8Array): void {
+    for (const entry of this.entries.values()) {
+      if (entry.peerId !== null && userIds.includes(entry.userId)) this.send(entry.peerId, message);
+    }
+  }
+
+  private receiveSeal(peerId: string, message: SealMessage): void {
+    const sheetId = this.sheetOfPeer.get(peerId);
+    const player = sheetId === undefined ? undefined : this.entries.get(sheetId);
+    if (!player) return;
+    if (message.kind === 'lacres') {
+      const known = new Set([
+        ...this.openSeals.map((seal) => seal.id),
+        ...this.recentRolls.map((roll) => roll.id),
+      ]);
+      const fresh: RollSeal[] = [];
+      for (const seal of message.seals) {
+        // Cada jogador só lacra rolagens próprias (com o nome com que entrou) e novas.
+        if (seal.authorId !== player.userId || seal.authorName !== player.displayName) continue;
+        if (known.has(seal.id) || !this.rolling.allow(peerId)) continue;
+        known.add(seal.id);
+        fresh.push(seal);
+      }
+      if (fresh.length === 0) return;
+      const kept = [...this.openSeals, ...fresh];
+      for (const dropped of kept.slice(0, -SEAL_LIMIT)) this.toReveal.delete(dropped.id);
+      this.openSeals = kept.slice(-SEAL_LIMIT);
+      const data = encodeSeal({ kind: 'lacres', seals: fresh });
+      for (const other of this.sheetOfPeer.keys()) if (other !== peerId) this.send(other, data);
+      this.notify();
+    } else if (message.kind === 'abrir') {
+      this.receiveOpenings(player.userId, message.openings);
+    }
+  }
+
+  /** Aberturas de lacres: só as que o Mestre mandou revelar, de quem rolou, e que conferem. */
+  private receiveOpenings(userId: string, openings: readonly SealOpening[]): void {
+    let opened = false;
+    for (const opening of openings) {
+      const seal = this.openSeals.find((s) => s.id === opening.id);
+      if (!seal || seal.authorId !== userId || !this.toReveal.has(seal.id)) continue;
+      const entry = openSeal(seal, opening);
+      if (!entry) continue;
+      this.openSeals = this.openSeals.filter((s) => s.id !== seal.id);
+      this.toReveal.delete(seal.id);
+      this.remember(entry);
+      this.broadcast(entry, null);
+      for (const listener of this.rollListeners) listener(entry);
+      opened = true;
+    }
+    if (opened) this.notify();
   }
 
   /**
@@ -403,8 +531,10 @@ export class SessionHost {
     if (!entry) return;
     const known = new Set(this.recentRolls.map((roll) => roll.id));
     for (const roll of entries) {
-      // Cada jogador só registra rolagens próprias, públicas e novas.
+      // Cada jogador só registra rolagens próprias, públicas e novas. Rolagem lacrada só entra
+      // pela abertura do lacre, conferida (`receiveOpenings`).
       if (roll.authorId !== entry.userId || roll.secret || known.has(roll.id)) continue;
+      if (roll.sealed !== undefined) continue;
       if (!this.rolling.allow(peerId)) continue;
       known.add(roll.id);
       this.remember(roll);
@@ -472,6 +602,8 @@ export class SessionHost {
       this.receiveChat(peerId, message.messages);
     } else if (message.type === 'whisper') {
       this.relayWhisper(peerId, message.whisper);
+    } else if (message.type === 'seal') {
+      this.receiveSeal(peerId, message.seal);
     } else if (message.type === 'sync') {
       const sheetId = this.sheetOfPeer.get(peerId);
       const entry = sheetId === undefined ? undefined : this.entries.get(sheetId);
@@ -548,6 +680,20 @@ export class SessionHost {
     if (firstHello && this.turnOrder) this.send(peerId, encodeTurn(this.turnOrder));
     if (firstHello && this.cutscene) this.send(peerId, encodeCutscene(this.cutscene.info));
     if (firstHello && this.music) this.send(peerId, encodeMusic(this.music.state));
+    if (firstHello) {
+      // Dados lacrados: o modo, os pedidos para ele, os lacres da mesa e o que já foi mandado
+      // revelar (a abertura que ele guardou).
+      if (this.sealMode) this.send(peerId, encodeSeal({ kind: 'modo', on: true }));
+      for (const request of this.requests.values()) {
+        if (request.to.includes(hello.userId)) {
+          this.send(peerId, encodeSeal({ kind: 'pedido', request }));
+        }
+      }
+      if (this.openSeals.length > 0) {
+        this.send(peerId, encodeSeal({ kind: 'lacres', seals: this.openSeals }));
+      }
+      this.askToOpen(hello.userId);
+    }
     if (firstHello) {
       // O diário inteiro a quem chega: a lista das que valem e cada entrada.
       this.send(peerId, encodeJournalKeep([...this.journal.keys()]));

@@ -2,6 +2,7 @@ import type { Campaign } from '@tabula/domain';
 import type { ClientStatus } from '@tabula/sync';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
+  DicesIcon,
   LoaderCircleIcon,
   PlayIcon,
   RadioIcon,
@@ -19,6 +20,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { describeConnection, describeDuration, useNow } from './connection';
 import { PlayerCard } from './PlayerCard';
 import { RoundTable, seatOrder } from './RoundTable';
+import { PlayerSealsRow, SealModeSwitch, seatMarks } from './SealPanels';
 import { useLiveSession } from './use-live-session';
 
 /** Mensagem para quando a conexão direta falha (sem relay, ADR 0008). */
@@ -42,7 +44,14 @@ function useBusy() {
  * Barra da sessão do Mestre: estado e o botão de abrir ou encerrar. Fica no topo da página
  * da campanha, sempre à vista.
  */
-export function GameMasterSessionBar({ campaign }: { campaign: Campaign }) {
+export function GameMasterSessionBar({
+  campaign,
+  onRequestRoll,
+}: {
+  campaign: Campaign;
+  /** Abre o "Pedir rolagem" (com a sessão aberta). */
+  onRequestRoll?: () => void;
+}) {
   const { session } = useServices();
   const live = useLiveSession();
   const [busy, run] = useBusy();
@@ -69,15 +78,22 @@ export function GameMasterSessionBar({ campaign }: { campaign: Campaign }) {
         <span className="text-muted-foreground text-sm">Sessão fechada</span>
       )}
       {active ? (
-        <Button
-          size="sm"
-          variant="outline"
-          className="ml-auto"
-          disabled={busy}
-          onClick={() => run(() => session.stop())}
-        >
-          <SquareIcon /> Encerrar sessão
-        </Button>
+        <div className="ml-auto flex flex-wrap items-center gap-2">
+          <SealModeSwitch campaignId={campaign.id} on={live.seals.mode} />
+          {onRequestRoll && (
+            <Button size="sm" variant="outline" onClick={onRequestRoll}>
+              <DicesIcon /> Pedir rolagem
+            </Button>
+          )}
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={busy}
+            onClick={() => run(() => session.stop())}
+          >
+            <SquareIcon /> Encerrar sessão
+          </Button>
+        </div>
       ) : (
         <Button size="sm" className="ml-auto" disabled={busy} onClick={start}>
           <PlayIcon /> Iniciar sessão
@@ -99,7 +115,14 @@ export function GameMasterSessionBar({ campaign }: { campaign: Campaign }) {
 }
 
 /** Os jogadores da sessão, ao vivo (cards com a ficha de cada um). */
-export function GameMasterPlayers({ campaign }: { campaign: Campaign }) {
+export function GameMasterPlayers({
+  campaign,
+  onRequestRoll,
+}: {
+  campaign: Campaign;
+  /** Pede uma rolagem a um jogador (abre o "Pedir rolagem" com ele marcado). */
+  onRequestRoll?: (userId: string) => void;
+}) {
   const { catalog } = useServices();
   const live = useLiveSession();
   const active = live.kind === 'mestre' && live.campaignId === campaign.id;
@@ -122,6 +145,15 @@ export function GameMasterPlayers({ campaign }: { campaign: Campaign }) {
 
   // Sessão fechada: a barra da sessão já diz; aqui não aparece nada.
   if (!active) return null;
+  const marks = seatMarks(live.seals, players, compiled?.template.lowerIsBetter === true);
+  const cardExtras = (player: (typeof players)[number]) => ({
+    actions: onRequestRoll && (
+      <Button variant="outline" size="sm" onClick={() => onRequestRoll(player.userId)}>
+        <DicesIcon /> Pedir rolagem
+      </Button>
+    ),
+    footer: <PlayerSealsRow campaignId={campaign.id} player={player} />,
+  });
   if (players.length === 0) {
     return (
       <div className="text-muted-foreground flex flex-col items-center gap-2 py-6 text-center text-sm">
@@ -140,12 +172,14 @@ export function GameMasterPlayers({ campaign }: { campaign: Campaign }) {
             tracker={live.initiative}
             selectedId={selected.sheetId}
             onSelect={setChosen}
+            marks={marks}
           />
           <PlayerCard
             player={selected}
             compiled={compiled}
             campaignId={campaign.id}
             connection={live.connections[selected.sheetId]}
+            {...cardExtras(selected)}
           />
         </div>
       </div>
@@ -160,6 +194,7 @@ export function GameMasterPlayers({ campaign }: { campaign: Campaign }) {
             compiled={compiled}
             campaignId={campaign.id}
             connection={live.connections[player.sheetId]}
+            {...cardExtras(player)}
           />
         </li>
       ))}
