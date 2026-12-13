@@ -228,3 +228,13 @@ git tag v1.0.0 && git push origin v1.0.0
 - [ ] Notas da release: o trecho da v1.0.0 do CHANGELOG, avisando que **a mesa toda precisa estar na 1.0** (o jogador só aceita o Mestre com prova da chave, e convites do formato antigo não valem mais).
 
 **Publicar** o rascunho como versão normal, para o `releases/latest` apontar para ela. Depois, atualizar o README se algo dos downloads mudou e marcar a 1.0 como entregue no [roteiro](roadmap.md).
+
+## v1.2.0
+
+Mesmo roteiro da 1.0 (PR da versão, tag `v1.2.0`, conferir o rascunho, publicar como versão normal). Sem mudança no banco local. O protocolo ganhou a mensagem 20 (dados lacrados), que a 1.1 ignora: um jogador na 1.1 não recebe o pedido de rolagem e rola às claras, então **a mesa toda precisa estar na 1.2** para usar os lacres. O sistema ganhou os sigilos mira e engrenagem; um sistema com eles só abre a partir da 1.2.
+
+- [ ] Na v1.1.0 instalada, a atualização chega, e campanhas e fichas abrem como antes, com a cara nova.
+- [ ] No Android, o APK novo instala por cima e abre com o ícone novo.
+- [ ] Sessão de verdade: o Mestre no desktop e um jogador no Android. A mesa redonda mostra o jogador, e tocar no lugar abre o card dele.
+- [ ] Dados lacrados: o Mestre pede Furtividade lacrada com DT; o jogador rola pelo cartão e vê o número, o Mestre vê só o selo. "Revelar todos" mostra o resultado aos dois, com "conferida com o lacre" e PASSOU/FALHOU para o Mestre.
+- [ ] Notas da release: o trecho da v1.2.0 do CHANGELOG, com o aviso de que a mesa toda precisa atualizar.
