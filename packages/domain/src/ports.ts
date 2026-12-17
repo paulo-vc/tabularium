@@ -1,6 +1,7 @@
 import type { Campaign } from './campaign/schema';
 import type { RollEntry } from './dice/log';
 import type { ChatMessage } from './chat/schema';
+import type { Friend, FriendSelf } from './friends/schema';
 import type { JournalEntry } from './journal/schema';
 import type { StoredImage } from './cutscene/schema';
 import type { StoredTrack } from './music/schema';
@@ -151,6 +152,20 @@ export interface GmKeyRepository {
   get(campaignId: string): Promise<GmKeyRecord | undefined>;
   save(record: GmKeyRecord): Promise<void>;
   deleteCampaign(campaignId: string): Promise<void>;
+}
+
+/** Amigos, pedidos de amizade e pessoas bloqueadas deste aparelho. Um registro por código. */
+export interface FriendRepository {
+  get(code: string): Promise<Friend | undefined>;
+  list(): Promise<Friend[]>;
+  save(friend: Friend): Promise<void>;
+  /** Altera alguns campos de quem está na lista. @returns o registro novo, se existe. */
+  update(code: string, changes: Partial<Friend>): Promise<Friend | undefined>;
+  delete(code: string): Promise<void>;
+  /** As chaves deste aparelho. `undefined` para quem nunca usou os amigos. */
+  getSelf(): Promise<FriendSelf | undefined>;
+  saveSelf(self: FriendSelf): Promise<void>;
+  updateSelf(change: (self: FriendSelf) => FriendSelf): Promise<void>;
 }
 
 /**

@@ -2,6 +2,7 @@ import type {
   Campaign,
   CharacterSheet,
   ChatMessage,
+  Friend,
   GmKeyRecord,
   StoredImage,
   StoredTrack,
@@ -85,6 +86,7 @@ export class TabulaDatabase extends Dexie {
   images!: Table<ImageRecord, [string, string]>;
   chat!: Table<ChatRecord, [string, string]>;
   tracks!: Table<TrackRecord, [string, string]>;
+  friends!: EntityTable<Friend, 'code'>;
 
   constructor(name: string = DEFAULT_DATABASE_NAME) {
     super(name);
@@ -132,6 +134,10 @@ export class TabulaDatabase extends Dexie {
     // v11: trilhas da música do Mestre (a biblioteca dele e as recebidas pelos jogadores).
     this.version(11).stores({
       tracks: '[campaignId+id], campaignId, [campaignId+hash], [campaignId+origin]',
+    });
+    // v12: amigos, pedidos de amizade e bloqueados (as chaves ficam em `settings`).
+    this.version(12).stores({
+      friends: 'code',
     });
   }
 }

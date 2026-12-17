@@ -7,6 +7,7 @@ import { Welcome, welcomeSeen } from './Welcome';
 import { ExampleButton } from './SheetsPage';
 import { NewCampaignDialog } from './CampaignsPage';
 import { useServices } from '@/app/services-context';
+import { FriendInvites } from '@/components/friends/FriendInvites';
 import { BackupReminder } from '@/components/BackupSection';
 import { NewSystemDialog } from '@/components/editor/NewSystemDialog';
 import { NewSheetDialog } from '@/components/NewSheetDialog';
@@ -88,7 +89,12 @@ export function HomePage() {
 
   // Primeira vez: aparelho vazio e as boas-vindas ainda não vistas.
   if (!skipped && sheets?.length === 0 && campaigns?.length === 0) {
-    return <Welcome onSkip={() => setSkipped(true)} />;
+    return (
+      <div className="space-y-6">
+        <FriendInvites />
+        <Welcome onSkip={() => setSkipped(true)} />
+      </div>
+    );
   }
 
   const templateOf = (id: string) => templates?.find((t) => t.id === id);
@@ -107,6 +113,7 @@ export function HomePage() {
         <NewCampaignDialog />
       </div>
 
+      <FriendInvites />
       <BackupReminder />
 
       {empty && (

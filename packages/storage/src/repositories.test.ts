@@ -325,7 +325,7 @@ describe('migração do banco', () => {
     try {
       expect(await new DexieSheetRepository(current).get('antiga')).toBeDefined();
       expect(await new DexieCampaignRepository(current).list()).toEqual([]);
-      expect(current.verno).toBe(11);
+      expect(current.verno).toBe(12);
     } finally {
       current.close();
       await Dexie.delete(name);

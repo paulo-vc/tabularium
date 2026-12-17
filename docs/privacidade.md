@@ -16,6 +16,12 @@ Tudo: fichas, campanhas, sistemas, diário, chat, rolagens, imagens, músicas e 
 - **Servidores STUN públicos** (do Google e da Cloudflare): veem o endereço de internet (IP) do aparelho, para descobrir o caminho da conexão direta.
 - **Os outros participantes da mesa** também veem o seu endereço de internet: é assim que funciona uma conexão direta entre aparelhos.
 
+**Se você usa os Amigos** (só depois de abrir essa página pela primeira vez), o app se liga a seis relays Nostr públicos sempre que está aberto. Pedidos, convites e o aviso de que você está no app ficam guardados lá, cifrados, até a outra pessoa abrir o app:
+
+- **Os relays** veem o seu endereço de internet e quando você se conecta. Não conseguem ler nomes, códigos, convites nem em que mesa você está.
+- **Os seus amigos** veem o seu nome, se você está com o app aberto, o nome da mesa em que você está e quando foi visto por último. Quem você remove ou bloqueia deixa de ver.
+- **Quem tem o seu código** pode mandar um pedido e descobrir quem mais mandou. Passe o código só a quem você quer adicionar.
+
 **Fora da sessão:**
 
 - **Atualizações:** o app consulta o GitHub para saber se há versão nova, e o app de computador baixa as atualizações de lá.
@@ -24,7 +30,7 @@ Tudo: fichas, campanhas, sistemas, diário, chat, rolagens, imagens, músicas e 
 
 ## Arquivos que você gera
 
-Fichas e sistemas exportados, e a cópia de segurança, ficam onde você os salvar. A cópia de segurança leva a chave de Mestre das suas campanhas: quem tiver o arquivo pode abrir a sessão como você. Guarde-a só com você.
+Fichas e sistemas exportados, e a cópia de segurança, ficam onde você os salvar. A cópia de segurança leva a chave de Mestre das suas campanhas e a sua chave de amigo: quem tiver o arquivo pode abrir a sessão e falar com os seus amigos como você. Guarde-a só com você.
 
 ## Convites
 

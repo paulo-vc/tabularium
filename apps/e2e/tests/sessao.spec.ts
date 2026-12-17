@@ -439,8 +439,10 @@ test.describe('mesa ao vivo, de ponta a ponta', () => {
     const gm = await newDevice(browser);
     const ana = await newDevice(browser);
     await createCampaign(gm);
-    const code = (await gm.getByLabel('Ou o código curto').textContent()) ?? '';
+    await gm.getByRole('button', { name: 'Convidar jogadores' }).click();
+    const code = (await gm.getByLabel('Código do convite').textContent()) ?? '';
     expect(code).toMatch(/^[0-9A-Z]{4}(-[0-9A-Z]{4}){4}$/);
+    await gm.keyboard.press('Escape');
     await gm.getByRole('button', { name: 'Iniciar sessão' }).click();
 
     await ana.goto('#/campanhas');

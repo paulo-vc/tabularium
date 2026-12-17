@@ -28,8 +28,37 @@ export {
 export {
   fetchInviteByCode,
   inviteLobbyRoom,
-  parseShortInviteCode,
   serveInviteLobby,
   shortInviteCode,
   type InviteLobbyResult,
 } from './invite-lobby';
+export { formatCodeInput, parseShortCode } from './short-code';
+export {
+  friendCode,
+  friendTableId,
+  generateFriendKeys,
+  inboxOf,
+  newPresenceKeys,
+  openLetter,
+  openPresence,
+  openRequest,
+  pairBoxes,
+  presenceKeyOf,
+  sealLetter,
+  sealPresence,
+  sealRequest,
+  type FriendKeys,
+  type FriendLetter,
+  type FriendRequest,
+  type PairBoxes,
+  type PresenceKeys,
+} from './friends/letters';
+export {
+  MemoryRelay,
+  postAddress,
+  SilentPostOffice,
+  type PostEvent,
+  type PostFilter,
+  type PostOffice,
+} from './friends/post-office';
+export { FRIEND_RELAYS, NostrPostOffice } from './friends/nostr-post-office';

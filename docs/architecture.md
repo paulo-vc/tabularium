@@ -125,6 +125,12 @@ A sincronização existe apenas enquanto a sessão está aberta. Edições offli
 - O link usa o endereço público do app (`VITE_PUBLIC_URL` no build, ou o endereço atual quando é um site). No app desktop não há endereço público, e o convite é compartilhado como **código** para colar em "Entrar com convite".
 - O jogador vincula uma ficha do **sistema da campanha** (existente ou nova). Versões diferentes do mesmo sistema são aceitas, porque a migração resolve ao abrir a ficha.
 
+### Amigos
+
+- Cada aparelho tem uma chave Ed25519, e o código de amigo é um resumo dela. Pedidos, convites e presença são mensagens cifradas guardadas em relays Nostr públicos, para chegar a quem está com o app fechado. O formato e os limites estão na [ADR 0011](adr/0011-amigos-por-relays-nostr.md).
+- `sync/friends/letters.ts` cifra e abre as três caixas (pedidos, bilhete entre amigos, presença); `post-office.ts` define a porta `PostOffice`, os eventos assinados e um relay em memória para os testes; `nostr-post-office.ts` fala com os relays e reconecta.
+- `FriendsService` (`app/friends.ts`) processa uma coisa de cada vez (o que chega e o que a pessoa faz). O que nenhum relay confirmou fica numa caixa de saída no banco e sai quando o app abrir. A lista fica na tabela `friends` (banco v12), e as telas a leem por consulta reativa.
+
 ## Modelo de dados (resumo)
 
 Implementado em `packages/domain`:

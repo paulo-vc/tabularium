@@ -13,6 +13,7 @@ export {
   DexieChatRepository,
   DexieDeviceRepository,
   DexieDraftRepository,
+  DexieFriendRepository,
   DexieGmKeyRepository,
   DexieImageRepository,
   DexieTrackRepository,

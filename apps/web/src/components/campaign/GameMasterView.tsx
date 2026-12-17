@@ -1,9 +1,7 @@
-import { inviteFor, type Campaign } from '@tabula/domain';
-import { shortInviteCode } from '@tabula/sync';
+import type { Campaign } from '@tabula/domain';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   BookOpenIcon,
-  CopyIcon,
   DicesIcon,
   ImageIcon,
   LibraryBigIcon,
@@ -12,13 +10,10 @@ import {
   SkullIcon,
   SwordsIcon,
   Trash2Icon,
-  UserPlusIcon,
   UsersIcon,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
-import { encodeInvite } from '@/app/invite-link';
 import { useServices } from '@/app/services-context';
 import { useMediaQuery } from '@/components/use-media-query';
 import { useDiceAccent } from '@/components/live/use-dice-table';
@@ -28,6 +23,7 @@ import { CampaignCoverEditor } from '@/components/campaign/CampaignCover';
 import { CodexReader } from '@/components/codex/CodexReader';
 import { CutscenePanel } from '@/components/campaign/CutscenePanel';
 import { MusicPanel } from '@/components/campaign/MusicPanel';
+import { InviteButton } from '@/components/friends/CampaignInviteDialog';
 import { DangerZone } from '@/components/campaign/DangerZone';
 import { GameMasterJournal } from '@/components/campaign/JournalPanel';
 import { GameMasterInitiative } from '@/components/live/InitiativePanel';
@@ -37,11 +33,7 @@ import { GameMasterPlayers, GameMasterSessionBar } from '@/components/live/Sessi
 import { useLiveSession } from '@/components/live/use-live-session';
 import { TabBar, type TabItem } from '@/components/TabBar';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { publicAppUrl } from '@/lib/public-url';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 type Tab =
   | 'jogadores'
@@ -207,7 +199,7 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
         >
           {main === 'jogadores' && (
             <>
-              <InviteCard campaign={campaign} compact={online > 0} />
+              <InviteButton campaign={campaign} />
               <GameMasterPlayers
                 campaign={campaign}
                 onRequestRoll={(userId) => setRequesting({ to: [userId] })}
@@ -232,7 +224,7 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
                   <CampaignCoverEditor campaign={campaign} />
                 </CardContent>
               </Card>
-              <InviteCard campaign={campaign} compact={false} />
+              <InviteButton campaign={campaign} />
               <DangerZone
                 campaign={campaign}
                 title="Excluir campanha"
@@ -276,112 +268,5 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
         </aside>
       </div>
     </div>
-  );
-}
-
-async function copy(text: string, what: string) {
-  try {
-    await navigator.clipboard.writeText(text);
-    toast.success(`${what} copiado`);
-  } catch {
-    toast.error('Não foi possível copiar', {
-      description: 'Selecione o texto e copie manualmente.',
-    });
-  }
-}
-
-/** Convite da campanha. `compact`: com jogadores na mesa, fica recolhido numa linha. */
-function InviteCard({ campaign, compact }: { campaign: Campaign; compact: boolean }) {
-  // Campanha antiga, ainda sem a chave do Mestre: o app a cria ao abrir (`ensureGmKeys`).
-  if (campaign.gmKey === undefined) {
-    return <p className="text-muted-foreground text-sm">Preparando o convite…</p>;
-  }
-  return <InviteDetails campaign={campaign} compact={compact} />;
-}
-
-function InviteDetails({ campaign, compact }: { campaign: Campaign; compact: boolean }) {
-  const { campaigns } = useServices();
-  const [open, setOpen] = useState(false);
-  const baseUrl = publicAppUrl();
-  const invite = inviteFor(campaign);
-  const code = encodeInvite(invite);
-  const short = shortInviteCode(invite);
-  const link = baseUrl ? campaigns.inviteLink(campaign, baseUrl) : null;
-
-  if (compact && !open) {
-    return (
-      <div className="flex flex-wrap items-center gap-2 text-sm">
-        <Button size="sm" variant="outline" onClick={() => setOpen(true)}>
-          <UserPlusIcon /> Convidar jogadores
-        </Button>
-        {link && (
-          <Button size="sm" variant="ghost" onClick={() => void copy(link, 'Link')}>
-            <CopyIcon /> Copiar link
-          </Button>
-        )}
-      </div>
-    );
-  }
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>
-          <h2>Convidar jogadores</h2>
-        </CardTitle>
-        <CardDescription>Compartilhe só com seus jogadores.</CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-3">
-        {link && (
-          <div className="space-y-2">
-            <Label htmlFor="convite-link">Link</Label>
-            <div className="flex gap-2">
-              <Input id="convite-link" readOnly value={link} onFocus={(e) => e.target.select()} />
-              <Button type="button" onClick={() => void copy(link, 'Link')}>
-                <CopyIcon /> Copiar
-              </Button>
-            </div>
-          </div>
-        )}
-        {short && (
-          <div className="space-y-2">
-            <Label htmlFor="convite-curto">{link ? 'Ou o código curto' : 'Código curto'}</Label>
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-              <output
-                id="convite-curto"
-                className="bg-muted min-w-0 flex-1 rounded-md px-3 py-1.5 text-center font-mono text-base tracking-wider whitespace-nowrap select-all sm:text-lg"
-              >
-                {short}
-              </output>
-              <Button
-                type="button"
-                variant="outline"
-                className="self-end sm:self-auto"
-                onClick={() => void copy(short, 'Código')}
-              >
-                <CopyIcon /> Copiar
-              </Button>
-            </div>
-          </div>
-        )}
-        <details className="group text-sm">
-          <summary className="text-muted-foreground hover:text-foreground cursor-pointer text-xs">
-            Código completo (vale com a sessão fechada)
-          </summary>
-          <div className="mt-2 flex gap-2">
-            <Input
-              id="convite-codigo"
-              aria-label="Código completo do convite"
-              readOnly
-              value={code}
-              className="font-mono"
-              onFocus={(e) => e.target.select()}
-            />
-            <Button type="button" variant="outline" onClick={() => void copy(code, 'Código')}>
-              <CopyIcon /> Copiar
-            </Button>
-          </div>
-        </details>
-      </CardContent>
-    </Card>
   );
 }

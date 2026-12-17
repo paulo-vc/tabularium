@@ -9,6 +9,24 @@ export async function newDevice(browser: Browser): Promise<Page> {
   return context.newPage();
 }
 
+/** Abre a página Amigos pela primeira vez e dá um nome. @returns o código do aparelho. */
+export async function signUpForFriends(page: Page, name: string): Promise<string> {
+  await page.goto('#/amigos');
+  await page.getByLabel('Como os amigos verão você').fill(name);
+  await page.getByRole('button', { name: 'Continuar' }).click();
+  return (await page.getByLabel('Seu código').innerText()).trim();
+}
+
+/** `asker` pede pelo código de `other`, que aceita. */
+export async function befriend(asker: Page, other: Page, code: string) {
+  await asker.getByLabel('Código da pessoa').fill(code);
+  await asker.getByRole('button', { name: 'Enviar pedido' }).click();
+  await other.getByRole('button', { name: 'Aceitar' }).click();
+  // Na lista de quem pediu, o pedido vira o amigo, com a presença dele.
+  await expect(asker.getByRole('listitem').filter({ hasText: code })).toBeHidden();
+  await expect(asker.getByText('No app agora')).toBeVisible();
+}
+
 /** O Mestre cria a campanha (D&D 5e, o sistema padrão) e fica na página dela. */
 export async function createCampaign(gm: Page, name = 'A Mina Perdida', gmName = 'Paulo') {
   await gm.goto('#/campanhas');
@@ -21,9 +39,19 @@ export async function createCampaign(gm: Page, name = 'A Mina Perdida', gmName =
 
 /** O link de convite que o Mestre copia e manda no grupo. */
 export async function inviteLink(gm: Page): Promise<string> {
-  const link = await gm.getByLabel('Link', { exact: true }).inputValue();
-  expect(link).toContain('#/convite/');
-  return link;
+  await gm.getByRole('button', { name: 'Convidar jogadores' }).click();
+  // A área de transferência é uma só para todos os testes em paralelo: aqui, uma da página.
+  await gm.evaluate(() => {
+    navigator.clipboard.writeText = async (text) => {
+      document.documentElement.dataset.copiado = text;
+    };
+  });
+  await gm.getByRole('button', { name: 'Copiar link' }).click();
+  const html = gm.locator('html');
+  await expect(html).toHaveAttribute('data-copiado', /#\/convite\//);
+  await gm.keyboard.press('Escape');
+  await expect(gm.getByRole('dialog')).toBeHidden();
+  return (await html.getAttribute('data-copiado')) ?? '';
 }
 
 /** O jogador abre o convite, entra na campanha e cria a ficha vinculada. */

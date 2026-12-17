@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
+import { NostrPostOffice } from '@tabula/sync';
 import { createWebRtcTransport } from '@tabula/sync/webrtc';
 import { createServices } from './app/services';
 import { keepSessionAcrossReloads } from './lib/session-resume';
@@ -16,6 +17,7 @@ startTheme();
 const e2eRelay = import.meta.env.VITE_E2E_RELAY as string | undefined;
 const services = createServices(undefined, {
   createTransport: e2eRelay ? createRelayTransport(e2eRelay) : createWebRtcTransport,
+  createPostOffice: () => new NostrPostOffice(e2eRelay ? [`${e2eRelay}/amigos`] : undefined),
 });
 keepSessionAcrossReloads(services.session);
 // Campanhas antigas do Mestre ganham a chave (todo convite leva a chave do Mestre).
@@ -29,10 +31,18 @@ void Promise.all([services.sheetRepository.list(), services.campaignRepository.l
   )
   .catch((error: unknown) => console.error('Falha ao instalar sistemas aposentados', error));
 // Guarda o estado da sessão ao vivo se a aba for fechada ou escondida.
-window.addEventListener('pagehide', () => void services.session.flush());
+window.addEventListener('pagehide', () => {
+  void services.session.flush();
+  services.friends.leave();
+});
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') void services.session.flush();
+  else services.friends.wake();
 });
+// Só quem já usa os amigos se liga aos relays deles.
+void services.friends
+  .start()
+  .catch((error: unknown) => console.error('Falha ao ligar os amigos', error));
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Elemento #root não encontrado');

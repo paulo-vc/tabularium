@@ -1,7 +1,7 @@
 import { roleOf } from '@tabula/domain';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { DoorOpenIcon, LoaderCircleIcon, PlusIcon, UsersIcon } from 'lucide-react';
-import { parseShortInviteCode } from '@tabula/sync';
+import { parseShortCode } from '@tabula/sync';
 import { useState, type FormEvent, type ReactElement } from 'react';
 import { toast } from 'sonner';
 import { Link, useLocation } from 'wouter';
@@ -218,7 +218,7 @@ export function JoinDialog({ trigger }: { trigger?: ReactElement }) {
     event.preventDefault();
     const decoded = decodeInvite(text);
     if (decoded.ok) return finish(decoded.value);
-    const code = parseShortInviteCode(text);
+    const code = parseShortCode(text);
     if (!code) {
       setError(decoded.error.message);
       return;
