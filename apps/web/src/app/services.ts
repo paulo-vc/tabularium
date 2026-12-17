@@ -19,6 +19,7 @@ import { generateGmKeyPair, type GmKeyPair } from '@tabula/sync';
 import { BUILTIN_TEMPLATES, RETIRED_TEMPLATES } from '@tabula/templates';
 import { ONE_SHOT_PACKS, type OneShotPack } from '@/oneshot/pacote';
 import { CampaignService } from './campaigns';
+import { DiceTable } from './dice-table';
 import { TemplateEditorService } from './editor';
 import { TemplateCatalog } from './catalog';
 import { FileService } from './files';
@@ -67,6 +68,8 @@ export interface Services {
   /** Cópia de segurança do aparelho (fazer, conferir e restaurar). */
   backup: BackupService;
   sounds: SoundService;
+  /** A mesa de dados 3D (a janela dos dados). */
+  diceTable: DiceTable;
   /** Avisa fora do app (título piscando, barra de tarefas, notificação do sistema). */
   attention: Attention;
   /** Galeria de imagens da campanha (cutscene). */
@@ -179,6 +182,7 @@ export function createServices(
     session,
     backup: new BackupService(db, session, clock),
     journal: new JournalService(journal, clock, ids),
+    diceTable: new DiceTable(session),
     sounds: new SoundService(device, soundPlayer ?? createWebAudioPlayer()),
     attention: attention ?? createBrowserAttention(),
     gallery: new GalleryService(images, processImage, clock, ids),

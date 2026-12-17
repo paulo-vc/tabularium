@@ -2,6 +2,16 @@
 
 As mudanças de cada versão, para quem usa o Tabularium RPG. Detalhes técnicos ficam nos PRs e em [`docs/`](docs/).
 
+## Próxima versão
+
+### Mesa de dados
+
+- **Uma janela para os dados:** rolar pela ficha abre uma mesinha hexagonal em 3D, e os dados caem, batem uns nos outros e param no resultado. A janela fecha sozinha se ninguém mexer nela; no computador, dá para arrastá-la para onde quiser. O friso da mesa usa a cor do sistema.
+- **Rolar à mão:** abra **Dados** na ficha (**Mesa de dados**, no registro de rolagens; **Rolar**, na barra do celular), escolha os dados de d4 a d20, até 12, veja o menor e o maior total possível e toque em **Rolar**, ou arraste e solte para arremessar.
+- **Jogar com a mão:** com a opção ligada na janela, as rolagens da ficha e as pedidas pelo Mestre esperam você arremessar os dados. Dá para desistir antes de soltar. A força do arremesso não muda o resultado, que continua sendo sorteado do mesmo jeito.
+- **Rolagens dos outros:** com a mesa aberta, caem nela, na cor de quem rolou; com ela fechada, vêm num cartão no alto da tela.
+- **Dados refeitos:** modelos novos, com números maiores e cantos marcados. A cor de quem nunca escolheu uma passa a ser **Rubi**; quem já escolheu continua com a sua.
+
 ## v1.2.0
 
 O app inteiro ganha uma cara nova, a **Grafite**: um escuro neutro, sem cor própria, em que a cor aparece só para identificar o sistema. Vêm junto um menu lateral, a tela de Início, a lista de fichas com busca e filtro, o carimbo de estado grave e a **mesa redonda** do Mestre, que mostra de relance quem está na vez, quem caiu e quem acabou de mudar a ficha. E a mesa ganha os **dados lacrados**: rolagens que ninguém vê, nem o Mestre, até ele revelar.

@@ -30,7 +30,7 @@ O [guia de uso](docs/guia.md) mostra como mestrar, jogar e criar sistemas, com i
 - **Criador de sistemas:** monte o seu sistema a partir de um modelo pronto, com fórmulas, dados próprios (como `4dF`) e prévia ao vivo, sem programar. Escreva o **códice** (habilidades, regras, itens) que a mesa consulta durante o jogo e o bestiário do sistema. Instale sistemas da comunidade e publique os seus.
 - **Seus dados com você:** tudo fica no aparelho, com cópia de segurança completa para trocar de computador ou celular.
 
-![Dados em 3D e o resultado de cada rolagem](docs/imagens/dados.png)
+![A mesa de dados em 3D, com o resultado da rolagem](docs/imagens/dados.png)
 
 ## Como a mesa se conecta
 

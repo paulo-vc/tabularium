@@ -1,3 +1,4 @@
+import { faceValue, rollDice, type DiceExpression, type DieRoller, type RollResult } from './dice';
 import type { RollEntry } from './log';
 
 /** Formas de dado que dá para mostrar em 3D. */
@@ -16,8 +17,8 @@ export interface VisualDie {
   color?: string;
 }
 
-/** Mais dados que isso não cabem na bandeja (o resto vira "+N"). */
-export const MAX_VISUAL_DICE = 10;
+/** Mais dados que isso não cabem na mesa (o resto vira "+N"). */
+export const MAX_VISUAL_DICE = 12;
 
 const SHAPES: Record<number, DieShape> = {
   4: 'd4',
@@ -36,7 +37,7 @@ export function faceLabel(shape: DieShape, face: number, tens = false): string {
 }
 
 /**
- * Os dados de uma rolagem, como aparecem na bandeja. Um d100 vira dois d10 (dezenas e
+ * Os dados de uma rolagem, como aparecem na mesa. Um d100 vira dois d10 (dezenas e
  * unidades, 00 + 0 = 100). Dados sem forma (d3, d7…) ficam só no resultado escrito.
  */
 export function diceToShow(result: RollEntry['result']): { dice: VisualDie[]; hidden: number } {
@@ -70,4 +71,46 @@ export function diceToShow(result: RollEntry['result']): { dice: VisualDie[]; hi
     dice: all.slice(0, MAX_VISUAL_DICE),
     hidden: hidden + Math.max(0, all.length - MAX_VISUAL_DICE),
   };
+}
+
+const highest: DieRoller = (sides) => sides;
+
+/** Os dados de uma expressão antes de rolar, para a pessoa pegar na mão. */
+export function diceInHand(expression: DiceExpression): VisualDie[] {
+  const { dice } = diceToShow(rollDice(expression, highest));
+  return dice.map((die) => ({ ...die, dropped: false }));
+}
+
+/** O menor e o maior total que a rolagem pode dar. */
+export function rollRange(expression: DiceExpression): { min: number; max: number } {
+  let min = 0;
+  let max = 0;
+  for (const term of expression) {
+    let low = term.kind === 'constante' ? term.value : Infinity;
+    let high = term.kind === 'constante' ? term.value : -Infinity;
+    if (term.kind === 'dados') {
+      const count = term.keep?.count ?? term.count;
+      if (term.custom) {
+        for (let face = 1; face <= term.sides; face++) {
+          low = Math.min(low, faceValue(term, face) * count);
+          high = Math.max(high, faceValue(term, face) * count);
+        }
+      } else [low, high] = [count, count * term.sides];
+    }
+    min += term.sign > 0 ? low : -high;
+    max += term.sign > 0 ? high : -low;
+  }
+  return { min, max };
+}
+
+/** Os dados de uma rolagem só de dados comuns somados (de d4 a d20, sem bônus), ou `null`. */
+export function plainDice(result: RollResult): DieShape[] | null {
+  const shapes: DieShape[] = [];
+  for (const term of result.terms) {
+    if (term.kind !== 'dados' || term.custom || term.keep || term.sign < 0) return null;
+    const shape = SHAPES[term.sides];
+    if (!shape) return null;
+    for (let i = 0; i < term.count; i++) shapes.push(shape);
+  }
+  return shapes;
 }

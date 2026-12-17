@@ -31,6 +31,8 @@ export const SoundSettingsSchema = z.object({
   dice3d: z.boolean().optional(),
   /** Os dados 3D giram ao cair (ligado quando nunca escolhido); desligado, aparecem parados. */
   diceMotion: z.boolean().optional(),
+  /** Jogar com a mão: os dados da ficha esperam a pessoa arremessar (desligado quando nunca escolhido). */
+  diceByHand: z.boolean().optional(),
   /** Cor dos dados 3D neste aparelho (#rrggbb). */
   diceColor: z
     .string()
@@ -41,8 +43,8 @@ export const SoundSettingsSchema = z.object({
 });
 export type SoundSettings = z.infer<typeof SoundSettingsSchema>;
 
-/** Cor dos dados quando a pessoa nunca escolheu uma (marfim). */
-export const DEFAULT_DICE_COLOR = '#f2e8d5';
+/** Cor dos dados quando a pessoa nunca escolheu uma (rubi). */
+export const DEFAULT_DICE_COLOR = '#a51f2d';
 
 /** Volume da música quando a pessoa nunca escolheu um. */
 export const DEFAULT_MUSIC_VOLUME = 0.6;

@@ -118,11 +118,11 @@ describe('rolagens pela ficha', () => {
     const user = renderApp(player, `#/fichas/${sheet.id}`);
 
     await user.click(await screen.findByRole('button', { name: 'Rolar Teste de Agilidade' }));
-    // 2d12 + 2 com dados sempre 4: o resultado cai na bandeja, à direita.
+    // 2d12 + 2 com dados sempre 4: a janela dos dados abre com o resultado.
     const lastRolls = () => screen.getByRole('list', { name: 'Últimas rolagens' });
     await waitFor(() => {
       expect(lastRolls()).toHaveTextContent('Teste de Agilidade: 10');
-      expect(lastRolls()).toHaveTextContent('2d12 + 2 → [4, 4] + 2 = 10');
+      expect(lastRolls()).toHaveTextContent('[4, 4] + 2');
     });
 
     await user.click(screen.getByRole('button', { name: 'Rolar Dano' }));
@@ -149,14 +149,14 @@ describe('rolagens pela ficha', () => {
       expect(within(list).getByText(/Furtividade/)).toBeInTheDocument();
       expect(within(list).getByText('7')).toBeInTheDocument();
     });
-    // A rolagem de outra pessoa cai na bandeja de dados, com o resultado.
+    // A rolagem de outra pessoa vem num cartão, sem abrir a janela.
     await waitFor(
       () => {
-        const tray = screen
+        const card = screen
           .getAllByRole('status')
           .find((status) => status.textContent?.startsWith('Ana · Furtividade'));
-        expect(tray).toHaveTextContent('Ana · Furtividade: 7');
-        expect(tray).toHaveTextContent('1d20 + 3 → [4] + 3 = 7');
+        expect(card).toHaveTextContent('Ana · Furtividade: 7');
+        expect(card).toHaveTextContent('1d20 + 3 → [4] + 3 = 7');
       },
       { timeout: 8000 },
     );
@@ -213,7 +213,7 @@ describe('rolagens pela ficha', () => {
     const user = renderApp(player, `#/campanhas/${campaign.id}`);
     await player.session.roll({ label: 'Furtividade', expression: '1d20+3' });
 
-    // Tocar no resultado da bandeja abre o histórico, no chat.
+    // Tocar no resultado abre o histórico, no chat.
     const result = await screen.findByRole('button', { name: /Furtividade/ });
     await user.click(result);
     const history = await screen.findByRole('list', { name: 'Histórico de rolagens' });

@@ -27,7 +27,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
-import { useDiceTray } from './DiceTray';
+import { useDiceSettings } from './use-dice-table';
 
 const CONDITION_STYLE: Record<WoundCondition, string> = {
   ilesa: 'text-emerald-600 dark:text-emerald-400',
@@ -145,7 +145,7 @@ export function CreatureSheetDialog({
   onClose: () => void;
 }) {
   const { session } = useServices();
-  const { enabled: tray } = useDiceTray();
+  const { enabled: tray } = useDiceSettings();
   const base = useId();
   const [secret, setSecret] = useState(false);
   const roll = async (attack: CreatureAttack, kind: 'acerto' | 'dano', expression: string) => {

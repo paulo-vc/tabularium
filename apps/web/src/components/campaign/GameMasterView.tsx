@@ -21,6 +21,7 @@ import { cn } from '@/lib/utils';
 import { encodeInvite } from '@/app/invite-link';
 import { useServices } from '@/app/services-context';
 import { useMediaQuery } from '@/components/use-media-query';
+import { useDiceAccent } from '@/components/live/use-dice-table';
 import { systemTheme } from '@/components/use-system-accent';
 import { CampaignBestiary } from '@/components/bestiary/CampaignBestiary';
 import { CampaignCoverEditor } from '@/components/campaign/CampaignCover';
@@ -179,6 +180,7 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
     },
   ];
 
+  useDiceAccent(template?.accent);
   return (
     <div className="mesa space-y-4" {...systemTheme(template)}>
       <GameMasterSessionBar campaign={campaign} onRequestRoll={() => setRequesting({})} />
@@ -198,7 +200,7 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
         Telas largas: combate e rolagens à esquerda e, no centro, a mesa redonda com os
         jogadores e o diário. Telas médias: mesa e, ao lado, combate e rolagens. Celular: abas.
       */}
-      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_24rem] xl:grid-cols-[22rem_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_24rem] xl:grid-cols-[22rem_minmax(0,1fr)]">
         <div
           role="tabpanel"
           className={cn('min-w-0 space-y-4 xl:col-start-2 xl:row-start-1', side && 'max-lg:hidden')}

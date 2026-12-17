@@ -24,6 +24,8 @@ import {
 } from 'lucide-react';
 import { useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
+import { useServices } from '@/app/services-context';
+import { useDiceSettings } from '@/components/live/use-dice-table';
 import { ConditionTags } from '@/components/codex/CodexPageDialog';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -684,6 +686,8 @@ function ThumbBar({
   onChange: (fieldId: string, value: FieldValue) => void;
 }) {
   const roller = useContext(RollContext);
+  const { diceTable } = useServices();
+  const { enabled: dice3d } = useDiceSettings();
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const root = document.documentElement;
@@ -774,7 +778,19 @@ function ThumbBar({
           </PopoverContent>
         </Popover>
       )}
-      {roller && (
+      {roller && dice3d && (
+        <button
+          type="button"
+          className={slot}
+          aria-label="Rolar dados"
+          onClick={() => diceTable.open()}
+        >
+          <DicesIcon className="size-4" />
+          <span>Rolar</span>
+        </button>
+      )}
+      {/* Sem os dados 3D, a rolagem rápida fica num menu. */}
+      {roller && !dice3d && (
         <Popover>
           <PopoverTrigger asChild>
             <button type="button" className={slot} aria-label="Rolar dados">

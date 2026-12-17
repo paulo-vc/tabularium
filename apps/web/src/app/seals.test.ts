@@ -115,8 +115,15 @@ describe('dados lacrados', () => {
         answered: false,
       }),
     );
-    // A DT fica só com o Mestre.
-    expect(JSON.stringify(playerSeals())).not.toContain('15');
+    // A DT e a disputa ficam só com o Mestre: ao jogador chegam só estes campos.
+    expect(Object.keys(playerSeals().request?.request ?? {}).sort()).toEqual([
+      'at',
+      'fieldId',
+      'id',
+      'label',
+      'sealed',
+      'to',
+    ]);
     const requestId = gmSeals().request?.request.id;
 
     const answer = await player.session.roll({

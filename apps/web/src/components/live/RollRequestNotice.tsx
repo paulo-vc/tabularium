@@ -15,7 +15,8 @@ import { useLiveSession } from './use-live-session';
  * rolou, até o Mestre revelar.
  */
 export function RollRequestNotice() {
-  const { session, campaignRepository, sheetRepository, catalog, attention } = useServices();
+  const { session, diceTable, campaignRepository, sheetRepository, catalog, attention } =
+    useServices();
   const live = useLiveSession();
   const player = live.kind === 'jogador' ? live : null;
   const current = player?.seals.request ?? null;
@@ -64,12 +65,9 @@ export function RollRequestNotice() {
   const roll = async () => {
     setRolling(true);
     try {
-      const rolled = await session.roll({
-        label: request.label,
-        expression,
-        requestId: request.id,
-        dice: template?.dice,
-      });
+      const input = { label: request.label, expression, dice: template?.dice };
+      if (!(await diceTable.askThrow(input))) return;
+      const rolled = await session.roll({ ...input, requestId: request.id });
       if (!rolled.ok) {
         toast.error('Não foi possível rolar', { description: rolled.error.message });
       }

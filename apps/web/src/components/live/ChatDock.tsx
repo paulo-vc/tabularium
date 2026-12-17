@@ -27,14 +27,14 @@ type View = 'conversa' | 'rolagens';
 const OPEN_ROLLS = 'tabula:abrir-rolagens';
 const CHAT_OPEN = 'tabula:chat-aberto';
 
-/** Avisa quando o painel do chat abre ou fecha (a bandeja de dados sai da frente dele). */
+/** Avisa quando o painel do chat abre ou fecha (a mesa de dados sai da frente dele). */
 export function onChatOpen(listener: (open: boolean) => void): () => void {
   const handle = (event: Event) => listener((event as CustomEvent<boolean>).detail);
   window.addEventListener(CHAT_OPEN, handle);
   return () => window.removeEventListener(CHAT_OPEN, handle);
 }
 
-/** Abre o chat no histórico de rolagens (ex.: ao tocar num resultado da bandeja de dados). */
+/** Abre o chat no histórico de rolagens (ex.: ao tocar num resultado da mesa de dados). */
 export function openRollHistory(): void {
   window.dispatchEvent(new Event(OPEN_ROLLS));
 }

@@ -54,9 +54,9 @@ Quando chega a sua vez no combate, o app avisa com uma faixa grande na tela e um
 
 ## Na sessão
 
-**Dados.** Toda rolagem cai na tela em 3D, à direita, e para na face sorteada; a mesa vê os dados de todos, cada um na cor de quem rolou (escolha a sua em Configurações). Tocar num resultado abre o histórico de rolagens.
+**Dados.** Ao rolar pela ficha, a mesa de dados abre e os dados caem nela, em 3D, até parar no resultado; sem ninguém mexer, ela fecha sozinha. Para rolar à mão, abra **Dados** (no celular, **Rolar**, na barra de baixo), toque nos dados que quer pôr na mesa e toque em **Rolar**, ou arraste e solte para arremessar. Com **Jogar com a mão** ligado, as rolagens da ficha esperam você arremessar; **Limpar** ou fechar a janela desiste da rolagem. As rolagens dos outros aparecem num cartão no alto da tela, ou caem na sua mesa se ela estiver aberta, na cor de quem rolou (escolha a sua em Configurações). No computador, arraste a janela pelo título para mudar de lugar.
 
-![Dados e resultados à direita](imagens/dados.png)
+![A mesa de dados aberta na ficha](imagens/dados.png)
 
 **Chat.** Fale como você ou como o personagem, descreva ações com `/me`, role com `/r 1d20+3` e sussurre a uma pessoa só. Os sussurros entre jogadores vão cifrados: nem o Mestre lê.
 

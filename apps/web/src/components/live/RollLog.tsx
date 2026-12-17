@@ -5,7 +5,8 @@ import { useId, useState, type FormEvent } from 'react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { useServices } from '@/app/services-context';
-import { useDiceTray } from './DiceTray';
+import { useDiceSettings } from './use-dice-table';
+import { DiceButton } from './DiceWindow';
 import { SealMark, SealedTag, verdict } from './SealPanels';
 import { useLiveSession } from './use-live-session';
 import { Badge } from '@/components/ui/badge';
@@ -34,7 +35,7 @@ export function RollLog({
   const { session } = useServices();
   const live = useLiveSession();
   const base = useId();
-  const { enabled: tray } = useDiceTray();
+  const { enabled: tray } = useDiceSettings();
   const rolls = useLiveQuery(() => session.rolls(campaignId), [session, campaignId]);
   const [expression, setExpression] = useState('1d20');
   const [secret, setSecret] = useState(false);
@@ -51,7 +52,7 @@ export function RollLog({
       toast.error('Não foi possível rolar', { description: result.error.message });
       return;
     }
-    // Com os dados 3D, o resultado aparece na bandeja, à direita: sem aviso repetido.
+    // Com os dados 3D, o resultado aparece na mesa de dados: sem aviso repetido.
     if (tray) return;
     toast(`${expression}: ${result.value.result.total}`, {
       description: describeRoll(result.value.result),
@@ -97,6 +98,7 @@ export function RollLog({
           <Button type="submit">
             <DicesIcon /> Rolar
           </Button>
+          <DiceButton>Mesa de dados</DiceButton>
           {isGameMaster && (
             <div className="flex h-9 items-center gap-2">
               <Checkbox

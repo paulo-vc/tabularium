@@ -22,6 +22,7 @@ import { useMemo, useState, type FormEvent } from 'react';
 import { toast } from 'sonner';
 import { Link, useLocation } from 'wouter';
 import { useServices } from '@/app/services-context';
+import { useDiceAccent } from '@/components/live/use-dice-table';
 import { systemTheme } from '@/components/use-system-accent';
 import { useDeviceId } from '@/components/use-device';
 import { CampaignCover } from '@/components/campaign/CampaignCover';
@@ -121,6 +122,7 @@ function PlayerView({ campaign, userId }: { campaign: Campaign; userId: string }
     async () => systemTheme(await catalog.get(campaign.templateRef.id)),
     [catalog, campaign.templateRef.id],
   );
+  useDiceAccent(theme?.['data-destaque']);
   // Páginas do códice que o jogador lê: as condições do combate abrem a página delas.
   const codex = useLiveQuery(
     async () => (await catalog.get(campaign.templateRef.id))?.codex?.filter((page) => !page.gmOnly),
@@ -151,7 +153,7 @@ function PlayerView({ campaign, userId }: { campaign: Campaign; userId: string }
     // Como na tela do Mestre: combate e rolagens numa coluna fixa ao lado (à esquerda em telas
     // largas); no centro, a sessão, o personagem em destaque e o diário.
     <div
-      className="mesa grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_24rem] xl:grid-cols-[22rem_minmax(0,1fr)]"
+      className="mesa grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_24rem] xl:grid-cols-[22rem_minmax(0,1fr)]"
       {...theme}
     >
       <div className="min-w-0 space-y-4 xl:col-start-2 xl:row-start-1">

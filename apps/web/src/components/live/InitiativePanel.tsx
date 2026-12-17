@@ -60,7 +60,7 @@ import {
   ConditionBadge,
   CreatureSheetDialog,
 } from './CombatCreature';
-import { useDiceTray } from './DiceTray';
+import { useDiceSettings } from './use-dice-table';
 import { useLiveSession } from './use-live-session';
 
 /** Quantas criaturas iguais o Mestre adiciona de uma vez. */
@@ -158,8 +158,8 @@ export function GameMasterInitiative({
 }) {
   const suggestions = useMemo(() => codexConditions(codex), [codex]);
   const { session } = useServices();
-  // Com os dados 3D, as rolagens já aparecem na bandeja: sem aviso repetido.
-  const { enabled: tray } = useDiceTray();
+  // Com os dados 3D, as rolagens já aparecem na mesa de dados: sem aviso repetido.
+  const { enabled: tray } = useDiceSettings();
   const live = useLiveSession();
   const base = useId();
   const [name, setName] = useState('');
@@ -640,8 +640,8 @@ export function PlayerInitiative({
   initiativeRoll?: string | null | undefined;
 }) {
   const { session } = useServices();
-  // Com os dados 3D, as rolagens já aparecem na bandeja: sem aviso repetido.
-  const { enabled: tray } = useDiceTray();
+  // Com os dados 3D, as rolagens já aparecem na mesa de dados: sem aviso repetido.
+  const { enabled: tray } = useDiceSettings();
   const live = useLiveSession();
   const tracker: PublicTracker | null =
     live.kind === 'jogador' && live.campaignId === campaignId ? live.initiative : null;

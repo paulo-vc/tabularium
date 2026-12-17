@@ -115,11 +115,18 @@ describe('painel da ficha', () => {
   it('a barra do celular rola um dado e ajusta o recurso', async () => {
     const { user, id } = await openSheet();
     const bar = await screen.findByRole('toolbar', { name: 'Ações rápidas' });
-    await user.click(within(bar).getByRole('button', { name: 'Rolar dados' }));
-    await user.click(await screen.findByRole('button', { name: 'd20' }));
-    await waitFor(() =>
-      expect(screen.getByRole('list', { name: 'Últimas rolagens' })).toHaveTextContent('d20'),
+    // As preferências carregam logo depois da ficha: sem dados 3D, o botão abriria um menu.
+    const roll = () => within(bar).getByRole('button', { name: 'Rolar dados' });
+    await waitFor(() => expect(roll()).not.toHaveAttribute('aria-haspopup'));
+    await user.click(roll());
+    const table = await screen.findByRole('region', { name: 'Dados' });
+    await user.click(within(table).getByRole('button', { name: 'Pôr um d20 na mesa' }));
+    expect(table).toHaveTextContent('d20 · mín 1 · máx 20');
+    await user.click(within(table).getByRole('button', { name: 'Rolar' }));
+    expect(await within(table).findByRole('list', { name: 'Últimas rolagens' })).toHaveTextContent(
+      /Rolagem livre: \d+/,
     );
+    await user.click(within(table).getByRole('button', { name: 'Fechar a mesa de dados' }));
     await user.click(within(bar).getByRole('button', { name: 'PV: ajustar' }));
     const panel = await screen.findByRole('dialog');
     await user.click(within(panel).getByRole('button', { name: 'Somar 1 a PV' }));
