@@ -22,6 +22,7 @@ import { pinnedFieldIds, SheetVitals } from '@/components/sheet/SheetVitals';
 import { useSheetEditing } from '@/components/sheet/use-sheet-editing';
 import { RestButton } from '@/components/sheet/RestButton';
 import { RollContext, type GroupRoll } from '@/components/sheet/roll-context';
+import { DiceButton } from '@/components/live/DiceWindow';
 import { useRoller } from '@/components/live/use-roller';
 import { useMediaQuery } from '@/components/use-media-query';
 import { systemTheme } from '@/components/use-system-accent';
@@ -187,6 +188,7 @@ function PlayerSheet({
           {player.online ? 'Online' : 'Offline'}
         </Badge>
         <div className="ml-auto flex items-center gap-1">
+          <DiceButton className="max-md:hidden" />
           <RestButton compiled={compiled} values={values} derived={derived} onChange={onChange} />
           {!compiled.template.bonusTab && <BonusesButton editor={bonusEditor} />}
         </div>

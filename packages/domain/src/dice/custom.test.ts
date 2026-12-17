@@ -83,7 +83,7 @@ describe('dados do sistema', () => {
     expect(RollEntrySchema.safeParse(entry(forged)).success).toBe(false);
   });
 
-  it('na bandeja, o dado tem a forma pelas faces, os rótulos e a cor fixa', () => {
+  it('na mesa de dados, o dado tem a forma pelas faces, os rótulos e a cor fixa', () => {
     const parsed = parseDice('1dEsperanca+1dF', [FATE, HOPE]);
     if (!parsed.ok) throw new Error(parsed.error.message);
     const { dice } = diceToShow(rollDice(parsed.value, sequence(7, 5)));

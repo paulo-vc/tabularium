@@ -560,35 +560,6 @@ html {
 }
 
 /*
- * O astrolábio (logo, bandeja de dados): ao rolar, os dois anéis giram em sentidos opostos e
- * param; com "reduzir movimento", ficam parados.
- */
-@keyframes astrolabio-gira {
-  from {
-    rotate: 0deg;
-  }
-  to {
-    rotate: 300deg;
-  }
-}
-@keyframes astrolabio-volta {
-  from {
-    rotate: 0deg;
-  }
-  to {
-    rotate: -200deg;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .astrolabio-gira .astrolabio-anel-externo {
-    animation: astrolabio-gira 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-  .astrolabio-gira .astrolabio-anel-interno {
-    animation: astrolabio-volta 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-}
-
-/*
  * Fio (painel do Mestre): cada jogador preso à mesa por um fio na cor do sistema, no alto do
  * card. Pulsa uma vez quando a ficha muda; tracejado e apagado quando a pessoa cai.
  */

@@ -61,7 +61,7 @@ async function openSheet() {
   return user;
 }
 
-/** Os resultados na coluna da bandeja de dados, à direita. */
+/** Os resultados na janela dos dados. */
 const lastRolls = () => screen.getByRole('list', { name: 'Últimas rolagens' });
 
 describe('ataques pela ficha', () => {
@@ -72,7 +72,7 @@ describe('ataques pela ficha', () => {
     await waitFor(() => expect(lastRolls()).toHaveTextContent('Espada longa: ataque: 9'));
   });
 
-  it('"Ataque + dano" rola os dois, e cada um aparece na bandeja', async () => {
+  it('"Ataque + dano" rola os dois, e os dois resultados ficam na janela', async () => {
     const user = await openSheet();
     await user.click(
       await screen.findByRole('button', { name: 'Atacar com Espada longa e rolar o dano' }),

@@ -57,7 +57,7 @@ test.describe('mesa ao vivo, de ponta a ponta', () => {
     // 1d1+4 sempre dá 5: o resultado é conhecido sem depender do sorteio.
     const gmLog = gm.getByRole('list', { name: 'Registro de rolagens' });
     await gm.getByLabel('Rolagem livre').fill('1d1+4');
-    await gm.getByRole('button', { name: 'Rolar' }).click();
+    await gm.getByLabel('Rolagem livre').press('Enter');
     await expect(gmLog.getByRole('listitem').first()).toContainText('5');
 
     const playerLog = player.getByRole('list', { name: 'Registro de rolagens' });
@@ -66,12 +66,12 @@ test.describe('mesa ao vivo, de ponta a ponta', () => {
 
     await gm.getByLabel('Rolagem livre').fill('1d1+10');
     await gm.getByRole('checkbox', { name: 'Secreta' }).check();
-    await gm.getByRole('button', { name: 'Rolar' }).click();
+    await gm.getByLabel('Rolagem livre').press('Enter');
     await expect(gmLog.getByRole('listitem').first()).toContainText('11');
     // Uma rolagem pública depois prova que a secreta teria tido tempo de chegar.
     await gm.getByRole('checkbox', { name: 'Secreta' }).uncheck();
     await gm.getByLabel('Rolagem livre').fill('1d1+20');
-    await gm.getByRole('button', { name: 'Rolar' }).click();
+    await gm.getByLabel('Rolagem livre').press('Enter');
     await expect(playerLog.getByRole('listitem').first()).toContainText('21');
     await expect(playerLog).not.toContainText('1d1 + 10');
   });

@@ -29,6 +29,7 @@ import {
   type BonusEditor,
 } from '@/components/sheet/Bonuses';
 import { RollContext } from '@/components/sheet/roll-context';
+import { DiceButton } from '@/components/live/DiceWindow';
 import { useRoller } from '@/components/live/use-roller';
 import { useMediaQuery } from '@/components/use-media-query';
 import { systemTheme } from '@/components/use-system-accent';
@@ -227,6 +228,7 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
         />
         <Badge variant="secondary">{template.name}</Badge>
         <div className="ml-auto flex items-center gap-1">
+          <DiceButton className="max-md:hidden" />
           <RestButton compiled={compiled} values={values} derived={derived} onChange={onChange} />
           {/* Sem aba própria no sistema, os bônus ficam neste botão. */}
           {!template.bonusTab && <BonusesButton editor={bonusEditor} />}

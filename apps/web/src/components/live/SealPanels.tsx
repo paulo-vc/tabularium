@@ -64,8 +64,8 @@ export function SealedTag({ className }: { className?: string | undefined }) {
   );
 }
 
-/** Interruptor (visual) dos lacres: a trilha com a bolinha. */
-function Track({ on }: { on: boolean }) {
+/** Interruptor (visual): a trilha com a bolinha. */
+export function Track({ on }: { on: boolean }) {
   return (
     <span
       aria-hidden

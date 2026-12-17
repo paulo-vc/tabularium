@@ -17,7 +17,7 @@ import { Marca } from './Marca';
 import { useMediaQuery } from './use-media-query';
 import { ChatDock } from './live/ChatDock';
 import { CutsceneOverlay } from './live/CutsceneOverlay';
-import { DiceTray } from './live/DiceTray';
+import { DiceWindow } from './live/DiceWindow';
 import { MusicPlayer } from './live/MusicPlayer';
 import { GmChangeNotice } from './live/GmChangeNotice';
 import { LiveSessionIndicator } from './live/LiveSessionIndicator';
@@ -356,7 +356,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <CutsceneOverlay />
         <MusicPlayer />
         <RollNotice />
-        <DiceTray />
+        <DiceWindow />
         <SessionNotices />
         <RollRequestNotice />
       </div>

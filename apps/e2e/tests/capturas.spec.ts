@@ -82,7 +82,7 @@ test('convite, sessão do Mestre, combate, campanha da jogadora, dados e chat', 
   await gm.getByRole('button', { name: 'Fechar chat' }).click();
   await player.getByRole('button', { name: 'Fechar chat' }).click();
 
-  // Dados: a jogadora rola um teste pela ficha; o resultado aparece à direita.
+  // Dados: a jogadora rola um teste pela ficha; a janela dos dados abre com eles rolando.
   await player.getByRole('link', { name: 'Abrir ficha' }).click();
   // Sem o aviso "É a sua vez!" na frente.
   const turn = player.getByRole('alert').filter({ hasText: 'É a sua vez!' });
@@ -91,7 +91,7 @@ test('convite, sessão do Mestre, combate, campanha da jogadora, dados e chat', 
     await turn.getByRole('button', { name: 'Fechar aviso' }).click({ force: true });
   }
   await player.getByRole('button', { name: 'Rolar Mod. Força' }).first().click();
-  await player.waitForTimeout(2500);
+  await expect(player.getByRole('list', { name: 'Últimas rolagens' })).toBeVisible();
   await shot(player, 'dados.png');
 });
 

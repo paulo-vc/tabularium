@@ -10,7 +10,7 @@ import {
 import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { useServices } from '@/app/services-context';
-import { useDiceTray } from './DiceTray';
+import { useDiceAccent, useDiceSettings } from './use-dice-table';
 import type { Roller } from '@/components/sheet/roll-context';
 
 /**
@@ -22,9 +22,10 @@ export function useRoller(
   /** Com a ficha, os testes que rolam pelo valor de um campo (ex.: o atributo) sabem quantos. */
   sheet?: { values: SheetValues; derived: DerivedValues },
 ): Roller {
-  const { session } = useServices();
-  // Com os dados 3D, o resultado aparece na bandeja, à direita: sem aviso repetido.
-  const { enabled: tray } = useDiceTray();
+  const { session, diceTable } = useServices();
+  // Com os dados 3D, o resultado aparece na mesa de dados: sem aviso repetido.
+  const { enabled: tray } = useDiceSettings();
+  useDiceAccent(compiled.template.accent);
   const checkDice = compiled.template.checkDice ?? '1d20';
   const lowerIsBetter = compiled.template.lowerIsBetter === true;
   const dice = compiled.template.dice;
@@ -39,16 +40,18 @@ export function useRoller(
       checkCount: (fieldId: string) =>
         sheet ? checkDiceCount(compiled, sheet.values, sheet.derived, fieldId) : undefined,
       roll: (label, expression) => {
-        void session.roll({ label, expression, dice }).then((result) => {
-          if (result.ok) {
-            if (tray) return;
+        void (async () => {
+          // "Jogar com a mão": espera a pessoa arremessar (ou desistir).
+          if (!(await diceTable.askThrow({ label, expression, dice }))) return;
+          const result = await session.roll({ label, expression, dice });
+          if (!result.ok) {
+            toast.error('Não foi possível rolar', { description: result.error.message });
+          } else if (!tray) {
             toast(`${label}: ${result.value.result.total}`, {
               description: describeRoll(result.value.result),
             });
-          } else {
-            toast.error('Não foi possível rolar', { description: result.error.message });
           }
-        });
+        })();
       },
       rollAll: (title, rolls) => {
         void (async () => {
@@ -58,11 +61,13 @@ export function useRoller(
             // No crítico da primeira (o 20 natural do ataque), as seguintes rolam o dobro de dados.
             const crit = critical && roll.critical !== undefined;
             const name = crit ? `${roll.name} crítico` : roll.name;
-            const result = await session.roll({
+            const input = {
               label: `${title}: ${name}`,
               expression: crit ? (roll.critical ?? roll.expression) : roll.expression,
               dice,
-            });
+            };
+            if (!(await diceTable.askThrow(input))) return;
+            const result = await session.roll(input);
             if (!result.ok) {
               toast.error('Não foi possível rolar', { description: result.error.message });
               return;
@@ -81,6 +86,6 @@ export function useRoller(
         })();
       },
     }),
-    [session, checkDice, lowerIsBetter, dice, tray, mode, compiled, sheet],
+    [session, diceTable, checkDice, lowerIsBetter, dice, tray, mode, compiled, sheet],
   );
 }

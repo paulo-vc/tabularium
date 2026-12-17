@@ -31,8 +31,9 @@ import { Label } from '@/components/ui/label';
 
 /** Cores dos dados 3D. A escolhida vai junto das suas rolagens: a mesa vê seus dados nela. */
 const DICE_COLORS = [
-  { name: 'Marfim', value: DEFAULT_DICE_COLOR },
-  { name: 'Rubi', value: '#b91c1c' },
+  // `before`: o tom que o Rubi já teve, para quem o escolheu continuar com ele marcado.
+  { name: 'Rubi', value: DEFAULT_DICE_COLOR, before: '#b91c1c' },
+  { name: 'Marfim', value: '#f2e8d5' },
   { name: 'Safira', value: '#1d4ed8' },
   { name: 'Esmeralda', value: '#047857' },
   { name: 'Ametista', value: '#7e22ce' },
@@ -306,7 +307,7 @@ function DiceSection() {
   return (
     <Section
       title="Dados 3D"
-      description="As rolagens caem na tela em 3D, à direita, e param na face sorteada."
+      description="As rolagens caem numa mesa em 3D, que abre quando você rola, e param na face sorteada."
     >
       <Toggle
         id={`${base}-dados`}
@@ -323,8 +324,8 @@ function DiceSection() {
               Cor dos seus dados
             </p>
             <div role="radiogroup" aria-labelledby={`${base}-cor`} className="flex gap-2">
-              {DICE_COLORS.map(({ name, value }) => {
-                const chosen = (settings.diceColor ?? DEFAULT_DICE_COLOR) === value;
+              {DICE_COLORS.map(({ name, value, before }) => {
+                const chosen = [value, before].includes(settings.diceColor ?? DEFAULT_DICE_COLOR);
                 return (
                   <button
                     key={value}
