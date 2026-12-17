@@ -6,6 +6,7 @@ import {
   PanelLeftOpenIcon,
   ScrollTextIcon,
   SettingsIcon,
+  UserRoundPlusIcon,
   UsersIcon,
   type LucideIcon,
 } from 'lucide-react';
@@ -13,6 +14,8 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useRoute } from 'wouter';
 import { cn } from '@/lib/utils';
 import { useServices } from '@/app/services-context';
+import { FriendNotices } from './friends/FriendNotices';
+import { useFriendRequests } from './friends/use-friends';
 import { Marca } from './Marca';
 import { useMediaQuery } from './use-media-query';
 import { ChatDock } from './live/ChatDock';
@@ -46,6 +49,9 @@ const DESTINOS: readonly Destino[] = [
   { href: '/sistemas', also: '/sistemas/*', label: 'Sistemas', icon: LayersIcon },
 ];
 
+/** No trilho do PC. No celular, fica no topo, junto das Configurações. */
+const DESTINO_AMIGOS: Destino = { href: '/amigos', label: 'Amigos', icon: UserRoundPlusIcon };
+
 const DESTINO_CONFIG: Destino = {
   href: '/configuracoes',
   label: 'Configurações',
@@ -62,9 +68,12 @@ function useAtivo(href: string, also?: string) {
 function ItemTrilho({
   destino: { href, also, label, icon: Icon },
   aberto,
+  novos = 0,
 }: {
   destino: Destino;
   aberto: boolean;
+  /** Quantos itens esperam resposta. */
+  novos?: number;
 }) {
   const active = useAtivo(href, also);
   return (
@@ -74,7 +83,7 @@ function ItemTrilho({
       aria-label={aberto ? undefined : label}
       title={aberto ? undefined : label}
       className={cn(
-        'flex h-10 items-center gap-3 rounded-sm px-2.5 text-[0.9375rem] transition-colors',
+        'relative flex h-10 items-center gap-3 rounded-sm px-2.5 text-[0.9375rem] transition-colors',
         active
           ? 'bg-secondary text-foreground font-semibold'
           : 'text-muted-foreground hover:text-foreground hover:bg-secondary/60',
@@ -83,6 +92,16 @@ function ItemTrilho({
     >
       <Icon className="size-[1.125rem] shrink-0" strokeWidth={1.8} />
       {aberto && label}
+      {novos > 0 && (
+        <span
+          className={cn(
+            'bg-primary text-primary-foreground grid h-5 min-w-5 place-items-center rounded-xs px-1 text-xs font-semibold',
+            aberto ? 'ml-auto' : 'absolute top-0.5 right-0.5 h-4 min-w-4 text-[0.625rem]',
+          )}
+        >
+          {novos}
+        </span>
+      )}
     </Link>
   );
 }
@@ -149,6 +168,7 @@ function SessaoNoTrilho({ aberto }: { aberto: boolean }) {
  */
 function Trilho() {
   const [escolha, setEscolha] = useState(() => localStorage.getItem(TRILHO) !== 'recolhido');
+  const pedidos = useFriendRequests();
   const [naFicha] = useRoute('/fichas/*');
   const [naCampanha] = useRoute('/campanhas/*');
   const fixo = naFicha || naCampanha;
@@ -184,6 +204,7 @@ function Trilho() {
       {DESTINOS.map((destino) => (
         <ItemTrilho key={destino.href} destino={destino} aberto={aberto} />
       ))}
+      <ItemTrilho destino={DESTINO_AMIGOS} aberto={aberto} novos={pedidos} />
       <SessaoNoTrilho aberto={aberto} />
       <span className="mt-auto" />
       <ItemTrilho destino={DESTINO_CONFIG} aberto={aberto} />
@@ -210,21 +231,33 @@ function Trilho() {
   );
 }
 
-/** Engrenagem no topo do celular: abre as Configurações (som, dados, música, tema…). */
-function SettingsLink() {
-  const [active] = useRoute('/configuracoes');
+/** Ícone no topo do celular: Amigos e Configurações. `novo`: um ponto sobre ele. */
+function ItemTopo({
+  destino: { href, label, icon: Icon },
+  novo = false,
+}: {
+  destino: Destino;
+  novo?: boolean;
+}) {
+  const [active] = useRoute(href);
   return (
     <Link
-      href="/configuracoes"
-      aria-label="Configurações"
-      title="Configurações"
+      href={href}
+      aria-label={label}
+      title={label}
       aria-current={active ? 'page' : undefined}
       className={cn(
-        'hover:bg-accent grid size-9 shrink-0 place-items-center rounded-md transition-colors',
+        'hover:bg-accent relative grid size-10 shrink-0 place-items-center rounded-md transition-colors',
         active && 'bg-accent',
       )}
     >
-      <SettingsIcon className="size-4" />
+      <Icon className="size-[1.125rem]" strokeWidth={1.8} />
+      {novo && (
+        <span
+          aria-hidden
+          className="bg-foreground absolute top-1.5 right-1.5 size-2 rounded-full"
+        />
+      )}
     </Link>
   );
 }
@@ -316,6 +349,7 @@ function Rodape({ inSession }: { inSession: boolean }) {
 export function AppShell({ children }: { children: ReactNode }) {
   // Na sessão, o botão do chat fica fixo no canto: o rodapé ganha espaço para não ficar embaixo dele.
   const inSession = useLiveSession().kind !== 'nenhuma';
+  const pedidos = useFriendRequests();
   // A partir do tablet, o trilho lateral; no celular, o topo enxuto e a barra inferior.
   const largo = useMediaQuery('(min-width: 768px)');
   const [naFicha] = useRoute('/fichas/*');
@@ -336,7 +370,8 @@ export function AppShell({ children }: { children: ReactNode }) {
               </Link>
               <div className="ml-auto flex shrink-0 items-center gap-1">
                 <LiveSessionIndicator />
-                <SettingsLink />
+                <ItemTopo destino={DESTINO_AMIGOS} novo={pedidos > 0} />
+                <ItemTopo destino={DESTINO_CONFIG} />
               </div>
             </div>
           </header>
@@ -352,6 +387,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="print:hidden">
         <UpdateNotice />
         <GmChangeNotice />
+        <FriendNotices />
         <ChatDock />
         <CutsceneOverlay />
         <MusicPlayer />

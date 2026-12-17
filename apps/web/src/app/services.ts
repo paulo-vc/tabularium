@@ -4,6 +4,7 @@ import {
   DexieDraftRepository,
   DexieRollLogRepository,
   DexieChatRepository,
+  DexieFriendRepository,
   DexieGmKeyRepository,
   DexieImageRepository,
   DexieTrackRepository,
@@ -15,7 +16,7 @@ import {
   TabulaDatabase,
 } from '@tabula/storage';
 import type { DieRoller } from '@tabula/domain';
-import { generateGmKeyPair, type GmKeyPair } from '@tabula/sync';
+import { generateGmKeyPair, SilentPostOffice, type GmKeyPair, type PostOffice } from '@tabula/sync';
 import { BUILTIN_TEMPLATES, RETIRED_TEMPLATES } from '@tabula/templates';
 import { ONE_SHOT_PACKS, type OneShotPack } from '@/oneshot/pacote';
 import { CampaignService } from './campaigns';
@@ -23,6 +24,7 @@ import { DiceTable } from './dice-table';
 import { TemplateEditorService } from './editor';
 import { TemplateCatalog } from './catalog';
 import { FileService } from './files';
+import { FriendsService } from './friends';
 import { JournalService } from './journal';
 import { MusicService } from './music';
 import { SoundService } from './sounds';
@@ -74,10 +76,13 @@ export interface Services {
   attention: Attention;
   /** Galeria de imagens da campanha (cutscene). */
   gallery: GalleryService;
+  /** Amigos: pedidos, convites para a mesa e quem está no app. */
+  friends: FriendsService;
   device: DexieDeviceRepository;
   /** Repositórios para consultas reativas (listas). */
   sheetRepository: DexieSheetRepository;
   campaignRepository: DexieCampaignRepository;
+  friendRepository: DexieFriendRepository;
 }
 
 export interface ServiceOptions {
@@ -93,6 +98,8 @@ export interface ServiceOptions {
   attention?: Attention;
   /** Transporte da sessão ao vivo: WebRTC no app; rede em memória nos testes. */
   createTransport?: TransportFactory;
+  /** Correio dos amigos: relays públicos no app; em memória nos testes. Sem ele, não há rede. */
+  createPostOffice?: () => PostOffice;
   /** Repositório de sistemas da comunidade: CDN no app; memória nos testes. */
   registrySource?: RegistrySource;
   sha256?: Sha256;
@@ -115,6 +122,7 @@ export function createServices(
     createTransport = () => {
       throw new Error('Transporte da sessão não configurado');
     },
+    createPostOffice = () => new SilentPostOffice(),
     registrySource = new HttpRegistrySource(),
     sha256 = webSha256,
     appVersion = __APP_VERSION__,
@@ -162,12 +170,23 @@ export function createServices(
     chat,
     tracks,
   );
+  const friendRepository = new DexieFriendRepository(db);
   return {
     catalog,
     oneShots,
     device,
     sheetRepository,
     campaignRepository,
+    friendRepository,
+    friends: new FriendsService(
+      friendRepository,
+      device,
+      campaignRepository,
+      session,
+      clock,
+      ids,
+      createPostOffice,
+    ),
     sheets,
     files,
     editor: new TemplateEditorService(

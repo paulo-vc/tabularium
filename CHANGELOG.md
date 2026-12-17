@@ -4,6 +4,15 @@ As mudanças de cada versão, para quem usa o Tabularium RPG. Detalhes técnicos
 
 ## Próxima versão
 
+### Amigos
+
+- **Lista de amigos dentro do app**, sem conta: em **Amigos** (no menu do computador, no alto da tela no celular), passe o seu código de 20 letras, ou mostre o QR, e digite o código da outra pessoa. Ela recebe o pedido e aceita ou recusa.
+- **Convite direto para a mesa:** o Mestre toca em **Convidar** ao lado do amigo, na página Amigos ou em **Convidar jogadores**, na campanha. O convite aparece no Início da pessoa; com o app dela fechado, chega quando ela abrir. Vale por uma semana.
+- **Quem está no app:** cada amigo mostra se está com o app aberto, em que mesa está ou quando foi visto.
+- **Apelido, remover e bloquear** ficam no menu de cada amigo. Quem é bloqueado não consegue mais mandar pedido.
+- **Tudo cifrado:** pedidos, convites e presença passam por serviços públicos que não conseguem ler o conteúdo. Quem nunca abrir a página Amigos não usa nada disso.
+- **Convidar jogadores** vira uma janela, com os amigos, o código curto e o convite completo.
+
 ### Mesa de dados
 
 - **Uma janela para os dados:** rolar pela ficha abre uma mesinha hexagonal em 3D, e os dados caem, batem uns nos outros e param no resultado. A janela fecha sozinha se ninguém mexer nela; no computador, dá para arrastá-la para onde quiser. O friso da mesa usa a cor do sistema.

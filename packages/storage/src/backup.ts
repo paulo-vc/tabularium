@@ -3,6 +3,7 @@ import {
   CharacterSheetSchema,
   ChatMessageSchema,
   err,
+  FriendSchema,
   JournalEntrySchema,
   ok,
   RollEntrySchema,
@@ -43,6 +44,7 @@ const DATA_TABLES = [
   'gmKeys',
   'journal',
   'chat',
+  'friends',
 ] as const;
 const MEDIA_TABLES = ['images', 'tracks'] as const;
 type TableName = (typeof DATA_TABLES)[number] | (typeof MEDIA_TABLES)[number];
@@ -203,6 +205,7 @@ const RECORD_CHECKS: Record<TableName, (record: Row) => boolean> = {
   gmKeys: (record) => isText(record.campaignId) && isText(record.secretKey),
   journal: (record) => inCampaign(record) && JournalEntrySchema.safeParse(record.entry).success,
   chat: (record) => inCampaign(record) && ChatMessageSchema.safeParse(record.message).success,
+  friends: (record) => FriendSchema.safeParse(record).success,
   rollLog: (record) => inCampaign(record) && RollEntrySchema.safeParse(record.entry).success,
   images: (record) => {
     const data = bytes(record);

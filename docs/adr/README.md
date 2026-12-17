@@ -14,6 +14,7 @@ Cada decisão estrutural do projeto é registrada aqui, com contexto, alternativ
 | [0008](0008-lancar-sem-relay.md)               | Lançar a v0.1 sem relay (apenas P2P)                | Aceita                           |
 | [0009](0009-identidade-do-mestre.md)           | Identidade do Mestre provada por assinatura         | Aceita                           |
 | [0010](0010-distribuicao-desktop-e-android.md) | Distribuição da 1.0: desktop e Android, sem site    | Aceita                           |
+| [0011](0011-amigos-por-relays-nostr.md)        | Amigos por caixas cifradas em relays Nostr          | Aceita                           |
 
 ## Como criar uma ADR
 

@@ -1,14 +1,10 @@
 import type { CampaignInvite } from '@tabula/domain';
 import { describe, expect, it } from 'vitest';
 import { generateGmKeyPair, toBase64Url } from './identity';
-import {
-  fetchInviteByCode,
-  parseShortInviteCode,
-  serveInviteLobby,
-  shortInviteCode,
-} from './invite-lobby';
+import { fetchInviteByCode, serveInviteLobby, shortInviteCode } from './invite-lobby';
 import { MemoryNetwork } from './memory-transport';
 import { decodeMessage } from './protocol';
+import { parseShortCode } from './short-code';
 
 const gm = generateGmKeyPair();
 const secret = () => toBase64Url(crypto.getRandomValues(new Uint8Array(16)));
@@ -39,9 +35,9 @@ describe('código curto do convite', () => {
   it('aceita o código digitado de qualquer jeito', () => {
     const code = shortInviteCode(invite()) as string;
     const typed = code.toLowerCase().replace(/-/g, ' ').replace(/0/g, 'o').replace(/1/g, 'l');
-    expect(parseShortInviteCode(typed)).toBe(code);
-    expect(parseShortInviteCode('ABCD-EFGH')).toBeNull();
-    expect(parseShortInviteCode('https://exemplo.com/#/convite/abc')).toBeNull();
+    expect(parseShortCode(typed)).toBe(code);
+    expect(parseShortCode('ABCD-EFGH')).toBeNull();
+    expect(parseShortCode('https://exemplo.com/#/convite/abc')).toBeNull();
   });
 
   it('a jogadora busca o convite completo com o Mestre', async () => {

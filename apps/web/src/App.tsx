@@ -9,6 +9,7 @@ import { CampaignPage } from '@/pages/CampaignPage';
 import { CampaignsPage } from '@/pages/CampaignsPage';
 import { CommunityPage } from '@/pages/CommunityPage';
 import { EditorPage } from '@/pages/EditorPage';
+import { FriendsPage } from '@/pages/FriendsPage';
 import { HomePage } from '@/pages/HomePage';
 import { SheetsPage } from '@/pages/SheetsPage';
 import { InvitePage } from '@/pages/InvitePage';
@@ -41,6 +42,7 @@ export function App({ services }: { services: Services }) {
                 {(params) => <SystemPage key={params.id} id={params.id} />}
               </Route>
               <Route path="/campanhas" component={CampaignsPage} />
+              <Route path="/amigos" component={FriendsPage} />
               <Route path="/configuracoes" component={SettingsPage} />
               <Route path="/campanhas/:id/jogadores/:sheetId">
                 {(params) => (

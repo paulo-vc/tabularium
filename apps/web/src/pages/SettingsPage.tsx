@@ -491,6 +491,10 @@ function PrivacySection() {
           endereço de internet uns dos outros.
         </li>
         <li>Sussurros entre jogadores são cifrados de ponta a ponta: o Mestre não lê.</li>
+        <li>
+          Se você usa os Amigos, pedidos, convites e presença ficam cifrados em relays públicos, que
+          veem o seu endereço de internet, mas não o conteúdo.
+        </li>
         <li>O app só fala com o GitHub para ver atualizações e o catálogo da comunidade.</li>
       </ul>
       <a

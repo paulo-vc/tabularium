@@ -1,5 +1,13 @@
 import { expect, test, type Page } from '@playwright/test';
-import { createCampaign, inviteLink, joinWithInvite, newDevice, startTable } from './helpers';
+import {
+  befriend,
+  createCampaign,
+  inviteLink,
+  joinWithInvite,
+  newDevice,
+  signUpForFriends,
+  startTable,
+} from './helpers';
 
 /**
  * Capturas de tela do guia (docs/imagens), com o app de verdade. Não roda nos testes normais:
@@ -40,14 +48,38 @@ test('boas-vindas, ficha de exemplo e celular', async ({ browser }) => {
   await shot(page, 'celular.png');
 });
 
+test('amigos', async ({ browser }) => {
+  const gm = await newDevice(browser);
+  const code = await signUpForFriends(gm, 'Paulo');
+  for (const name of ['Ana', 'Rafa', 'Téo']) {
+    const friend = await newDevice(browser);
+    await signUpForFriends(friend, name);
+    await befriend(friend, gm, code);
+    if (name === 'Téo') await friend.goto('about:blank');
+  }
+  const asking = await newDevice(browser);
+  await signUpForFriends(asking, 'Duda');
+  await asking.getByLabel('Código da pessoa').fill(code);
+  await asking.getByRole('button', { name: 'Enviar pedido' }).click();
+  await createCampaign(gm);
+  await gm.goto('#/amigos');
+  await gm.getByRole('listitem').filter({ hasText: 'Ana' }).getByText('Convidar').click();
+  await expect(gm.getByText('Duda', { exact: true })).toBeVisible();
+  await expect(gm.getByText(/Visto há/)).toBeVisible();
+  await settle(gm);
+  await shot(gm, 'amigos.png');
+});
+
 test('convite, sessão do Mestre, combate, campanha da jogadora, dados e chat', async ({
   browser,
 }) => {
   const gm = await newDevice(browser);
   const player = await newDevice(browser);
   await createCampaign(gm);
+  await gm.getByRole('button', { name: 'Convidar jogadores' }).click();
   await settle(gm);
   await shot(gm, 'convite.png');
+  await gm.keyboard.press('Escape');
 
   await joinWithInvite(player, await inviteLink(gm), 'Ana', 'Lia');
   await startTable(gm, player, 'Ana');

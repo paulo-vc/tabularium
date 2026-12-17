@@ -1,6 +1,13 @@
 export { FORMAT_VERSION } from './format';
 export * from './result';
-export { IdSchema, KeySchema, LabelSchema, LIMITS, SemVerSchema } from './schema/primitives';
+export {
+  IdSchema,
+  KeySchema,
+  LabelSchema,
+  LIMITS,
+  SemVerSchema,
+  TimestampSchema,
+} from './schema/primitives';
 
 export * from './formula';
 
@@ -28,6 +35,7 @@ export {
 } from './sheet/migrate';
 
 export * from './campaign/schema';
+export * from './friends/schema';
 export {
   createCampaign,
   inviteFor,
@@ -46,6 +54,7 @@ export type {
   ChatRepository,
   DeviceRepository,
   DraftRepository,
+  FriendRepository,
   GmKeyRecord,
   GmKeyRepository,
   ImageRepository,

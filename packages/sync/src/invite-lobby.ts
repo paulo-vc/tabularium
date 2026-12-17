@@ -2,6 +2,7 @@ import { CampaignInviteSchema, type CampaignInvite } from '@tabula/domain';
 import { ed25519 } from '@noble/curves/ed25519.js';
 import { sha256 } from '@noble/hashes/sha2.js';
 import { fromBase64Url, toBase64Url, type GmKeyPair } from './identity';
+import { concat, formatShortCode, SHORT_CODE_BYTES, text } from './short-code';
 import type { SyncTransport } from './transport';
 
 /**
@@ -16,25 +17,9 @@ import type { SyncTransport } from './transport';
  */
 
 const CONTEXT = 'tabula/convite-curto/1';
-const CODE_BYTES = 13; // 100 bits, nos 13 bytes (os 4 últimos bits ficam em zero)
 const SALT_BYTES = 5;
-/** Base32 de Crockford: sem I, L, O e U, que se confundem ao ditar ou digitar. */
-const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
-
 const REQUEST = 0xc8;
 const RESPONSE = 0xc9;
-
-const text = (value: string) => new TextEncoder().encode(value);
-
-function concat(...parts: Uint8Array[]): Uint8Array {
-  const out = new Uint8Array(parts.reduce((sum, part) => sum + part.length, 0));
-  let offset = 0;
-  for (const part of parts) {
-    out.set(part, offset);
-    offset += part.length;
-  }
-  return out;
-}
 
 /** Os 100 bits do código, de um segredo e de uma chave do Mestre. */
 function codeBytes(secret: string, gmKey: string): Uint8Array | null {
@@ -42,40 +27,13 @@ function codeBytes(secret: string, gmKey: string): Uint8Array | null {
   if (key?.length !== 32) return null;
   const salt = sha256(concat(text(`${CONTEXT}\nsegredo\n`), text(secret))).slice(0, SALT_BYTES);
   const print = sha256(concat(text(`${CONTEXT}\nmestre\n`), salt, key));
-  const out = concat(salt, print.slice(0, CODE_BYTES - SALT_BYTES));
-  out[CODE_BYTES - 1] = (out[CODE_BYTES - 1] as number) & 0xf0;
-  return out;
-}
-
-function toBase32(bytes: Uint8Array): string {
-  let out = '';
-  let buffer = 0;
-  let bits = 0;
-  for (const byte of bytes) {
-    buffer = (buffer << 8) | byte;
-    bits += 8;
-    while (bits >= 5) {
-      out += ALPHABET[(buffer >>> (bits - 5)) & 31];
-      bits -= 5;
-    }
-  }
-  return out.slice(0, 20);
+  return concat(salt, print.slice(0, SHORT_CODE_BYTES - SALT_BYTES));
 }
 
 /** Código curto do convite, em grupos de 4. `null` se a chave do Mestre for inválida. */
 export function shortInviteCode(invite: CampaignInvite): string | null {
   const bytes = codeBytes(invite.secret, invite.gmKey);
-  return bytes ? (toBase32(bytes).match(/.{4}/g) ?? []).join('-') : null;
-}
-
-/**
- * Lê um código digitado: aceita minúsculas, espaços e hífens, e troca O por 0 e I/L por 1.
- * @returns o código normalizado, ou `null` se não for um código curto.
- */
-export function parseShortInviteCode(input: string): string | null {
-  const clean = input.toUpperCase().replace(/[\s-]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1');
-  if (clean.length !== 20 || ![...clean].every((char) => ALPHABET.includes(char))) return null;
-  return (clean.match(/.{4}/g) ?? []).join('-');
+  return bytes ? formatShortCode(bytes) : null;
 }
 
 /** A sala de espera do código: o nome e a senha saem do código (quem não o tem, não acha). */

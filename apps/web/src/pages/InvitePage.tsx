@@ -13,7 +13,7 @@ import { Label } from '@/components/ui/label';
 
 /** Página aberta pelo link de convite: mostra a campanha e confirma a entrada. */
 export function InvitePage({ code }: { code: string }) {
-  const { campaigns, campaignRepository } = useServices();
+  const { campaigns, campaignRepository, friends } = useServices();
   const [, navigate] = useLocation();
   const decoded = decodeInvite(code);
   const campaignId = decoded.ok ? decoded.value.campaignId : '';
@@ -51,6 +51,7 @@ export function InvitePage({ code }: { code: string }) {
         toast.error('Não foi possível entrar', { description: result.error.message });
         return;
       }
+      void friends.answerCampaign(result.value.id);
       navigate(`/campanhas/${result.value.id}`);
     } finally {
       setBusy(false);

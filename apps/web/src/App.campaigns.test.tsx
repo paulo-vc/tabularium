@@ -55,14 +55,13 @@ describe('Mestre', () => {
     await user.click(within(dialog).getByRole('button', { name: 'Criar campanha' }));
 
     expect(await screen.findByRole('heading', { name: 'A Mina Perdida' })).toBeInTheDocument();
-    // Em jsdom o endereço é http://localhost: há link e código.
-    expect((screen.getByLabelText('Link') as HTMLInputElement).value).toContain('#/convite/');
-    expect(screen.getByLabelText('Ou o código curto')).toHaveTextContent(
+    await user.click(screen.getByRole('button', { name: 'Convidar jogadores' }));
+    expect(await screen.findByLabelText('Código do convite')).toHaveTextContent(
       /^[0-9A-Z]{4}(-[0-9A-Z]{4}){4}$/,
     );
-    expect((screen.getByLabelText('Código completo do convite') as HTMLInputElement).value).toMatch(
-      /^[A-Za-z0-9_-]+$/,
-    );
+    // Em jsdom o endereço é http://localhost: há link.
+    await user.click(screen.getByRole('button', { name: 'Copiar link' }));
+    expect(await navigator.clipboard.readText()).toContain('#/convite/');
   });
 
   it('a próxima campanha já vem com o nome do Mestre preenchido', async () => {

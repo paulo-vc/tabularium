@@ -23,7 +23,7 @@ A ficha calcula sozinha o que depende de outros valores (modificadores, perícia
 ## Para o Mestre
 
 1. Em **Campanhas**, toque em **Nova campanha**, dê um nome e escolha o sistema.
-2. Mande o **convite** aos jogadores: o **código curto** de 20 letras, bom para ditar ou mandar no grupo (ele funciona com a sessão aberta), ou o **código completo**, que funciona a qualquer hora.
+2. Toque em **Convidar jogadores**. Quem já é seu amigo recebe o convite dentro do app. Aos outros, mande o **código curto** de 20 letras, bom para ditar ou mandar no grupo (ele funciona com a sessão aberta), ou o **convite completo**, que funciona a qualquer hora.
 3. Quando o jogo começar, toque em **Iniciar sessão**. Os jogadores entram pela campanha deles, e você vê as fichas mudando ao vivo.
 
 ![O convite da campanha](imagens/convite.png)
@@ -44,13 +44,23 @@ Na sessão, o Mestre também tem: o **combate** (ordem de turno, com criaturas o
 
 ## Para o jogador
 
-1. Em **Campanhas → Entrar com convite**, digite o código curto ou cole o código completo que o Mestre mandou.
+1. Em **Campanhas → Entrar com convite**, digite o código curto ou cole o convite completo que o Mestre mandou. Se o Mestre é seu amigo no app, o convite aparece no **Início**: toque em **Entrar**.
 2. Escolha uma ficha sua ou crie uma nova, do sistema da campanha.
 3. Quando o Mestre abrir a sessão, toque em **Entrar na sessão**. A ficha vai junto: o que você mudar nela aparece para o Mestre na hora.
 
 ![A campanha do lado do jogador](imagens/jogador-campanha.png)
 
 Quando chega a sua vez no combate, o app avisa com uma faixa grande na tela e um som (e, no computador, o ícone pisca na barra de tarefas).
+
+## Amigos
+
+Em **Amigos** (no menu do computador; no celular, o ícone no alto da tela), copie o seu código e mande a quem você quer adicionar, ou mostre o QR. Para adicionar alguém, digite o código da pessoa e toque em **Enviar pedido**; quando ela aceitar, um aparece na lista do outro.
+
+![A página Amigos](imagens/amigos.png)
+
+- **Convidar** chama o amigo para a campanha que você mestra. Com a sessão aberta, é a da sessão; sem ela, e com mais de uma campanha, o app pergunta qual. Com o app fechado, a pessoa recebe o convite quando abrir, até uma semana depois.
+- No **…** de cada amigo você muda o apelido (só você vê), remove ou bloqueia.
+- A lista fica neste aparelho. Para levá-la a outro, use a cópia de segurança.
 
 ## Na sessão
 

@@ -17,6 +17,11 @@ import {
   type DeviceRepository,
   type DraftRepository,
   FieldValueSchema,
+  FriendSchema,
+  FriendSelfSchema,
+  type Friend,
+  type FriendRepository,
+  type FriendSelf,
   GmSecretKeySchema,
   type FieldValue,
   type Issue,
@@ -324,6 +329,57 @@ export class DexieGmKeyRepository implements GmKeyRepository {
 
   async deleteCampaign(campaignId: string): Promise<void> {
     await this.db.gmKeys.delete(campaignId);
+  }
+}
+
+const FRIEND_SELF_KEY = 'amigos';
+
+export class DexieFriendRepository implements FriendRepository {
+  constructor(private readonly db: TabulaDatabase) {}
+
+  get(code: string): Promise<Friend | undefined> {
+    return this.db.friends.get(code);
+  }
+
+  list(): Promise<Friend[]> {
+    return this.db.friends.toArray();
+  }
+
+  async save(friend: Friend): Promise<void> {
+    const parsed = FriendSchema.safeParse(friend);
+    if (!parsed.success) {
+      throw new InvalidDataError('Amigo inválido', zodIssues(parsed.error.issues));
+    }
+    await this.db.friends.put(parsed.data);
+  }
+
+  update(code: string, changes: Partial<Friend>): Promise<Friend | undefined> {
+    return this.db.transaction('rw', this.db.friends, async () => {
+      const current = await this.db.friends.get(code);
+      if (!current) return undefined;
+      await this.save({ ...current, ...changes });
+      return this.db.friends.get(code);
+    });
+  }
+
+  async delete(code: string): Promise<void> {
+    await this.db.friends.delete(code);
+  }
+
+  async getSelf(): Promise<FriendSelf | undefined> {
+    const parsed = FriendSelfSchema.safeParse((await this.db.settings.get(FRIEND_SELF_KEY))?.value);
+    return parsed.success ? parsed.data : undefined;
+  }
+
+  async saveSelf(self: FriendSelf): Promise<void> {
+    await this.db.settings.put({ key: FRIEND_SELF_KEY, value: FriendSelfSchema.parse(self) });
+  }
+
+  updateSelf(change: (self: FriendSelf) => FriendSelf): Promise<void> {
+    return this.db.transaction('rw', this.db.settings, async () => {
+      const current = await this.getSelf();
+      if (current) await this.saveSelf(change(current));
+    });
   }
 }
 
