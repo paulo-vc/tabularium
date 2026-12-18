@@ -10,6 +10,7 @@ import { CopyIcon, PencilIcon, PlusIcon, SkullIcon, Trash2Icon } from 'lucide-re
 import { useId, useState } from 'react';
 import { CreatureDialog } from '@/components/bestiary/CreatureDialog';
 import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import type { ApplyChange } from './use-template-editor';
@@ -96,8 +97,30 @@ export function BestiaryEditor({
       <section className="space-y-2" aria-label="Criaturas do sistema">
         <p className="text-muted-foreground text-sm">
           Criaturas prontas que vêm com o sistema. O Mestre as usa no combate ou copia para a
-          campanha e ajusta. Os jogadores não veem o bestiário.
+          campanha e ajusta.
         </p>
+        <div className="flex items-start gap-2">
+          <Checkbox
+            id={`${base}-jogadores`}
+            checked={template.bestiaryForPlayers === true}
+            onCheckedChange={(value) =>
+              apply((t) => {
+                if (value === true) return { ...t, bestiaryForPlayers: true };
+                const { bestiaryForPlayers: _open, ...rest } = t;
+                return rest;
+              })
+            }
+          />
+          <div className="space-y-0.5">
+            <Label htmlFor={`${base}-jogadores`} className="font-normal">
+              Os jogadores podem ler o bestiário
+            </Label>
+            <p className="text-muted-foreground text-xs">
+              Vale para todas as criaturas do sistema. Desligado, só o Mestre vê. As criaturas que o
+              Mestre cria na campanha nunca aparecem para os jogadores.
+            </p>
+          </div>
+        </div>
         {creatures.length === 0 ? (
           <div className="text-muted-foreground flex flex-col items-center gap-2 rounded-lg border border-dashed py-10 text-center text-sm">
             <SkullIcon className="size-6" />

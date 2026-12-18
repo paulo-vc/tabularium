@@ -94,7 +94,7 @@ export function CodexEditor({ template, apply }: { template: SystemTemplate; app
       <section aria-label="Páginas do códice" className="space-y-2">
         <p className="text-muted-foreground text-sm">
           Habilidades, regras, itens, magias: o que a mesa consulta durante o jogo. Vai junto com o
-          sistema e os jogadores leem na campanha.
+          sistema, e os jogadores leem em Sistemas e na campanha.
         </p>
         {pages.length > 0 && (
           <ol className="space-y-1">

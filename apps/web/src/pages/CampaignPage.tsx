@@ -39,6 +39,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { readableParts, readingLabel } from '@/pages/SystemPage';
 
 export function CampaignPage({ id }: { id: string }) {
   const { campaignRepository, catalog } = useServices();
@@ -47,11 +48,11 @@ export function CampaignPage({ id }: { id: string }) {
     [campaignRepository, id],
   );
   const deviceId = useDeviceId();
-  // Páginas do códice que o jogador pode ler (o Mestre tem a aba Códice no painel dele).
-  const playerPages = useLiveQuery(async () => {
-    if (!campaign) return 0;
+  // O que o jogador pode ler do sistema (o Mestre tem o códice e o bestiário no painel dele).
+  const reading = useLiveQuery(async () => {
+    if (!campaign) return null;
     const template = await catalog.get(campaign.templateRef.id);
-    return template?.codex?.filter((page) => !page.gmOnly).length ?? 0;
+    return template ? readingLabel(readableParts(template, false)) : null;
   }, [catalog, campaign?.templateRef.id]);
 
   if (campaign === undefined || deviceId === undefined) return null;
@@ -79,10 +80,10 @@ export function CampaignPage({ id }: { id: string }) {
         <h1 className="text-2xl font-bold tracking-tight">{campaign.name}</h1>
         <Badge variant="secondary">{campaign.templateName}</Badge>
         {role !== 'mestre' && <Badge>Mestre: {campaign.gmName}</Badge>}
-        {role !== 'mestre' && (playerPages ?? 0) > 0 && (
+        {role !== 'mestre' && reading && (
           <Button variant="outline" size="sm" className="ml-auto" asChild>
             <Link href={`/campanhas/${campaign.id}/codice`}>
-              <LibraryBigIcon /> Códice do sistema
+              <LibraryBigIcon /> {reading} do sistema
             </Link>
           </Button>
         )}

@@ -21,6 +21,11 @@ As mudanças de cada versão, para quem usa o Tabularium RPG. Detalhes técnicos
 - **Rolagens dos outros:** com a mesa aberta, caem nela, na cor de quem rolou; com ela fechada, vêm num cartão no alto da tela.
 - **Dados refeitos:** modelos novos, com números maiores e cantos marcados. A cor de quem nunca escolheu uma passa a ser **Rubi**; quem já escolheu continua com a sua.
 
+### Sistemas
+
+- **Aprender um sistema antes de jogar:** em **Sistemas**, o botão de cada um diz o que há para ler: **Códice**, **Bestiário** ou os dois. Os jogadores leem dali ou pela campanha.
+- **Bestiário aberto aos jogadores:** quem cria um sistema escolhe, na aba **Bestiário** do editor, se os jogadores podem ler as criaturas. Sem marcar, continua só do Mestre, e as criaturas que o Mestre cria na campanha nunca aparecem.
+
 ## v1.2.0
 
 O app inteiro ganha uma cara nova, a **Grafite**: um escuro neutro, sem cor própria, em que a cor aparece só para identificar o sistema. Vêm junto um menu lateral, a tela de Início, a lista de fichas com busca e filtro, o carimbo de estado grave e a **mesa redonda** do Mestre, que mostra de relance quem está na vez, quem caiu e quem acabou de mudar a ficha. E a mesa ganha os **dados lacrados**: rolagens que ninguém vê, nem o Mestre, até ele revelar.
