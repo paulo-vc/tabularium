@@ -79,6 +79,7 @@ describe('música do Mestre', () => {
     await player.session.joinAsPlayer(campaign.id);
     await until(() => expect(playerMusic()).toBeNull());
 
+    await user.click(screen.getByRole('tab', { name: /Acervo/ }));
     await user.click(screen.getByRole('tab', { name: /Música/ }));
     await user.upload(
       screen.getByLabelText('Arquivo da trilha'),
