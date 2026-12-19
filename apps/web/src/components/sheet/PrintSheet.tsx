@@ -3,6 +3,7 @@ import {
   bonusEffects,
   defaultValue,
   listItemValue,
+  stepDiceSides,
   type BonusEffect,
   type CharacterSheet,
   type CompiledTemplate,
@@ -68,6 +69,12 @@ function FieldValueText({ field, ctx }: { field: FieldDef; ctx: Context }): Reac
   switch (field.type) {
     case 'computed': {
       const result = ctx.derived.computed[field.id];
+      const sides = stepDiceSides(ctx.compiled, ctx.values, ctx.derived, field.id);
+      if (sides !== undefined) {
+        const base = sides.map((s) => `d${s}`).join(' + ');
+        if (!result?.ok || result.value === 0) return base;
+        return `${base} ${signed(result.value)}`;
+      }
       return result?.ok ? formatNumber(result.value, field.signed) : '—';
     }
     case 'number': {
@@ -271,8 +278,12 @@ function Section({ section, ctx, depth }: { section: SectionNode; ctx: Context; 
           {rows.map((cells) => {
             const marks = cells.filter((f) => f.type === 'boolean');
             const values = cells.filter((f) => f.type !== 'boolean');
-            const main = values[0] ?? marks[0];
+            const main =
+              values.findLast((f) => f.type === 'computed' || f.type === 'number') ??
+              values[0] ??
+              marks[0];
             if (!main) return null;
+            const shownValues = main.type === 'computed' && main.rollDiceFrom ? [main] : values;
             return (
               <div
                 key={cells.map((f) => f.id).join('-')}
@@ -287,7 +298,7 @@ function Section({ section, ctx, depth }: { section: SectionNode; ctx: Context; 
                   </span>
                 )}
                 <span className="min-w-0 flex-1 truncate text-zinc-700">{main.label}</span>
-                {values.map((f) => (
+                {shownValues.map((f) => (
                   <span key={f.id} className="font-semibold tabular-nums">
                     <FieldValueText field={f} ctx={ctx} />
                   </span>

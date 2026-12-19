@@ -5,6 +5,8 @@ import {
   criticalDamage,
   describeRoll,
   isCriticalRoll,
+  shiftDieStep,
+  stepDiceExpression,
   supportsRollMode,
   DICE_LIMITS,
   parseDice,
@@ -118,6 +120,20 @@ describe('rollDice', () => {
     expect(checkExpression('1d20', 0, 'normal', 3, true)).toBe('3d20kl1');
     expect(isCriticalRoll(roll('1d100', sequence(1)), true)).toBe(true);
     expect(isCriticalRoll(roll('1d100', sequence(100)), true)).toBe(false);
+  });
+
+  it('dados de passo: soma os dados e ajusta +1/-1 passo no primeiro dado', () => {
+    expect(shiftDieStep(4, -1)).toBe(4);
+    expect(shiftDieStep(6, 1)).toBe(8);
+    expect(shiftDieStep(8, -1)).toBe(6);
+    expect(shiftDieStep(12, 1)).toBe(20);
+    expect(shiftDieStep(20, 1)).toBe(20);
+    expect(stepDiceExpression([8, 6], 0)).toBe('1d8+1d6');
+    expect(stepDiceExpression([8, 6], 2)).toBe('1d8+1d6+2');
+    expect(stepDiceExpression([8, 6], -1)).toBe('1d8+1d6-1');
+    expect(stepDiceExpression([8, 6], 0, 'vantagem')).toBe('1d10+1d6');
+    expect(stepDiceExpression([8, 6], 0, 'desvantagem')).toBe('1d6+1d6');
+    expect(stepDiceExpression([4], 0, 'desvantagem')).toBe('1d4');
   });
 
   it('crítico: o dado que vale na face máxima', () => {

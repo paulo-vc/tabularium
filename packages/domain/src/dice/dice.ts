@@ -246,6 +246,37 @@ export function supportsRollMode(checkDice: string): boolean {
 /** Máximo de dados num teste rolado pelo valor de um campo (ex.: atributo 5 → 5d20). */
 export const CHECK_DICE_MAX = 20;
 
+/** Escala padrão de dados de passo (step dice): d4 → d6 → d8 → d10 → d12 → d20. */
+export const STEP_DICE = [4, 6, 8, 10, 12, 20] as const;
+
+/** Sobe (+1) ou desce (-1) um dado na escala padrão de dados de passo. */
+export function shiftDieStep(sides: number, delta: -1 | 0 | 1): number {
+  if (delta === 0) return sides;
+  const exact = STEP_DICE.indexOf(sides as (typeof STEP_DICE)[number]);
+  if (exact >= 0) {
+    const next = Math.max(0, Math.min(STEP_DICE.length - 1, exact + delta));
+    return STEP_DICE[next] as number;
+  }
+  if (delta > 0) return STEP_DICE.find((die) => die > sides) ?? (STEP_DICE.at(-1) as number);
+  return [...STEP_DICE].reverse().find((die) => die < sides) ?? STEP_DICE[0];
+}
+
+/**
+ * Expressão de um teste com dados de passo (ex.: `[8, 6]` → `"1d8+1d6"`). `vantagem` sobe o
+ * primeiro dado em +1 passo; `desvantagem` desce em -1 passo.
+ */
+export function stepDiceExpression(
+  sides: readonly number[],
+  modifier: number,
+  mode: RollMode = 'normal',
+): string {
+  const delta: -1 | 0 | 1 = mode === 'vantagem' ? 1 : mode === 'desvantagem' ? -1 : 0;
+  const terms = sides.map((die, index) => `1d${index === 0 ? shiftDieStep(die, delta) : die}`);
+  const base = terms.join('+');
+  if (modifier === 0) return base;
+  return `${base}${modifier > 0 ? '+' : '-'}${Math.abs(modifier)}`;
+}
+
 /**
  * Rolagem de um teste: o dado do sistema (ex.: 1d20) mais o modificador. Com vantagem ou
  * desvantagem, dois dados ficando com o maior ou o menor ("2d20kh1+5"), se o dado dos testes

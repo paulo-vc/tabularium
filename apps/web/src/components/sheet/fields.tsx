@@ -38,6 +38,7 @@ import { formatNumber, parseNumber } from './format';
 import { markCount, Marks } from './Marks';
 import { BonusMark, BonusNote } from './Bonuses';
 import { AttackButtons, CheckButton, RollButton } from './roll-context';
+import { StepDieControl } from './StepDie';
 import { useDraft } from './use-draft';
 
 export type Derived = Result<number, EvaluationError> | undefined;
@@ -251,6 +252,21 @@ export function PrimitiveInput(props: PrimitiveProps<ListItemFieldDef>) {
     case 'boolean':
       return <BooleanInput {...props} field={field} />;
     case 'select':
+      if (field.display === 'dado' && !field.multiple) {
+        const current =
+          typeof props.value === 'string' && props.value !== ''
+            ? props.value
+            : (field.options[0]?.value ?? '');
+        return (
+          <StepDieControl
+            field={field}
+            value={current}
+            onChange={props.onChange}
+            label={props.label}
+            compact={props.compact ?? false}
+          />
+        );
+      }
       return <SelectInput {...props} field={field} />;
   }
 }
@@ -273,6 +289,15 @@ function LongTextInput({ value, onChange, id, label }: PrimitiveProps<FieldOf<'l
 // ---------- Campos compostos ----------
 
 function ComputedDisplay({ field, derived }: { field: FieldOf<'computed'>; derived: Derived }) {
+  // Teste por dados de passo (`rollDiceFrom`): o botão já mostra a expressão (`d8+d6`).
+  if (field.rollDiceFrom !== undefined && derived?.ok) {
+    return (
+      <div className="flex items-center gap-1">
+        <CheckButton label={field.label} modifier={derived.value} fieldId={field.id} />
+        <BonusMark field={field} />
+      </div>
+    );
+  }
   const text = derived?.ok ? formatNumber(derived.value, field.signed) : '—';
   const output = (
     <output
@@ -473,6 +498,7 @@ function ListControl({
         {items.map((item, index) => {
           // Em cartões (habilidades, rituais), o texto longo fica sempre aberto.
           const cards = field.display === 'cartoes';
+          const singleLine = !cards && inline.length + (field.attack ? 2 : 0) <= 6;
           const expanded = cards || open.has(item.id);
           const hasText = details.some((f) => {
             const value = listItemValue(f, item);
@@ -483,7 +509,7 @@ function ListControl({
               key={item.id}
               className={cn('rounded-md border p-2', cards && 'bg-card/60 space-y-1 p-3')}
             >
-              <div className={cn('flex flex-wrap items-end gap-2', !cards && 'sm:flex-nowrap')}>
+              <div className={cn('flex flex-wrap items-end gap-2', singleLine && 'sm:flex-nowrap')}>
                 {inline.map((itemField, column) => (
                   <div
                     key={itemField.id}
@@ -673,8 +699,13 @@ export function FieldControl({
   const isList = field.type === 'list';
   const marks =
     (field.type === 'number' || field.type === 'resource') && field.display === 'marcadores';
+  const stepDie = field.type === 'select' && field.display === 'dado';
   const labelsInput =
-    !isList && !marks && field.type !== 'computed' && !(field.type === 'select' && field.multiple);
+    !isList &&
+    !marks &&
+    !stepDie &&
+    field.type !== 'computed' &&
+    !(field.type === 'select' && field.multiple);
   // Um número ocupa o espaço de um número, não a largura inteira da coluna.
   const width =
     (field.type === 'number' && !marks) || field.type === 'computed'

@@ -662,6 +662,11 @@ const MODE_SHORT: Record<RollMode, string> = {
   vantagem: 'Vant.',
   desvantagem: 'Desv.',
 };
+const STEP_MODE_SHORT: Record<RollMode, string> = {
+  normal: 'Normal',
+  vantagem: '+1 passo',
+  desvantagem: '−1 passo',
+};
 
 /**
  * No celular, o que mais se usa no jogo fica embaixo, ao alcance do polegar: os primeiros
@@ -704,7 +709,8 @@ function ThumbBar({
   }, []);
   const shown = bars.slice(0, 2);
   const active = conditions ? selected(conditions, values[conditions.id]) : [];
-  const modes = roller && supportsRollMode(roller.checkDice);
+  const modes = roller && (supportsRollMode(roller.checkDice) || roller.stepMode === true);
+  const modeShort = roller?.stepMode ? STEP_MODE_SHORT : MODE_SHORT;
   const slot =
     'flex h-12 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-md px-1 text-[11px] leading-tight hover:bg-muted';
   return (
@@ -819,11 +825,11 @@ function ThumbBar({
         <button
           type="button"
           className={cn(slot, roller.mode !== 'normal' && 'text-primary')}
-          aria-label={`Próximo teste: ${roller.mode}. Trocar`}
+          aria-label={`Próximo teste: ${modeShort[roller.mode]}. Trocar`}
           onClick={() => roller.setMode(NEXT_MODE[roller.mode])}
         >
           <ChevronsUpDownIcon className="size-4" />
-          <span>{MODE_SHORT[roller.mode]}</span>
+          <span>{modeShort[roller.mode]}</span>
         </button>
       )}
     </div>

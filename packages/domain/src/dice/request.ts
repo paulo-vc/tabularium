@@ -1,10 +1,10 @@
 import { z } from 'zod';
 import { IdSchema, LabelSchema, LIMITS } from '../schema/primitives';
-import { checkDiceCount } from '../sheet/check';
+import { checkDiceCount, stepDiceSides } from '../sheet/check';
 import type { DerivedValues } from '../sheet/compute';
 import type { SheetValues } from '../sheet/schema';
 import type { CompiledTemplate } from '../template/compile';
-import { checkExpression, parseDice } from './dice';
+import { checkExpression, parseDice, stepDiceExpression } from './dice';
 
 /**
  * Rolagem pedida pelo Mestre: um teste da ficha ("Furtividade") que cada jogador escolhido
@@ -58,15 +58,17 @@ export function checkFields(compiled: CompiledTemplate): CheckField[] {
   return compiled.template.fields
     .filter(
       (field) =>
-        (field.type === 'computed' && field.signed === true) ||
-        (field.type === 'number' && field.rollsDice === true),
+        (field.type === 'computed' &&
+          (field.signed === true || field.rollDiceFrom !== undefined)) ||
+        (field.type === 'number' && field.rollsDice === true) ||
+        (field.type === 'select' && field.display === 'dado' && field.rollsDice === true),
     )
     .map((field) => ({ id: field.id, label: field.label }));
 }
 
 /**
  * A rolagem do teste de um campo nesta ficha, como o botão da ficha faria ("1d20+5",
- * "3d20kh1"). `null` se o campo não é um teste ou o valor não pode ser calculado agora.
+ * "3d20kh1", "1d8+1d6"). `null` se o campo não é um teste ou o valor não pode ser calculado agora.
  */
 export function checkExpressionFor(
   compiled: CompiledTemplate,
@@ -75,6 +77,17 @@ export function checkExpressionFor(
   fieldId: string,
 ): string | null {
   const field = compiled.fieldsById.get(fieldId);
+  const stepSides = stepDiceSides(compiled, values, derived, fieldId);
+  if (stepSides !== undefined) {
+    let modifier = 0;
+    if (field?.type === 'computed') {
+      const result = derived.computed[fieldId];
+      if (!result?.ok || !Number.isFinite(result.value)) return null;
+      modifier = Math.trunc(result.value);
+    }
+    const expression = stepDiceExpression(stepSides, modifier);
+    return parseDice(expression, compiled.template.dice).ok ? expression : null;
+  }
   let modifier: number | null = null;
   if (field?.type === 'computed' && field.signed === true) {
     const result = derived.computed[fieldId];

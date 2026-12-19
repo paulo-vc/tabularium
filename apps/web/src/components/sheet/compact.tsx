@@ -12,6 +12,7 @@ import { FieldControl, NumberInput, PrimitiveInput, type Derived } from './field
 import { formatNumber } from './format';
 import { BonusMark, BonusNote } from './Bonuses';
 import { CheckButton } from './roll-context';
+import { StepDieControl } from './StepDie';
 
 export interface CompactFieldProps {
   field: FieldDef;
@@ -34,6 +35,14 @@ function BigComputed({
   /** Valor dentro do selo hexagonal (modificador de atributo). */
   seal?: boolean;
 }) {
+  if (field.rollDiceFrom !== undefined && derived?.ok) {
+    return (
+      <span className="inline-flex items-center gap-0.5">
+        <CheckButton label={field.label} modifier={derived.value} fieldId={field.id} />
+        <BonusMark field={field} />
+      </span>
+    );
+  }
   const text = derived?.ok ? formatNumber(derived.value, field.signed) : '—';
   const output = (
     <output
@@ -142,6 +151,25 @@ export function StatTile({
     }
     // Sim/não: só o marcador (o rótulo já está no topo do bloco).
     if (field.type === 'boolean') return <Toggle {...main} />;
+    // Dado de passo (ex.: atributos do OP2): selo na forma do dado + botões -/+ e rolagem.
+    if (field.type === 'select' && field.display === 'dado' && !field.multiple) {
+      const current = currentOf(field, main.value);
+      const value =
+        typeof current === 'string' && current !== '' ? current : (field.options[0]?.value ?? '');
+      return (
+        <>
+          <StepDieControl
+            field={field}
+            value={value}
+            label={field.label}
+            tile
+            accent
+            onChange={(next) => main.onChange(next)}
+          />
+          {field.rollsDice && <CheckButton label={field.label} modifier={0} fieldId={field.id} />}
+        </>
+      );
+    }
     // Texto e escolha: só o controle (o rótulo já está no topo do bloco).
     if (field.type === 'text' || field.type === 'select' || field.type === 'dice') {
       return (
@@ -170,8 +198,14 @@ export function StatTile({
       </div>
     );
   }
+  const isStepDie = field.type === 'select' && field.display === 'dado' && !field.multiple;
   return (
-    <div className="bg-card flex min-w-0 flex-col items-center gap-1 rounded-lg border px-2 py-2 text-center">
+    <div
+      className={cn(
+        'bg-card flex min-w-0 flex-col items-center gap-1 rounded-lg border py-2 text-center',
+        isStepDie ? 'px-1' : 'px-2',
+      )}
+    >
       <span className="text-muted-foreground text-[11px] font-medium tracking-wide uppercase">
         {title}
       </span>
@@ -447,11 +481,29 @@ export function FieldLineHeader({
       ))}
       <span className="min-w-0 flex-1">{name}</span>
       {others.map((cell) => (
-        <span key={cell.field.id} className={cn(cell.field.type === 'select' ? 'w-36' : 'w-16')}>
+        <span
+          key={cell.field.id}
+          className={cn(
+            cell.field.type === 'select'
+              ? cell.field.display === 'dado'
+                ? 'w-22 text-center'
+                : 'w-36'
+              : 'w-16',
+          )}
+        >
           {columnName(cell.field.label)}
         </span>
       ))}
-      {main && <span className="w-20 text-right">Total</span>}
+      {main && (
+        <span
+          className={cn(
+            'text-right',
+            main.field.type === 'computed' && main.field.rollDiceFrom ? 'w-24' : 'w-20',
+          )}
+        >
+          {main.field.type === 'computed' && main.field.rollDiceFrom ? 'Teste' : 'Total'}
+        </span>
+      )}
     </div>
   );
 }
@@ -479,12 +531,26 @@ export function FieldLine({ cells }: { cells: CompactFieldProps[] }) {
         <span aria-hidden className="guia" />
       </span>
       {others.map((cell) => (
-        <div key={cell.field.id} className={cn(cell.field.type === 'select' ? 'w-36' : 'w-16')}>
+        <div
+          key={cell.field.id}
+          className={cn(
+            cell.field.type === 'select'
+              ? cell.field.display === 'dado'
+                ? 'flex w-22 justify-center'
+                : 'w-36'
+              : 'w-16',
+          )}
+        >
           <SecondaryValue {...cell} />
         </div>
       ))}
       {main && (
-        <div className="flex min-w-20 justify-end">
+        <div
+          className={cn(
+            'flex justify-end',
+            main.field.type === 'computed' && main.field.rollDiceFrom ? 'min-w-24' : 'min-w-20',
+          )}
+        >
           {main.field.type === 'computed' ? (
             <BigComputed field={main.field} derived={main.derived} size="md" />
           ) : (

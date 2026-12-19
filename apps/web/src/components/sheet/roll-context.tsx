@@ -3,6 +3,8 @@ import {
   criticalDamage,
   listItemValue,
   parseDice,
+  shiftDieStep,
+  stepDiceExpression,
   supportsRollMode,
   type CustomDie,
   type RollMode,
@@ -38,6 +40,10 @@ export interface Roller {
   setMode: (mode: RollMode) => void;
   /** Quantos dados o teste do campo rola (ex.: o atributo); sem isso, um. */
   checkCount?: ((fieldId: string) => number | undefined) | undefined;
+  /** Faces dos dados de passo de um campo (ex.: `[8, 6]` → `1d8+1d6`). */
+  stepSides?: ((fieldId: string) => number[] | undefined) | undefined;
+  /** O sistema usa dados de passo: a barra de rolagem oferece -1 passo / Normal / +1 passo. */
+  stepMode?: boolean | undefined;
   /** Dados do sistema (`4dF`), aceitos nas expressões. */
   dice?: readonly CustomDie[] | undefined;
 }
@@ -72,22 +78,31 @@ export function CheckButton({
 }: {
   label: string;
   modifier: number;
-  /** O campo do teste: o sistema pode rolar vários dados por ele (`checkDiceFrom`). */
+  /** O campo do teste: o sistema pode rolar vários dados (`checkDiceFrom`) ou dados de passo (`rollDiceFrom`). */
   fieldId?: string | undefined;
 }) {
   const roller = useContext(RollContext);
   if (!roller) return null;
-  const count = fieldId === undefined ? undefined : roller.checkCount?.(fieldId);
-  const expression = checkExpression(
-    roller.checkDice,
-    modifier,
-    roller.mode,
-    count,
-    roller.lowerIsBetter,
-  );
+  const stepSides = fieldId === undefined ? undefined : roller.stepSides?.(fieldId);
+  const count =
+    stepSides !== undefined || fieldId === undefined ? undefined : roller.checkCount?.(fieldId);
+  const expression =
+    stepSides !== undefined
+      ? stepDiceExpression(stepSides, modifier, roller.mode)
+      : checkExpression(roller.checkDice, modifier, roller.mode, count, roller.lowerIsBetter);
   if (!parseDice(expression, roller.dice).ok) return null;
-  // Teste com vários dados (o atributo): os dados ficam à vista no botão ("3d20").
-  const dice = count === undefined ? null : /^\d+d\d+/.exec(expression)?.[0];
+  // Teste com vários dados (OP1: "3d20") ou dados de passo (OP2: "d8+d6" ou "d8+d6+2").
+  let dice: string | null = null;
+  if (stepSides !== undefined) {
+    const delta: -1 | 0 | 1 =
+      roller.mode === 'vantagem' ? 1 : roller.mode === 'desvantagem' ? -1 : 0;
+    const base = stepSides
+      .map((sides, index) => `d${index === 0 ? shiftDieStep(sides, delta) : sides}`)
+      .join('+');
+    dice = modifier === 0 ? base : `${base}${modifier > 0 ? '+' : '-'}${Math.abs(modifier)}`;
+  } else if (count !== undefined) {
+    dice = /^\d+d\d+/.exec(expression)?.[0] ?? null;
+  }
   return (
     <Button
       type="button"
@@ -112,19 +127,69 @@ export function CheckButton({
 }
 
 /** No celular, só o começo do nome aparece ("Vant"); o leitor de tela lê o nome inteiro. */
-const MODES: readonly { mode: RollMode; label: string; rest: string; hint: string }[] = [
-  { mode: 'normal', label: 'Normal', rest: '', hint: 'Um dado' },
-  { mode: 'vantagem', label: 'Vant', rest: 'agem', hint: 'Dois dados, fica o maior' },
-  { mode: 'desvantagem', label: 'Desv', rest: 'antagem', hint: 'Dois dados, fica o menor' },
+interface RollModeOption {
+  mode: RollMode;
+  label: string;
+  rest: string;
+  full: string;
+  spaced?: boolean;
+  hint: string;
+}
+
+const MODES: readonly RollModeOption[] = [
+  { mode: 'normal', label: 'Normal', rest: '', full: 'Normal', hint: 'Um dado' },
+  {
+    mode: 'vantagem',
+    label: 'Vant',
+    rest: 'agem',
+    full: 'Vantagem',
+    hint: 'Dois dados, fica o maior',
+  },
+  {
+    mode: 'desvantagem',
+    label: 'Desv',
+    rest: 'antagem',
+    full: 'Desvantagem',
+    hint: 'Dois dados, fica o menor',
+  },
+];
+
+const STEP_MODES: readonly RollModeOption[] = [
+  {
+    mode: 'desvantagem',
+    label: '−1',
+    rest: 'passo',
+    full: '−1 passo',
+    spaced: true,
+    hint: 'Desce o dado principal em 1 passo',
+  },
+  {
+    mode: 'normal',
+    label: 'Normal',
+    rest: '',
+    full: 'Normal',
+    hint: 'Dados normais da ficha',
+  },
+  {
+    mode: 'vantagem',
+    label: '+1',
+    rest: 'passo',
+    full: '+1 passo',
+    spaced: true,
+    hint: 'Sobe o dado principal em 1 passo',
+  },
 ];
 
 /**
- * Vantagem ou desvantagem no próximo teste ou ataque da ficha. Só aparece quando o sistema
- * rola os testes com um dado só ("1d20").
+ * Vantagem/desvantagem (em sistemas de dado único, como 1d20) ou −1/+1 passo (em sistemas de
+ * dados de passo) no próximo teste ou ataque da ficha.
  */
 export function RollModeBar({ className }: { className?: string | undefined }) {
   const roller = useContext(RollContext);
-  if (!roller || !supportsRollMode(roller.checkDice)) return null;
+  if (!roller) return null;
+  const usesStep = roller.stepMode === true;
+  if (!usesStep && !supportsRollMode(roller.checkDice)) return null;
+  const items = usesStep ? STEP_MODES : MODES;
   return (
     <div
       role="group"
@@ -132,19 +197,20 @@ export function RollModeBar({ className }: { className?: string | undefined }) {
       title="Vale para o próximo teste ou ataque"
       className={cn('bg-muted/50 flex shrink-0 items-center gap-0.5 rounded-md p-0.5', className)}
     >
-      {MODES.map(({ mode, label, rest, hint }) => (
+      {items.map(({ mode, label, rest, full, spaced, hint }) => (
         <Button
           key={mode}
           type="button"
           size="sm"
           variant={roller.mode === mode ? (mode === 'normal' ? 'secondary' : 'default') : 'ghost'}
           aria-pressed={roller.mode === mode}
+          aria-label={full}
           title={hint}
           className="h-7 gap-0 px-1.5 text-xs sm:px-2"
           onClick={() => roller.setMode(mode)}
         >
           {label}
-          {rest && <span className="max-sm:sr-only">{rest}</span>}
+          {rest && <span className={cn('max-sm:sr-only', spaced && 'ml-1')}>{rest}</span>}
         </Button>
       ))}
     </div>
@@ -152,8 +218,8 @@ export function RollModeBar({ className }: { className?: string | undefined }) {
 }
 
 /**
- * Botões de ataque de um item de uma lista de ataques (`attack` no sistema): "Ataque" rola o
- * dado dos testes + o bônus; "Ataque + dano" rola os dois, num aviso só.
+ * Botões de ataque de um item de uma lista de ataques (`attack` no sistema): "Ataque" rola a
+ * expressão de ataque (ou o dado dos testes + o bônus); "Ataque + dano" rola os dois juntos.
  */
 export function AttackButtons({
   field,
@@ -168,18 +234,24 @@ export function AttackButtons({
   const roller = useContext(RollContext);
   const attack = field.attack;
   if (!roller || !attack) return null;
-  const bonusField = field.itemFields.find((f) => f.id === attack.bonus);
-  const damageField = field.itemFields.find((f) => f.id === attack.damage);
+  const bonusField = attack.bonus ? field.itemFields.find((f) => f.id === attack.bonus) : undefined;
+  const rollField = attack.roll ? field.itemFields.find((f) => f.id === attack.roll) : undefined;
+  const damageField = attack.damage
+    ? field.itemFields.find((f) => f.id === attack.damage)
+    : undefined;
   const bonus = bonusField ? Number(listItemValue(bonusField, item)) || 0 : 0;
-  const hit = checkExpression(
-    roller.checkDice,
-    bonus,
-    roller.mode,
-    undefined,
-    roller.lowerIsBetter,
-  );
+  const customRoll = rollField ? String(listItemValue(rollField, item) ?? '').trim() : '';
+  const hasCustomRoll = customRoll !== '' && parseDice(customRoll, roller.dice).ok;
+  let hit: string | null = null;
+  if (hasCustomRoll) {
+    hit = bonus === 0 ? customRoll : `${customRoll}${bonus > 0 ? '+' : '-'}${Math.abs(bonus)}`;
+  } else if (bonusField) {
+    hit = checkExpression(roller.checkDice, bonus, roller.mode, undefined, roller.lowerIsBetter);
+  }
   const damage = damageField ? String(listItemValue(damageField, item) ?? '') : '';
   const hasDamage = damage.trim() !== '' && parseDice(damage, roller.dice).ok;
+  if (hit === null || !parseDice(hit, roller.dice).ok) return null;
+  const hitExpression = hit;
   return (
     <div className="flex shrink-0 gap-1">
       <Button
@@ -188,9 +260,9 @@ export function AttackButtons({
         size="sm"
         className={cn('h-8', roller.mode !== 'normal' && 'border-primary text-primary')}
         aria-label={`Atacar com ${name}`}
-        title={`Rolar ${hit}`}
+        title={`Rolar ${hitExpression}`}
         onClick={() => {
-          roller.rollAll(name, [{ name: 'ataque', expression: hit }]);
+          roller.rollAll(name, [{ name: 'ataque', expression: hitExpression }]);
           roller.setMode('normal');
         }}
       >
@@ -203,17 +275,18 @@ export function AttackButtons({
           size="sm"
           className={cn('h-8', roller.mode !== 'normal' && 'border-primary text-primary')}
           aria-label={`Atacar com ${name} e rolar o dano`}
-          title={`Rolar ${hit} e ${damage}`}
+          title={`Rolar ${hitExpression} e ${damage}`}
           onClick={() => {
             roller.rollAll(name, [
-              { name: 'ataque', expression: hit },
+              { name: 'ataque', expression: hitExpression },
               {
                 name: 'dano',
                 expression: damage,
                 // Crítico (o 20 natural no d20): o dobro de dados no dano.
-                ...(supportsRollMode(roller.checkDice) && {
-                  critical: criticalDamage(damage, roller.dice),
-                }),
+                ...(!hasCustomRoll &&
+                  supportsRollMode(roller.checkDice) && {
+                    critical: criticalDamage(damage, roller.dice),
+                  }),
               },
             ]);
             roller.setMode('normal');
