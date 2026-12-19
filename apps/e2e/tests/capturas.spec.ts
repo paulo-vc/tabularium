@@ -23,8 +23,9 @@ const shot = (page: Page, name: string) =>
 test.skip(!process.env.CAPTURAS, 'Só com CAPTURAS=1 (gera as imagens do guia).');
 test.use({ viewport: { width: 1280, height: 720 } });
 
-/** Espera as fontes e as transições assentarem antes de fotografar. */
+/** Espera as fontes, as transições e os avisos ("Link copiado") antes de fotografar. */
 async function settle(page: Page) {
+  await expect(page.locator('[data-sonner-toast]')).toHaveCount(0);
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(600);
 }

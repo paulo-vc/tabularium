@@ -238,3 +238,17 @@ Mesmo roteiro da 1.0 (PR da versão, tag `v1.2.0`, conferir o rascunho, publicar
 - [ ] Sessão de verdade: o Mestre no desktop e um jogador no Android. A mesa redonda mostra o jogador, e tocar no lugar abre o card dele.
 - [ ] Dados lacrados: o Mestre pede Furtividade lacrada com DT; o jogador rola pelo cartão e vê o número, o Mestre vê só o selo. "Revelar todos" mostra o resultado aos dois, com "conferida com o lacre" e PASSOU/FALHOU para o Mestre.
 - [ ] Notas da release: o trecho da v1.2.0 do CHANGELOG, com o aviso de que a mesa toda precisa atualizar.
+
+## v1.3.0
+
+Mesmo roteiro da 1.2 (PR da versão, tag `v1.3.0`, conferir o rascunho, publicar como versão normal). O banco local vai da v11 para a v16, só com tabelas novas (amigos, história, documentos, mural e navio); a migração é automática, e a 1.2 não abre um banco que já passou para a 1.3. O protocolo ganhou as mensagens 21 a 24 (documentos, mural e navio), que a 1.2 ignora: **a mesa toda precisa estar na 1.3** para usá-los.
+
+- [ ] Na v1.2.0 instalada no Windows, a atualização chega, e campanhas, fichas, imagens e músicas abrem como antes.
+- [ ] No Android, o APK novo instala por cima da 1.2, com os dados no lugar.
+- [ ] Amigos: duas pessoas em redes diferentes se adicionam, o convite chega com o app fechado e abre a campanha.
+- [ ] Sessão de verdade, com o Mestre no desktop e um jogador no Android: um documento abre em tela cheia, um cartão do mural se move nos dois lados e uma anotação mostrada aparece para o Mestre.
+- [ ] História no app instalado: editor, canvas (no Android, arrastar e ampliar com a pinça) e grafo.
+- [ ] Mesa de dados no app instalado e no Android, com **Jogar com a mão** ligado.
+- [ ] Publicada a versão, juntar no `tabula-templates` os PRs do Ordem Paranormal 1.6.1, do Mysterium e do One Piece, um por vez, e instalar os dois sistemas novos pelo catálogo. Eles pedem o app 1.3.0: quem está na 1.2 vê "Precisa do Tabularium RPG 1.3.0".
+- [ ] Numa campanha de One Piece, o Mestre cria o navio e um jogador muda o casco e o cofre.
+- [ ] Notas da release: o trecho da v1.3.0 do CHANGELOG, com o aviso de que a mesa toda precisa atualizar.

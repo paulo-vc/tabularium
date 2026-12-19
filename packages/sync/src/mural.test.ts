@@ -101,6 +101,9 @@ function startPlayer(network: MemoryNetwork, userId: string, here = device()) {
   return Object.assign(here, { client, transport, change });
 }
 
+/** As imagens vão e são conferidas byte a byte: com a máquina ocupada, passa dos 5 s de costume. */
+const IMAGE_TIMEOUT = 20_000;
+
 const ids = (m: Mural) => m.cards.map((c) => c.id).sort();
 /** Deixa andar também o que depende das imagens guardadas. */
 async function settle(network: MemoryNetwork) {
@@ -187,45 +190,53 @@ describe('mural na sessão', () => {
     expect(bruno.mural.cards).toEqual([card('c1', 'mestre')]);
   });
 
-  it('a imagem de um jogador chega ao Mestre e, por ele, aos outros', async () => {
-    const network = new MemoryNetwork();
-    const gm = startHost(network);
-    const ana = startPlayer(network, 'ana');
-    const bruno = startPlayer(network, 'bruno');
-    await settle(network);
-    const { image, data } = photo();
-    ana.images.set(image.hash, data);
-    ana.change({ cards: [card('foto', 'ana', { kind: 'imagem', image })] });
-    await settle(network);
-    expect(gm.images.get(image.hash)).toEqual(data);
-    expect(bruno.images.get(image.hash)).toEqual(data);
+  it(
+    'a imagem de um jogador chega ao Mestre e, por ele, aos outros',
+    async () => {
+      const network = new MemoryNetwork();
+      const gm = startHost(network);
+      const ana = startPlayer(network, 'ana');
+      const bruno = startPlayer(network, 'bruno');
+      await settle(network);
+      const { image, data } = photo();
+      ana.images.set(image.hash, data);
+      ana.change({ cards: [card('foto', 'ana', { kind: 'imagem', image })] });
+      await settle(network);
+      expect(gm.images.get(image.hash)).toEqual(data);
+      expect(bruno.images.get(image.hash)).toEqual(data);
 
-    // Quem chega depois recebe do Mestre, sem a dona na mesa.
-    await ana.client.stop();
-    const lia = startPlayer(network, 'lia');
-    await settle(network);
-    expect(lia.images.get(image.hash)).toEqual(data);
-  });
+      // Quem chega depois recebe do Mestre, sem a dona na mesa.
+      await ana.client.stop();
+      const lia = startPlayer(network, 'lia');
+      await settle(network);
+      expect(lia.images.get(image.hash)).toEqual(data);
+    },
+    IMAGE_TIMEOUT,
+  );
 
-  it('a imagem que ficou pela metade vem na próxima conexão', async () => {
-    const network = new MemoryNetwork();
-    const gm = startHost(network);
-    const { image, data } = photo();
-    const ana = startPlayer(network, 'ana');
-    await settle(network);
-    ana.change({ cards: [card('foto', 'ana', { kind: 'imagem', image })] });
-    // Ainda sem a imagem no aparelho dela: o pedido do Mestre fica sem resposta.
-    await settle(network);
-    expect(gm.images.size).toBe(0);
-    network.disconnect(ana.transport);
-    await settle(network);
-    expect(ana.client.muralIsLive()).toBe(false);
-    ana.images.set(image.hash, data);
-    network.connect(ana.transport);
-    await settle(network);
-    expect(ana.client.muralIsLive()).toBe(true);
-    expect(gm.images.get(image.hash)).toEqual(data);
-  });
+  it(
+    'a imagem que ficou pela metade vem na próxima conexão',
+    async () => {
+      const network = new MemoryNetwork();
+      const gm = startHost(network);
+      const { image, data } = photo();
+      const ana = startPlayer(network, 'ana');
+      await settle(network);
+      ana.change({ cards: [card('foto', 'ana', { kind: 'imagem', image })] });
+      // Ainda sem a imagem no aparelho dela: o pedido do Mestre fica sem resposta.
+      await settle(network);
+      expect(gm.images.size).toBe(0);
+      network.disconnect(ana.transport);
+      await settle(network);
+      expect(ana.client.muralIsLive()).toBe(false);
+      ana.images.set(image.hash, data);
+      network.connect(ana.transport);
+      await settle(network);
+      expect(ana.client.muralIsLive()).toBe(true);
+      expect(gm.images.get(image.hash)).toEqual(data);
+    },
+    IMAGE_TIMEOUT,
+  );
 
   it('um mural cheio vai em várias mensagens, todas no tamanho permitido', () => {
     const full = mural({

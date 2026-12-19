@@ -2,7 +2,11 @@
 
 As mudanças de cada versão, para quem usa o Tabularium RPG. Detalhes técnicos ficam nos PRs e em [`docs/`](docs/).
 
-## Próxima versão
+## v1.3.0
+
+A campanha ganha lugar para tudo o que fica em volta da mesa: a **História** do Mestre, com notas ligadas, grafo e canvas, os **Documentos** que ele manda aos jogadores e o **Mural** que todos montam juntos. Cada ficha tem **Anotações** que só você vê até mostrar. Os **Amigos** entram na mesa por um convite direto, e os dados caem numa **mesa 3D**, com a opção de arremessar à mão. Chegam também as fichas próprias de **Ordem Paranormal 2 - Mysterium** e de **One Piece**, com um navio para o bando inteiro.
+
+> **Ao atualizar:** no computador, a atualização chega sozinha; no Android, baixe o APK novo na página da versão. Fichas, campanhas e sistemas continuam como estavam. A mesa toda precisa atualizar: quem ficar na 1.2 não recebe os documentos, o mural nem o navio. Ordem Paranormal 2 - Mysterium e One Piece se instalam pelo catálogo da comunidade e só abrem a partir desta versão.
 
 ### Campanha
 
