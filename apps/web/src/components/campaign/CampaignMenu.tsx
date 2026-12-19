@@ -24,7 +24,7 @@ export interface CampaignSection<T extends string> {
 }
 
 /**
- * Menu da campanha, do Mestre. No computador, uma coluna ao lado do menu do app, que continua no
+ * Menu da campanha. No computador, uma coluna ao lado do menu do app, que continua no
  * lugar; no celular, a barra inferior, com o que se usa durante o jogo e o resto em "Mais".
  */
 export function CampaignMenu<T extends string>({

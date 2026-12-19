@@ -1,5 +1,5 @@
 import type { StoryGraph } from '@tabula/domain';
-import type { Point, View } from './canvas-view';
+import type { Point, View } from '@/lib/canvas-view';
 
 /** Onde cada nota do grafo está e para onde vai. */
 export type Layout = ReadonlyMap<string, Point & { vx: number; vy: number }>;

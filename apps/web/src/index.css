@@ -906,6 +906,31 @@ html {
   outline: 2px solid #d9443c;
   outline-offset: 3px;
 }
+/* Mural: cada tipo de cartão é de um papel. As letras vêm com os documentos (paper.css). */
+.canvas-cartao[data-papel='pessoa'] {
+  background: #f4ead0;
+}
+.canvas-cartao[data-papel='imagem'] {
+  background: #fafafa;
+}
+.canvas-cartao[data-papel='documento'] {
+  background: #e9e2cf;
+}
+.mural-titulo {
+  font:
+    600 1.3125rem/1.15 'Caveat Variable',
+    cursive;
+}
+[data-papel='documento'] .mural-titulo {
+  font:
+    1rem/1.25 'Special Elite',
+    monospace;
+}
+.mural-autor {
+  color: #6b5d4c;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+}
 .canvas-trecho {
   color: #5a4d3e;
   line-height: 1.35;
@@ -915,6 +940,13 @@ html {
 }
 .canvas-opcoes:hover {
   background: #2a221a1a;
+}
+.canvas-cartao[data-papel='imagem'] .canvas-opcoes {
+  background: #fafafad9;
+  color: #2a221a;
+}
+.canvas-cartao[data-papel='imagem'] .canvas-opcoes:hover {
+  background: #fafafa;
 }
 /* A área de toque é bem maior que o alfinete. */
 .canvas-alfinete {

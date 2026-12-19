@@ -1,5 +1,9 @@
 import {
   canSee,
+  EMPTY_MURAL,
+  isEmptyMural,
+  mergeMural,
+  muralChanges,
   type Bonus,
   type ChatMessage,
   type Cover,
@@ -11,6 +15,7 @@ import {
   type FieldValue,
   type JournalEntry,
   type Cutscene,
+  type Mural,
   type PublicTracker,
   type RollEntry,
   type RollRequest,
@@ -28,6 +33,7 @@ import {
   encodeChat,
   encodeWhisper,
   encodeImageRequest,
+  encodeMural,
   encodeTrackRequest,
   encodeSeal,
   PROTOCOL_VERSION,
@@ -39,6 +45,7 @@ import {
 import { newChallenge, verifyChallenge } from './identity';
 import { FileAssembler } from './file-transfer';
 import { ImageAssembler } from './image-transfer';
+import { MuralImages, type MuralImageStore } from './mural-images';
 import { BONUSES, readBonuses, reconcile, VALUES } from './sheet-doc';
 import type { SealOpening } from './seal';
 import { generateWhisperKeys, openWhisper, sealWhisper } from './whisper';
@@ -105,6 +112,10 @@ export interface ClientCallbacks {
   onDocument?: (document: SharedDocument, present: boolean) => void;
   /** Os documentos que continuam visíveis a este jogador: os outros devem ser apagados. */
   onDocumentKeep?: (ids: string[]) => void;
+  /** O que mudou no mural: do Mestre ou, por ele, dos outros jogadores. */
+  onMural?: (changes: Mural) => void;
+  /** Onde ficam as imagens do mural neste aparelho. */
+  muralStore?: MuralImageStore;
   /** O Mestre mostrou uma imagem à mesa (`null`: fechou). */
   onCutscene?: (cutscene: Cutscene | null) => void;
   /** Chegou, completa e conferida, a imagem pedida com `requestImage`. */
@@ -150,6 +161,12 @@ export class SessionClient {
   /** Cutscene atual (para saber qual imagem aceitar) e a imagem sendo recebida. */
   private cutscene: Cutscene | null = null;
   private assembler: ImageAssembler | null = null;
+  /** A cópia do mural deste aparelho e o que o Mestre já tem dela. */
+  private mural: Mural = EMPTY_MURAL;
+  private muralAtGm: Mural = EMPTY_MURAL;
+  /** O mural do Mestre chegou inteiro: o que mudar aqui segue na hora. */
+  private muralLive = false;
+  private readonly muralImages: MuralImages | null;
   /** Música atual (para saber qual trilha aceitar) e a trilha sendo recebida. */
   private music: MusicState | null = null;
   private trackAssembler: FileAssembler | null = null;
@@ -174,6 +191,13 @@ export class SessionClient {
     this.latest = sheet;
     this.ready = false;
     this.gmKey = campaign.gmKey;
+    this.muralImages = callbacks.muralStore
+      ? new MuralImages(
+          callbacks.muralStore,
+          () => this.mural,
+          (peerId, data) => !this.stopped && this.transport.send(peerId, data),
+        )
+      : null;
     if (savedState) {
       try {
         Y.applyUpdate(this.doc, savedState, LOCAL);
@@ -215,6 +239,7 @@ export class SessionClient {
         this.challenged.delete(peerId);
         if (peerId !== this.gmPeer) return;
         this.gmPeer = null;
+        this.leaveMural(peerId);
         this.setWhisperPeers([]);
         if (this.current.state !== 'recusado') this.setStatus({ state: 'procurando-mestre' });
       },
@@ -264,6 +289,46 @@ export class SessionClient {
       (bytes) => bytes.byteLength <= MAX_TRACK_BYTES && sniffAudioMime(bytes) === track.mime,
     );
     this.transport.send(this.gmPeer, encodeTrackRequest(hash));
+  }
+
+  /** A cópia do mural neste aparelho. O que for novo segue para a mesa (já ou ao conectar). */
+  setMural(mural: Mural): void {
+    this.mural = mergeMural(this.mural, mural);
+    this.muralImages?.prune();
+    this.sendMural();
+  }
+
+  /** Se o mural está ao vivo: o do Mestre chegou inteiro, e as mudanças vão e vêm na hora. */
+  muralIsLive(): boolean {
+    return this.muralLive;
+  }
+
+  private sendMural(): void {
+    if (!this.muralLive || this.gmPeer === null || this.stopped) return;
+    const changes = muralChanges(this.muralAtGm, this.mural);
+    if (isEmptyMural(changes)) return;
+    this.muralAtGm = mergeMural(this.muralAtGm, changes);
+    for (const message of encodeMural(changes)) this.transport.send(this.gmPeer, message);
+  }
+
+  private receiveMural(peerId: string, changes: Mural, done: boolean): void {
+    this.muralAtGm = mergeMural(this.muralAtGm, changes);
+    const before = this.mural;
+    this.mural = mergeMural(before, changes);
+    const news = muralChanges(before, this.mural);
+    if (!isEmptyMural(news)) this.callbacks.onMural?.(news);
+    if (news.removed.length > 0) this.muralImages?.prune();
+    void this.muralImages?.want(peerId);
+    if (!done) return;
+    this.muralLive = true;
+    this.sendMural();
+    for (const listener of this.listeners) listener();
+  }
+
+  private leaveMural(peerId: string): void {
+    this.muralLive = false;
+    this.muralAtGm = EMPTY_MURAL;
+    this.muralImages?.forget(peerId);
   }
 
   /** Caminho e latência da conexão com o Mestre (`null` sem Mestre ou sem medida). */
@@ -421,6 +486,7 @@ export class SessionClient {
     if (message.type === 'bye') {
       // O Mestre encerrou a sessão (a conexão pode continuar aberta).
       this.gmPeer = null;
+      this.leaveMural(peerId);
       this.challenged.delete(peerId);
       if (this.current.state !== 'recusado') this.setStatus({ state: 'procurando-mestre' });
       return;
@@ -503,6 +569,17 @@ export class SessionClient {
         this.assembler = null;
         this.callbacks.onImage?.(message.hash, image);
       }
+      void this.muralImages?.part(peerId, message);
+      return;
+    }
+
+    if (message.type === 'image-request') {
+      void this.muralImages?.asked(peerId, message.hash);
+      return;
+    }
+
+    if (message.type === 'mural') {
+      this.receiveMural(peerId, message.changes, message.done);
       return;
     }
 

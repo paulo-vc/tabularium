@@ -6,7 +6,7 @@ As mudanças de cada versão, para quem usa o Tabularium RPG. Detalhes técnicos
 
 ### Campanha
 
-- **Menu novo para o Mestre:** as partes da campanha saem do meio da página e vão para uma coluna ao lado do menu do app, no computador, e para a barra de baixo, no celular. O menu do app continua no lugar, com a sessão ao vivo. Cada parte tem o próprio endereço: **Voltar** leva para onde você estava, e não para fora da campanha. São **Mesa** (os jogadores e o convite), **História**, **Acervo** (documentos, imagens e música), **Consulta** (bestiário e códice) e **Ajustes** (capa, convite e excluir). No celular, **Combate** e **Rolagens** também ficam na barra, e o que se usa menos fica em **Mais**.
+- **Menu novo para o Mestre:** as partes da campanha saem do meio da página e vão para uma coluna ao lado do menu do app, no computador, e para a barra de baixo, no celular. O menu do app continua no lugar, com a sessão ao vivo. Cada parte tem o próprio endereço: **Voltar** leva para onde você estava, e não para fora da campanha. São **Mesa** (os jogadores e o convite), **História**, **Mural**, **Acervo** (documentos, imagens e música), **Consulta** (bestiário e códice) e **Ajustes** (capa, convite e excluir). No celular, **Combate** e **Rolagens** também ficam na barra, e o que se usa menos fica em **Mais**.
 - **O diário sai de baixo da mesa** nas telas largas e fica em **História**, igual em todo tamanho de tela.
 - **Escrever a história em capítulos:** em **História › Escrever**, o índice mostra os capítulos com as cenas na ordem. Arraste uma cena para mudar de lugar ou de capítulo, e toque no nome do capítulo para ler tudo de uma vez. Cada nota conta as palavras e tem modelos com perguntas para começar (cena, pessoa, lugar, facção, pista e sessão).
 - **Texto já formatado enquanto se escreve:** a nota não tem mais um modo de ler e outro de escrever. As marcas (`**negrito**`, `## título`…) aparecem só onde está o cursor. Há tarefas que se marcam num toque, destaque, tabelas e quadros (**Leia em voz alta**, **Segredo**, **Pista**, **Perigo** e **Nota**), e `![[Nome]]` mostra uma nota dentro de outra. As tarefas, o destaque e os quadros também valem no códice dos sistemas.
@@ -20,7 +20,11 @@ As mudanças de cada versão, para quem usa o Tabularium RPG. Detalhes técnicos
 - **Só o Mestre vê** a história: ela fica no aparelho dele e entra na cópia de segurança. O que vai para a mesa continua sendo o diário.
 - **Documentos:** em **Acervo › Documentos**, o Mestre escreve pergaminho, carta, jornal, ficha policial, e-mail ou conversa de celular, e vê o papel mudar enquanto digita. O texto salva sozinho.
 - **Mandar um documento** a todos ou a um jogador abre o papel em tela cheia para quem está na mesa. Quem está fora recebe quando entrar na sessão. O que o Mestre escreve depois só aparece para os jogadores quando ele manda de novo, e dá para tirar deles a qualquer momento.
-- **O jogador relê quando quiser:** o que recebeu fica em **Documentos**, na página da campanha, mesmo sem sessão.
+- **O jogador relê quando quiser:** o que recebeu fica em **Documentos**, no menu da campanha, mesmo sem sessão.
+- **Mural:** um quadro de investigação que a mesa inteira monta junta. O Mestre e os jogadores prendem pistas, pessoas e imagens, arrastam os cartões e ligam um ao outro com fios. Cada cartão mostra quem o colocou. Todos arrastam e ligam; o texto, só quem colocou o cartão e o Mestre mudam ou tiram.
+- **Ao vivo com a sessão do Mestre aberta:** o que um muda aparece para os outros na hora. Fora dela, cada um mexe na própria cópia, e tudo se junta na próxima sessão, sem que a mudança de um apague a do outro.
+- **Fixar no mural:** as anotações da ficha e os documentos viram cartões num toque. Fixar de novo atualiza o mesmo cartão.
+- **Menu da campanha também para o jogador:** **Mesa**, **Minha ficha**, **Mural** e **Documentos**, ao lado no computador e embaixo no celular.
 - No celular, os avisos aparecem acima da barra de baixo, sem cobrir o menu.
 
 ### Ficha

@@ -10,6 +10,7 @@ export { SessionHost, type HostCampaign, type HostPlayer, type SavedSheetState }
 export { generateGmKeyPair, type GmKeyPair } from './identity';
 export { chunkImage, hashImage } from './image-transfer';
 export { chunkBytes, hashBytes } from './file-transfer';
+export { type MuralImageStore } from './mural-images';
 export { MemoryNetwork, MemoryTransport } from './memory-transport';
 export { MAX_MESSAGE_BYTES, PROTOCOL_VERSION, SEAL_LIMIT } from './protocol';
 export { openSeal, sealRoll, SealOpeningSchema, type SealOpening } from './seal';

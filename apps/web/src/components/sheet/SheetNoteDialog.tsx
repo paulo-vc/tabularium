@@ -5,7 +5,7 @@ import {
   type CodexPage,
   type SheetNote,
 } from '@tabula/domain';
-import { Trash2Icon } from 'lucide-react';
+import { PinIcon, Trash2Icon } from 'lucide-react';
 import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { toast } from 'sonner';
 import { useServices } from '@/app/services-context';
@@ -60,6 +60,8 @@ interface NoteViewProps {
   onTag: (tag: string) => void;
   /** O botão de mostrar ao Mestre, quando há um. */
   share: (note: SheetNote) => ReactNode;
+  /** Fixa a anotação, como está escrita agora, no mural da campanha. */
+  onPin: ((note: SheetNote) => void) | undefined;
 }
 
 /** Uma anotação da ficha aberta, sempre pronta para mexer. */
@@ -99,6 +101,7 @@ function NoteView({
   onOpen,
   onTag,
   share,
+  onPin,
 }: NoteViewProps & { note: SheetNote; fresh: boolean }) {
   const { sheetNotes } = useServices();
   const editor = useRef<StoryEditorHandle>(null);
@@ -211,6 +214,14 @@ function NoteView({
           </SelectContent>
         </Select>
         {share(note)}
+        {onPin && (
+          <Button
+            variant="outline"
+            onClick={() => onPin({ ...note, title: title.trim() || note.title, body })}
+          >
+            <PinIcon /> Fixar no mural
+          </Button>
+        )}
       </div>
       <FormatToolbar editor={editor} body={body} />
       <Suspense fallback={<div className="nota-editor" />}>

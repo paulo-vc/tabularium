@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fitView, freeSpot, toCanvas, zoomAt } from './canvas-view';
+import { fitView, freeSpot, toCanvas, zoomAt } from '@/lib/canvas-view';
 import { applyMark } from './text-marks';
 
 describe('vista do canvas', () => {
