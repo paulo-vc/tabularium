@@ -1,6 +1,7 @@
 import type { Campaign } from '@tabula/domain';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
+  ArchiveIcon,
   BookOpenIcon,
   DicesIcon,
   ImageIcon,
@@ -15,7 +16,6 @@ import {
 import { useMemo, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { useServices } from '@/app/services-context';
-import { useMediaQuery } from '@/components/use-media-query';
 import { useDiceAccent } from '@/components/live/use-dice-table';
 import { systemTheme } from '@/components/use-system-accent';
 import { CampaignBestiary } from '@/components/bestiary/CampaignBestiary';
@@ -35,23 +35,16 @@ import { TabBar, type TabItem } from '@/components/TabBar';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
-type Tab =
-  | 'jogadores'
-  | 'combate'
-  | 'rolagens'
-  | 'bestiario'
-  | 'codice'
-  | 'cutscene'
-  | 'musica'
-  | 'diario'
-  | 'campanha';
+type Tab = 'mesa' | 'combate' | 'rolagens' | 'historia' | 'acervo' | 'consulta' | 'ajustes';
+type Collection = 'imagens' | 'musica';
+type Reference = 'bestiario' | 'codice';
 
 /** Abas que no computador ficam na coluna da direita (no celular, viram abas). */
 const SIDE: readonly Tab[] = ['combate', 'rolagens'];
 
 /**
- * Painel do Mestre. À esquerda, abas (jogadores, cutscene, diário, campanha); à direita, uma
- * coluna sempre à vista com o combate e as rolagens, para conduzir a cena sem trocar de aba.
+ * Painel do Mestre. De um lado, as abas (mesa, história, acervo, consulta, ajustes); do outro,
+ * uma coluna sempre à vista com o combate e as rolagens, para conduzir a cena sem trocar de aba.
  * No celular, o combate e as rolagens também viram abas.
  */
 export function GameMasterView({ campaign }: { campaign: Campaign }) {
@@ -63,39 +56,31 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
     () => catalog.get(campaign.templateRef.id),
     [catalog, campaign.templateRef.id],
   );
-  const [tab, setTab] = useState<Tab>('jogadores');
+  const [tab, setTab] = useState<Tab>('mesa');
+  // Cada grupo lembra a parte aberta enquanto o Mestre passeia pelas outras abas.
+  const [collection, setCollection] = useState<Collection>('imagens');
+  const [reference, setReference] = useState<Reference>('bestiario');
   // Pedir rolagem: aberto pela barra da sessão (todos) ou pelo card de um jogador (só ele).
   const [requesting, setRequesting] = useState<{ to?: string[] } | null>(null);
   const compiled = useMemo(
     () => (template ? catalog.compile(template) : undefined),
     [catalog, template],
   );
-  // Telas largas: a aba Jogadores vira a Mesa e leva também o diário.
-  const wide = useMediaQuery('(min-width: 80rem)');
   const active = live.kind === 'mestre' && live.campaignId === campaign.id;
   const online = active ? live.players.filter((p) => p.online).length : 0;
   const inCombat = active && live.initiative !== null;
   const side = SIDE.includes(tab);
-  // No computador, as abas da direita não existem: o painel da esquerda mostra os jogadores.
-  // Em telas largas, a primeira aba vira a "Mesa": os jogadores em volta da mesa e, embaixo,
-  // o diário (as notas do Mestre); a aba Diário some.
-  const main: Tab = side || (wide && tab === 'diario') ? 'jogadores' : tab;
+  // No computador, o combate e as rolagens não são abas: o painel ao lado mostra a mesa.
+  const main: Tab = side ? 'mesa' : tab;
+  const playing = active && live.music?.playing === true;
 
   const tabs: TabItem<Tab>[] = [
     {
-      id: 'jogadores',
+      id: 'mesa',
       label: (
         <>
-          {wide ? (
-            <>
-              <BookOpenIcon className="size-4" /> Mesa
-            </>
-          ) : (
-            <>
-              <UsersIcon className="size-4" /> Jogadores
-              {online > 0 && <Badge variant="secondary">{online}</Badge>}
-            </>
-          )}
+          <UsersIcon className="size-4" /> Mesa
+          {online > 0 && <Badge variant="secondary">{online}</Badge>}
         </>
       ),
     },
@@ -119,6 +104,60 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
       ),
     },
     {
+      id: 'historia',
+      label: (
+        <>
+          <BookOpenIcon className="size-4" /> História
+        </>
+      ),
+    },
+    {
+      id: 'acervo',
+      label: (
+        <>
+          <ArchiveIcon className="size-4" /> Acervo
+          {playing && <span className="bg-primary size-2 rounded-full" aria-hidden />}
+        </>
+      ),
+    },
+    {
+      id: 'consulta',
+      label: (
+        <>
+          <LibraryBigIcon className="size-4" /> Consulta
+        </>
+      ),
+    },
+    {
+      id: 'ajustes',
+      label: (
+        <>
+          <SettingsIcon className="size-4" /> Ajustes
+        </>
+      ),
+    },
+  ];
+  const collections: TabItem<Collection>[] = [
+    {
+      id: 'imagens',
+      label: (
+        <>
+          <ImageIcon className="size-4" /> Imagens
+        </>
+      ),
+    },
+    {
+      id: 'musica',
+      label: (
+        <>
+          <MusicIcon className="size-4" /> Música
+          {playing && <span className="bg-primary size-2 rounded-full" aria-hidden />}
+        </>
+      ),
+    },
+  ];
+  const references: TabItem<Reference>[] = [
+    {
       id: 'bestiario',
       label: (
         <>
@@ -131,42 +170,6 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
       label: (
         <>
           <LibraryBigIcon className="size-4" /> Códice
-        </>
-      ),
-    },
-    {
-      id: 'cutscene',
-      label: (
-        <>
-          <ImageIcon className="size-4" /> Cutscene
-        </>
-      ),
-    },
-    {
-      id: 'musica',
-      label: (
-        <>
-          <MusicIcon className="size-4" /> Música
-          {active && live.music?.playing && (
-            <span className="bg-primary size-2 rounded-full" aria-hidden />
-          )}
-        </>
-      ),
-    },
-    {
-      id: 'diario',
-      className: 'xl:hidden',
-      label: (
-        <>
-          <BookOpenIcon className="size-4" /> Diário
-        </>
-      ),
-    },
-    {
-      id: 'campanha',
-      label: (
-        <>
-          <SettingsIcon className="size-4" /> Campanha
         </>
       ),
     },
@@ -190,29 +193,52 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
       <TabBar label="Partes da campanha" tabs={tabs} active={tab} onChange={setTab} />
       {/*
         Telas largas: combate e rolagens à esquerda e, no centro, a mesa redonda com os
-        jogadores e o diário. Telas médias: mesa e, ao lado, combate e rolagens. Celular: abas.
+        jogadores. Telas médias: mesa e, ao lado, combate e rolagens. Celular: abas.
       */}
       <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_24rem] xl:grid-cols-[22rem_minmax(0,1fr)]">
         <div
           role="tabpanel"
           className={cn('min-w-0 space-y-4 xl:col-start-2 xl:row-start-1', side && 'max-lg:hidden')}
         >
-          {main === 'jogadores' && (
+          {main === 'mesa' && (
             <>
               <InviteButton campaign={campaign} />
               <GameMasterPlayers
                 campaign={campaign}
                 onRequestRoll={(userId) => setRequesting({ to: [userId] })}
               />
-              {wide && <GameMasterJournal campaignId={campaign.id} />}
             </>
           )}
-          {main === 'bestiario' && <CampaignBestiary campaign={campaign} template={template} />}
-          {main === 'codice' && <CodexReader pages={template?.codex ?? []} />}
-          {main === 'cutscene' && <CutscenePanel campaignId={campaign.id} />}
-          {main === 'musica' && <MusicPanel campaignId={campaign.id} />}
-          {main === 'diario' && <GameMasterJournal campaignId={campaign.id} />}
-          {main === 'campanha' && (
+          {main === 'historia' && <GameMasterJournal campaignId={campaign.id} />}
+          {main === 'acervo' && (
+            <>
+              <TabBar
+                label="Partes do acervo"
+                variant="pilulas"
+                tabs={collections}
+                active={collection}
+                onChange={setCollection}
+              />
+              {collection === 'imagens' && <CutscenePanel campaignId={campaign.id} />}
+              {collection === 'musica' && <MusicPanel campaignId={campaign.id} />}
+            </>
+          )}
+          {main === 'consulta' && (
+            <>
+              <TabBar
+                label="Partes da consulta"
+                variant="pilulas"
+                tabs={references}
+                active={reference}
+                onChange={setReference}
+              />
+              {reference === 'bestiario' && (
+                <CampaignBestiary campaign={campaign} template={template} />
+              )}
+              {reference === 'codice' && <CodexReader pages={template?.codex ?? []} />}
+            </>
+          )}
+          {main === 'ajustes' && (
             <>
               <Card>
                 <CardHeader>

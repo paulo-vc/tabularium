@@ -4,6 +4,11 @@ As mudanças de cada versão, para quem usa o Tabularium RPG. Detalhes técnicos
 
 ## Próxima versão
 
+### Campanha
+
+- **Abas agrupadas para o Mestre:** **Mesa** (os jogadores e o convite), **História** (o diário), **Acervo** (imagens e música), **Consulta** (bestiário e códice) e **Ajustes** (capa, convite e excluir). No celular, o combate e as rolagens continuam como abas. Nada se perde: só muda de lugar.
+- **O diário sai de baixo da mesa** nas telas largas e fica na aba **História**, igual em todo tamanho de tela.
+
 ### Amigos
 
 - **Lista de amigos dentro do app**, sem conta: em **Amigos** (no menu do computador, no alto da tela no celular), passe o seu código de 20 letras, ou mostre o QR, e digite o código da outra pessoa. Ela recebe o pedido e aceita ou recusa.
