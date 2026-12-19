@@ -1,8 +1,8 @@
 import type { z } from 'zod';
 import { embeddedImageSchema } from '../image/embedded';
 
-/** Lado maior do retrato depois de reduzido. */
-export const PORTRAIT_MAX_SIDE = 384;
+/** Lado maior do retrato depois de reduzido (mantém nitidez em retratos altos e telas HiDPI). */
+export const PORTRAIT_MAX_SIDE = 768;
 /**
  * Tamanho máximo do retrato (data URL). Vai junto com a ficha para o Mestre, numa mensagem
  * da sessão de até 512 KB: o retrato precisa caber com folga ao lado dos valores.

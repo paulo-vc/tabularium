@@ -21,6 +21,7 @@ import {
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 import { BandTag, UmbralSigil } from './MysteriumGlyphs';
+import { MysteriumImagePicker, MysteriumLightbox, MysteriumThumb } from './MysteriumMedia';
 import {
   isUmbralElement,
   RELATION_BY_GRADE,
@@ -61,6 +62,7 @@ export function MysteriumVerso({
   newItemId: () => string;
 }) {
   const [editing, setEditing] = useState<EditTarget | null>(null);
+  const [lightbox, setLightbox] = useState<{ src: string; title: string } | null>(null);
   const relacoes = listOf(values, 'relacoes');
   const vinculos = listOf(values, 'vinculos');
   const equipamentos = listOf(values, 'equipamentos');
@@ -113,6 +115,7 @@ export function MysteriumVerso({
           onEdit={(item) => setEditing({ kind: 'relacao', fieldId: 'relacoes', item })}
           onShift={(item, delta) => shiftRelation('relacoes', item, delta)}
           onRemove={(id) => remove('relacoes', id)}
+          onZoom={(src, title) => setLightbox({ src, title })}
         />
 
         <RelationSection
@@ -123,6 +126,7 @@ export function MysteriumVerso({
           onEdit={(item) => setEditing({ kind: 'relacao', fieldId: 'vinculos', item })}
           onShift={(item, delta) => shiftRelation('vinculos', item, delta)}
           onRemove={(id) => remove('vinculos', id)}
+          onZoom={(src, title) => setLightbox({ src, title })}
         />
 
         <section className="space-y-2">
@@ -164,6 +168,7 @@ export function MysteriumVerso({
                 const cat = strOf(item, 'categoria');
                 const alcance = strOf(item, 'alcance');
                 const cargas = numOf(item, 'cargas', 0);
+                const foto = strOf(item, 'foto');
                 const desc = strOf(item, 'descricao');
                 return (
                   <article key={item.id} className="m-p5c">
@@ -210,12 +215,20 @@ export function MysteriumVerso({
                         </span>
                       </div>
                     )}
-                    <div className="m-p5b">
-                      {desc ? (
-                        <p className="whitespace-pre-line">{desc}</p>
-                      ) : (
-                        <span className="opacity-45">— sem descrição —</span>
-                      )}
+                    <div className="m-p5b flex items-start gap-2.5">
+                      <MysteriumThumb
+                        src={foto}
+                        alt={nome}
+                        variant="item"
+                        onZoom={(src, title) => setLightbox({ src, title })}
+                      />
+                      <div className="min-w-0 flex-1">
+                        {desc ? (
+                          <p className="whitespace-pre-line">{desc}</p>
+                        ) : (
+                          <span className="opacity-45">— sem descrição —</span>
+                        )}
+                      </div>
                     </div>
                   </article>
                 );
@@ -257,6 +270,7 @@ export function MysteriumVerso({
                 const nome = strOf(item, 'nome') || 'Sem nome';
                 const tipo = strOf(item, 'tipo');
                 const custo = strOf(item, 'custo');
+                const foto = strOf(item, 'foto');
                 const elemRaw = strOf(item, 'elemento', 'nenhum');
                 const elem = isUmbralElement(elemRaw) ? elemRaw : null;
                 const elemMeta = elem ? UMBRAL_ELEMENTS[elem] : null;
@@ -284,20 +298,28 @@ export function MysteriumVerso({
                         </button>
                       </span>
                     </div>
-                    <div className="m-p5b">
-                      {(tipo || elemMeta) && (
-                        <div
-                          className="mb-1 text-[10px] font-bold tracking-wider uppercase"
-                          style={{ color: elemMeta?.color ?? 'var(--m-acc)' }}
-                        >
-                          {[elemMeta?.name, tipo].filter(Boolean).join(' · ')}
-                        </div>
-                      )}
-                      {desc ? (
-                        <p className="whitespace-pre-line">{desc}</p>
-                      ) : (
-                        <span className="opacity-45">— sem descrição —</span>
-                      )}
+                    <div className="m-p5b flex items-start gap-2.5">
+                      <MysteriumThumb
+                        src={foto}
+                        alt={nome}
+                        variant="item"
+                        onZoom={(src, title) => setLightbox({ src, title })}
+                      />
+                      <div className="min-w-0 flex-1">
+                        {(tipo || elemMeta) && (
+                          <div
+                            className="mb-1 text-[10px] font-bold tracking-wider uppercase"
+                            style={{ color: elemMeta?.color ?? 'var(--m-acc)' }}
+                          >
+                            {[elemMeta?.name, tipo].filter(Boolean).join(' · ')}
+                          </div>
+                        )}
+                        {desc ? (
+                          <p className="whitespace-pre-line">{desc}</p>
+                        ) : (
+                          <span className="opacity-45">— sem descrição —</span>
+                        )}
+                      </div>
                     </div>
                   </article>
                 );
@@ -306,6 +328,8 @@ export function MysteriumVerso({
           )}
         </section>
       </div>
+
+      <MysteriumLightbox image={lightbox} onClose={() => setLightbox(null)} />
 
       {editing && (
         <VersoEditDialog
@@ -333,6 +357,7 @@ function RelationSection({
   onEdit,
   onShift,
   onRemove,
+  onZoom,
 }: {
   title: string;
   subtitle: string;
@@ -341,6 +366,7 @@ function RelationSection({
   onEdit: (item: ListItem) => void;
   onShift: (item: ListItem, delta: -1 | 1) => void;
   onRemove: (id: string) => void;
+  onZoom: (src: string, title: string) => void;
 }) {
   return (
     <section className="space-y-1.5">
@@ -366,10 +392,12 @@ function RelationSection({
           {items.map((item) => {
             const nome = strOf(item, 'nome') || 'Sem nome';
             const tier = RELATION_BY_VALUE.get(strOf(item, 'grau', 'neutro')) ?? NEUTRAL_TIER;
+            const foto = strOf(item, 'foto');
             const nota = strOf(item, 'nota');
             const abs = Math.abs(tier.grade);
             return (
               <article key={item.id} className={cn('m-vcard', `m-vcard-${tier.polarity}`)}>
+                <MysteriumThumb src={foto} alt={nome} variant="relation" onZoom={onZoom} />
                 <div className="min-w-0 flex-1 space-y-1">
                   <div className="flex items-start justify-between gap-1">
                     <h4 className="m-vnome truncate">{nome}</h4>
@@ -457,6 +485,7 @@ function VersoEditDialog({
   const [elemento, setElemento] = useState(
     existing ? strOf(existing, 'elemento', 'nenhum') : 'nenhum',
   );
+  const [foto, setFoto] = useState(existing ? strOf(existing, 'foto') : '');
   const [descricao, setDescricao] = useState(existing ? strOf(existing, 'descricao') : '');
 
   const fieldId =
@@ -480,13 +509,14 @@ function VersoEditDialog({
 
   const submit = () => {
     if (target.kind === 'relacao') {
-      onSave(fieldId, existing?.id ?? null, { nome: nome.trim() || 'Sem nome', grau, nota });
+      onSave(fieldId, existing?.id ?? null, { nome: nome.trim() || 'Sem nome', grau, foto, nota });
     } else if (target.kind === 'equip') {
       onSave(fieldId, existing?.id ?? null, {
         nome: nome.trim() || 'Sem nome',
         categoria,
         alcance,
         cargas: Math.max(0, Number.parseInt(cargas, 10) || 0),
+        foto,
         descricao,
       });
     } else {
@@ -495,6 +525,7 @@ function VersoEditDialog({
         tipo,
         custo,
         elemento,
+        foto,
         descricao,
       });
     }
@@ -516,6 +547,17 @@ function VersoEditDialog({
               autoFocus
             />
           </div>
+          <MysteriumImagePicker
+            value={foto}
+            label={
+              target.kind === 'relacao'
+                ? 'Retrato do personagem (opcional)'
+                : target.kind === 'equip'
+                  ? 'Imagem do item (opcional)'
+                  : 'Imagem ou sigilo (opcional)'
+            }
+            onChange={setFoto}
+          />
           {target.kind === 'relacao' && (
             <>
               <div className="space-y-1">

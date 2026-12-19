@@ -15,7 +15,6 @@ import {
   ChevronDownIcon,
   ChevronRightIcon,
   DicesIcon,
-  ImageIcon,
   MinusIcon,
   PencilIcon,
   PlusIcon,
@@ -25,9 +24,7 @@ import {
   TagIcon,
   Trash2Icon,
 } from 'lucide-react';
-import { useContext, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { toast } from 'sonner';
-import { useServices } from '@/app/services-context';
+import { useContext, useState, type CSSProperties, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import {
@@ -51,7 +48,13 @@ import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 import { RollContext, RollModeBar } from '../roll-context';
 import { MysteriumCustomizer } from './MysteriumCustomizer';
-import { BandTag, MysteriumDie, MysteriumEmblem, UmbralSigil } from './MysteriumGlyphs';
+import { BandTag, MysteriumDie, UmbralSigil } from './MysteriumGlyphs';
+import {
+  MysteriumImagePicker,
+  MysteriumLightbox,
+  MysteriumPortraitStage,
+  MysteriumThumb,
+} from './MysteriumMedia';
 import { MysteriumVerso } from './MysteriumVerso';
 import {
   isUmbralElement,
@@ -131,15 +134,13 @@ export function MysteriumSheet({
   notes?: ReactNode | undefined;
 }) {
   const roller = useContext(RollContext);
-  const { sheets } = useServices();
-  const portraitInput = useRef<HTMLInputElement>(null);
   const [view, setView] = useState<'frente' | 'verso' | 'anotacoes'>('frente');
   const [trainedOnly, setTrainedOnly] = useState(false);
   const [collapsedHabs, setCollapsedHabs] = useState<Set<string>>(() => new Set());
   const [dialog, setDialog] = useState<FrontDialog | null>(null);
+  const [lightbox, setLightbox] = useState<{ src: string; title: string } | null>(null);
   const [editingName, setEditingName] = useState(false);
   const [nameDraft, setNameDraft] = useState(sheetName);
-  const [uploadingPortrait, setUploadingPortrait] = useState(false);
 
   // Personalização visual salva nos campos da ficha
   const themeId = typeof values.tema === 'string' && values.tema ? values.tema : 'hemogeia';
@@ -160,6 +161,11 @@ export function MysteriumSheet({
       ? values.acabamento_dado
       : 'auto'
   ) as MysteriumDieFinish;
+  const retratoZoom = typeof values.retrato_zoom === 'number' ? values.retrato_zoom : 1;
+  const retratoX = typeof values.retrato_x === 'number' ? values.retrato_x : 50;
+  const retratoY = typeof values.retrato_y === 'number' ? values.retrato_y : 20;
+  const retratoFlipH = values.retrato_flip_h === true;
+  const retratoFlipV = values.retrato_flip_v === true;
 
   const theme = themeById(themeId);
   const effectiveAccent = resolveAccent(theme, customColor);
@@ -239,20 +245,6 @@ export function MysteriumSheet({
       ? activeConditions.filter((c) => c !== value)
       : [...activeConditions, value];
     onChange('condicoes', next);
-  };
-
-  const handlePortraitFile = async (file: File | undefined) => {
-    if (!file) return;
-    setUploadingPortrait(true);
-    try {
-      const result = await sheets.setPortrait(sheetId, file);
-      if (!result.ok) {
-        toast.error('Não foi possível usar a imagem', { description: result.error.message });
-      }
-    } finally {
-      setUploadingPortrait(false);
-      if (portraitInput.current) portraitInput.current.value = '';
-    }
   };
 
   const upsertList = (fieldId: string, id: string | null, nextValues: Record<string, unknown>) => {
@@ -747,59 +739,18 @@ export function MysteriumSheet({
 
                 {/* COLUNA CENTRAL: Retrato imponente + Condições */}
                 <div className="m-col-c flex flex-col gap-2.5">
-                  <input
-                    ref={portraitInput}
-                    type="file"
-                    accept="image/png,image/jpeg,image/webp"
-                    aria-label="Subir retrato do agente"
-                    className="sr-only"
-                    onChange={(event) => void handlePortraitFile(event.target.files?.[0])}
+                  <MysteriumPortraitStage
+                    sheetId={sheetId}
+                    sheetName={sheetName}
+                    portrait={portrait}
+                    portraitStyle={portraitStyle}
+                    zoom={retratoZoom}
+                    posX={retratoX}
+                    posY={retratoY}
+                    flipH={retratoFlipH}
+                    flipV={retratoFlipV}
+                    onChange={onChange}
                   />
-                  <div
-                    className={cn(
-                      'm-portrait group relative flex-1',
-                      portraitStyle === 'livre' && 'm-portrait-livre',
-                    )}
-                  >
-                    {portrait ? (
-                      <img
-                        src={portrait.src}
-                        alt={`Retrato de ${sheetName}`}
-                        className="size-full object-cover object-top"
-                      />
-                    ) : (
-                      <div className="flex flex-col items-center justify-center gap-2 p-6 text-center">
-                        <MysteriumEmblem />
-                        <span className="text-muted-foreground text-xs">Retrato do agente</span>
-                      </div>
-                    )}
-                    {portraitStyle !== 'livre' && <div aria-hidden className="m-pfade" />}
-                    <div className="absolute right-2 bottom-2 z-10 flex gap-1 opacity-85 transition-opacity group-hover:opacity-100">
-                      <Button
-                        type="button"
-                        size="sm"
-                        variant="secondary"
-                        disabled={uploadingPortrait}
-                        className="h-7 gap-1 px-2 text-xs shadow"
-                        onClick={() => portraitInput.current?.click()}
-                      >
-                        <ImageIcon className="size-3.5" />
-                        {portrait ? 'Trocar' : 'Retrato'}
-                      </Button>
-                      {portrait && (
-                        <Button
-                          type="button"
-                          size="icon"
-                          variant="secondary"
-                          aria-label="Remover retrato"
-                          className="size-7 shadow"
-                          onClick={() => void sheets.removePortrait(sheetId)}
-                        >
-                          <Trash2Icon className="size-3.5" />
-                        </Button>
-                      )}
-                    </div>
-                  </div>
 
                   {/* Condições ativas na base do retrato */}
                   <div className="bg-background/50 flex flex-wrap items-center gap-1.5 rounded border border-white/10 px-2.5 py-2">
@@ -956,6 +907,7 @@ export function MysteriumSheet({
                           const teste = strItem(item, 'teste', '1d6+1d4').trim();
                           const dano = strItem(item, 'dano', '1d6').trim();
                           const critico = strItem(item, 'critico');
+                          const foto = strItem(item, 'foto');
                           const desc = strItem(item, 'descricao');
                           const validRoll =
                             roller && teste !== '' && parseDice(teste, roller.dice).ok;
@@ -976,47 +928,55 @@ export function MysteriumSheet({
                                   </button>
                                 </span>
                               </div>
-                              <div className="m-p5b space-y-1.5">
-                                <div className="flex flex-wrap items-center gap-1.5">
-                                  {validRoll && (
-                                    <Button
-                                      type="button"
-                                      size="sm"
-                                      variant="outline"
-                                      className="h-7 gap-1 px-2 font-mono text-[11px]"
-                                      onClick={() => {
-                                        roller.rollAll(nome, [
-                                          { name: 'ataque', expression: teste },
-                                        ]);
-                                        roller.setMode('normal');
-                                      }}
-                                    >
-                                      <SwordIcon className="size-3" /> {teste}
-                                    </Button>
-                                  )}
-                                  {validRoll && validDmg && (
-                                    <Button
-                                      type="button"
-                                      size="sm"
-                                      variant="outline"
-                                      className="h-7 gap-1 px-2 font-mono text-[11px]"
-                                      onClick={() => {
-                                        roller.rollAll(nome, [
-                                          { name: 'ataque', expression: teste },
-                                          { name: 'dano', expression: dano },
-                                        ]);
-                                        roller.setMode('normal');
-                                      }}
-                                    >
-                                      <SwordsIcon className="size-3" /> +{dano}
-                                    </Button>
+                              <div className="m-p5b flex items-start gap-2.5">
+                                <MysteriumThumb
+                                  src={foto}
+                                  alt={nome}
+                                  variant="item"
+                                  onZoom={(src, title) => setLightbox({ src, title })}
+                                />
+                                <div className="min-w-0 flex-1 space-y-1.5">
+                                  <div className="flex flex-wrap items-center gap-1.5">
+                                    {validRoll && (
+                                      <Button
+                                        type="button"
+                                        size="sm"
+                                        variant="outline"
+                                        className="h-7 gap-1 px-2 font-mono text-[11px]"
+                                        onClick={() => {
+                                          roller.rollAll(nome, [
+                                            { name: 'ataque', expression: teste },
+                                          ]);
+                                          roller.setMode('normal');
+                                        }}
+                                      >
+                                        <SwordIcon className="size-3" /> {teste}
+                                      </Button>
+                                    )}
+                                    {validRoll && validDmg && (
+                                      <Button
+                                        type="button"
+                                        size="sm"
+                                        variant="outline"
+                                        className="h-7 gap-1 px-2 font-mono text-[11px]"
+                                        onClick={() => {
+                                          roller.rollAll(nome, [
+                                            { name: 'ataque', expression: teste },
+                                            { name: 'dano', expression: dano },
+                                          ]);
+                                          roller.setMode('normal');
+                                        }}
+                                      >
+                                        <SwordsIcon className="size-3" /> +{dano}
+                                      </Button>
+                                    )}
+                                  </div>
+                                  {desc && (
+                                    <p className="text-muted-foreground text-[11px] whitespace-pre-line">
+                                      {desc}
+                                    </p>
                                   )}
                                 </div>
-                                {desc && (
-                                  <p className="text-muted-foreground text-[11px] whitespace-pre-line">
-                                    {desc}
-                                  </p>
-                                )}
                               </div>
                             </article>
                           );
@@ -1190,6 +1150,8 @@ export function MysteriumSheet({
         )}
       </div>
 
+      <MysteriumLightbox image={lightbox} onClose={() => setLightbox(null)} />
+
       {dialog && (
         <FrontEditDialog
           target={dialog}
@@ -1321,6 +1283,7 @@ function FrontEditDialog({
   );
   const [base, setBase] = useState(existing ? strItem(existing, 'base', 'mente') : 'mente');
   const [dado, setDado] = useState(existing ? strItem(existing, 'dado', 'd6') : 'd6');
+  const [foto, setFoto] = useState(existing ? strItem(existing, 'foto') : '');
   const [descricao, setDescricao] = useState(existing ? strItem(existing, 'descricao') : '');
 
   const fieldId =
@@ -1350,6 +1313,7 @@ function FrontEditDialog({
         teste: teste.trim() || '1d6+1d4',
         dano: dano.trim(),
         critico: critico.trim(),
+        foto,
         descricao,
       });
     } else if (target.kind === 'habilidade') {
@@ -1417,6 +1381,11 @@ function FrontEditDialog({
                   />
                 </div>
               </div>
+              <MysteriumImagePicker
+                value={foto}
+                label="Imagem da arma (opcional)"
+                onChange={setFoto}
+              />
               <div className="space-y-1">
                 <Label htmlFor="m-atk-desc">Tipo, alcance, cargas e notas</Label>
                 <Textarea

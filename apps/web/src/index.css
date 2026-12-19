@@ -1931,6 +1931,37 @@ html {
 .m-vcard-neu::before {
   background: #8d8578;
 }
+.m-vfoto {
+  width: 54px;
+  height: 54px;
+  border-radius: 5px;
+  background: #0e0d0c;
+  border: 1px solid var(--m-frame);
+  box-shadow: 0 2px 7px rgb(0 0 0 / 0.45);
+  cursor: pointer;
+}
+.m-vfoto-ph {
+  width: 54px;
+  height: 54px;
+  border-radius: 5px;
+  flex: 0 0 auto;
+  background: #141211;
+  border: 1px dashed var(--m-frame);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--m-acc);
+  font-size: 1.15rem;
+  opacity: 0.75;
+}
+.m-itemfoto {
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.03);
+  border: 1px solid var(--m-frame2);
+  cursor: pointer;
+}
 .m-vnome {
   font-family: var(--m-title-font, var(--font-heading));
   font-weight: 700;
