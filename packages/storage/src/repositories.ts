@@ -147,16 +147,28 @@ export class DexieSheetRepository implements SheetRepository {
     if (!parsed.success) {
       throw new InvalidDataError('Alteração inválida', zodIssues(parsed.error.issues));
     }
-    const { name, values, portrait, bonuses, updatedAt } = parsed.data;
+    const { name, values, portrait, bonuses, notes, updatedAt } = parsed.data;
     // Caminhos `values.<id>` alteram só aqueles campos. IDs não contêm ".", então são seguros.
     const spec: Record<string, unknown> = { updatedAt };
     if (name !== undefined) spec.name = name;
     // `undefined` numa atualização do Dexie remove a propriedade.
     if (portrait !== undefined) spec.portrait = portrait ?? undefined;
     if (bonuses !== undefined) spec.bonuses = bonuses;
+    if (notes !== undefined) spec.notes = notes;
     for (const [fieldId, value] of Object.entries(values ?? {})) spec[`values.${fieldId}`] = value;
     const updated = await this.db.sheets.update(id, spec as UpdateSpec<CharacterSheet>);
     return updated > 0;
+  }
+
+  async change(
+    id: string,
+    change: (sheet: CharacterSheet) => SheetChanges | null,
+  ): Promise<boolean> {
+    return this.db.transaction('rw', this.db.sheets, async () => {
+      const sheet = await this.db.sheets.get(id);
+      const changes = sheet && change(sheet);
+      return changes ? this.update(id, changes) : false;
+    });
   }
 
   async delete(id: string): Promise<void> {
@@ -169,8 +181,9 @@ const SheetChangesSchema = CharacterSheetSchema.pick({
   values: true,
   updatedAt: true,
   bonuses: true,
+  notes: true,
 })
-  .partial({ name: true, values: true, bonuses: true })
+  .partial({ name: true, values: true, bonuses: true, notes: true })
   .extend({ portrait: PortraitSchema.nullable().optional() });
 
 export class DexieCampaignRepository implements CampaignRepository {

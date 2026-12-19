@@ -47,6 +47,50 @@ test.describe('mesa ao vivo, de ponta a ponta', () => {
     await expect(player.getByRole('status', { name: 'Mod. Força' })).toHaveText('+4');
   });
 
+  test('anotações da ficha: o Mestre só vê as que a jogadora mostra', async ({ browser }) => {
+    const gm = await newDevice(browser);
+    const player = await newDevice(browser);
+    await createCampaign(gm);
+    await joinWithInvite(player, await inviteLink(gm), 'Ana', 'Lia');
+    await startTable(gm, player, 'Ana');
+    await player.getByRole('link', { name: 'Abrir ficha' }).click();
+    await player.getByRole('tab', { name: 'Anotações' }).click();
+
+    const write = async (title: string, text: string) => {
+      await player.getByRole('button', { name: 'Anotação', exact: true }).click();
+      const note = player.getByRole('dialog');
+      await note.getByRole('textbox', { name: 'Título' }).fill(title);
+      await player.keyboard.press('Enter');
+      await expect(note.getByRole('textbox', { name: 'Texto' })).toBeFocused();
+      await player.keyboard.type(text);
+      await player.keyboard.press('Escape');
+      await expect(note).toBeHidden();
+    };
+    await write('Plano secreto', 'Fugir com o **ouro**');
+    await write('O anel', 'Brilha perto da [[Plano secreto]]');
+
+    const ring = player.getByRole('listitem').filter({ hasText: 'O anel' });
+    await expect(ring).toContainText('Só eu');
+    await ring.getByRole('button', { name: 'Mostrar ao Mestre' }).click();
+    await expect(ring).toContainText('Mestre vê');
+
+    await gm.getByRole('link', { name: 'Abrir ficha de Lia' }).click();
+    await gm.getByRole('tab', { name: 'Anotações' }).click();
+    const seen = gm.getByRole('region', { name: 'Anotações' });
+    await expect(seen.getByRole('listitem')).toHaveCount(1);
+    await expect(seen).toContainText('O anel');
+
+    await ring.getByRole('button', { name: 'Esconder do Mestre' }).click();
+    await expect(seen).toBeHidden();
+
+    // Guardadas na ficha: continuam lá ao abrir de novo.
+    await player.reload();
+    await player.getByRole('tab', { name: 'Anotações' }).click();
+    await expect(player.getByRole('listitem').filter({ hasText: 'Fugir' })).toContainText(
+      'Fugir com o ouro',
+    );
+  });
+
   test('rolagens aparecem para a mesa; a secreta do Mestre, não', async ({ browser }) => {
     const gm = await newDevice(browser);
     const player = await newDevice(browser);

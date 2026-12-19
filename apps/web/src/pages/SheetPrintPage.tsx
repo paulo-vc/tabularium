@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { Link } from 'wouter';
 import { useServices } from '@/app/services-context';
+import { replacedByNotes } from '@/components/sheet/hidden-fields';
 import { PrintSheet } from '@/components/sheet/PrintSheet';
 import { useDeviceId } from '@/components/use-device';
 import { Button } from '@/components/ui/button';
@@ -40,6 +41,7 @@ export function SheetPrintPage({ id }: { id: string }) {
           : []),
         // E o que a regra opcional da ficha troca (ex.: PE e Sanidade com Determinação).
         ...(compiled && sheet ? conditionallyHidden(compiled, sheet.values) : []),
+        ...(compiled && sheet ? replacedByNotes(compiled, sheet.values) : []),
       ]),
     [compiled, isPlayerSheet, sheet],
   );

@@ -8,6 +8,7 @@ import {
 } from '../schema/primitives';
 import { TemplateRefSchema } from '../template/schema';
 import { BonusSchema, BONUS_LIMIT } from './bonuses';
+import { SHEET_NOTE_LIMIT, SheetNoteSchema } from './notes';
 import { PortraitSchema } from './portrait';
 
 /** Valor de um campo simples (também usado dentro de itens de lista). */
@@ -52,6 +53,8 @@ export const CharacterSheetSchema = z.object({
   portrait: PortraitSchema.optional(),
   /** Bônus de itens, maldições e bênçãos (ver `BonusSchema`). */
   bonuses: z.array(BonusSchema).max(BONUS_LIMIT).optional(),
+  /** Anotações de quem joga. Só as mostradas ao Mestre saem do aparelho na sessão. */
+  notes: z.array(SheetNoteSchema).max(SHEET_NOTE_LIMIT).optional(),
   /** Valores indexados pelo ID estável do campo. Campos calculados nunca aparecem aqui. */
   values: z.record(IdSchema, FieldValueSchema),
   /**

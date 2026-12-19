@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import * as Y from 'yjs';
-import { deepEqual, META, readSheet, reconcile, VALUES } from './sheet-doc';
+import { deepEqual, META, NOTES, readSheet, reconcile, VALUES } from './sheet-doc';
 import { newSheet, withValue } from './test-helpers';
 
 describe('reconcile/readSheet', () => {
@@ -17,6 +17,7 @@ describe('reconcile/readSheet', () => {
       templateRef: sheet.templateRef,
       values: sheet.values,
       bonuses: [],
+      notes: [],
       invalidValues: 0,
     });
   });
@@ -39,6 +40,31 @@ describe('reconcile/readSheet', () => {
     doc.getMap(META).set('portrait', { ...portrait, src: 'data:image/svg+xml;base64,PHN2Zz4=' });
     expect(readSheet(doc)).toMatchObject({ id: 's1', name: 'Ficha s1' });
     expect(readSheet(doc)?.portrait).toBeUndefined();
+  });
+
+  it('só as anotações mostradas ao Mestre entram no documento', () => {
+    const doc = new Y.Doc();
+    const note = (id: string, shared: boolean) => ({
+      id,
+      title: id,
+      body: `texto ${id}`,
+      shared,
+      createdAt: 1,
+      updatedAt: 1,
+    });
+    const sheet = newSheet('s1', 'u1');
+    reconcile(doc, { ...sheet, notes: [note('privada', false), note('pista', true)] });
+    expect(readSheet(doc)?.notes).toEqual([note('pista', true)]);
+    expect(new TextDecoder().decode(Y.encodeStateAsUpdate(doc))).not.toContain('privada');
+
+    reconcile(doc, { ...sheet, notes: [note('privada', false), note('pista', false)] });
+    expect(doc.getMap(NOTES).size).toBe(0);
+
+    // Vindo de outro participante: o que não é uma anotação mostrada é ignorado.
+    doc.getMap(NOTES).set('a', note('a', false));
+    doc.getMap(NOTES).set('b', note('outro-id', true));
+    doc.getMap(NOTES).set('c', { id: 'c' });
+    expect(readSheet(doc)?.notes).toEqual([]);
   });
 
   it('escreve só a diferença (nenhuma atualização quando nada mudou)', () => {

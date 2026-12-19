@@ -23,7 +23,7 @@ export const STARTERS: readonly Starter[] = [
     id: 'simples',
     name: 'Simples (2d6)',
     description:
-      'Três atributos pequenos (de -1 a +3), vida, inventário e anotações. Testes com 2d6, como em muitos jogos narrativos.',
+      'Três atributos pequenos (de -1 a +3), vida e inventário. Testes com 2d6, como em muitos jogos narrativos.',
   },
 ];
 
@@ -113,7 +113,6 @@ function d20(): Pick<SystemTemplate, 'fields' | 'layouts' | 'checkDice' | 'initi
         { id: 'dano', key: 'dano', label: 'Dano', type: 'dice', default: '1d6' },
       ],
     },
-    { id: 'anotacoes', key: 'anotacoes', label: 'Anotações', type: 'longtext' },
   ];
   return {
     checkDice: '1d20',
@@ -162,12 +161,6 @@ function d20(): Pick<SystemTemplate, 'fields' | 'layouts' | 'checkDice' | 'initi
             { kind: 'field' as const, fieldId: `prof_${id}` },
           ]),
         },
-        {
-          kind: 'section',
-          title: 'Anotações',
-          columns: 1,
-          children: [{ kind: 'field', fieldId: 'anotacoes' }],
-        },
       ],
     },
   };
@@ -203,7 +196,6 @@ function simple(): Pick<SystemTemplate, 'fields' | 'layouts' | 'checkDice'> {
           { id: 'qtd', key: 'qtd', label: 'Qtd.', type: 'number', default: 1, integer: true },
         ],
       },
-      { id: 'anotacoes', key: 'anotacoes', label: 'Anotações', type: 'longtext' },
     ],
     layouts: {
       full: [
@@ -233,7 +225,6 @@ function simple(): Pick<SystemTemplate, 'fields' | 'layouts' | 'checkDice'> {
           children: [
             { kind: 'field', fieldId: 'vida' },
             { kind: 'field', fieldId: 'inventario' },
-            { kind: 'field', fieldId: 'anotacoes' },
           ],
         },
       ],

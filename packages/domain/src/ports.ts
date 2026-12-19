@@ -62,6 +62,11 @@ export interface SheetRepository {
    * @returns `false` se a ficha não existe.
    */
   update(id: string, changes: SheetChanges): Promise<boolean>;
+  /**
+   * Como `update`, com o que mudar decidido a partir da ficha de agora, sem que outra gravação
+   * entre no meio. `null` não muda nada.
+   */
+  change(id: string, change: (sheet: CharacterSheet) => SheetChanges | null): Promise<boolean>;
   delete(id: string): Promise<void>;
 }
 
@@ -69,6 +74,8 @@ export interface SheetChanges {
   name?: string;
   /** Bônus de itens, maldições e bênçãos (a lista inteira). */
   bonuses?: CharacterSheet['bonuses'];
+  /** Anotações (a lista inteira). */
+  notes?: CharacterSheet['notes'];
   /** Novo retrato; `null` remove. */
   portrait?: Portrait | null;
   /** Valores a substituir, por ID de campo. Os demais campos ficam intactos. */

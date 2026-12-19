@@ -72,6 +72,8 @@ Um toque na ligação abre a página, ou cria a nota que falta; com o cursor em 
 
 ![A campanha do lado do jogador](imagens/jogador-campanha.png)
 
+**Anotações.** A aba **Anotações** da ficha guarda um cartão para cada pista, pessoa, lugar, missão ou sessão. Toque em **+ Anotação** para criar e no cartão para abrir. O texto aceita a mesma formatação da [História](#para-o-mestre): `[[` liga a outra anotação, ou a uma página do códice, e `#` põe uma tag. Só você vê o que anota. Numa campanha, **Mostrar ao Mestre** deixa o Mestre ler aquela anotação, e **Esconder do Mestre** volta atrás. As anotações vão junto com a ficha quando você a exporta, também as que só você vê.
+
 Quando chega a sua vez no combate, o app avisa com uma faixa grande na tela e um som (e, no computador, o ícone pisca na barra de tarefas).
 
 ## Amigos

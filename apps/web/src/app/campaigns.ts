@@ -132,8 +132,21 @@ export class CampaignService {
     if (!campaign) return failure('campanha-ausente', 'Campanha não encontrada.');
     const sheet = await this.sheetRepository.get(sheetId);
     if (!sheet) return failure('ficha-ausente', 'Ficha não encontrada.');
-    const linked = linkSheet(campaign, await this.me(campaign), sheet, this.clock.now());
-    if (linked.ok) await this.campaigns.save(linked.value);
+    const me = await this.me(campaign);
+    const linked = linkSheet(campaign, me, sheet, this.clock.now());
+    if (!linked.ok) return linked;
+    // O que se mostrou a um Mestre (ou veio numa ficha copiada) não é para este.
+    if (linkedSheetId(campaign, me.userId) !== sheetId) {
+      await this.sheetRepository.change(sheetId, ({ notes }) =>
+        notes?.some((note) => note.shared)
+          ? {
+              notes: notes.map((note) => ({ ...note, shared: false })),
+              updatedAt: this.clock.now(),
+            }
+          : null,
+      );
+    }
+    await this.campaigns.save(linked.value);
     return linked;
   }
 

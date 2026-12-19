@@ -11,7 +11,7 @@ import {
   type SheetValues,
 } from '@tabula/domain';
 import { EyeOffIcon } from 'lucide-react';
-import { useId, useState } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { useMediaQuery } from '@/components/use-media-query';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -79,6 +79,8 @@ const layoutFieldIds = (nodes: readonly LayoutNode[]): string[] =>
   );
 
 const DEFAULT_TAB = 'Ficha';
+/** A aba das anotações, igual em todos os sistemas. */
+const NOTES_TAB = 'Anotações';
 
 /**
  * Agrupa as seções de primeiro nível em abas. Uma seção sem aba fica na aba da anterior
@@ -118,6 +120,8 @@ export interface SheetLayoutProps {
    * abas sem as fixas, que estão no painel) ou tudo (sem painel: as fixas acima das abas).
    */
   part?: 'lateral' | 'principal' | undefined;
+  /** As anotações da ficha, numa aba própria (ou na que o sistema já chama assim). */
+  notes?: ReactNode;
 }
 
 export function SheetLayout({
@@ -130,6 +134,7 @@ export function SheetLayout({
   secretFieldIds,
   pinnedFieldIds,
   part,
+  notes,
 }: SheetLayoutProps) {
   const base = useId();
   const [selected, setSelected] = useState(0);
@@ -509,7 +514,12 @@ export function SheetLayout({
   const others = compiled.template.fields.filter(
     (field) => !shown.has(field.id) && !hiddenFieldIds?.has(field.id) && !byCondition.has(field.id),
   );
-  const tabs = groupTabs(full);
+  // A seção "Bônus e efeitos" fica no fim da aba que o sistema escolheu (`bonusTab`).
+  const bonusTab = compiled.template.bonusTab;
+  // Uma aba que ficou sem nada (o campo dela virou anotação) não aparece.
+  const tabs = groupTabs(full).filter(
+    (tab, _, all) => all.length === 1 || tab.name === bonusTab || hasContent(tab.nodes),
+  );
   if (others.length > 0) {
     tabs.at(-1)?.nodes.push({
       kind: 'section',
@@ -517,6 +527,9 @@ export function SheetLayout({
       columns: 2,
       children: others.map((field) => ({ kind: 'field', fieldId: field.id })),
     });
+  }
+  if (notes && !tabs.some((tab) => tab.name === NOTES_TAB)) {
+    tabs.push({ name: NOTES_TAB, nodes: [] });
   }
   const active = Math.min(selected, tabs.length - 1);
 
@@ -542,8 +555,6 @@ export function SheetLayout({
   // Vantagem e desvantagem: no painel fixo, quando há um; senão, junto das abas.
   const rollModeHere = (pinnedFieldIds?.size ?? 0) === 0;
 
-  // A seção "Bônus e efeitos" fica no fim da aba que o sistema escolheu (`bonusTab`).
-  const bonusTab = compiled.template.bonusTab;
   const withBonuses = (name: string | undefined) =>
     bonusTab !== undefined && (tabs.length === 1 || name === bonusTab) ? (
       <div className="min-w-0 lg:col-span-2">
@@ -648,6 +659,9 @@ export function SheetLayout({
       >
         {renderTop(tabs[active]?.nodes ?? [])}
         {withBonuses(tabs[active]?.name)}
+        {notes && tabs[active]?.name === NOTES_TAB && (
+          <div className="min-w-0 lg:col-span-2">{notes}</div>
+        )}
       </div>
     </div>
   );
