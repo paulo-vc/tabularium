@@ -14,6 +14,14 @@ import {
   UsersIcon,
 } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { useLocation } from 'wouter';
+import {
+  CAMPAIGN_SECTIONS,
+  campaignPath,
+  oneOf,
+  type CampaignPlace,
+  type CampaignSectionId,
+} from '@/lib/campaign-path';
 import { cn } from '@/lib/utils';
 import { useServices } from '@/app/services-context';
 import { useDiceAccent } from '@/components/live/use-dice-table';
@@ -31,23 +39,25 @@ import { RollLog } from '@/components/live/RollLog';
 import { GameMasterSeals, RequestRollDialog } from '@/components/live/SealPanels';
 import { GameMasterPlayers, GameMasterSessionBar } from '@/components/live/SessionPanels';
 import { useLiveSession } from '@/components/live/use-live-session';
-import { CampaignStory, type StoryPart } from '@/components/story/CampaignStory';
+import { CampaignStory } from '@/components/story/CampaignStory';
 import { TabBar, type TabItem } from '@/components/TabBar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
-type Tab = 'mesa' | 'combate' | 'rolagens' | 'historia' | 'acervo' | 'consulta' | 'ajustes';
-type Collection = 'imagens' | 'musica';
-type Reference = 'bestiario' | 'codice';
+const COLLECTIONS = ['imagens', 'musica'] as const;
+type Collection = (typeof COLLECTIONS)[number];
+const REFERENCES = ['bestiario', 'codice'] as const;
+type Reference = (typeof REFERENCES)[number];
 
 /** Seções que no computador ficam na coluna ao lado (em telas estreitas, entram no menu). */
-const SIDE: readonly Tab[] = ['combate', 'rolagens'];
+const SIDE: readonly CampaignSectionId[] = ['combate', 'rolagens'];
 
 /**
  * Painel do Mestre. As seções (mesa, história, acervo, consulta, ajustes) ficam na navegação do
  * app; ao lado da seção aberta, uma coluna com o combate e as rolagens, para conduzir a cena sem
- * sair dela. Em telas estreitas, o combate e as rolagens também viram seções.
+ * sair dela. Em telas estreitas, o combate e as rolagens também viram seções. O que está aberto
+ * vem do endereço: voltar e recarregar funcionam.
  */
-export function GameMasterView({ campaign }: { campaign: Campaign }) {
+export function GameMasterView({ campaign, place }: { campaign: Campaign; place: CampaignPlace }) {
   const { catalog } = useServices();
   const live = useLiveSession();
   // Dado dos testes do sistema: o Mestre rola a iniciativa das criaturas com ele ("+3").
@@ -56,11 +66,18 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
     () => catalog.get(campaign.templateRef.id),
     [catalog, campaign.templateRef.id],
   );
-  const [tab, setTab] = useState<Tab>('mesa');
-  // Cada grupo lembra a parte aberta enquanto o Mestre passeia pelo menu.
-  const [storyPart, setStoryPart] = useState<StoryPart>('escrever');
-  const [collection, setCollection] = useState<Collection>('imagens');
-  const [reference, setReference] = useState<Reference>('bestiario');
+  const [, navigate] = useLocation();
+  const tab = oneOf(CAMPAIGN_SECTIONS, place.section) ?? 'mesa';
+  const collection = oneOf(COLLECTIONS, place.part) ?? 'imagens';
+  const reference = oneOf(REFERENCES, place.part) ?? 'bestiario';
+  // Cada parte lembra o que estava aberto enquanto o Mestre passeia pelo menu.
+  const [visited, setVisited] = useState<Partial<Record<CampaignSectionId, string>>>({});
+  const here = campaignPath(campaign.id, tab, place.part, place.item);
+  if (visited[tab] !== here) setVisited({ ...visited, [tab]: here });
+  const to = (section: CampaignSectionId) => ({
+    id: section,
+    href: (section !== tab && visited[section]) || campaignPath(campaign.id, section),
+  });
   // Pedir rolagem: aberto pela barra da sessão (todos) ou pelo card de um jogador (só ele).
   const [requesting, setRequesting] = useState<{ to?: string[] } | null>(null);
   const compiled = useMemo(
@@ -74,17 +91,17 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
   // Sem sessão não há cena para conduzir: escrever a história ganha a largura toda.
   const wide = tab === 'historia' && !active;
   // No computador, o combate e as rolagens não são abas: o painel ao lado mostra a mesa.
-  const main: Tab = side ? 'mesa' : tab;
+  const main: CampaignSectionId = side ? 'mesa' : tab;
   const playing = active && live.music?.playing === true;
 
-  const sections: CampaignSection<Tab>[] = [
-    { id: 'mesa', label: 'Mesa', icon: UsersIcon, live: online },
-    { id: 'combate', label: 'Combate', icon: SwordsIcon, live: inCombat, narrow: true },
-    { id: 'rolagens', label: 'Rolagens', icon: DicesIcon, narrow: true },
-    { id: 'historia', label: 'História', icon: BookOpenIcon },
-    { id: 'acervo', label: 'Acervo', icon: ArchiveIcon, live: playing, more: true },
-    { id: 'consulta', label: 'Consulta', icon: LibraryBigIcon, more: true },
-    { id: 'ajustes', label: 'Ajustes', icon: SettingsIcon, more: true },
+  const sections: CampaignSection<CampaignSectionId>[] = [
+    { ...to('mesa'), label: 'Mesa', icon: UsersIcon, live: online },
+    { ...to('combate'), label: 'Combate', icon: SwordsIcon, live: inCombat, narrow: true },
+    { ...to('rolagens'), label: 'Rolagens', icon: DicesIcon, narrow: true },
+    { ...to('historia'), label: 'História', icon: BookOpenIcon },
+    { ...to('acervo'), label: 'Acervo', icon: ArchiveIcon, live: playing, more: true },
+    { ...to('consulta'), label: 'Consulta', icon: LibraryBigIcon, more: true },
+    { ...to('ajustes'), label: 'Ajustes', icon: SettingsIcon, more: true },
   ];
   const collections: TabItem<Collection>[] = [
     {
@@ -139,7 +156,7 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
           onOpenChange={(open) => !open && setRequesting(null)}
         />
       )}
-      <CampaignMenu sections={sections} active={tab} onChange={setTab} />
+      <CampaignMenu sections={sections} active={tab} />
       {/*
         Telas largas: combate e rolagens à esquerda e, no centro, a mesa redonda com os
         jogadores. Telas médias: mesa e, ao lado, combate e rolagens. Celular: abas.
@@ -151,7 +168,6 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
         )}
       >
         <div
-          role="tabpanel"
           className={cn(
             'min-w-0 space-y-4',
             !wide && 'xl:col-start-2 xl:row-start-1',
@@ -168,7 +184,7 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
             </>
           )}
           {main === 'historia' && (
-            <CampaignStory campaignId={campaign.id} part={storyPart} onPart={setStoryPart} />
+            <CampaignStory campaign={campaign} template={template} place={place} />
           )}
           {main === 'acervo' && (
             <>
@@ -177,7 +193,7 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
                 variant="pilulas"
                 tabs={collections}
                 active={collection}
-                onChange={setCollection}
+                onChange={(part) => navigate(campaignPath(campaign.id, 'acervo', part))}
               />
               {collection === 'imagens' && <CutscenePanel campaignId={campaign.id} />}
               {collection === 'musica' && <MusicPanel campaignId={campaign.id} />}
@@ -190,7 +206,7 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
                 variant="pilulas"
                 tabs={references}
                 active={reference}
-                onChange={setReference}
+                onChange={(part) => navigate(campaignPath(campaign.id, 'consulta', part))}
               />
               {reference === 'bestiario' && (
                 <CampaignBestiary campaign={campaign} template={template} />

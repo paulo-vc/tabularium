@@ -39,9 +39,10 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import type { CampaignPlace } from '@/lib/campaign-path';
 import { readableParts, readingLabel } from '@/pages/SystemPage';
 
-export function CampaignPage({ id }: { id: string }) {
+export function CampaignPage({ id, place }: { id: string; place: CampaignPlace }) {
   const { campaignRepository, catalog } = useServices();
   const campaign = useLiveQuery(
     async () => (await campaignRepository.get(id)) ?? null,
@@ -93,7 +94,7 @@ export function CampaignPage({ id }: { id: string }) {
         className={role === 'mestre' ? 'h-24 sm:h-32' : undefined}
       />
       {role === 'mestre' ? (
-        <GameMasterView campaign={campaign} />
+        <GameMasterView campaign={campaign} place={place} />
       ) : (
         <PlayerView campaign={campaign} userId={deviceId} />
       )}

@@ -30,7 +30,7 @@ async function openStory(part: 'Escrever' | 'Canvas' | 'Colunas') {
   window.location.hash = `#/campanhas/${campaignId}`;
   const user = userEvent.setup();
   render(<App services={services} />);
-  await user.click(await screen.findByRole('tab', { name: 'História' }));
+  await user.click(await screen.findByRole('link', { name: 'História' }));
   await user.click(await screen.findByRole('tab', { name: part }));
   return user;
 }

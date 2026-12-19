@@ -1,0 +1,37 @@
+/** As partes do painel do Mestre, como aparecem no endereço (`/campanhas/:id/historia`). */
+export const CAMPAIGN_SECTIONS = [
+  'mesa',
+  'combate',
+  'rolagens',
+  'historia',
+  'acervo',
+  'consulta',
+  'ajustes',
+] as const;
+export type CampaignSectionId = (typeof CAMPAIGN_SECTIONS)[number];
+
+/** O que está aberto numa campanha, lido do endereço. */
+// Um `type`: as rotas do wouter não aceitam `interface`.
+export type CampaignPlace = {
+  section?: string | undefined;
+  /** Dentro da parte: "canvas", "musica", "codice"… */
+  part?: string | undefined;
+  /** O que está aberto nela: a nota ou o capítulo. */
+  item?: string | undefined;
+};
+
+/** O endereço de uma parte da campanha. A mesa é a própria campanha. */
+export const campaignPath = (
+  campaignId: string,
+  section: CampaignSectionId = 'mesa',
+  ...inside: readonly (string | undefined)[]
+): string =>
+  [`/campanhas/${campaignId}`, section === 'mesa' ? undefined : section, ...inside]
+    .filter(Boolean)
+    .join('/');
+
+/** O valor, se for um dos esperados: o endereço pode ter sido escrito à mão. */
+export const oneOf = <T extends string>(
+  options: readonly T[],
+  value: string | undefined,
+): T | undefined => options.find((option) => option === value);
