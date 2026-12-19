@@ -246,6 +246,69 @@ export function supportsRollMode(checkDice: string): boolean {
 /** Máximo de dados num teste rolado pelo valor de um campo (ex.: atributo 5 → 5d20). */
 export const CHECK_DICE_MAX = 20;
 
+/** Escala padrão de dados de passo (step dice): d4 → d6 → d8 → d10 → d12 → d20. */
+export const STEP_DICE = [4, 6, 8, 10, 12, 20] as const;
+
+/**
+ * Sobe (+1) ou desce (-1) um dado na escala padrão de dados de passo. Fora da escala, vai para o
+ * vizinho dela; além das pontas (d100, d2), não há para onde ir, e o dado fica como está.
+ */
+export function shiftDieStep(sides: number, delta: -1 | 0 | 1): number {
+  if (delta === 0) return sides;
+  const exact = STEP_DICE.indexOf(sides as (typeof STEP_DICE)[number]);
+  if (exact >= 0) {
+    const next = Math.max(0, Math.min(STEP_DICE.length - 1, exact + delta));
+    return STEP_DICE[next] as number;
+  }
+  const next =
+    delta > 0 ? STEP_DICE.find((die) => die > sides) : STEP_DICE.findLast((die) => die < sides);
+  return next ?? sides;
+}
+
+/**
+ * Aplica o modo escolhido a uma expressão escrita na ficha (a rolagem de uma arma): `passo` muda
+ * o primeiro dado em um passo; `vantagem` rola esse dado duas vezes, se for um só. Sem um dado
+ * comum para mudar, a expressão fica como está.
+ */
+export function expressionWithMode(
+  expression: string,
+  mode: RollMode,
+  kind: 'passo' | 'vantagem',
+  options: { lowerIsBetter?: boolean; custom?: readonly CustomDie[] } = {},
+): string {
+  if (mode === 'normal') return expression;
+  const parsed = parseDice(expression, options.custom);
+  if (!parsed.ok) return expression;
+  const index = parsed.value.findIndex((term) => term.kind === 'dados');
+  const first = parsed.value[index];
+  if (first?.kind !== 'dados' || first.sign !== 1 || first.custom) return expression;
+  let changed: DiceTerm;
+  if (kind === 'passo') {
+    changed = { ...first, sides: shiftDieStep(first.sides, mode === 'vantagem' ? 1 : -1) };
+  } else {
+    if (first.count !== 1 || first.keep) return expression;
+    const highest = (mode === 'vantagem') !== (options.lowerIsBetter === true);
+    changed = { ...first, count: 2, keep: { mode: highest ? 'maiores' : 'menores', count: 1 } };
+  }
+  return printDice(parsed.value.with(index, changed)).replaceAll(' ', '');
+}
+
+/**
+ * Expressão de um teste com dados de passo (ex.: `[8, 6]` → `"1d8+1d6"`). `vantagem` sobe o
+ * primeiro dado em +1 passo; `desvantagem` desce em -1 passo.
+ */
+export function stepDiceExpression(
+  sides: readonly number[],
+  modifier: number,
+  mode: RollMode = 'normal',
+): string {
+  const delta: -1 | 0 | 1 = mode === 'vantagem' ? 1 : mode === 'desvantagem' ? -1 : 0;
+  const terms = sides.map((die, index) => `1d${index === 0 ? shiftDieStep(die, delta) : die}`);
+  const base = terms.join('+');
+  if (modifier === 0) return base;
+  return `${base}${modifier > 0 ? '+' : '-'}${Math.abs(modifier)}`;
+}
+
 /**
  * Rolagem de um teste: o dado do sistema (ex.: 1d20) mais o modificador. Com vantagem ou
  * desvantagem, dois dados ficando com o maior ou o menor ("2d20kh1+5"), se o dado dos testes

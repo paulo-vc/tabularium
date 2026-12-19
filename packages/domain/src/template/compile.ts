@@ -84,6 +84,33 @@ function validateFieldDefaults(
     }
   }
   if (field.type === 'select') {
+    if (field.display === 'dado') {
+      if (field.multiple) {
+        issues.push(
+          issue(
+            'dado-de-passo-invalido',
+            [...path, 'display'],
+            'Dado de passo não pode permitir várias opções',
+          ),
+        );
+      }
+      const badOption = field.options.find(
+        (option) =>
+          option.number === undefined ||
+          !Number.isInteger(option.number) ||
+          option.number < 2 ||
+          option.number > 100,
+      );
+      if (badOption) {
+        issues.push(
+          issue(
+            'dado-de-passo-invalido',
+            [...path, 'options'],
+            'Cada opção de dado de passo precisa de um número inteiro de faces (de 2 a 100)',
+          ),
+        );
+      }
+    }
     const values = field.options.map((option) => option.value);
     const duplicated = values.find((value, index) => values.indexOf(value) !== index);
     if (duplicated !== undefined) {
@@ -187,12 +214,21 @@ export function compileTemplate(template: SystemTemplate): Result<CompiledTempla
       checkUnique(field.itemFields, ['fields', index, 'itemFields'], issues);
       if (field.attack) {
         const typeOf = (id: string) => field.itemFields.find((item) => item.id === id)?.type;
-        if (typeOf(field.attack.bonus) !== 'number') {
+        if (field.attack.bonus !== undefined && typeOf(field.attack.bonus) !== 'number') {
           issues.push(
             issue(
               'ataque-invalido',
               ['fields', index, 'attack', 'bonus'],
               'O bônus de ataque precisa ser um campo de número do item',
+            ),
+          );
+        }
+        if (field.attack.roll !== undefined && typeOf(field.attack.roll) !== 'dice') {
+          issues.push(
+            issue(
+              'ataque-invalido',
+              ['fields', index, 'attack', 'roll'],
+              'A rolagem de ataque precisa ser um campo de dados do item',
             ),
           );
         }
@@ -217,20 +253,51 @@ export function compileTemplate(template: SystemTemplate): Result<CompiledTempla
 
   // Dados do teste pelo valor de outro campo: um número ou calculado da ficha.
   fields.forEach((field, index) => {
-    if (field.type !== 'computed' || field.checkDiceFrom === undefined) return;
-    const source = fieldsById.get(field.checkDiceFrom);
-    if (
-      !source ||
-      source.id === field.id ||
-      (source.type !== 'number' && source.type !== 'computed')
-    ) {
+    if (field.type !== 'computed') return;
+    if (field.checkDiceFrom !== undefined && field.rollDiceFrom !== undefined) {
       issues.push(
         issue(
           'dados-invalidos',
-          ['fields', index, 'checkDiceFrom'],
-          'Os dados do teste precisam vir de outro campo de número ou calculado',
+          ['fields', index, 'rollDiceFrom'],
+          'Não é possível combinar checkDiceFrom e rollDiceFrom no mesmo campo',
         ),
       );
+    }
+    if (field.checkDiceFrom !== undefined) {
+      const source = fieldsById.get(field.checkDiceFrom);
+      if (
+        !source ||
+        source.id === field.id ||
+        (source.type !== 'number' && source.type !== 'computed')
+      ) {
+        issues.push(
+          issue(
+            'dados-invalidos',
+            ['fields', index, 'checkDiceFrom'],
+            'Os dados do teste precisam vir de outro campo de número ou calculado',
+          ),
+        );
+      }
+    }
+    if (field.rollDiceFrom !== undefined) {
+      for (const sourceId of field.rollDiceFrom) {
+        const source = fieldsById.get(sourceId);
+        const valid =
+          source !== undefined &&
+          source.id !== field.id &&
+          (source.type === 'number' ||
+            source.type === 'computed' ||
+            (source.type === 'select' && !source.multiple));
+        if (!valid) {
+          issues.push(
+            issue(
+              'dados-invalidos',
+              ['fields', index, 'rollDiceFrom'],
+              `Os dados de passo precisam vir de campos de escolha única, número ou calculado (inválido: "${sourceId}")`,
+            ),
+          );
+        }
+      }
     }
   });
 
@@ -352,12 +419,17 @@ export function compileTemplate(template: SystemTemplate): Result<CompiledTempla
 
   if (template.initiative !== undefined) {
     const field = fieldsById.get(template.initiative);
-    if (!field || (field.type !== 'number' && field.type !== 'computed')) {
+    const valid =
+      field !== undefined &&
+      (field.type === 'number' ||
+        field.type === 'computed' ||
+        (field.type === 'select' && field.display === 'dado'));
+    if (!valid) {
       issues.push(
         issue(
           'iniciativa-invalida',
           ['initiative'],
-          'A iniciativa precisa ser um campo de número ou calculado',
+          'A iniciativa precisa ser um campo de número, calculado ou dado de passo',
         ),
       );
     }

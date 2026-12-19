@@ -3,6 +3,7 @@ import {
   bonusEffects,
   defaultValue,
   listItemValue,
+  stepDiceSides,
   type BonusEffect,
   type CharacterSheet,
   type CompiledTemplate,
@@ -15,6 +16,7 @@ import {
   type ResourceValue,
 } from '@tabula/domain';
 import type { ReactNode } from 'react';
+import { isSafeDataImage } from '@/lib/image-processing';
 import { cn } from '@/lib/utils';
 import { formatNumber } from './format';
 import { groupTabs } from './SheetLayout';
@@ -68,6 +70,12 @@ function FieldValueText({ field, ctx }: { field: FieldDef; ctx: Context }): Reac
   switch (field.type) {
     case 'computed': {
       const result = ctx.derived.computed[field.id];
+      const sides = stepDiceSides(ctx.compiled, ctx.values, ctx.derived, field.id);
+      if (sides !== undefined) {
+        const base = sides.map((s) => `d${s}`).join(' + ');
+        if (!result?.ok || result.value === 0) return base;
+        return `${base} ${signed(result.value)}`;
+      }
       return result?.ok ? formatNumber(result.value, field.signed) : '—';
     }
     case 'number': {
@@ -109,6 +117,14 @@ function FieldValueText({ field, ctx }: { field: FieldDef; ctx: Context }): Reac
   }
 }
 
+/** Valor de um item de lista; a foto guardada num campo de texto sai como imagem. */
+function ItemValue({ field, value }: { field: ListItemFieldDef; value: FieldValue | undefined }) {
+  if (field.type === 'text' && typeof value === 'string' && isSafeDataImage(value)) {
+    return <img src={value} alt="" className="size-10 object-contain" />;
+  }
+  return primitiveText(field, value);
+}
+
 /** Uma lista como tabela; textos longos ficam numa linha própria, embaixo do item. */
 function ListTable({ field, ctx }: { field: Extract<FieldDef, { type: 'list' }>; ctx: Context }) {
   const items = (ctx.values[field.id] ?? []) as ListItem[];
@@ -135,7 +151,7 @@ function ListTable({ field, ctx }: { field: Extract<FieldDef, { type: 'list' }>;
             <tr key={item.id} className="align-top">
               {inline.map((f) => (
                 <td key={f.id} className="border-b border-zinc-200 py-1 pr-2">
-                  {primitiveText(f, listItemValue(f, item))}
+                  <ItemValue field={f} value={listItemValue(f, item)} />
                 </td>
               ))}
             </tr>,
@@ -271,8 +287,12 @@ function Section({ section, ctx, depth }: { section: SectionNode; ctx: Context; 
           {rows.map((cells) => {
             const marks = cells.filter((f) => f.type === 'boolean');
             const values = cells.filter((f) => f.type !== 'boolean');
-            const main = values[0] ?? marks[0];
+            const main =
+              values.findLast((f) => f.type === 'computed' || f.type === 'number') ??
+              values[0] ??
+              marks[0];
             if (!main) return null;
+            const shownValues = main.type === 'computed' && main.rollDiceFrom ? [main] : values;
             return (
               <div
                 key={cells.map((f) => f.id).join('-')}
@@ -287,7 +307,7 @@ function Section({ section, ctx, depth }: { section: SectionNode; ctx: Context; 
                   </span>
                 )}
                 <span className="min-w-0 flex-1 truncate text-zinc-700">{main.label}</span>
-                {values.map((f) => (
+                {shownValues.map((f) => (
                   <span key={f.id} className="font-semibold tabular-nums">
                     <FieldValueText field={f} ctx={ctx} />
                   </span>

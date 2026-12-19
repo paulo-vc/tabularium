@@ -219,11 +219,21 @@ function RecoverEditor({
 
 // ---------- Escolha ----------
 
+const STEP_DICE_DEFAULTS: FieldOf<'select'>['options'] = [
+  { value: 'd4', label: 'd4', number: 4 },
+  { value: 'd6', label: 'd6', number: 6 },
+  { value: 'd8', label: 'd8', number: 8 },
+  { value: 'd10', label: 'd10', number: 10 },
+  { value: 'd12', label: 'd12', number: 12 },
+];
+
 function OptionsEditor({
   field,
+  inList,
   onChange,
 }: {
   field: FieldOf<'select'>;
+  inList: boolean;
   onChange: (field: FieldOf<'select'>) => void;
 }) {
   const base = useId();
@@ -333,12 +343,43 @@ function OptionsEditor({
           id={`${base}-multipla`}
           checked={field.multiple === true}
           onChange={(multiple) => {
-            const { default: _, ...rest } = field;
+            const { default: _, display: _d, rollsDice: _r, ...rest } = field;
             onChange(set(rest as FieldOf<'select'>, 'multiple', multiple || undefined));
           }}
         >
           Permitir marcar várias
         </CheckRow>
+        {!field.multiple && (
+          <CheckRow
+            id={`${base}-dado`}
+            checked={field.display === 'dado'}
+            onChange={(step) => {
+              if (!step) {
+                const { display: _d, rollsDice: _r, ...rest } = field;
+                onChange(rest as FieldOf<'select'>);
+                return;
+              }
+              const generic =
+                options.length <= 2 && options.every((option) => option.number === undefined);
+              onChange({
+                ...field,
+                display: 'dado',
+                ...(generic ? { options: STEP_DICE_DEFAULTS, default: 'd6' } : {}),
+              });
+            }}
+          >
+            Mostrar como dado de passo (d4, d6, d8…)
+          </CheckRow>
+        )}
+        {!inList && !field.multiple && field.display === 'dado' && (
+          <CheckRow
+            id={`${base}-rola-dado`}
+            checked={field.rollsDice === true}
+            onChange={(rolls) => onChange(set(field, 'rollsDice', rolls || undefined))}
+          >
+            Rola esse dado como teste na ficha (ex.: atributos)
+          </CheckRow>
+        )}
       </div>
       {!field.multiple && (
         <Field label="Opção inicial" htmlFor={`${base}-padrao`}>
@@ -602,7 +643,7 @@ export function FieldProperties({
         </CheckRow>
       );
     case 'select':
-      return <OptionsEditor field={field} onChange={onChange} />;
+      return <OptionsEditor field={field} inList={inList} onChange={onChange} />;
     case 'resource':
       return (
         <div className="space-y-3">
@@ -686,7 +727,7 @@ export function FieldProperties({
           >
             Mostrar sinal em positivos (ex.: +3), como em modificadores
           </CheckRow>
-          {field.signed && (
+          {field.signed && !field.rollDiceFrom && (
             <Field label="Dados do teste" htmlFor={`${base}-dados`}>
               <Select
                 value={field.checkDiceFrom ?? ONE_DIE}
@@ -714,6 +755,57 @@ export function FieldProperties({
               </Select>
             </Field>
           )}
+          {!field.checkDiceFrom &&
+            (field.rollDiceFrom !== undefined ||
+              fields.some(
+                (other) =>
+                  other.id !== field.id && other.type === 'select' && other.display === 'dado',
+              )) && (
+              <Field label="Somar dados de passo no teste (opcional)" htmlFor={`${base}-passo-1`}>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {[0, 1].map((slot) => {
+                    const current = field.rollDiceFrom?.[slot] ?? ONE_DIE;
+                    return (
+                      <Select
+                        key={slot}
+                        value={current}
+                        onValueChange={(value) => {
+                          const next = [...(field.rollDiceFrom ?? [])];
+                          if (value === ONE_DIE) next.splice(slot, 1);
+                          else next[slot] = value;
+                          const cleaned = next.filter((id): id is string => Boolean(id));
+                          onChange(
+                            set(field, 'rollDiceFrom', cleaned.length > 0 ? cleaned : undefined),
+                          );
+                        }}
+                      >
+                        <SelectTrigger id={`${base}-passo-${slot + 1}`} className="w-full">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value={ONE_DIE}>
+                            {slot === 0 ? 'Nenhum' : 'Só o 1º dado'}
+                          </SelectItem>
+                          {fields
+                            .filter(
+                              (other) =>
+                                other.id === current ||
+                                (other.id !== field.id &&
+                                  other.type === 'select' &&
+                                  other.display === 'dado'),
+                            )
+                            .map((other) => (
+                              <SelectItem key={other.id} value={other.id}>
+                                {other.label || other.key}
+                              </SelectItem>
+                            ))}
+                        </SelectContent>
+                      </Select>
+                    );
+                  })}
+                </div>
+              </Field>
+            )}
         </div>
       );
     case 'list':

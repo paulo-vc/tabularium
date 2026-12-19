@@ -57,6 +57,12 @@ export type BarColor = (typeof BAR_COLORS)[number];
 export const FIELD_DISPLAYS = ['marcadores'] as const;
 export const MAX_MARKS = 10;
 
+/**
+ * Mostra uma escolha única como dado de passo (`d4`, `d6`, `d8`, `d10`, `d12`…), com selo no
+ * formato do dado, botões de passo e rolagem direta. Cada opção precisa do número de faces.
+ */
+export const SELECT_DISPLAYS = ['dado'] as const;
+
 /** Descansos da ficha: o curto e o longo. O que volta no curto também volta no longo. */
 export const REST_KINDS = ['curto', 'longo'] as const;
 export type RestKind = (typeof REST_KINDS)[number];
@@ -119,6 +125,9 @@ const SelectFieldSchema = z.object({
   type: z.literal('select'),
   options: z.array(SelectOptionSchema).min(1).max(LIMITS.selectOptions),
   multiple: z.boolean().optional(),
+  display: z.enum(SELECT_DISPLAYS).optional(),
+  /** Com `display: "dado"`, ganha botão próprio de rolar e entra nos pedidos do Mestre. */
+  rollsDice: z.boolean().optional(),
   default: z.union([IdSchema, z.array(IdSchema).max(LIMITS.selectOptions)]).optional(),
 });
 
@@ -156,6 +165,11 @@ const ComputedFieldSchema = z.object({
    * Paranormal). Fica o maior; com 0 ou menos, rola dois e fica o menor. Sem isso, um dado.
    */
   checkDiceFrom: IdSchema.optional(),
+  /**
+   * Teste com dados de passo: soma 1 dado de cada campo listado (ex.: `["fisico", "luta_dado"]`
+   * → `1d8 + 1d6`) mais o valor calculado, se diferente de 0.
+   */
+  rollDiceFrom: z.array(IdSchema).min(1).max(4).optional(),
 });
 
 /** Campos permitidos dentro de itens de lista (sem fórmulas nem listas aninhadas). */
@@ -175,10 +189,20 @@ const ListFieldSchema = z.object({
   itemFields: z.array(ListItemFieldSchema).min(1).max(LIMITS.listItemFields),
   maxItems: z.number().int().min(1).max(LIMITS.listItems).optional(),
   /**
-   * Lista de ataques: o campo de número que é o bônus de ataque e, opcional, o de dados que é
-   * o dano. Com isso, cada item ganha "Atacar" (o dado dos testes + o bônus) e "Ataque e dano".
+   * Lista de ataques: `bonus` (número somado ao dado de teste do sistema) e/ou `roll` (expressão
+   * de dados do próprio item, ex.: `1d8+1d6`), além do `damage` opcional. Cada item ganha
+   * "Ataque" e "Ataque + dano".
    */
-  attack: z.object({ bonus: IdSchema, damage: IdSchema.optional() }).optional(),
+  attack: z
+    .object({
+      bonus: IdSchema.optional(),
+      roll: IdSchema.optional(),
+      damage: IdSchema.optional(),
+    })
+    .refine((value) => value.bonus !== undefined || value.roll !== undefined, {
+      message: 'Informe o bônus ou a rolagem de ataque',
+    })
+    .optional(),
   /**
    * `cartoes`: cada item é um cartão com os textos longos sempre abertos (habilidades, poderes,
    * rituais com descrição). Sem isso, o texto longo abre por item e a linha fica curta.

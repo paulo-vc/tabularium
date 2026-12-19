@@ -2,6 +2,9 @@ import {
   checkDiceCount,
   describeRoll,
   isCriticalRoll,
+  rollsOnlyStepDice,
+  stepDiceSides,
+  usesStepDice,
   type CompiledTemplate,
   type DerivedValues,
   type RollMode,
@@ -28,17 +31,23 @@ export function useRoller(
   useDiceAccent(compiled.template.accent);
   const checkDice = compiled.template.checkDice ?? '1d20';
   const lowerIsBetter = compiled.template.lowerIsBetter === true;
+  const stepDice = usesStepDice(compiled);
+  const stepMode = rollsOnlyStepDice(compiled);
   const dice = compiled.template.dice;
   const [mode, setMode] = useState<RollMode>('normal');
   return useMemo(
     () => ({
       checkDice,
       lowerIsBetter,
+      stepMode,
+      stepDice,
       dice,
       mode,
       setMode,
       checkCount: (fieldId: string) =>
         sheet ? checkDiceCount(compiled, sheet.values, sheet.derived, fieldId) : undefined,
+      stepSides: (fieldId: string) =>
+        sheet ? stepDiceSides(compiled, sheet.values, sheet.derived, fieldId) : undefined,
       roll: (label, expression) => {
         void (async () => {
           // "Jogar com a mão": espera a pessoa arremessar (ou desistir).
@@ -86,6 +95,18 @@ export function useRoller(
         })();
       },
     }),
-    [session, diceTable, checkDice, lowerIsBetter, dice, tray, mode, compiled, sheet],
+    [
+      session,
+      diceTable,
+      checkDice,
+      lowerIsBetter,
+      stepMode,
+      stepDice,
+      dice,
+      tray,
+      mode,
+      compiled,
+      sheet,
+    ],
   );
 }

@@ -77,3 +77,99 @@ describe('teste pelos dados do atributo', () => {
     );
   });
 });
+
+const STEP_TEMPLATE: SystemTemplate = {
+  id: 'dados-passo',
+  version: '1.0.0',
+  name: 'Dados de passo',
+  source: 'local',
+  fields: [
+    {
+      id: 'fisico',
+      key: 'fisico',
+      label: 'Físico',
+      type: 'select',
+      display: 'dado',
+      rollsDice: true,
+      default: 'd8',
+      options: [
+        { value: 'd4', label: 'd4', number: 4 },
+        { value: 'd6', label: 'd6', number: 6 },
+        { value: 'd8', label: 'd8', number: 8 },
+        { value: 'd10', label: 'd10', number: 10 },
+        { value: 'd12', label: 'd12', number: 12 },
+      ],
+    },
+    {
+      id: 'luta_dado',
+      key: 'luta_dado',
+      label: 'Luta — dado',
+      type: 'select',
+      display: 'dado',
+      default: 'd4',
+      options: [
+        { value: 'd4', label: 'd4', number: 4 },
+        { value: 'd6', label: 'd6', number: 6 },
+        { value: 'd8', label: 'd8', number: 8 },
+      ],
+    },
+    {
+      id: 'luta',
+      key: 'luta',
+      label: 'Luta',
+      type: 'computed',
+      formula: '0',
+      rollDiceFrom: ['fisico', 'luta_dado'],
+    },
+  ],
+  layouts: {
+    full: [
+      {
+        kind: 'section',
+        title: 'Atributos',
+        display: 'compacto',
+        columns: 3,
+        children: [{ kind: 'field', fieldId: 'fisico' }],
+      },
+      {
+        kind: 'section',
+        title: 'Perícias',
+        display: 'linhas',
+        columns: 2,
+        children: [
+          { kind: 'field', fieldId: 'luta_dado' },
+          { kind: 'field', fieldId: 'luta' },
+        ],
+      },
+    ],
+  },
+};
+
+describe('dados de passo na ficha', () => {
+  it('sobe passo, combina atributo + perícia e aplica +1 passo na barra de rolagem', async () => {
+    await services.files.installTemplate(STEP_TEMPLATE);
+    const sheet = await services.sheets.create({ name: 'Hibana', templateId: 'dados-passo' });
+    window.location.hash = `#/fichas/${sheet.id}`;
+    const user = userEvent.setup();
+    render(<App services={services} />);
+
+    const luta = await screen.findByRole('button', { name: 'Rolar Luta' });
+    expect(luta).toHaveAttribute('title', 'Rolar 1d8+1d4');
+    expect(screen.getByRole('button', { name: 'Rolar Físico' })).toHaveAttribute(
+      'title',
+      'Rolar 1d8',
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Aumentar Luta — dado' }));
+    expect(screen.getByRole('button', { name: 'Rolar Luta' })).toHaveAttribute(
+      'title',
+      'Rolar 1d8+1d6',
+    );
+
+    await user.click(screen.getByRole('button', { name: '+1 passo' }));
+    expect(screen.getByRole('button', { name: 'Rolar Luta' })).toHaveAttribute(
+      'title',
+      'Rolar 1d10+1d6',
+    );
+  });
+});

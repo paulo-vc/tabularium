@@ -12,6 +12,7 @@ import { FieldControl, NumberInput, PrimitiveInput, type Derived } from './field
 import { formatNumber } from './format';
 import { BonusMark, BonusNote } from './Bonuses';
 import { CheckButton } from './roll-context';
+import { StepDieControl } from './StepDie';
 
 export interface CompactFieldProps {
   field: FieldDef;
@@ -34,6 +35,14 @@ function BigComputed({
   /** Valor dentro do selo hexagonal (modificador de atributo). */
   seal?: boolean;
 }) {
+  if (field.rollDiceFrom !== undefined && derived?.ok) {
+    return (
+      <span className="inline-flex items-center gap-0.5">
+        <CheckButton label={field.label} modifier={derived.value} fieldId={field.id} />
+        <BonusMark field={field} />
+      </span>
+    );
+  }
   const text = derived?.ok ? formatNumber(derived.value, field.signed) : '—';
   const output = (
     <output
@@ -142,6 +151,25 @@ export function StatTile({
     }
     // Sim/não: só o marcador (o rótulo já está no topo do bloco).
     if (field.type === 'boolean') return <Toggle {...main} />;
+    // Dado de passo (ex.: atributos do OP2): selo na forma do dado + botões -/+ e rolagem.
+    if (field.type === 'select' && field.display === 'dado' && !field.multiple) {
+      const current = currentOf(field, main.value);
+      const value =
+        typeof current === 'string' && current !== '' ? current : (field.options[0]?.value ?? '');
+      return (
+        <>
+          <StepDieControl
+            field={field}
+            value={value}
+            label={field.label}
+            tile
+            accent
+            onChange={(next) => main.onChange(next)}
+          />
+          {field.rollsDice && <CheckButton label={field.label} modifier={0} fieldId={field.id} />}
+        </>
+      );
+    }
     // Texto e escolha: só o controle (o rótulo já está no topo do bloco).
     if (field.type === 'text' || field.type === 'select' || field.type === 'dice') {
       return (
@@ -170,8 +198,14 @@ export function StatTile({
       </div>
     );
   }
+  const isStepDie = field.type === 'select' && field.display === 'dado' && !field.multiple;
   return (
-    <div className="bg-card flex min-w-0 flex-col items-center gap-1 rounded-lg border px-2 py-2 text-center">
+    <div
+      className={cn(
+        'bg-card flex min-w-0 flex-col items-center gap-1 rounded-lg border py-2 text-center',
+        isStepDie ? 'px-1' : 'px-2',
+      )}
+    >
       <span className="text-muted-foreground text-[11px] font-medium tracking-wide uppercase">
         {title}
       </span>
@@ -318,6 +352,14 @@ function CircleTile({
   );
 }
 
+/** Dado de passo que rola sozinho (ex.: um atributo): leva o botão de rolar ao lado. */
+const rollsStepDie = (field: FieldDef) =>
+  field.type === 'select' && field.display === 'dado' && field.rollsDice === true;
+
+/** Com botão de rolar em cada dado, a linha não cabe no celular: o nome fica em cima. */
+const stacksOnPhone = (cells: readonly CompactFieldProps[]) =>
+  cells.some((cell) => rollsStepDie(cell.field));
+
 /** Campo secundário, pequeno, embaixo do principal. */
 export function SecondaryValue({ field, value, derived, onChange }: CompactFieldProps) {
   if (field.type === 'computed') return <BigComputed field={field} derived={derived} size="md" />;
@@ -340,13 +382,16 @@ export function SecondaryValue({ field, value, derived, onChange }: CompactField
   }
   if (field.type === 'list' || field.type === 'resource') return null;
   return (
-    <PrimitiveInput
-      compact
-      field={field}
-      label={field.label}
-      value={currentOf(field, value) as PrimitiveValue}
-      onChange={(next) => onChange(next as FieldValue)}
-    />
+    <>
+      <PrimitiveInput
+        compact
+        field={field}
+        label={field.label}
+        value={currentOf(field, value) as PrimitiveValue}
+        onChange={(next) => onChange(next as FieldValue)}
+      />
+      {rollsStepDie(field) && <CheckButton label={field.label} modifier={0} fieldId={field.id} />}
+    </>
   );
 }
 
@@ -437,7 +482,10 @@ export function FieldLineHeader({
   return (
     <div
       aria-hidden
-      className="text-muted-foreground flex items-center gap-2 border-b pb-1 text-[11px] tracking-wide uppercase"
+      className={cn(
+        'text-muted-foreground flex items-center gap-2 border-b pb-1 text-[11px] tracking-wide uppercase',
+        stacksOnPhone(cells) && 'max-sm:hidden',
+      )}
     >
       {toggles.map((cell) => (
         // Mesma largura do marcador na linha: a abreviação inteira, sem reticências.
@@ -447,11 +495,29 @@ export function FieldLineHeader({
       ))}
       <span className="min-w-0 flex-1">{name}</span>
       {others.map((cell) => (
-        <span key={cell.field.id} className={cn(cell.field.type === 'select' ? 'w-36' : 'w-16')}>
+        <span
+          key={cell.field.id}
+          className={cn(
+            cell.field.type === 'select'
+              ? cell.field.display === 'dado'
+                ? cn('text-center', rollsStepDie(cell.field) ? 'w-40' : 'w-22')
+                : 'w-36'
+              : 'w-16',
+          )}
+        >
           {columnName(cell.field.label)}
         </span>
       ))}
-      {main && <span className="w-20 text-right">Total</span>}
+      {main && (
+        <span
+          className={cn(
+            'text-right',
+            main.field.type === 'computed' && main.field.rollDiceFrom ? 'w-24' : 'w-20',
+          )}
+        >
+          {main.field.type === 'computed' && main.field.rollDiceFrom ? 'Teste' : 'Total'}
+        </span>
+      )}
     </div>
   );
 }
@@ -462,7 +528,12 @@ export function FieldLine({ cells }: { cells: CompactFieldProps[] }) {
   const trained = isTrainedRow(cells) === true;
 
   return (
-    <div className="flex min-h-9 items-center gap-2 border-b py-1 last:border-b-0">
+    <div
+      className={cn(
+        'flex min-h-9 items-center gap-2 border-b py-1 last:border-b-0',
+        stacksOnPhone(cells) && 'max-sm:flex-wrap',
+      )}
+    >
       {toggles.map((cell) => (
         <span key={cell.field.id} className="flex w-10 shrink-0 justify-center">
           <Toggle {...cell} />
@@ -471,6 +542,7 @@ export function FieldLine({ cells }: { cells: CompactFieldProps[] }) {
       <span
         className={cn(
           'flex min-w-0 flex-1 items-center gap-2 text-sm',
+          stacksOnPhone(cells) && 'max-sm:basis-full',
           trained && 'text-primary font-medium',
         )}
       >
@@ -479,12 +551,26 @@ export function FieldLine({ cells }: { cells: CompactFieldProps[] }) {
         <span aria-hidden className="guia" />
       </span>
       {others.map((cell) => (
-        <div key={cell.field.id} className={cn(cell.field.type === 'select' ? 'w-36' : 'w-16')}>
+        <div
+          key={cell.field.id}
+          className={cn(
+            cell.field.type === 'select'
+              ? cell.field.display === 'dado'
+                ? cn('flex justify-center', rollsStepDie(cell.field) ? 'w-40' : 'w-22')
+                : 'w-36'
+              : 'w-16',
+          )}
+        >
           <SecondaryValue {...cell} />
         </div>
       ))}
       {main && (
-        <div className="flex min-w-20 justify-end">
+        <div
+          className={cn(
+            'flex justify-end',
+            main.field.type === 'computed' && main.field.rollDiceFrom ? 'min-w-24' : 'min-w-20',
+          )}
+        >
           {main.field.type === 'computed' ? (
             <BigComputed field={main.field} derived={main.derived} size="md" />
           ) : (

@@ -272,8 +272,10 @@ export function SheetLayout({
     }
     if (row.length > 0) rows.push(row);
     const shownRows = onlyTrained.has(section.title) ? rows.filter(trained) : rows;
-    // Linhas com uma escolha (o grau da perícia) não cabem em duas colunas: uma só, larga.
-    const wide = rows[0]?.some((cell) => cell.field.type === 'select') ?? false;
+    // Linhas com uma escolha longa (ex.: grau da perícia) não cabem em duas colunas; dado de passo cabe.
+    const wide =
+      rows[0]?.some((cell) => cell.field.type === 'select' && cell.field.display !== 'dado') ??
+      false;
     // Em meia página também não cabem duas colunas: uma só, ocupando a seção.
     const single = wide || section.width === 'metade';
     // Nome da coluna: "Perícia" nas perícias; nas outras (resistências, defesas), "Teste".

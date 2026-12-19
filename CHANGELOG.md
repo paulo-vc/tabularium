@@ -32,6 +32,8 @@ As mudanças de cada versão, para quem usa o Tabularium RPG. Detalhes técnicos
 - **Anotações:** toda ficha, de qualquer sistema, tem a aba **Anotações**, com um cartão para cada pista, pessoa, lugar, missão ou sessão. Há busca, filtro por tipo, `#tags` e ligações entre elas com `[[`, no mesmo editor da História.
 - **Só você vê o que anota**, até tocar em **Mostrar ao Mestre**. Dá para esconder de novo quando quiser.
 - O que já estava escrito no campo de anotações da ficha vira a primeira anotação. Se a ficha é de uma campanha, o Mestre, que já lia esse texto, continua vendo até você esconder.
+- **Dados de passo:** um sistema pode ter atributos e perícias em d4, d6, d8, d10 e d12. A ficha mostra o dado com menos e mais, soma os dados no teste e troca vantagem por **−1 passo** e **+1 passo**, que também valem nos ataques.
+- **Ficha própria de Ordem Paranormal 2 - Mysterium:** frente e verso, temas, retrato com enquadramento e fotos nas armas, itens, rituais e vínculos. As fotos também saem na impressão e na ficha que o Mestre abre.
 
 ### Amigos
 
