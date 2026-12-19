@@ -8,6 +8,7 @@ import {
   ImageIcon,
   LibraryBigIcon,
   MusicIcon,
+  PinIcon,
   SettingsIcon,
   SkullIcon,
   SwordsIcon,
@@ -33,6 +34,7 @@ import { CampaignCoverEditor } from '@/components/campaign/CampaignCover';
 import { CodexReader } from '@/components/codex/CodexReader';
 import { CutscenePanel } from '@/components/campaign/CutscenePanel';
 import { DocumentsPanel } from '@/components/documents/DocumentsPanel';
+import { CampaignMural } from '@/components/mural/CampaignMural';
 import { MusicPanel } from '@/components/campaign/MusicPanel';
 import { InviteButton } from '@/components/friends/CampaignInviteDialog';
 import { DangerZone } from '@/components/campaign/DangerZone';
@@ -54,7 +56,7 @@ type Reference = (typeof REFERENCES)[number];
 const SIDE: readonly CampaignSectionId[] = ['combate', 'rolagens'];
 
 /**
- * Painel do Mestre. As seções (mesa, história, acervo, consulta, ajustes) ficam na navegação do
+ * Painel do Mestre. As seções (mesa, história, mural, acervo, consulta, ajustes) ficam na navegação do
  * app; ao lado da seção aberta, uma coluna com o combate e as rolagens, para conduzir a cena sem
  * sair dela. Em telas estreitas, o combate e as rolagens também viram seções. O que está aberto
  * vem do endereço: voltar e recarregar funcionam.
@@ -90,8 +92,10 @@ export function GameMasterView({ campaign, place }: { campaign: Campaign; place:
   const online = active ? live.players.filter((p) => p.online).length : 0;
   const inCombat = active && live.initiative !== null;
   const side = SIDE.includes(tab);
-  // Sem sessão não há cena para conduzir: história e documentos ganham a largura toda.
-  const wide = (tab === 'historia' || (tab === 'acervo' && collection === 'documentos')) && !active;
+  // Sem sessão não há cena para conduzir: história, mural e documentos ganham a largura toda.
+  const roomy =
+    tab === 'historia' || tab === 'mural' || (tab === 'acervo' && collection === 'documentos');
+  const wide = roomy && !active;
   // No computador, o combate e as rolagens não são abas: o painel ao lado mostra a mesa.
   const main: CampaignSectionId = side ? 'mesa' : tab;
   const playing = active && live.music?.playing === true;
@@ -101,6 +105,7 @@ export function GameMasterView({ campaign, place }: { campaign: Campaign; place:
     { ...to('combate'), label: 'Combate', icon: SwordsIcon, live: inCombat, narrow: true },
     { ...to('rolagens'), label: 'Rolagens', icon: DicesIcon, narrow: true },
     { ...to('historia'), label: 'História', icon: BookOpenIcon },
+    { ...to('mural'), label: 'Mural', icon: PinIcon, more: true },
     { ...to('acervo'), label: 'Acervo', icon: ArchiveIcon, live: playing, more: true },
     { ...to('consulta'), label: 'Consulta', icon: LibraryBigIcon, more: true },
     { ...to('ajustes'), label: 'Ajustes', icon: SettingsIcon, more: true },
@@ -196,6 +201,7 @@ export function GameMasterView({ campaign, place }: { campaign: Campaign; place:
           {main === 'historia' && (
             <CampaignStory campaign={campaign} template={template} place={place} />
           )}
+          {main === 'mural' && <CampaignMural campaign={campaign} userId={campaign.gmId} />}
           {main === 'acervo' && (
             <>
               {/* No celular, um documento aberto usa a tela: a seta dele volta à lista. */}

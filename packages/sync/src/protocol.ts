@@ -24,6 +24,8 @@ import {
   DOCUMENT_SHARED_LIMIT,
   SharedDocumentSchema,
   type SharedDocument,
+  MuralSchema,
+  type Mural,
   type PublicTracker,
   RollEntrySchema,
   type RollEntry,
@@ -67,6 +69,8 @@ import { SealedWhisperSchema, WhisperKeySchema, type SealedWhisper } from './whi
  *                                     pedido de revelação e abertura (ver `SealMessage`)
  *   DOCUMENT_PUT     [21][json]       documento enviado pelo Mestre (com `present` se abre na tela)
  *   DOCUMENT_KEEP    [22][json]       documentos que este jogador continua vendo (apaga os outros)
+ *   MURAL            [23][json]       o que mudou no mural, nos dois sentidos (ver `encodeMural`). As
+ *                                     imagens dele vão por IMAGE_REQUEST e IMAGE_PART, também nos dois
  *
  * Topologia em estrela: jogadores só conversam com o Mestre; cada ficha é um documento
  * separado, sincronizado apenas entre o dono e o Mestre (jogadores não recebem as fichas
@@ -101,6 +105,7 @@ const MessageType = {
   Seal: 20,
   DocumentPut: 21,
   DocumentKeep: 22,
+  Mural: 23,
 } as const;
 
 const base = {
@@ -174,7 +179,8 @@ export type IncomingMessage =
   | { type: 'whisper'; whisper: SealedWhisper }
   | { type: 'seal'; seal: SealMessage }
   | { type: 'document-put'; document: SharedDocument; present: boolean }
-  | { type: 'document-keep'; ids: string[] };
+  | { type: 'document-keep'; ids: string[] }
+  | { type: 'mural'; changes: Mural; done: boolean };
 
 /** Quantos lacres abertos a mesa guarda (os mais antigos saem). */
 export const SEAL_LIMIT = 100;
@@ -305,6 +311,50 @@ export function encodeDocumentPut(document: SharedDocument, present = false): Ui
 
 export function encodeDocumentKeep(ids: readonly string[]): Uint8Array {
   return encodeJson(MessageType.DocumentKeep, { ids });
+}
+
+const MuralMessageSchema = z.object({ changes: MuralSchema, done: z.boolean().optional() });
+
+/** Quanto do mural vai em cada mensagem, em letras (uma letra ocupa até 3 bytes). */
+const MURAL_PART_CHARS = 100_000;
+
+/**
+ * O que mudou no mural, em quantas mensagens precisar. Os cartões vão antes dos fios, que
+ * dependem deles. `done` marca, na última, que quem entrou já recebeu o mural inteiro do Mestre
+ * e pode mandar o que fez enquanto estava fora.
+ */
+export function encodeMural(changes: Mural, done = false): Uint8Array[] {
+  const parts: Mural[] = [];
+  let part: Mural = { cards: [], threads: [], removed: [] };
+  let size = 0;
+  const room = (value: unknown) => {
+    const chars = JSON.stringify(value).length;
+    if (size > 0 && size + chars > MURAL_PART_CHARS) {
+      parts.push(part);
+      part = { cards: [], threads: [], removed: [] };
+      size = 0;
+    }
+    size += chars;
+  };
+  for (const id of changes.removed) {
+    room(id);
+    part.removed.push(id);
+  }
+  for (const card of changes.cards) {
+    room(card);
+    part.cards.push(card);
+  }
+  for (const thread of changes.threads) {
+    room(thread);
+    part.threads.push(thread);
+  }
+  if (size > 0 || done) parts.push(part);
+  return parts.map((value, index) =>
+    encodeJson(MessageType.Mural, {
+      changes: value,
+      ...(done && index === parts.length - 1 ? { done: true } : {}),
+    }),
+  );
 }
 
 const CutsceneMessageSchema = z.object({ cutscene: CutsceneSchema.nullable() });
@@ -491,6 +541,12 @@ export function decodeMessage(data: Uint8Array): IncomingMessage | null {
       case MessageType.DocumentKeep: {
         const keep = DocumentKeepSchema.safeParse(parseJson(decoding.readVarString(decoder)));
         return keep.success ? { type: 'document-keep', ids: keep.data.ids } : null;
+      }
+      case MessageType.Mural: {
+        const mural = MuralMessageSchema.safeParse(parseJson(decoding.readVarString(decoder)));
+        return mural.success
+          ? { type: 'mural', changes: mural.data.changes, done: mural.data.done ?? false }
+          : null;
       }
       case MessageType.Turn: {
         const turn = TurnSchema.safeParse(parseJson(decoding.readVarString(decoder)));

@@ -4,11 +4,16 @@ export const CAMPAIGN_SECTIONS = [
   'combate',
   'rolagens',
   'historia',
+  'mural',
   'acervo',
   'consulta',
   'ajustes',
 ] as const;
 export type CampaignSectionId = (typeof CAMPAIGN_SECTIONS)[number];
+
+/** As partes da campanha para o jogador. */
+export const PLAYER_SECTIONS = ['mesa', 'mural', 'documentos'] as const;
+export type PlayerSectionId = (typeof PLAYER_SECTIONS)[number];
 
 /** O que está aberto numa campanha, lido do endereço. */
 // Um `type`: as rotas do wouter não aceitam `interface`.
@@ -23,7 +28,7 @@ export type CampaignPlace = {
 /** O endereço de uma parte da campanha. A mesa é a própria campanha. */
 export const campaignPath = (
   campaignId: string,
-  section: CampaignSectionId = 'mesa',
+  section: CampaignSectionId | PlayerSectionId = 'mesa',
   ...inside: readonly (string | undefined)[]
 ): string =>
   [`/campanhas/${campaignId}`, section === 'mesa' ? undefined : section, ...inside]

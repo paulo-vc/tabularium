@@ -1,23 +1,35 @@
-import type { StoryCanvasLink } from '@tabula/domain';
 import { ScissorsIcon } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { threadPath, type Point } from '@/lib/canvas-view';
 import { cn } from '@/lib/utils';
-import { threadPath } from './canvas-view';
-import type { PinnedNote } from './CanvasCard';
+
+export interface BoardCard {
+  id: string;
+  title: string;
+  spot: Point;
+}
+
+/** O que liga dois cartões: um `fio`, ou o que o `texto` de um já diz do outro. */
+export interface BoardLink {
+  from: string;
+  to: string;
+  label?: string | undefined;
+  kind: 'fio' | 'texto';
+}
 
 /** Um fio entre dois cartões ou, pontilhada, uma ligação que já está no texto. */
-export function CanvasThread({
+export function Thread({
   link,
   from,
   to,
   selected,
   onSelect,
 }: {
-  link: StoryCanvasLink;
-  from: PinnedNote | undefined;
-  to: PinnedNote | undefined;
+  link: BoardLink;
+  from: BoardCard | undefined;
+  to: BoardCard | undefined;
   selected: boolean;
   onSelect: () => void;
 }) {
@@ -55,9 +67,9 @@ export function ThreadEditor({
   onCut,
   onClose,
 }: {
-  link: StoryCanvasLink;
-  from: PinnedNote | undefined;
-  to: PinnedNote | undefined;
+  link: BoardLink;
+  from: BoardCard | undefined;
+  to: BoardCard | undefined;
   zoom: number;
   onSave: (label: string) => void;
   onCut: () => void;

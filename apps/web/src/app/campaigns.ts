@@ -23,6 +23,7 @@ import {
   type DocumentRepository,
   type GmKeyRepository,
   type JournalRepository,
+  type MuralRepository,
   type ChatRepository,
   type ImageRepository,
   type TrackRepository,
@@ -67,6 +68,7 @@ export class CampaignService {
     private readonly tracks: TrackRepository,
     private readonly story: StoryRepository,
     private readonly documents: DocumentRepository,
+    private readonly murals: MuralRepository,
   ) {}
 
   /** O Mestre cria a campanha e define o sistema oficial dela. */
@@ -279,6 +281,7 @@ export class CampaignService {
     await this.tracks.deleteCampaign(campaignId);
     await this.story.deleteCampaign(campaignId);
     await this.documents.deleteCampaign(campaignId);
+    await this.murals.deleteCampaign(campaignId);
     await this.campaigns.delete(campaignId);
   }
 

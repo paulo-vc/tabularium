@@ -1,4 +1,5 @@
 import {
+  MURAL_TEXT_LIMIT,
   notesForGm,
   searchStory,
   storyExcerpt,
@@ -9,6 +10,7 @@ import {
   EyeIcon,
   EyeOffIcon,
   LockIcon,
+  PinIcon,
   PlusIcon,
   SearchIcon,
   TriangleAlertIcon,
@@ -17,6 +19,7 @@ import { createElement, useEffect, useMemo, useState, type ReactNode } from 'rea
 import { toast } from 'sonner';
 import { useServices } from '@/app/services-context';
 import { CodexText } from '@/components/codex/CodexText';
+import { usePinToMural } from '@/components/mural/use-mural';
 import { preloadStoryEditor } from '@/components/story/lazy-editor';
 import { Button } from '@/components/ui/button';
 import {
@@ -36,16 +39,25 @@ export function SheetNotes({
   sheetId,
   notes,
   codex,
-  inCampaign,
+  campaignId,
 }: {
   sheetId: string;
   notes: readonly SheetNote[];
   /** Páginas do sistema que as anotações podem citar. */
   codex: readonly CodexPage[];
-  /** A ficha joga numa campanha: há um Mestre a quem mostrar. */
-  inCampaign: boolean;
+  /** A campanha em que a ficha joga: há um Mestre a quem mostrar e um mural. */
+  campaignId: string | undefined;
 }) {
   const { sheetNotes } = useServices();
+  const inCampaign = campaignId !== undefined;
+  const pinToMural = usePinToMural(campaignId);
+  const pin = (note: Pick<SheetNote, 'id' | 'title' | 'body' | 'category'>) =>
+    void pinToMural({
+      kind: note.category === 'Pessoa' ? 'pessoa' : 'pista',
+      title: note.title,
+      text: storyExcerpt(note.body, MURAL_TEXT_LIMIT),
+      source: note.id,
+    });
   useEffect(preloadStoryEditor, []);
   const [query, setQuery] = useState('');
   const [kind, setKind] = useState<string | null>(null);
@@ -125,7 +137,23 @@ export function SheetNotes({
               note={note}
               onOpen={() => setOpen({ id: note.id, fresh: false })}
               status={inCampaign && <Visibility note={note} sent={sent.has(note.id)} />}
-              footer={inCampaign && <ShareButton sheetId={sheetId} note={note} size="sm" />}
+              footer={
+                inCampaign && (
+                  <>
+                    <ShareButton sheetId={sheetId} note={note} size="sm" />
+                    <Button
+                      size="icon-sm"
+                      variant="ghost"
+                      className="text-muted-foreground hover:text-foreground ml-auto"
+                      aria-label={`Fixar ${note.title} no mural`}
+                      title="Fixar no mural"
+                      onClick={() => pin(note)}
+                    >
+                      <PinIcon />
+                    </Button>
+                  </>
+                )
+              }
             />
           ))}
         </Cards>
@@ -142,6 +170,7 @@ export function SheetNotes({
           setKind(null);
           setQuery(`#${tag}`);
         }}
+        onPin={inCampaign ? pin : undefined}
         share={(note) => inCampaign && <ShareButton sheetId={sheetId} note={note} size="default" />}
       />
     </section>
@@ -229,7 +258,7 @@ function NoteCard({
           {storyExcerpt(note.body, 300)}
         </span>
       </button>
-      {footer && <div className="px-1.5 pb-1.5">{footer}</div>}
+      {footer && <div className="flex items-center px-1.5 pb-1.5">{footer}</div>}
     </li>
   );
 }

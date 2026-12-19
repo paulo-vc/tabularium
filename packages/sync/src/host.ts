@@ -1,10 +1,15 @@
 import {
+  allowedMuralChanges,
   canSee,
   canSeeDocument,
   CHAT_CATCH_UP,
   CHAT_LIMIT,
   documentsForPlayer,
+  EMPTY_MURAL,
   isDocumentShared,
+  isEmptyMural,
+  mergeMural,
+  muralChanges,
   toSharedDocument,
   type Bonus,
   type ChatMessage,
@@ -15,6 +20,7 @@ import {
   type FieldValue,
   type JournalEntry,
   type Cutscene,
+  type Mural,
   type PublicTracker,
   type RollEntry,
   type RollRequest,
@@ -46,6 +52,7 @@ import {
   encodeJournalPut,
   encodeDocumentKeep,
   encodeDocumentPut,
+  encodeMural,
   encodeCutscene,
   encodeImagePart,
   encodeSeal,
@@ -56,6 +63,7 @@ import {
   type Reject,
   type SealMessage,
 } from './protocol';
+import { MuralImages, type MuralImageStore } from './mural-images';
 import { openSeal, type SealOpening } from './seal';
 import { deepEqual, readSheet, VALUES, writeBonuses, type SheetSnapshot } from './sheet-doc';
 import type { ConnectionInfo, SyncTransport } from './transport';
@@ -79,6 +87,8 @@ export interface HostCampaign {
  */
 export const TALK_LIMIT = { max: 20, windowMs: 10_000 };
 export const ROLL_LIMIT = { max: 40, windowMs: 10_000 };
+/** Mudanças no mural: quem o usa arrasta bastante, e quem volta manda tudo o que fez. */
+export const MURAL_LIMIT = { max: 150, windowMs: 10_000 };
 
 /** Quantas vezes um participante pode pedir a mesma imagem numa conexão. */
 const MAX_IMAGE_REQUESTS = 3;
@@ -122,6 +132,7 @@ export class SessionHost {
   private readonly entries = new Map<string, Entry>();
   private readonly talk = new RateLimiter(TALK_LIMIT.max, TALK_LIMIT.windowMs);
   private readonly rolling = new RateLimiter(ROLL_LIMIT.max, ROLL_LIMIT.windowMs);
+  private readonly pinning = new RateLimiter(MURAL_LIMIT.max, MURAL_LIMIT.windowMs);
   private readonly sheetOfPeer = new Map<string, string>();
   /** Quem já recebeu o sistema nesta conexão (evita reenviar sem parar a quem insiste). */
   private readonly templateSent = new Set<string>();
@@ -138,6 +149,10 @@ export class SessionHost {
   private journal = new Map<string, JournalEntry>();
   /** Documentos compartilhados com a mesa ou com jogadores específicos (por ID). */
   private documents = new Map<string, StoredDocument>();
+  /** O mural de investigação, que a mesa toda vê e muda. */
+  private mural: Mural = EMPTY_MURAL;
+  private muralImages: MuralImages | null = null;
+  private readonly muralListeners = new Set<(changes: Mural) => void>();
   /** Música que toca na mesa agora (e o conteúdo da trilha, enviado a quem pedir). */
   private music: { state: MusicState; data: Uint8Array } | null = null;
   /** Quantas vezes cada participante pediu a trilha atual (contra pedidos sem fim). */
@@ -474,6 +489,54 @@ export class SessionHost {
     }
   }
 
+  /** Onde ficam as imagens do mural: para entregar a quem pedir e guardar as que chegam. */
+  keepMuralImages(store: MuralImageStore): void {
+    this.muralImages = new MuralImages(
+      store,
+      () => this.mural,
+      (peerId, data) => this.send(peerId, data),
+    );
+  }
+
+  /** O mural como está no aparelho do Mestre. O que for novo segue para a mesa. */
+  setMural(mural: Mural): void {
+    if (!this.stopped) this.joinMural(mural, null);
+  }
+
+  /** Avisa o que os jogadores mudaram no mural (já conferido e repassado). */
+  onMural(listener: (changes: Mural) => void): () => void {
+    this.muralListeners.add(listener);
+    return () => this.muralListeners.delete(listener);
+  }
+
+  /** Junta as mudanças e manda aos jogadores o que há de novo, exceto a `except`. */
+  private joinMural(theirs: Mural, except: string | null): Mural {
+    const before = this.mural;
+    this.mural = mergeMural(before, theirs);
+    const changes = muralChanges(before, this.mural);
+    if (isEmptyMural(changes)) return changes;
+    if (changes.removed.length > 0) this.muralImages?.prune();
+    const messages = encodeMural(changes);
+    for (const peerId of this.sheetOfPeer.keys()) {
+      if (peerId !== except) for (const message of messages) this.send(peerId, message);
+    }
+    return changes;
+  }
+
+  private receiveMural(peerId: string, theirs: Mural): void {
+    const sheetId = this.sheetOfPeer.get(peerId);
+    const player = sheetId === undefined ? undefined : this.entries.get(sheetId);
+    if (!player || !this.pinning.allow(peerId)) return;
+    const allowed = allowedMuralChanges(this.mural, theirs, {
+      id: player.userId,
+      name: player.displayName,
+    });
+    const changes = this.joinMural(allowed, peerId);
+    if (isEmptyMural(changes)) return;
+    for (const listener of this.muralListeners) listener(changes);
+    void this.muralImages?.want(peerId);
+  }
+
   /**
    * Mostra uma imagem à mesa em tela cheia (`null` fecha). O conteúdo só vai a quem pedir
    * (quem ainda não tem a imagem) e só o da imagem mostrada: ninguém baixa o resto da galeria.
@@ -646,7 +709,12 @@ export class SessionHost {
       this.templateSent.add(peerId);
       this.send(peerId, encodeTemplate(template));
     } else if (message.type === 'image-request') {
-      this.sendImage(peerId, message.hash);
+      if (this.cutscene?.info.hash === message.hash) this.sendImage(peerId, message.hash);
+      else if (this.sheetOfPeer.has(peerId)) void this.muralImages?.asked(peerId, message.hash);
+    } else if (message.type === 'image-part') {
+      void this.muralImages?.part(peerId, message);
+    } else if (message.type === 'mural') {
+      this.receiveMural(peerId, message.changes);
     } else if (message.type === 'track-request') {
       this.sendTrack(peerId, message.hash);
     } else if (message.type === 'bye') {
@@ -758,6 +826,9 @@ export class SessionHost {
       const visibleDocs = documentsForPlayer([...this.documents.values()], hello.userId);
       this.send(peerId, encodeDocumentKeep(visibleDocs.map((doc) => doc.id)));
       for (const doc of visibleDocs) this.send(peerId, encodeDocumentPut(doc));
+      // O mural inteiro: depois dele, o jogador manda o que fez enquanto estava fora.
+      for (const message of encodeMural(this.mural, true)) this.send(peerId, message);
+      void this.muralImages?.want(peerId);
     }
     this.notify();
   }
@@ -813,6 +884,8 @@ export class SessionHost {
   private detach(peerId: string): void {
     this.talk.forget(peerId);
     this.rolling.forget(peerId);
+    this.pinning.forget(peerId);
+    this.muralImages?.forget(peerId);
     const sheetId = this.sheetOfPeer.get(peerId);
     if (sheetId === undefined) return;
     this.sheetOfPeer.delete(peerId);

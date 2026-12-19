@@ -63,8 +63,11 @@ test.describe('mesa ao vivo, de ponta a ponta', () => {
       await player.keyboard.press('Enter');
       await expect(note.getByRole('textbox', { name: 'Texto' })).toBeFocused();
       await player.keyboard.type(text);
-      await player.keyboard.press('Escape');
-      await expect(note).toBeHidden();
+      // Com a lista de sugestões do `[[` ainda aberta, o primeiro Esc fecha só a lista.
+      await expect(async () => {
+        await player.keyboard.press('Escape');
+        await expect(note).toBeHidden({ timeout: 1000 });
+      }).toPass();
     };
     await write('Plano secreto', 'Fugir com o **ouro**');
     await write('O anel', 'Brilha perto da [[Plano secreto]]');

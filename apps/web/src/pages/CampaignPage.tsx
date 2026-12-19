@@ -11,12 +11,15 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import {
   ArrowLeftIcon,
   DownloadIcon,
+  FileTextIcon,
   FileUpIcon,
   LibraryBigIcon,
   LoaderCircleIcon,
   LogOutIcon,
+  PinIcon,
   ScrollTextIcon,
   TriangleAlertIcon,
+  UsersIcon,
 } from 'lucide-react';
 import { useMemo, useState, type FormEvent } from 'react';
 import { toast } from 'sonner';
@@ -26,11 +29,14 @@ import { useDiceAccent } from '@/components/live/use-dice-table';
 import { systemTheme } from '@/components/use-system-accent';
 import { useDeviceId } from '@/components/use-device';
 import { CampaignCover } from '@/components/campaign/CampaignCover';
+import { CampaignMenu, type CampaignSection } from '@/components/campaign/CampaignMenu';
 import { PlayerJournal } from '@/components/campaign/JournalPanel';
 import { PlayerDocuments } from '@/components/documents/PlayerDocuments';
 import { PlayerInitiative } from '@/components/live/InitiativePanel';
 import { RollLog } from '@/components/live/RollLog';
 import { PlayerSession } from '@/components/live/SessionPanels';
+import { useLiveSession } from '@/components/live/use-live-session';
+import { CampaignMural } from '@/components/mural/CampaignMural';
 import { DangerZone } from '@/components/campaign/DangerZone';
 import { CharacterSummary } from '@/components/campaign/CharacterSummary';
 import { GameMasterView } from '@/components/campaign/GameMasterView';
@@ -40,7 +46,14 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import type { CampaignPlace } from '@/lib/campaign-path';
+import {
+  campaignPath,
+  oneOf,
+  PLAYER_SECTIONS,
+  type CampaignPlace,
+  type PlayerSectionId,
+} from '@/lib/campaign-path';
+import { cn } from '@/lib/utils';
 import { readableParts, readingLabel } from '@/pages/SystemPage';
 
 export function CampaignPage({ id, place }: { id: string; place: CampaignPlace }) {
@@ -71,6 +84,8 @@ export function CampaignPage({ id, place }: { id: string; place: CampaignPlace }
   }
 
   const role = roleOf(campaign, deviceId);
+  const section = oneOf(PLAYER_SECTIONS, place.section) ?? 'mesa';
+  const compact = role === 'mestre' || section !== 'mesa';
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
@@ -90,20 +105,25 @@ export function CampaignPage({ id, place }: { id: string; place: CampaignPlace }
           </Button>
         )}
       </div>
-      <CampaignCover
-        campaign={campaign}
-        className={role === 'mestre' ? 'h-24 sm:h-32' : undefined}
-      />
+      <CampaignCover campaign={campaign} className={compact ? 'h-24 sm:h-32' : undefined} />
       {role === 'mestre' ? (
         <GameMasterView campaign={campaign} place={place} />
       ) : (
-        <PlayerView campaign={campaign} userId={deviceId} />
+        <PlayerView campaign={campaign} userId={deviceId} section={section} />
       )}
     </div>
   );
 }
 
-function PlayerView({ campaign, userId }: { campaign: Campaign; userId: string }) {
+function PlayerView({
+  campaign,
+  userId,
+  section,
+}: {
+  campaign: Campaign;
+  userId: string;
+  section: PlayerSectionId;
+}) {
   const { campaigns, catalog, sheetRepository, sheets, oneShots } = useServices();
   const [, navigate] = useLocation();
   // One-shot com personagens prontos: o jogador escolhe um deles em vez de criar a ficha.
@@ -152,103 +172,144 @@ function PlayerView({ campaign, userId }: { campaign: Campaign; userId: string }
   // `null`: sem ficha vinculada (ou a vinculada foi apagada). `undefined`: carregando.
   const showChooser = choosing || linked === null;
 
+  const live = useLiveSession();
+  const playing = live.kind === 'jogador' && live.campaignId === campaign.id;
+  // Fora da mesa e sem sessão não há combate nem rolagens para acompanhar.
+  const wide = section !== 'mesa' && !playing;
+  const sections: CampaignSection<PlayerSectionId | 'ficha'>[] = [
+    { id: 'mesa', label: 'Mesa', icon: UsersIcon, href: campaignPath(campaign.id) },
+    ...(linked
+      ? [
+          {
+            id: 'ficha' as const,
+            label: 'Minha ficha',
+            icon: ScrollTextIcon,
+            href: `/fichas/${linked.id}`,
+          },
+        ]
+      : []),
+    { id: 'mural', label: 'Mural', icon: PinIcon, href: campaignPath(campaign.id, 'mural') },
+    {
+      id: 'documentos',
+      label: 'Documentos',
+      icon: FileTextIcon,
+      href: campaignPath(campaign.id, 'documentos'),
+    },
+  ];
+
   return (
     // Como na tela do Mestre: combate e rolagens numa coluna fixa ao lado (à esquerda em telas
     // largas); no centro, a sessão, o personagem em destaque e o diário.
     <div
-      className="mesa grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_24rem] xl:grid-cols-[22rem_minmax(0,1fr)]"
+      className={cn(
+        'mesa grid grid-cols-1 items-start gap-4',
+        !wide && 'lg:grid-cols-[minmax(0,1fr)_24rem] xl:grid-cols-[22rem_minmax(0,1fr)]',
+      )}
       {...theme}
     >
-      <div className="min-w-0 space-y-4 xl:col-start-2 xl:row-start-1">
-        <PlayerSession campaign={campaign} hasSheet={Boolean(linked)} />
-        <Card>
-          <CardHeader className="flex flex-wrap items-start justify-between gap-2">
-            <div className="space-y-1.5">
-              <CardTitle>
-                <h2>Seu personagem</h2>
-              </CardTitle>
-              {(!linked || choosing) && (
-                <CardDescription>
-                  Uma ficha de <strong>{campaign.templateName}</strong>.
-                </CardDescription>
-              )}
-            </div>
-            {linked && !choosing && (
-              <div className="flex gap-2">
-                <Button asChild>
-                  <Link href={`/fichas/${linked.id}`}>
-                    <ScrollTextIcon /> Abrir ficha
-                  </Link>
-                </Button>
-                <Button variant="outline" onClick={() => setChoosing(true)}>
-                  Trocar
-                </Button>
-              </div>
-            )}
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {linked &&
-              !choosing &&
-              (linkedSheet ? (
-                <CharacterSummary
-                  sheet={linked}
-                  compiled={linkedSheet.compiled}
-                  derived={linkedSheet.derived}
-                />
-              ) : (
-                <p className="font-heading text-2xl tracking-wide uppercase">{linked.name}</p>
-              ))}
-            {sheetId && linked === null && !choosing && (
-              <p className="text-destructive text-sm">
-                A ficha vinculada não existe mais neste dispositivo. Escolha outra.
-              </p>
-            )}
+      <CampaignMenu sections={sections} active={section} />
+      <div className={cn('min-w-0 space-y-4', !wide && 'xl:col-start-2 xl:row-start-1')}>
+        {section === 'mural' && <CampaignMural campaign={campaign} userId={userId} />}
+        {section === 'documentos' && <PlayerDocuments campaignId={campaign.id} />}
+        {section === 'mesa' && (
+          <>
+            <PlayerSession campaign={campaign} hasSheet={Boolean(linked)} />
+            <Card>
+              <CardHeader className="flex flex-wrap items-start justify-between gap-2">
+                <div className="space-y-1.5">
+                  <CardTitle>
+                    <h2>Seu personagem</h2>
+                  </CardTitle>
+                  {(!linked || choosing) && (
+                    <CardDescription>
+                      Uma ficha de <strong>{campaign.templateName}</strong>.
+                    </CardDescription>
+                  )}
+                </div>
+                {linked && !choosing && (
+                  <div className="flex gap-2">
+                    <Button asChild>
+                      <Link href={`/fichas/${linked.id}`}>
+                        <ScrollTextIcon /> Abrir ficha
+                      </Link>
+                    </Button>
+                    <Button variant="outline" onClick={() => setChoosing(true)}>
+                      Trocar
+                    </Button>
+                  </div>
+                )}
+              </CardHeader>
+              <CardContent className="space-y-4">
+                {linked &&
+                  !choosing &&
+                  (linkedSheet ? (
+                    <CharacterSummary
+                      sheet={linked}
+                      compiled={linkedSheet.compiled}
+                      derived={linkedSheet.derived}
+                    />
+                  ) : (
+                    <p className="font-heading text-2xl tracking-wide uppercase">{linked.name}</p>
+                  ))}
+                {sheetId && linked === null && !choosing && (
+                  <p className="text-destructive text-sm">
+                    A ficha vinculada não existe mais neste dispositivo. Escolha outra.
+                  </p>
+                )}
 
-            {showChooser && pack && (
-              <CharacterPicker
-                pack={pack}
-                onPick={async (character) => {
-                  const created = await campaigns.createLinkedSheet(campaign.id, character.nome);
-                  if (!created.ok) {
-                    toast.error('Não foi possível escolher', {
-                      description: created.error.message,
-                    });
-                    return;
-                  }
-                  const id = created.value.id;
-                  await sheets.setValue(id, 'personagem', character.id);
-                  await sheets.setValue(id, 'pv', { current: character.pv, max: character.pv });
-                  await sheets.setValue(id, 'pd', { current: character.pd, max: character.pd });
-                  setChoosing(false);
-                  navigate(`/fichas/${id}`);
-                }}
-              />
-            )}
-            {showChooser && !pack && (
-              <SheetChooser
-                campaign={campaign}
-                compatible={compatible ?? []}
-                hasTemplate={hasTemplate ?? true}
-                onDone={() => setChoosing(false)}
-                onImport={importFile}
-              />
-            )}
-          </CardContent>
-        </Card>
-        <PlayerDocuments campaignId={campaign.id} />
-        <PlayerJournal campaignId={campaign.id} />
-        <DangerZone
-          campaign={campaign}
-          title="Sair da campanha"
-          description="A campanha sai deste dispositivo. Sua ficha continua em Fichas."
-          action="Sair"
-          icon={<LogOutIcon />}
-        />
+                {showChooser && pack && (
+                  <CharacterPicker
+                    pack={pack}
+                    onPick={async (character) => {
+                      const created = await campaigns.createLinkedSheet(
+                        campaign.id,
+                        character.nome,
+                      );
+                      if (!created.ok) {
+                        toast.error('Não foi possível escolher', {
+                          description: created.error.message,
+                        });
+                        return;
+                      }
+                      const id = created.value.id;
+                      await sheets.setValue(id, 'personagem', character.id);
+                      await sheets.setValue(id, 'pv', { current: character.pv, max: character.pv });
+                      await sheets.setValue(id, 'pd', { current: character.pd, max: character.pd });
+                      setChoosing(false);
+                      navigate(`/fichas/${id}`);
+                    }}
+                  />
+                )}
+                {showChooser && !pack && (
+                  <SheetChooser
+                    campaign={campaign}
+                    compatible={compatible ?? []}
+                    hasTemplate={hasTemplate ?? true}
+                    onDone={() => setChoosing(false)}
+                    onImport={importFile}
+                  />
+                )}
+              </CardContent>
+            </Card>
+            <PlayerJournal campaignId={campaign.id} />
+            <DangerZone
+              campaign={campaign}
+              title="Sair da campanha"
+              description="A campanha sai deste dispositivo. Sua ficha continua em Fichas."
+              action="Sair"
+              icon={<LogOutIcon />}
+            />
+          </>
+        )}
       </div>
 
       <aside
         aria-label="Combate e rolagens"
-        className="space-y-4 lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto xl:col-start-1 xl:row-start-1"
+        className={cn(
+          'space-y-4 lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto xl:col-start-1 xl:row-start-1',
+          section !== 'mesa' && 'max-lg:hidden',
+          wide && 'hidden',
+        )}
       >
         <PlayerInitiative campaignId={campaign.id} initiativeRoll={initiativeRoll} codex={codex} />
         <RollLog campaignId={campaign.id} isGameMaster={false} />

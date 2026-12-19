@@ -116,6 +116,7 @@ describe('documentos da campanha', () => {
     await anaUser.click(within(reader).getByRole('button', { name: 'Fechar' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
+    await anaUser.click(await screen.findByRole('link', { name: 'Documentos' }));
     const received = await screen.findByRole('list', { name: 'Documentos recebidos' });
     await anaUser.click(within(received).getByRole('button', { name: /Relatório da Trilha/ }));
     expect(await screen.findByRole('dialog', { name: 'Relatório da Trilha' })).toBeInTheDocument();
