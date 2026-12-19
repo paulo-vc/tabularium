@@ -1,29 +1,14 @@
 import {
   findCodexPage,
   renameLinks,
-  wordCount,
   type CodexPage,
   type StoryNote,
   type StoryOutline,
 } from '@tabula/domain';
-import {
-  BoldIcon,
-  HeadingIcon,
-  HighlighterIcon,
-  ImageIcon,
-  ImageOffIcon,
-  ItalicIcon,
-  Link2Icon,
-  ListIcon,
-  ListTodoIcon,
-  MegaphoneIcon,
-  Trash2Icon,
-  type LucideIcon,
-} from 'lucide-react';
-import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { ImageIcon, ImageOffIcon, Trash2Icon } from 'lucide-react';
+import { Suspense, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { useServices } from '@/app/services-context';
-import { CALLOUTS } from '@/components/codex/callouts';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -35,12 +20,6 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -50,19 +29,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { useAutosave } from '@/components/use-autosave';
 import type { EditorLibrary } from './editor/library';
 import type { StoryEditorHandle } from './editor/StoryEditor';
+import { FormatToolbar, Tool } from './FormatToolbar';
+import { LazyStoryEditor } from './lazy-editor';
 import { STORY_KINDS, STORY_TEMPLATES } from './story-kinds';
 import { useStoryHub } from './story-hub';
 import { StoryImage, StoryImageDialog } from './StoryImage';
 import { StoryNotePanel } from './StoryNotePanel';
-import type { TextMark } from './text-marks';
 
-// O editor é pesado, e só o Mestre que abre uma nota precisa dele.
-const StoryEditor = lazy(() => import('./editor/StoryEditor'));
-
-/** Pausa na digitação até gravar. */
-const SAVE_DELAY = 400;
 const NOWHERE = 'fora';
 
 /**
@@ -92,21 +68,14 @@ export function StoryNoteView({
   const hub = useStoryHub();
   const base = useId();
   const editor = useRef<StoryEditorHandle>(null);
+  const wanted = useRef(false);
   const [title, setTitle] = useState(note.title);
   const [category, setCategory] = useState(note.category ?? '');
   const [body, setBody] = useState(note.body);
   const [choosing, setChoosing] = useState(false);
   const [removing, setRemoving] = useState(false);
-  // O que ainda não foi gravado, para não se perder ao trocar de aba ou fechar a janela.
-  const unsaved = useRef<{ title?: string; category?: string; body?: string }>({});
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-
-  const flush = useRef(async () => {});
-  useEffect(() => {
-    flush.current = async () => {
-      clearTimeout(timer.current);
-      const { title: newTitle, ...changes } = unsaved.current;
-      unsaved.current = {};
+  const { hold, later, flush } = useAutosave<{ title: string; category: string; body: string }>(
+    async ({ title: newTitle, ...changes }) => {
       if (Object.keys(changes).length > 0) await story.update(campaignId, note.id, changes);
       if (newTitle === undefined || newTitle.trim() === note.title) return;
       const renamed = await story.rename(campaignId, note.id, newTitle);
@@ -117,23 +86,8 @@ export function StoryNoteView({
       }
       toast.error('O título não mudou', { description: renamed.error.message });
       setTitle(note.title);
-    };
-  });
-  useEffect(() => {
-    const save = () => void flush.current();
-    // Fechar ou esconder o app também grava.
-    document.addEventListener('visibilitychange', save);
-    return () => {
-      document.removeEventListener('visibilitychange', save);
-      save();
-    };
-  }, []);
-
-  const later = (changes: { category?: string; body?: string }) => {
-    unsaved.current = { ...unsaved.current, ...changes };
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => void flush.current(), SAVE_DELAY);
-  };
+    },
+  );
   const startFrom = (kind: string, template: string) => {
     if (!category.trim()) {
       setCategory(kind);
@@ -175,7 +129,6 @@ export function StoryNoteView({
       ...notes.flatMap((n) => (n.category ? [n.category] : [])),
     ]),
   ];
-  const words = wordCount(body);
   const placed = note.place || note.chapter || note.spot;
 
   return (
@@ -192,13 +145,19 @@ export function StoryNoteView({
           onChange={(event) => {
             setTitle(event.target.value);
             // Só grava ao sair do campo: a troca mexe nas ligações das outras notas.
-            unsaved.current.title = event.target.value;
+            hold({ title: event.target.value });
           }}
-          onBlur={() => void flush.current()}
+          onBlur={flush}
           onKeyDown={(event) => {
             if (event.key !== 'Enter') return;
             event.preventDefault();
-            editor.current?.focus();
+            if (editor.current) {
+              editor.current.focus();
+            } else {
+              // O editor ainda não chegou: o que se digita agora não pode cair no título.
+              wanted.current = true;
+              event.currentTarget.blur();
+            }
           }}
         />
         <Button
@@ -229,7 +188,7 @@ export function StoryNoteView({
               setCategory(event.target.value);
               later({ category: event.target.value });
             }}
-            onBlur={() => void flush.current()}
+            onBlur={flush}
           />
           <datalist id={`${base}-tipos`}>
             {categories.map((option) => (
@@ -255,45 +214,7 @@ export function StoryNoteView({
 
       <div className="mt-4 gap-5 @3xl:flex">
         <div className="min-w-0 flex-1">
-          <div
-            role="toolbar"
-            aria-label="Formatação"
-            className="bg-background sticky top-14 z-[5] -mx-1 flex items-center gap-0.5 overflow-x-auto border-b px-1 py-1 [scrollbar-width:none] md:top-0 [&>*]:shrink-0"
-          >
-            {MARKS.map(({ kind, label, icon }) => (
-              <Tool
-                key={kind}
-                label={label}
-                icon={icon}
-                onClick={() => editor.current?.mark(kind)}
-              />
-            ))}
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button size="icon-sm" variant="ghost" aria-label="Quadro" title="Quadro">
-                  <MegaphoneIcon />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                className="w-52"
-                onCloseAutoFocus={(event) => event.preventDefault()}
-              >
-                {CALLOUTS.map(({ type, label, icon: Icon }) => {
-                  const block = `> [!${type}]\n> `;
-                  return (
-                    <DropdownMenuItem
-                      key={type}
-                      onSelect={() => editor.current?.insertBlock(block, block.length)}
-                    >
-                      <Icon /> {label}
-                    </DropdownMenuItem>
-                  );
-                })}
-              </DropdownMenuContent>
-            </DropdownMenu>
-            <Button size="sm" variant="ghost" onClick={() => editor.current?.startLink()}>
-              <Link2Icon /> Ligar
-            </Button>
+          <FormatToolbar editor={editor} body={body}>
             <Tool
               label={note.image ? 'Trocar a imagem' : 'Pôr uma imagem'}
               icon={ImageIcon}
@@ -306,10 +227,7 @@ export function StoryNoteView({
                 onClick={() => void story.illustrate(campaignId, note.id, null)}
               />
             )}
-            <span className="text-muted-foreground ml-auto pr-1 pl-3 font-mono text-xs @max-md:hidden">
-              {words === 1 ? '1 palavra' : `${words} palavras`}
-            </span>
-          </div>
+          </FormatToolbar>
 
           {note.image && (
             <StoryImage
@@ -319,8 +237,9 @@ export function StoryNoteView({
             />
           )}
           <Suspense fallback={<div className="nota-editor" />}>
-            <StoryEditor
+            <LazyStoryEditor
               ref={editor}
+              wanted={wanted}
               initialText={note.body}
               label="Texto"
               hint="Escreva aqui. [[ liga a outra nota, # põe uma tag."
@@ -329,7 +248,7 @@ export function StoryNoteView({
                 setBody(text);
                 later({ body: text });
               }}
-              onBlur={() => void flush.current()}
+              onBlur={flush}
             />
           </Suspense>
           {!body.trim() && (
@@ -390,31 +309,6 @@ export function StoryNoteView({
         </AlertDialogContent>
       </AlertDialog>
     </div>
-  );
-}
-
-const MARKS: { kind: TextMark; label: string; icon: LucideIcon }[] = [
-  { kind: 'titulo', label: 'Subtítulo', icon: HeadingIcon },
-  { kind: 'negrito', label: 'Negrito', icon: BoldIcon },
-  { kind: 'italico', label: 'Itálico', icon: ItalicIcon },
-  { kind: 'destaque', label: 'Destaque', icon: HighlighterIcon },
-  { kind: 'lista', label: 'Lista', icon: ListIcon },
-  { kind: 'tarefa', label: 'Tarefa', icon: ListTodoIcon },
-];
-
-function Tool({
-  label,
-  icon: Icon,
-  onClick,
-}: {
-  label: string;
-  icon: LucideIcon;
-  onClick: () => void;
-}) {
-  return (
-    <Button size="icon-sm" variant="ghost" aria-label={label} title={label} onClick={onClick}>
-      <Icon />
-    </Button>
   );
 }
 

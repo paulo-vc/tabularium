@@ -7,9 +7,14 @@ import {
   PORTRAIT_MAX_CHARS,
   PORTRAIT_MAX_SIDE,
   PortraitSchema,
+  SHEET_NOTE_LIMIT,
+  storyTitleProblem,
   type Issue,
   type Result,
+  isNotesField,
+  linkedSheetId,
   type Bonus,
+  type CampaignRepository,
   type CharacterSheet,
   type CompiledTemplate,
   type DeviceRepository,
@@ -47,6 +52,7 @@ export class SheetService {
     private readonly clock: Clock,
     private readonly ids: IdGenerator,
     private readonly processImage: ImageProcessor,
+    private readonly campaigns: CampaignRepository,
   ) {}
 
   async create(input: { name: string; templateId: string }): Promise<CharacterSheet> {
@@ -131,9 +137,40 @@ export class SheetService {
     const compatibility = checkCompatibility(sheet.templateRef, template);
     if (compatibility.kind === 'atualizacao') {
       if (compatibility.breaking) return { status: 'atualizacao-pendente', sheet, compiled };
-      return { status: 'pronta', sheet: await this.migrate(sheet, compiled), compiled };
+      await this.migrate(sheet, compiled);
     }
-    return { status: 'pronta', sheet, compiled };
+    await this.adoptNotes(id, compiled);
+    return { status: 'pronta', sheet: (await this.sheets.get(id)) ?? sheet, compiled };
+  }
+
+  /**
+   * O texto do campo "Anotações" do sistema vira uma anotação da ficha. Numa campanha, o Mestre
+   * já o lia: ele continua vendo, até quem joga esconder.
+   */
+  private async adoptNotes(id: string, compiled: CompiledTemplate): Promise<void> {
+    const field = compiled.template.fields.find(isNotesField);
+    const textOf = (sheet: CharacterSheet | undefined) => {
+      const value = field && sheet?.values[field.id];
+      return typeof value === 'string' ? value.trim() : '';
+    };
+    if (!field || !textOf(await this.sheets.get(id))) return;
+    const owner = await this.device.getDeviceId();
+    const campaigns = await this.campaigns.list();
+    const shared = campaigns.some((campaign) => linkedSheetId(campaign, owner) === id);
+    const now = this.clock.now();
+    const noteId = this.ids.newId();
+    await this.sheets.change(id, (sheet) => {
+      const body = textOf(sheet);
+      const notes = sheet.notes ?? [];
+      if (!body || notes.length >= SHEET_NOTE_LIMIT) return null;
+      let title = 'Anotações';
+      for (let n = 2; storyTitleProblem(notes, title); n++) title = `Anotações ${n}`;
+      return {
+        values: { [field.id]: '' },
+        notes: [...notes, { id: noteId, title, body, shared, createdAt: now, updatedAt: now }],
+        updatedAt: now,
+      };
+    });
   }
 
   async migrate(sheet: CharacterSheet, compiled: CompiledTemplate): Promise<CharacterSheet> {

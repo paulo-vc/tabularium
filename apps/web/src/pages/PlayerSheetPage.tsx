@@ -10,7 +10,9 @@ import { toast } from 'sonner';
 import { useServices } from '@/app/services-context';
 import { useLiveSession } from '@/components/live/use-live-session';
 import { CharacterPortrait } from '@/components/sheet/Portrait';
+import { replacedByNotes } from '@/components/sheet/hidden-fields';
 import { SheetLayout } from '@/components/sheet/SheetLayout';
+import { SharedSheetNotes } from '@/components/sheet/SheetNotes';
 import {
   BonusContext,
   BonusEditorContext,
@@ -125,6 +127,7 @@ function PlayerSheet({
     persist,
     player.sheet.bonuses,
   );
+  const hidden = useMemo(() => new Set(replacedByNotes(compiled, values)), [compiled, values]);
   const bonusEffects = useBonusEffects(player.sheet.bonuses);
   // O Mestre muda os bônus do jogador pela sessão (ex.: aplica uma maldição).
   const bonusEditor: BonusEditor = {
@@ -226,6 +229,7 @@ function PlayerSheet({
                     onChange={onChange}
                     newItemId={() => crypto.randomUUID()}
                     secretFieldIds={secretIds}
+                    hiddenFieldIds={hidden}
                     pinnedFieldIds={pinnedFieldIds(compiled, undefined, secretIds)}
                   />
                 )}
@@ -238,6 +242,10 @@ function PlayerSheet({
                 onChange={onChange}
                 newItemId={() => crypto.randomUUID()}
                 secretFieldIds={secretIds}
+                hiddenFieldIds={hidden}
+                notes={
+                  player.sheet.notes.length > 0 && <SharedSheetNotes notes={player.sheet.notes} />
+                }
                 pinnedFieldIds={pinnedFieldIds(compiled, undefined, secretIds)}
               />
             </div>

@@ -21,7 +21,7 @@ O [guia de uso](docs/guia.md) mostra como mestrar, jogar e criar sistemas, com i
 ## O que ele faz
 
 - **Começo guiado:** na primeira vez, o app pergunta se você vai mestrar, jogar ou só montar uma ficha, e mostra uma ficha de exemplo já preenchida.
-- **Fichas** de D&D 5ª Edição (SRD 5.1), com os cálculos automáticos: modificadores, CA, perícias, carga, bônus de itens, maldições e bênçãos. Ataques, testes e dano rolam pela própria ficha; dá para imprimir ou salvar em PDF. Outros sistemas (Pathfinder 2e, Tormenta20, Ordem Paranormal, Chamado de Cthulhu, Dualidade…) se instalam pelo catálogo da comunidade, em um toque.
+- **Fichas** de D&D 5ª Edição (SRD 5.1), com os cálculos automáticos: modificadores, CA, perícias, carga, bônus de itens, maldições e bênçãos. Ataques, testes e dano rolam pela própria ficha; dá para imprimir ou salvar em PDF. Cada ficha tem anotações em cartões, que só quem joga vê até mostrar ao Mestre. Outros sistemas (Pathfinder 2e, Tormenta20, Ordem Paranormal, Chamado de Cthulhu, Dualidade…) se instalam pelo catálogo da comunidade, em um toque.
 - **Sessão ao vivo:** o Mestre cria a campanha e manda o convite (um código curto, para ditar ou mandar no grupo). Cada jogador entra com a própria ficha, e o Mestre vê tudo mudar na hora, pode alterar as fichas e guardar campos secretos.
 - **Amigos:** adicione pessoas por código ou QR, veja quem está no app e chame para a mesa sem sair dele. Sem conta: tudo vai cifrado.
 - **Combate:** ordem de turno com iniciativas, rodadas e criaturas ocultas; cada jogador recebe um aviso na vez dele.

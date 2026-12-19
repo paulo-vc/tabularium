@@ -37,6 +37,8 @@ export const storyExcerpt = (body: string, size = 160): string =>
         line.trim() && !/^#{1,3}\s/.test(line) && !/^\s*(?:\|[\s:|-]+\||-{3,})\s*$/.test(line),
     )
     .map(plainLine)
+    // Só a marca (o começo de um quadro sem título): nada a mostrar.
+    .filter(Boolean)
     .join('\n')
     .slice(0, size);
 

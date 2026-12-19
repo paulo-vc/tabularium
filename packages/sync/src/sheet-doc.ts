@@ -2,12 +2,15 @@ import {
   BonusSchema,
   FieldValueSchema,
   IdSchema,
+  notesForGm,
   PortraitSchema,
+  SheetNoteSchema,
   TemplateRefSchema,
   type Bonus,
   type CharacterSheet,
   type FieldValue,
   type Portrait,
+  type SheetNote,
   type TemplateRef,
 } from '@tabula/domain';
 import type * as Y from 'yjs';
@@ -18,7 +21,8 @@ import { z } from 'zod';
  * - `meta`: id, nome, dono, template e retrato;
  * - `values`: um valor por campo (o último a escrever vence, por campo);
  * - `bonuses`: um bônus por ID (itens, maldições, bênçãos; o último a escrever vence, por bônus).
- *   O dono e o Mestre podem mexer em bônus diferentes ao mesmo tempo sem perder nada.
+ *   O dono e o Mestre podem mexer em bônus diferentes ao mesmo tempo sem perder nada;
+ * - `notes`: as anotações que o dono mostra ao Mestre, uma por ID. As privadas nunca entram aqui.
  *
  * Listas e recursos são valores inteiros: o dono e o Mestre podem alterar a ficha
  * (Fase 7), e se os dois mudarem o MESMO campo ao mesmo tempo, um dos valores vence por
@@ -27,6 +31,8 @@ import { z } from 'zod';
 export const META = 'meta';
 export const VALUES = 'values';
 export const BONUSES = 'bonuses';
+/** Só o dono escreve: o que o Mestre mudasse aqui não voltaria para a ficha. */
+export const NOTES = 'notes';
 const PORTRAIT = 'portrait';
 
 /** Retrato da ficha como recebida pela rede (já validado). */
@@ -39,6 +45,8 @@ export interface SheetSnapshot {
   portrait?: Portrait;
   /** Bônus válidos, em ordem de nome. */
   bonuses: Bonus[];
+  /** Anotações que o jogador mostra ao Mestre, da mais antiga para a mais nova. */
+  notes: SheetNote[];
   values: Record<string, FieldValue>;
   /** Quantos valores recebidos foram descartados por serem inválidos. */
   invalidValues: number;
@@ -96,6 +104,7 @@ export function reconcile(doc: Y.Doc, sheet: CharacterSheet, origin?: unknown): 
       if (!Object.hasOwn(sheet.values, fieldId)) values.delete(fieldId);
     }
     writeBonuses(doc, sheet.bonuses ?? []);
+    writeItems(doc.getMap<unknown>(NOTES), notesForGm(sheet.notes));
   }, origin);
 }
 
@@ -104,10 +113,13 @@ export function reconcile(doc: Y.Doc, sheet: CharacterSheet, origin?: unknown): 
  * dentro de uma transação (do dono, em `reconcile`, ou do Mestre).
  */
 export function writeBonuses(doc: Y.Doc, bonuses: readonly Bonus[]): void {
-  const map = doc.getMap<unknown>(BONUSES);
-  const wanted = new Map(bonuses.map((bonus) => [bonus.id, bonus]));
-  for (const [id, bonus] of wanted) {
-    if (!deepEqual(map.get(id), bonus)) map.set(id, bonus);
+  writeItems(doc.getMap<unknown>(BONUSES), bonuses);
+}
+
+function writeItems(map: Y.Map<unknown>, items: readonly { id: string }[]): void {
+  const wanted = new Map(items.map((item) => [item.id, item]));
+  for (const [id, item] of wanted) {
+    if (!deepEqual(map.get(id), item)) map.set(id, item);
   }
   for (const id of [...map.keys()]) {
     if (!wanted.has(id)) map.delete(id);
@@ -122,6 +134,16 @@ export function readBonuses(doc: Y.Doc): Bonus[] {
     if (bonus.success && bonus.data.id === id) bonuses.push(bonus.data);
   }
   return bonuses.sort((a, b) => a.name.localeCompare(b.name) || a.id.localeCompare(b.id));
+}
+
+/** Lê as anotações mostradas ao Mestre, validadas e dentro do limite. */
+function readNotes(doc: Y.Doc): SheetNote[] {
+  const notes: SheetNote[] = [];
+  for (const [id, raw] of doc.getMap<unknown>(NOTES).entries()) {
+    const note = SheetNoteSchema.safeParse(raw);
+    if (note.success && note.data.id === id) notes.push(note.data);
+  }
+  return notesForGm(notes);
 }
 
 /** Lê a ficha do documento, validando tudo (o conteúdo veio de outro participante). */
@@ -144,6 +166,7 @@ export function readSheet(doc: Y.Doc): SheetSnapshot | null {
     ...(portrait.success && { portrait: portrait.data }),
     values,
     bonuses: readBonuses(doc),
+    notes: readNotes(doc),
     invalidValues,
   };
 }

@@ -19,6 +19,12 @@ As mudanças de cada versão, para quem usa o Tabularium RPG. Detalhes técnicos
 - **É sempre a mesma nota:** nos capítulos, no canvas e nas colunas, abrir um cartão mostra o texto dela. Tirar de um deles não apaga nada.
 - **Só o Mestre vê** a história: ela fica no aparelho dele e entra na cópia de segurança. O que vai para a mesa continua sendo o diário.
 
+### Ficha
+
+- **Anotações:** toda ficha, de qualquer sistema, tem a aba **Anotações**, com um cartão para cada pista, pessoa, lugar, missão ou sessão. Há busca, filtro por tipo, `#tags` e ligações entre elas com `[[`, no mesmo editor da História.
+- **Só você vê o que anota**, até tocar em **Mostrar ao Mestre**. Dá para esconder de novo quando quiser.
+- O que já estava escrito no campo de anotações da ficha vira a primeira anotação. Se a ficha é de uma campanha, o Mestre, que já lia esse texto, continua vendo até você esconder.
+
 ### Amigos
 
 - **Lista de amigos dentro do app**, sem conta: em **Amigos** (no menu do computador, no alto da tela no celular), passe o seu código de 20 letras, ou mostre o QR, e digite o código da outra pessoa. Ela recebe o pedido e aceita ou recusa.

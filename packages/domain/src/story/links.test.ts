@@ -6,6 +6,7 @@ import {
   linkStoryMention,
   searchStory,
   storyCitations,
+  storyExcerpt,
   storyGraph,
   storyHeadings,
   storyMentions,
@@ -82,6 +83,14 @@ describe('tags e busca', () => {
     ]);
     expect(searchStory(notes, '#culto lider').map((m) => m.note.title)).toEqual(['Dona Marta']);
     expect(searchStory(notes, '#nada')).toEqual([]);
+  });
+});
+
+describe('resumo do cartão', () => {
+  it('mostra o texto sem as marcas nem linhas vazias', () => {
+    expect(storyExcerpt('> [!pista]\n> O **mapa** sumiu.\n\n- [ ] Voltar', 100)).toBe(
+      'O mapa sumiu.\nVoltar',
+    );
   });
 });
 

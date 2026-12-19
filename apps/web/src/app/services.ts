@@ -39,6 +39,7 @@ import { RegistryService, type RegistrySource, type Sha256 } from './registry';
 import { BackupService } from './backup';
 import { HttpRegistrySource, webSha256 } from './registry-http';
 import { StoryService } from './story';
+import { SheetNoteService } from './sheet-notes';
 import { SheetService, type Clock, type IdGenerator } from './sheets';
 
 /**
@@ -61,6 +62,7 @@ export interface Services {
   /** One-shots com personagens prontos deste build (pasta `oneshot/pacotes`, fora do Git). */
   oneShots: readonly OneShotPack[];
   sheets: SheetService;
+  sheetNotes: SheetNoteService;
   files: FileService;
   campaigns: CampaignService;
   session: LiveSessionManager;
@@ -144,7 +146,15 @@ export function createServices(
     [...BUILTIN_TEMPLATES, ...oneShots.map((pack) => pack.template)],
     RETIRED_TEMPLATES,
   );
-  const sheets = new SheetService(sheetRepository, catalog, device, clock, ids, processImage);
+  const sheets = new SheetService(
+    sheetRepository,
+    catalog,
+    device,
+    clock,
+    ids,
+    processImage,
+    campaignRepository,
+  );
   const sessionStates = new DexieSessionStateRepository(db);
   const secrets = new DexieSecretValuesRepository(db);
   const rollLog = new DexieRollLogRepository(db);
@@ -193,6 +203,7 @@ export function createServices(
       createPostOffice,
     ),
     sheets,
+    sheetNotes: new SheetNoteService(sheetRepository, clock, ids),
     files,
     editor: new TemplateEditorService(
       new DexieDraftRepository(db),
