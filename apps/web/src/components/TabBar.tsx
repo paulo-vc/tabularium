@@ -42,7 +42,7 @@ export function TabBar<T extends string>({
       role="tablist"
       aria-label={label}
       className={cn(
-        'flex gap-1 overflow-x-auto overflow-y-hidden',
+        'flex gap-1 overflow-x-auto overflow-y-hidden [scrollbar-width:none]',
         variant === 'linha' ? 'border-b' : 'gap-2',
       )}
       onKeyDown={(event) => {

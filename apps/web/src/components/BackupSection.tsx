@@ -101,8 +101,9 @@ export function BackupSection() {
           <h2>Cópia de segurança</h2>
         </CardTitle>
         <CardDescription>
-          Tudo o que está neste aparelho num arquivo: fichas, campanhas, sistemas, diário e as suas
-          preferências. Para não perder nada e para levar tudo a outro computador ou celular.
+          Tudo o que está neste aparelho num arquivo: fichas, campanhas, sistemas, diário, notas da
+          história e as suas preferências. Para não perder nada e para levar tudo a outro computador
+          ou celular.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">

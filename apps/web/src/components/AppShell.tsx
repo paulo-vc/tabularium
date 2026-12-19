@@ -10,13 +10,14 @@ import {
   UsersIcon,
   type LucideIcon,
 } from 'lucide-react';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useRoute } from 'wouter';
 import { cn } from '@/lib/utils';
 import { useServices } from '@/app/services-context';
 import { FriendNotices } from './friends/FriendNotices';
 import { useFriendRequests } from './friends/use-friends';
 import { Marca } from './Marca';
+import { SectionSlotContext, type SectionSlot } from './section-slot';
 import { useMediaQuery } from './use-media-query';
 import { ChatDock } from './live/ChatDock';
 import { CutsceneOverlay } from './live/CutsceneOverlay';
@@ -164,7 +165,7 @@ function SessaoNoTrilho({ aberto }: { aberto: boolean }) {
 /**
  * Trilho lateral (PC e tablet): a marca, os destinos, a sessão ao vivo e as Configurações. Abre
  * em cerca de 13 rem ou recolhe em 64 px; na ficha e na campanha fica sempre recolhido, para a
- * folha ter a largura toda.
+ * folha ter a largura toda. Os destinos nunca saem daqui: o menu da campanha fica ao lado.
  */
 function Trilho() {
   const [escolha, setEscolha] = useState(() => localStorage.getItem(TRILHO) !== 'recolhido');
@@ -283,9 +284,16 @@ function ItemBarra({ destino: { href, also, label, icon: Icon } }: { destino: De
 
 /**
  * Barra inferior do celular, com os quatro destinos. Na ficha ela sai: lá fica a barra de ações
- * da própria ficha. A altura vai para `--barra-polegar`, para o chat e a música subirem.
+ * da própria ficha. Na campanha, o Mestre tem ali as partes dela. A altura vai para
+ * `--barra-polegar`, para o chat e a música subirem.
  */
-function BarraInferior() {
+function BarraInferior({
+  secoes,
+  slot,
+}: {
+  secoes: boolean;
+  slot: (element: HTMLElement | null) => void;
+}) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const element = ref.current;
@@ -303,12 +311,11 @@ function BarraInferior() {
   return (
     <nav
       ref={ref}
-      aria-label="Principal"
+      aria-label={secoes ? 'Campanha' : 'Principal'}
       className="bg-background/95 fixed inset-x-0 bottom-0 z-30 flex border-t pb-[env(safe-area-inset-bottom)] backdrop-blur print:hidden"
     >
-      {DESTINOS.map((destino) => (
-        <ItemBarra key={destino.href} destino={destino} />
-      ))}
+      <div ref={slot} className={cn('min-w-0 flex-1', secoes ? 'flex' : 'hidden')} />
+      {!secoes && DESTINOS.map((destino) => <ItemBarra key={destino.href} destino={destino} />)}
     </nav>
   );
 }
@@ -355,9 +362,31 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [naFicha] = useRoute('/fichas/*');
   const [naFichaDeJogador] = useRoute('/campanhas/:id/jogadores/:sheetId');
   const comBarra = !largo && !naFicha && !naFichaDeJogador;
+  const [element, setElement] = useState<HTMLElement | null>(null);
+  const [claims, setClaims] = useState(0);
+  const claim = useCallback(() => {
+    setClaims((count) => count + 1);
+    return () => setClaims((count) => count - 1);
+  }, []);
+  const secoes = claims > 0;
+  const layout = largo ? 'coluna' : 'barra';
+  const sectionSlot = useMemo<SectionSlot>(
+    () => ({ element, layout, claim }),
+    [element, layout, claim],
+  );
   return (
     <div className="bg-background text-foreground flex min-h-dvh print:block print:bg-white">
       {largo && <Trilho />}
+      {largo && (
+        <nav
+          ref={setElement}
+          aria-label="Campanha"
+          className={cn(
+            'sticky top-0 h-dvh w-20 shrink-0 flex-col gap-1 overflow-y-auto border-r px-2 py-5 xl:w-44 xl:px-3 print:hidden',
+            secoes ? 'flex' : 'hidden',
+          )}
+        />
+      )}
       <div className="flex min-w-0 flex-1 flex-col">
         {!largo && (
           <header className="cabecalho sticky top-0 z-10 backdrop-blur print:hidden">
@@ -377,12 +406,12 @@ export function AppShell({ children }: { children: ReactNode }) {
           </header>
         )}
         <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 print:max-w-none print:p-0 md:px-6">
-          {children}
+          <SectionSlotContext value={sectionSlot}>{children}</SectionSlotContext>
         </main>
         {/* Na ficha, o rodapé sai: a folha ocupa a tela toda, sem rolar no PC. */}
         {!naFicha && !naFichaDeJogador && <Rodape inSession={inSession || comBarra} />}
       </div>
-      {comBarra && <BarraInferior />}
+      {comBarra && <BarraInferior secoes={secoes} slot={setElement} />}
       {/* Avisos e o chat não saem na impressão. */}
       <div className="print:hidden">
         <UpdateNotice />

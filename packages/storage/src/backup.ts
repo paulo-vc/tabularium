@@ -11,6 +11,8 @@ import {
   sniffImageMime,
   StoredImageSchema,
   StoredTrackSchema,
+  StoryNoteSchema,
+  StoryOutlineSchema,
   SystemTemplateSchema,
   type Issue,
   type Result,
@@ -45,6 +47,8 @@ const DATA_TABLES = [
   'journal',
   'chat',
   'friends',
+  'storyNotes',
+  'storyBoards',
 ] as const;
 const MEDIA_TABLES = ['images', 'tracks'] as const;
 type TableName = (typeof DATA_TABLES)[number] | (typeof MEDIA_TABLES)[number];
@@ -205,6 +209,9 @@ const RECORD_CHECKS: Record<TableName, (record: Row) => boolean> = {
   gmKeys: (record) => isText(record.campaignId) && isText(record.secretKey),
   journal: (record) => inCampaign(record) && JournalEntrySchema.safeParse(record.entry).success,
   chat: (record) => inCampaign(record) && ChatMessageSchema.safeParse(record.message).success,
+  storyNotes: (record) => inCampaign(record) && StoryNoteSchema.safeParse(record.note).success,
+  storyBoards: (record) =>
+    isText(record.campaignId) && StoryOutlineSchema.safeParse(record).success,
   friends: (record) => FriendSchema.safeParse(record).success,
   rollLog: (record) => inCampaign(record) && RollEntrySchema.safeParse(record.entry).success,
   images: (record) => {

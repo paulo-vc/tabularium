@@ -25,9 +25,9 @@ const inlineLinks = (inlines: readonly CodexInline[]): string[] =>
   inlines.flatMap((inline) =>
     inline.kind === 'link'
       ? [inline.title]
-      : inline.kind === 'texto'
-        ? []
-        : inlineLinks(inline.children),
+      : 'children' in inline
+        ? inlineLinks(inline.children)
+        : [],
   );
 
 const blockLinks = (block: CodexBlock): string[] => {
@@ -36,7 +36,12 @@ const blockLinks = (block: CodexBlock): string[] => {
       return inlineLinks(block.content);
     case 'paragrafo':
     case 'citacao':
+    case 'quadro':
       return block.lines.flatMap(inlineLinks);
+    case 'pagina':
+      return [block.title];
+    case 'linha':
+      return [];
     case 'lista':
       return block.items.flatMap(inlineLinks);
     case 'tabela':

@@ -881,3 +881,400 @@ html {
     animation: os-marca 200ms ease-out;
   }
 }
+
+/*
+ * Canvas da história: o quadro de investigação. Cartões de papel claro, presos por alfinetes
+ * num fundo escuro e ligados por fios vermelhos. São as cores do objeto, iguais nos dois temas.
+ */
+.canvas-mesa {
+  background-color: #211b16;
+  background-image: radial-gradient(#ffffff17 1px, transparent 1px);
+  color: #e9e2d6;
+}
+.canvas-cartao {
+  position: absolute;
+  background: #efe6d2;
+  color: #2a221a;
+  border-radius: 2px;
+  box-shadow: 2px 4px 12px #0008;
+}
+.canvas-cartao:has([data-cartao]:focus-visible) {
+  outline: 2px solid #e9e2d6;
+  outline-offset: 3px;
+}
+.canvas-cartao-origem {
+  outline: 2px solid #d9443c;
+  outline-offset: 3px;
+}
+.canvas-trecho {
+  color: #5a4d3e;
+  line-height: 1.35;
+}
+.canvas-opcoes {
+  color: #6b5d4c;
+}
+.canvas-opcoes:hover {
+  background: #2a221a1a;
+}
+/* A área de toque é bem maior que o alfinete. */
+.canvas-alfinete {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  width: 36px;
+  height: 32px;
+  transform: translateX(-50%);
+  cursor: crosshair;
+  outline: none;
+}
+.canvas-alfinete::before {
+  content: '';
+  position: absolute;
+  top: 11px;
+  left: 11px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f0766e, #8f1a14 75%);
+  box-shadow: 1px 3px 4px #0007;
+  transition: transform 0.12s;
+}
+.canvas-alfinete:is(:hover, :focus-visible)::before {
+  transform: scale(1.35);
+}
+.canvas-fio {
+  fill: none;
+  stroke: #c8372f;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.canvas-fio-alvo {
+  cursor: pointer;
+  outline: none;
+}
+.canvas-fio-alvo:is(:hover, :focus-visible) .canvas-fio,
+.canvas-fio-aberto {
+  stroke: #ff6258;
+  stroke-width: 3.5;
+}
+/* O que o texto já liga, mais discreto que um fio posto pelo Mestre. */
+.canvas-citacao {
+  fill: none;
+  stroke: #b3a898a0;
+  stroke-width: 1.5;
+  stroke-dasharray: 2 6;
+  stroke-linecap: round;
+}
+.canvas-etiqueta {
+  position: absolute;
+  width: max-content;
+  max-width: 12rem;
+  transform: translate(-50%, -50%);
+  padding: 0.0625rem 0.5rem;
+  background: #b52f28;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+/*
+ * Formatação do códice e das notas: destaque, código, tags, quadros e páginas embutidas. Vale
+ * para o texto pronto (CodexText) e para o editor das notas.
+ */
+.texto-destaque,
+.nota-destaque {
+  background: color-mix(in oklch, var(--primary) 28%, transparent);
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 0.125rem;
+}
+.texto-codigo {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--muted);
+  border-radius: 2px;
+  padding: 0.0625rem 0.25rem;
+}
+.texto-tag {
+  background: var(--secondary);
+  color: var(--muted-foreground);
+  border-radius: 2px;
+  padding: 0.0625rem 0.375rem;
+  cursor: pointer;
+}
+.texto-tag:hover,
+.texto-tag[aria-pressed='true'] {
+  color: var(--foreground);
+  background: var(--accent);
+}
+.texto-tag[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+.texto-quadro,
+.nota-quadro {
+  background: color-mix(in oklch, var(--muted) 60%, transparent);
+  border-left: 3px solid var(--muted-foreground);
+}
+.texto-quadro {
+  padding: 0.625rem 0.875rem;
+  border-radius: 0 2px 2px 0;
+}
+.texto-quadro-titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+.texto-quadro[data-tom='forte'],
+.nota-quadro[data-tom='forte'] {
+  border-left-color: var(--destructive);
+}
+.texto-pagina {
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 0.75rem 0.875rem;
+}
+.texto-pagina > * + * {
+  margin-top: 0.5rem;
+}
+
+/* Editor das notas (CodeMirror): o texto já formatado, com as marcas só onde está o cursor. */
+.nota-editor {
+  min-height: 16rem;
+}
+.nota-editor .cm-editor {
+  outline: none;
+}
+.nota-editor .cm-scroller {
+  font-family: inherit;
+  line-height: 1.7;
+  overflow-x: visible;
+}
+.nota-editor .cm-content {
+  min-height: 16rem;
+  padding: 0.75rem 0;
+  caret-color: var(--foreground);
+}
+.nota-editor .cm-line {
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+.nota-editor .cm-placeholder {
+  color: var(--muted-foreground);
+}
+.nota-editor .cm-content ::selection,
+.nota-editor .cm-content::selection {
+  background: color-mix(in oklch, var(--primary) 35%, transparent);
+}
+.nota-titulo {
+  font-family: var(--font-heading);
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+.nota-editor .cm-line.nota-titulo {
+  padding-top: 0.75rem;
+  padding-bottom: 0.25rem;
+}
+.nota-titulo-1 {
+  font-size: 1.5rem;
+}
+.nota-titulo-2 {
+  font-size: 1.25rem;
+}
+.nota-titulo-3 {
+  font-size: 1rem;
+  color: var(--muted-foreground);
+}
+.nota-negrito {
+  font-weight: 600;
+}
+.nota-italico {
+  font-style: italic;
+}
+.nota-riscado {
+  text-decoration: line-through;
+  color: var(--muted-foreground);
+}
+.nota-ligacao {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.nota-ligacao:not([data-aberta]) {
+  cursor: pointer;
+}
+.nota-ligacao-falta {
+  color: var(--muted-foreground);
+  text-decoration-style: dotted;
+}
+/* O recuo vem da classe, e a linha que quebra alinha com o texto do item. */
+.nota-editor .cm-line.nota-linha-item {
+  padding-left: calc(1.5rem * (var(--recuo, 0) + 1));
+  text-indent: -1.5rem;
+}
+.nota-editor .cm-line.nota-linha-item > * {
+  text-indent: 0;
+}
+.nota-item {
+  display: inline-block;
+  width: 1.5rem;
+  color: var(--muted-foreground);
+  text-align: center;
+}
+.nota-tarefa {
+  width: 1rem;
+  height: 1rem;
+  margin: 0 0.5rem 0 0;
+  vertical-align: -0.125rem;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+.nota-feita {
+  color: var(--muted-foreground);
+  text-decoration: line-through;
+}
+.nota-tabela {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+.nota-editor .cm-line.nota-citacao {
+  border-left: 2px solid var(--muted-foreground);
+  padding-left: 0.75rem;
+  color: var(--muted-foreground);
+  font-style: italic;
+}
+.nota-editor .cm-line.nota-quadro {
+  padding: 0.0625rem 0.875rem;
+}
+.nota-editor .cm-line.nota-quadro-inicio {
+  padding-top: 0.5rem;
+  font-weight: 600;
+}
+.nota-editor .cm-line.nota-quadro-fim {
+  padding-bottom: 0.5rem;
+}
+.nota-quadro-icone {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-right: 0.5rem;
+  vertical-align: -0.1875rem;
+  line-height: 1;
+}
+.nota-regra {
+  background: linear-gradient(var(--border), var(--border)) center / 100% 1px no-repeat;
+}
+.nota-bloco {
+  display: inline-block;
+  width: 100%;
+  padding: 0.375rem 0;
+  vertical-align: top;
+}
+.nota-editor .cm-tooltip {
+  z-index: 30;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  box-shadow: 0 6px 20px #0006;
+}
+.nota-previa {
+  width: 22rem;
+  max-width: 80vw;
+  max-height: 18rem;
+  overflow: auto;
+  padding: 0.75rem 0.875rem;
+}
+.nota-editor .cm-tooltip.cm-tooltip-autocomplete > ul {
+  font-family: inherit;
+  max-height: 16rem;
+}
+.nota-editor .cm-tooltip.cm-tooltip-autocomplete > ul > li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.375rem 0.625rem;
+}
+.nota-editor .cm-tooltip.cm-tooltip-autocomplete > ul > li[aria-selected] {
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.nota-editor .cm-completionDetail {
+  margin-left: auto;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-style: normal;
+}
+@media (pointer: coarse) {
+  .nota-editor .cm-tooltip.cm-tooltip-autocomplete > ul > li {
+    padding-block: 0.625rem;
+  }
+  .nota-tarefa {
+    width: 1.25rem;
+    height: 1.25rem;
+    vertical-align: -0.25rem;
+  }
+}
+
+/* Grafo da história. A cor do tipo é a dos cartões, clareada para o fundo do app. */
+.grafo-amostra {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: color-mix(in oklch, var(--cor), var(--foreground) 35%);
+}
+.grafo-linha {
+  stroke: var(--muted-foreground);
+  stroke-opacity: 0.45;
+  stroke-width: 1.25;
+  transition: stroke-opacity 0.15s;
+}
+.grafo-linha[data-estado='perto'] {
+  stroke: var(--foreground);
+  stroke-opacity: 0.9;
+}
+.grafo-linha[data-estado='longe'] {
+  stroke-opacity: 0.12;
+}
+.grafo-no {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.15s;
+}
+.grafo-no[data-estado='longe'] {
+  opacity: 0.25;
+}
+.grafo-no text {
+  fill: var(--foreground);
+  text-anchor: middle;
+  paint-order: stroke;
+  stroke: var(--background);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.grafo-ponto {
+  fill: color-mix(in oklch, var(--cor), var(--foreground) 35%);
+}
+.grafo-no[data-tipo='falta'] .grafo-ponto {
+  fill: var(--background);
+  stroke: var(--muted-foreground);
+  stroke-dasharray: 2 2;
+}
+.grafo-no[data-tipo='outro'] .grafo-ponto {
+  fill: var(--muted-foreground);
+}
+.grafo-no:focus-visible .grafo-ponto {
+  stroke: var(--foreground);
+  stroke-width: 2.5;
+}
+@media (prefers-reduced-motion: reduce) {
+  .grafo-no,
+  .grafo-linha {
+    transition: none;
+  }
+}

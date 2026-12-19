@@ -7,6 +7,8 @@ export {
   type JournalRecord,
   type RollLogRecord,
   type Setting,
+  type StoryBoardRecord,
+  type StoryNoteRecord,
 } from './database';
 export {
   DexieCampaignRepository,
@@ -22,6 +24,7 @@ export {
   DexieSecretValuesRepository,
   DexieSessionStateRepository,
   DexieSheetRepository,
+  DexieStoryRepository,
   DexieTemplateRepository,
   InvalidDataError,
 } from './repositories';

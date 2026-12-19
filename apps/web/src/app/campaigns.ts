@@ -31,6 +31,7 @@ import {
   type SecretValuesRepository,
   type SessionStateRepository,
   type SheetRepository,
+  type StoryRepository,
 } from '@tabula/domain';
 import type { GmKeyPair } from '@tabula/sync';
 import { embedImage, type ImageProcessor } from '@/lib/image-processing';
@@ -63,6 +64,7 @@ export class CampaignService {
     private readonly chat: ChatRepository,
     private readonly processImage: ImageProcessor,
     private readonly tracks: TrackRepository,
+    private readonly story: StoryRepository,
   ) {}
 
   /** O Mestre cria a campanha e define o sistema oficial dela. */
@@ -260,6 +262,7 @@ export class CampaignService {
     await this.images.deleteCampaign(campaignId);
     await this.chat.deleteCampaign(campaignId);
     await this.tracks.deleteCampaign(campaignId);
+    await this.story.deleteCampaign(campaignId);
     await this.campaigns.delete(campaignId);
   }
 

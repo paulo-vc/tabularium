@@ -218,7 +218,8 @@ test.describe('mesa ao vivo, de ponta a ponta', () => {
     await joinWithInvite(player, await inviteLink(gm), 'Ana', 'Lia');
     await startTable(gm, player, 'Ana');
 
-    await gm.getByRole('tab', { name: /História/ }).click();
+    await gm.getByRole('link', { name: /História/ }).click();
+    await gm.getByRole('tab', { name: 'Diário' }).click();
     const write = async (title: string, text: string, shared: boolean) => {
       await gm.getByRole('button', { name: 'Nova entrada' }).click();
       const dialog = gm.getByRole('dialog', { name: 'Nova entrada' });
@@ -250,7 +251,7 @@ test.describe('mesa ao vivo, de ponta a ponta', () => {
     // Uma imagem de verdade (PNG): uma captura da própria tela. A redução (canvas → WebP)
     // e o IndexedDB são os do navegador.
     const png = await gm.screenshot();
-    await gm.getByRole('tab', { name: /Acervo/ }).click();
+    await gm.getByRole('link', { name: /Acervo/ }).click();
     await gm.getByRole('tab', { name: /Imagens/ }).click();
     await gm.getByLabel('Escolher imagem').setInputFiles({
       name: 'mapa-da-mina.png',
@@ -372,7 +373,7 @@ test.describe('mesa ao vivo, de ponta a ponta', () => {
     await joinWithInvite(player, await inviteLink(gm), 'Ana', 'Lia');
     await startTable(gm, player, 'Ana');
 
-    await gm.getByRole('tab', { name: /Ajustes/ }).click();
+    await gm.getByRole('link', { name: /Ajustes/ }).click();
     await gm.getByLabel('Arquivo da capa').setInputFiles({
       name: 'mina.png',
       mimeType: 'image/png',
@@ -409,7 +410,7 @@ test.describe('mesa ao vivo, de ponta a ponta', () => {
     // (hash e tipo) e a tela são as de verdade; tocar o som não é o que se testa aqui.
     const mp3 = Buffer.alloc(2 * 1024 * 1024, 7);
     mp3.write('ID3', 0, 'latin1');
-    await gm.getByRole('tab', { name: /Acervo/ }).click();
+    await gm.getByRole('link', { name: /Acervo/ }).click();
     await gm.getByRole('tab', { name: /Música/ }).click();
     await gm.getByLabel('Arquivo da trilha').setInputFiles({
       name: 'Taverna do Javali.mp3',

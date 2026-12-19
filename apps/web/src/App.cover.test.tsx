@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { App } from './App';
 import { createServices, type Services } from './app/services';
 import { fakePng, fakeProcessImage } from './testing/fake-images';
+import { openFromMore } from './testing/campaign-menu';
 
 let network: MemoryNetwork;
 let gmDb: TabulaDatabase;
@@ -91,7 +92,7 @@ describe('capa da campanha', () => {
     const user = renderApp(gm, `#/campanhas/${campaign.id}`);
     await user.click(await screen.findByRole('button', { name: 'Iniciar sessão' }));
     await connect(campaign.id);
-    await user.click(screen.getByRole('tab', { name: /Ajustes/ }));
+    await openFromMore(user, 'Ajustes');
 
     await user.upload(
       screen.getByLabelText('Arquivo da capa'),

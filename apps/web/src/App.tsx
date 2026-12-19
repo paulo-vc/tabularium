@@ -5,6 +5,7 @@ import { ServicesProvider } from '@/app/services-context';
 import { AppShell } from '@/components/AppShell';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
+import type { CampaignPlace } from '@/lib/campaign-path';
 import { CampaignPage } from '@/pages/CampaignPage';
 import { CampaignsPage } from '@/pages/CampaignsPage';
 import { CommunityPage } from '@/pages/CommunityPage';
@@ -56,8 +57,8 @@ export function App({ services }: { services: Services }) {
               <Route path="/campanhas/:id/codice">
                 {(params) => <CampaignCodexPage key={params.id} campaignId={params.id} />}
               </Route>
-              <Route path="/campanhas/:id">
-                {(params) => <CampaignPage key={params.id} id={params.id} />}
+              <Route<CampaignPlace & { id: string }> path="/campanhas/:id/:section?/:part?/:item?">
+                {({ id, ...place }) => <CampaignPage key={id} id={id} place={place} />}
               </Route>
               <Route path="/convite/:code">
                 {(params) => <InvitePage key={params.code} code={params.code} />}

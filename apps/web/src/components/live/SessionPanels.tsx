@@ -148,7 +148,7 @@ export function GameMasterPlayers({
       <div className="text-muted-foreground flex flex-col items-center gap-2 rounded-lg border border-dashed px-4 py-12 text-center text-sm">
         <UsersIcon className="size-8" />
         <p>A mesa aparece aqui quando a sessão começar.</p>
-        <p>Enquanto isso, prepare a história, as imagens e as criaturas nas outras abas.</p>
+        <p>Enquanto isso, prepare a história, as imagens e as criaturas nas outras partes.</p>
       </div>
     );
   }
