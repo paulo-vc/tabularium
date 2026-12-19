@@ -87,7 +87,11 @@ export function CampaignMural({ campaign, userId }: { campaign: Campaign; userId
         ref={board}
         label="Mural da campanha"
         listLabel="Cartões do mural"
-        className="h-[calc(100dvh-17.5rem)] max-md:h-[calc(100dvh-20rem)]"
+        // No celular, acaba antes do botão do chat; a barra da sessão do Mestre ocupa mais.
+        className={cn(
+          'h-[calc(100dvh-17.5rem)]',
+          isGm ? 'max-md:h-[calc(100dvh-24.5rem)]' : 'max-md:h-[calc(100dvh-20rem)]',
+        )}
         cards={content.cards}
         links={links}
         busy={open !== null || removing !== null || choosingImage}
