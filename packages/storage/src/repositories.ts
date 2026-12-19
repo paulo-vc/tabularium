@@ -44,6 +44,9 @@ import {
   JournalEntrySchema,
   type JournalEntry,
   type JournalRepository,
+  StoredDocumentSchema,
+  type StoredDocument,
+  type DocumentRepository,
   type SecretValuesRecord,
   type SecretValuesRepository,
   type SessionStateRecord,
@@ -419,6 +422,45 @@ export class DexieJournalRepository implements JournalRepository {
 
   async deleteCampaign(campaignId: string): Promise<void> {
     await this.db.journal.where('campaignId').equals(campaignId).delete();
+  }
+}
+
+export class DexieDocumentRepository implements DocumentRepository {
+  constructor(private readonly db: TabulaDatabase) {}
+
+  async list(campaignId: string): Promise<StoredDocument[]> {
+    const records = await this.db.documents.where('campaignId').equals(campaignId).toArray();
+    return records.map((record) => record.document);
+  }
+
+  async get(campaignId: string, documentId: string): Promise<StoredDocument | undefined> {
+    const record = await this.db.documents.get([campaignId, documentId]);
+    return record?.document;
+  }
+
+  async save(campaignId: string, document: StoredDocument): Promise<void> {
+    const parsed = StoredDocumentSchema.safeParse(document);
+    if (!parsed.success) {
+      throw new InvalidDataError('Documento inválido', zodIssues(parsed.error.issues));
+    }
+    await this.db.documents.put({ campaignId, id: parsed.data.id, document: parsed.data });
+  }
+
+  async delete(campaignId: string, documentId: string): Promise<void> {
+    await this.db.documents.delete([campaignId, documentId]);
+  }
+
+  async keepOnly(campaignId: string, keep: readonly string[]): Promise<void> {
+    const kept = new Set(keep);
+    await this.db.documents
+      .where('campaignId')
+      .equals(campaignId)
+      .filter((record) => record.document.origin === 'recebido' && !kept.has(record.id))
+      .delete();
+  }
+
+  async deleteCampaign(campaignId: string): Promise<void> {
+    await this.db.documents.where('campaignId').equals(campaignId).delete();
   }
 }
 

@@ -1,6 +1,7 @@
 import {
   DexieCampaignRepository,
   DexieDeviceRepository,
+  DexieDocumentRepository,
   DexieDraftRepository,
   DexieRollLogRepository,
   DexieChatRepository,
@@ -22,6 +23,7 @@ import { BUILTIN_TEMPLATES, RETIRED_TEMPLATES } from '@tabula/templates';
 import { ONE_SHOT_PACKS, type OneShotPack } from '@/oneshot/pacote';
 import { CampaignService } from './campaigns';
 import { DiceTable } from './dice-table';
+import { DocumentService } from './documents';
 import { TemplateEditorService } from './editor';
 import { TemplateCatalog } from './catalog';
 import { FileService } from './files';
@@ -68,6 +70,8 @@ export interface Services {
   editor: TemplateEditorService;
   /** Diário da campanha (notas do Mestre e entradas compartilhadas). */
   journal: JournalService;
+  /** Documentos da campanha (Acervo do Mestre e recebidos pelos jogadores). */
+  documents: DocumentService;
   /** História do Mestre: notas ligadas e o quadro. */
   story: StoryService;
   music: MusicService;
@@ -150,6 +154,7 @@ export function createServices(
   const rollLog = new DexieRollLogRepository(db);
   const gmKeys = new DexieGmKeyRepository(db);
   const journal = new DexieJournalRepository(db);
+  const documents = new DexieDocumentRepository(db);
   const story = new DexieStoryRepository(db);
   const images = new DexieImageRepository(db);
   const chat = new DexieChatRepository(db);
@@ -174,6 +179,7 @@ export function createServices(
     images,
     chat,
     tracks,
+    documents,
   );
   const friendRepository = new DexieFriendRepository(db);
   return {
@@ -206,6 +212,7 @@ export function createServices(
     session,
     backup: new BackupService(db, session, clock),
     journal: new JournalService(journal, clock, ids),
+    documents: new DocumentService(documents, clock, ids),
     story: new StoryService(story, clock, ids),
     diceTable: new DiceTable(session),
     sounds: new SoundService(device, soundPlayer ?? createWebAudioPlayer()),
@@ -232,6 +239,7 @@ export function createServices(
       processImage,
       tracks,
       story,
+      documents,
     ),
   };
 }

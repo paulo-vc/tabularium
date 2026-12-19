@@ -21,6 +21,7 @@ import { SectionSlotContext, type SectionSlot } from './section-slot';
 import { useMediaQuery } from './use-media-query';
 import { ChatDock } from './live/ChatDock';
 import { CutsceneOverlay } from './live/CutsceneOverlay';
+import { DocumentOverlay } from './live/DocumentOverlay';
 import { DiceWindow } from './live/DiceWindow';
 import { MusicPlayer } from './live/MusicPlayer';
 import { GmChangeNotice } from './live/GmChangeNotice';
@@ -419,6 +420,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <FriendNotices />
         <ChatDock />
         <CutsceneOverlay />
+        <DocumentOverlay />
         <MusicPlayer />
         <RollNotice />
         <DiceWindow />

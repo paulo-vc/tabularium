@@ -41,6 +41,9 @@ import {
   type GmKeyRepository,
   sharedEntries,
   type JournalRepository,
+  type DocumentRepository,
+  type SharedDocument,
+  type StoredDocument,
   type Cutscene,
   type ImageRepository,
   type Issue,
@@ -136,6 +139,11 @@ export type LiveSession =
        */
       cutscene: { info: Cutscene; ready: boolean; since: number } | null;
       /**
+       * Documento que o Mestre acabou de mandar para abrir na tela (`since`: quando chegou,
+       * para distinguir o mesmo documento enviado de novo), ou `null`.
+       */
+      presentedDocument: { doc: SharedDocument; since: number } | null;
+      /**
        * Música da mesa: o estado mandado pelo Mestre, se a trilha já está neste aparelho
        * (`ready`), o progresso do download (`received` de `total` partes) e quando o estado
        * chegou (`since`, para continuar do ponto certo).
@@ -207,6 +215,8 @@ export class LiveSessionManager {
     setInitiative?: (tracker: Tracker | null) => void;
     /** Só na sessão do Mestre: mostra uma imagem à mesa (ou fecha, com `null`). */
     setCutscene?: (cutscene: { info: Cutscene; data: Uint8Array } | null) => void;
+    /** Só na sessão do Mestre: manda um documento agora para abrir na tela de quem recebe. */
+    presentDocument?: (doc: StoredDocument, target: 'todos' | string) => void;
     /** Só na sessão do jogador: baixa já a trilha que toca (ex.: "Baixar músicas" foi ligado). */
     fetchMusic?: () => void;
     /** Só na sessão do Mestre: toca, pausa ou para a música da mesa. */
@@ -245,6 +255,7 @@ export class LiveSessionManager {
     private readonly images: ImageRepository,
     private readonly chatLog: ChatRepository,
     private readonly tracks: TrackRepository,
+    private readonly documents: DocumentRepository,
   ) {
     this.rooms = new TransportPool(createTransport);
   }
@@ -374,6 +385,12 @@ export class LiveSessionManager {
     const journalWatch: Subscription = liveQuery(() => this.journal.list(campaignId)).subscribe({
       next: (entries) => host.setJournal(sharedEntries(entries)),
     });
+    // Documentos: cada mudança no banco segue apenas para quem tem permissão de vê-los.
+    const documentsWatch: Subscription = liveQuery(() => this.documents.list(campaignId)).subscribe(
+      {
+        next: (docs) => host.setDocuments(docs),
+      },
+    );
     // Capa: trocar ou remover na página da campanha segue para a mesa (o motor ignora a mesma).
     host.setCover(campaign.cover ?? null);
     const coverWatch: Subscription = liveQuery(() => this.campaigns.get(campaignId)).subscribe({
@@ -413,6 +430,7 @@ export class LiveSessionManager {
       stop: async () => {
         clearInterval(measuring);
         journalWatch.unsubscribe();
+        documentsWatch.unsubscribe();
         coverWatch.unsubscribe();
         stopRolls();
         stopChat();
@@ -439,6 +457,9 @@ export class LiveSessionManager {
         cutscene = next?.info ?? null;
         host.setCutscene(cutscene, next?.data);
         publish();
+      },
+      presentDocument: (doc, target) => {
+        host.presentDocument(doc, target);
       },
       setMusic: (next) => {
         music = next;
@@ -518,6 +539,7 @@ export class LiveSessionManager {
     let connectedInMs: number | null = null;
     let connection: ConnectionInfo | null = null;
     let cutscene: { info: Cutscene; ready: boolean; since: number } | null = null;
+    let presentedDocument: { doc: SharedDocument; since: number } | null = null;
     type PlayerMusic = Extract<LiveSession, { kind: 'jogador' }>['music'];
     let music: PlayerMusic = null;
     let peers: { userId: string; displayName: string }[] = [];
@@ -718,6 +740,20 @@ export class LiveSessionManager {
             .keepOnly(campaignId, ids)
             .catch((error: unknown) => console.error('Falha ao atualizar o diário', error));
         },
+        onDocument: (doc, present) => {
+          this.documents
+            .save(campaignId, { ...doc, origin: 'recebido' })
+            .catch((error: unknown) => console.error('Falha ao gravar o documento', error));
+          if (present) {
+            presentedDocument = { doc, since: this.clock.now() };
+            publish();
+          }
+        },
+        onDocumentKeep: (ids) => {
+          this.documents
+            .keepOnly(campaignId, ids)
+            .catch((error: unknown) => console.error('Falha ao atualizar os documentos', error));
+        },
         onTurnOrder: (tracker) => {
           initiative = tracker;
           publish();
@@ -747,6 +783,7 @@ export class LiveSessionManager {
         connectedInMs,
         connection,
         cutscene,
+        presentedDocument,
         music,
         ...(gmChange && { gmChange }),
         seals,
@@ -765,6 +802,7 @@ export class LiveSessionManager {
         // Sem o Mestre, a imagem que ele mostrava fecha e a música para; o modo e o pedido
         // voltam com ele (e os lacres da mesa, de novo).
         cutscene = null;
+        presentedDocument = null;
         music = null;
         seals = { ...NO_PLAYER_SEALS, mine: seals.mine };
       }
@@ -1257,6 +1295,20 @@ export class LiveSessionManager {
     if (snapshot.kind === 'mestre' && snapshot.campaignId === campaignId) {
       this.active?.setCutscene?.(null);
     }
+  }
+
+  /** O Mestre manda um documento para todos ou um jogador, abrindo-o em tela cheia na sessão. */
+  presentDocument(
+    campaignId: string,
+    doc: StoredDocument,
+    target: 'todos' | string,
+  ): Result<void, Issue> {
+    const snapshot = this.snapshot;
+    if (snapshot.kind !== 'mestre' || snapshot.campaignId !== campaignId) {
+      return failure('sem-sessao', 'Abra a sessão para mandar documentos à mesa.');
+    }
+    this.active?.presentDocument?.(doc, target);
+    return ok(undefined);
   }
 
   /** Encerra a sessão atual, salvando o estado para continuar depois. */

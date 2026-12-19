@@ -4,6 +4,7 @@ import {
   ArchiveIcon,
   BookOpenIcon,
   DicesIcon,
+  FileTextIcon,
   ImageIcon,
   LibraryBigIcon,
   MusicIcon,
@@ -31,6 +32,7 @@ import { CampaignMenu, type CampaignSection } from '@/components/campaign/Campai
 import { CampaignCoverEditor } from '@/components/campaign/CampaignCover';
 import { CodexReader } from '@/components/codex/CodexReader';
 import { CutscenePanel } from '@/components/campaign/CutscenePanel';
+import { DocumentsPanel } from '@/components/documents/DocumentsPanel';
 import { MusicPanel } from '@/components/campaign/MusicPanel';
 import { InviteButton } from '@/components/friends/CampaignInviteDialog';
 import { DangerZone } from '@/components/campaign/DangerZone';
@@ -43,7 +45,7 @@ import { CampaignStory } from '@/components/story/CampaignStory';
 import { TabBar, type TabItem } from '@/components/TabBar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
-const COLLECTIONS = ['imagens', 'musica'] as const;
+const COLLECTIONS = ['documentos', 'imagens', 'musica'] as const;
 type Collection = (typeof COLLECTIONS)[number];
 const REFERENCES = ['bestiario', 'codice'] as const;
 type Reference = (typeof REFERENCES)[number];
@@ -68,7 +70,7 @@ export function GameMasterView({ campaign, place }: { campaign: Campaign; place:
   );
   const [, navigate] = useLocation();
   const tab = oneOf(CAMPAIGN_SECTIONS, place.section) ?? 'mesa';
-  const collection = oneOf(COLLECTIONS, place.part) ?? 'imagens';
+  const collection = oneOf(COLLECTIONS, place.part) ?? 'documentos';
   const reference = oneOf(REFERENCES, place.part) ?? 'bestiario';
   // Cada parte lembra o que estava aberto enquanto o Mestre passeia pelo menu.
   const [visited, setVisited] = useState<Partial<Record<CampaignSectionId, string>>>({});
@@ -88,8 +90,8 @@ export function GameMasterView({ campaign, place }: { campaign: Campaign; place:
   const online = active ? live.players.filter((p) => p.online).length : 0;
   const inCombat = active && live.initiative !== null;
   const side = SIDE.includes(tab);
-  // Sem sessão não há cena para conduzir: escrever a história ganha a largura toda.
-  const wide = tab === 'historia' && !active;
+  // Sem sessão não há cena para conduzir: história e documentos ganham a largura toda.
+  const wide = (tab === 'historia' || (tab === 'acervo' && collection === 'documentos')) && !active;
   // No computador, o combate e as rolagens não são abas: o painel ao lado mostra a mesa.
   const main: CampaignSectionId = side ? 'mesa' : tab;
   const playing = active && live.music?.playing === true;
@@ -104,6 +106,14 @@ export function GameMasterView({ campaign, place }: { campaign: Campaign; place:
     { ...to('ajustes'), label: 'Ajustes', icon: SettingsIcon, more: true },
   ];
   const collections: TabItem<Collection>[] = [
+    {
+      id: 'documentos',
+      label: (
+        <>
+          <FileTextIcon className="size-4" /> Documentos
+        </>
+      ),
+    },
     {
       id: 'imagens',
       label: (
@@ -195,6 +205,7 @@ export function GameMasterView({ campaign, place }: { campaign: Campaign; place:
                 active={collection}
                 onChange={(part) => navigate(campaignPath(campaign.id, 'acervo', part))}
               />
+              {collection === 'documentos' && <DocumentsPanel campaign={campaign} />}
               {collection === 'imagens' && <CutscenePanel campaignId={campaign.id} />}
               {collection === 'musica' && <MusicPanel campaignId={campaign.id} />}
             </>

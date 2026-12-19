@@ -21,6 +21,9 @@ import {
   JOURNAL_SHARED_LIMIT,
   JournalEntrySchema,
   type JournalEntry,
+  DOCUMENT_SHARED_LIMIT,
+  SharedDocumentSchema,
+  type SharedDocument,
   type PublicTracker,
   RollEntrySchema,
   type RollEntry,
@@ -62,6 +65,8 @@ import { SealedWhisperSchema, WhisperKeySchema, type SealedWhisper } from './whi
  *   WHISPER          [19][json]       sussurro entre jogadores, cifrado (o Mestre só repassa)
  *   SEAL             [20][json]       dados lacrados: modo da mesa, pedido de rolagem, lacres,
  *                                     pedido de revelação e abertura (ver `SealMessage`)
+ *   DOCUMENT_PUT     [21][json]       documento enviado pelo Mestre (com `present` se abre na tela)
+ *   DOCUMENT_KEEP    [22][json]       documentos que este jogador continua vendo (apaga os outros)
  *
  * Topologia em estrela: jogadores só conversam com o Mestre; cada ficha é um documento
  * separado, sincronizado apenas entre o dono e o Mestre (jogadores não recebem as fichas
@@ -94,6 +99,8 @@ const MessageType = {
   WhisperPeers: 18,
   Whisper: 19,
   Seal: 20,
+  DocumentPut: 21,
+  DocumentKeep: 22,
 } as const;
 
 const base = {
@@ -165,7 +172,9 @@ export type IncomingMessage =
   | { type: 'track-part'; hash: string; index: number; total: number; data: Uint8Array }
   | { type: 'whisper-peers'; peers: WhisperPeer[] }
   | { type: 'whisper'; whisper: SealedWhisper }
-  | { type: 'seal'; seal: SealMessage };
+  | { type: 'seal'; seal: SealMessage }
+  | { type: 'document-put'; document: SharedDocument; present: boolean }
+  | { type: 'document-keep'; ids: string[] };
 
 /** Quantos lacres abertos a mesa guarda (os mais antigos saem). */
 export const SEAL_LIMIT = 100;
@@ -282,6 +291,20 @@ export function encodeJournalPut(entry: JournalEntry): Uint8Array {
 
 export function encodeJournalKeep(ids: readonly string[]): Uint8Array {
   return encodeJson(MessageType.JournalKeep, { ids });
+}
+
+const DocumentPutSchema = z.object({
+  document: SharedDocumentSchema,
+  present: z.boolean().optional(),
+});
+const DocumentKeepSchema = z.object({ ids: z.array(IdSchema).max(DOCUMENT_SHARED_LIMIT) });
+
+export function encodeDocumentPut(document: SharedDocument, present = false): Uint8Array {
+  return encodeJson(MessageType.DocumentPut, { document, ...(present ? { present: true } : {}) });
+}
+
+export function encodeDocumentKeep(ids: readonly string[]): Uint8Array {
+  return encodeJson(MessageType.DocumentKeep, { ids });
 }
 
 const CutsceneMessageSchema = z.object({ cutscene: CutsceneSchema.nullable() });
@@ -454,6 +477,20 @@ export function decodeMessage(data: Uint8Array): IncomingMessage | null {
       case MessageType.JournalKeep: {
         const keep = JournalKeepSchema.safeParse(parseJson(decoding.readVarString(decoder)));
         return keep.success ? { type: 'journal-keep', ids: keep.data.ids } : null;
+      }
+      case MessageType.DocumentPut: {
+        const put = DocumentPutSchema.safeParse(parseJson(decoding.readVarString(decoder)));
+        return put.success
+          ? {
+              type: 'document-put',
+              document: put.data.document,
+              present: put.data.present ?? false,
+            }
+          : null;
+      }
+      case MessageType.DocumentKeep: {
+        const keep = DocumentKeepSchema.safeParse(parseJson(decoding.readVarString(decoder)));
+        return keep.success ? { type: 'document-keep', ids: keep.data.ids } : null;
       }
       case MessageType.Turn: {
         const turn = TurnSchema.safeParse(parseJson(decoding.readVarString(decoder)));

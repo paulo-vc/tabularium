@@ -27,6 +27,7 @@ import { systemTheme } from '@/components/use-system-accent';
 import { useDeviceId } from '@/components/use-device';
 import { CampaignCover } from '@/components/campaign/CampaignCover';
 import { PlayerJournal } from '@/components/campaign/JournalPanel';
+import { PlayerDocuments } from '@/components/documents/PlayerDocuments';
 import { PlayerInitiative } from '@/components/live/InitiativePanel';
 import { RollLog } from '@/components/live/RollLog';
 import { PlayerSession } from '@/components/live/SessionPanels';
@@ -234,6 +235,7 @@ function PlayerView({ campaign, userId }: { campaign: Campaign; userId: string }
             )}
           </CardContent>
         </Card>
+        <PlayerDocuments campaignId={campaign.id} />
         <PlayerJournal campaignId={campaign.id} />
         <DangerZone
           campaign={campaign}

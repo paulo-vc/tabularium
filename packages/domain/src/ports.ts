@@ -2,6 +2,7 @@ import type { Campaign } from './campaign/schema';
 import type { RollEntry } from './dice/log';
 import type { ChatMessage } from './chat/schema';
 import type { Friend, FriendSelf } from './friends/schema';
+import type { StoredDocument } from './document/schema';
 import type { JournalEntry } from './journal/schema';
 import type { StoredImage } from './cutscene/schema';
 import type { StoredTrack } from './music/schema';
@@ -178,6 +179,20 @@ export interface JournalRepository {
   save(campaignId: string, entry: JournalEntry): Promise<void>;
   delete(campaignId: string, entryId: string): Promise<void>;
   /** Apaga as entradas que não estão em `keep` (o Mestre deixou de compartilhar). */
+  keepOnly(campaignId: string, keep: readonly string[]): Promise<void>;
+  deleteCampaign(campaignId: string): Promise<void>;
+}
+
+/**
+ * Documentos da campanha. No aparelho do Mestre: todos os documentos criados no Acervo.
+ * No aparelho do jogador: apenas os recebidos do Mestre (para reler mesmo fora da sessão).
+ */
+export interface DocumentRepository {
+  list(campaignId: string): Promise<StoredDocument[]>;
+  get(campaignId: string, documentId: string): Promise<StoredDocument | undefined>;
+  save(campaignId: string, document: StoredDocument): Promise<void>;
+  delete(campaignId: string, documentId: string): Promise<void>;
+  /** Apaga os documentos recebidos que não estão em `keep` (o Mestre retirou ou apagou). */
   keepOnly(campaignId: string, keep: readonly string[]): Promise<void>;
   deleteCampaign(campaignId: string): Promise<void>;
 }

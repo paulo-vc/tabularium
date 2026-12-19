@@ -53,6 +53,7 @@ export type {
   CampaignRepository,
   ChatRepository,
   DeviceRepository,
+  DocumentRepository,
   DraftRepository,
   FriendRepository,
   GmKeyRecord,
@@ -109,6 +110,7 @@ export * from './bestiary/check';
 export * from './codex/schema';
 export * from './initiative/roll';
 export * from './journal/schema';
+export * from './document/schema';
 export * from './story/schema';
 export * from './story/links';
 export * from './cutscene/schema';
