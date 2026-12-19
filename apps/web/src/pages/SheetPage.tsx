@@ -58,6 +58,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { downloadFile } from '@/lib/browser-files';
 import { PortraitPicker } from '@/components/sheet/Portrait';
+import { MysteriumSheet } from '@/components/sheet/mysterium/MysteriumSheet';
 
 export function SheetPage({ id }: { id: string }) {
   const services = useServices();
@@ -204,6 +205,7 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
     );
   }
   const { template } = compiled;
+  const isMysterium = template.id === 'ordem-paranormal-2-mysterium';
   const bonusEditor: BonusEditor = {
     compiled,
     bonuses: sheet.bonuses ?? [],
@@ -223,18 +225,22 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
             <ArrowLeftIcon />
           </Link>
         </Button>
-        <PortraitPicker sheetId={id} name={sheet.name} portrait={sheet.portrait} />
-        <Input
-          aria-label="Nome da ficha"
-          value={name.draft}
-          maxLength={100}
-          onChange={(event) => name.change(event.target.value)}
-          onBlur={() => {
-            name.blur();
-            if (!name.draft.trim()) name.setDraft(sheet.name);
-          }}
-          className="h-10 max-w-md min-w-40 flex-1 border-transparent text-xl font-bold shadow-none hover:border-input"
-        />
+        {!isMysterium && (
+          <>
+            <PortraitPicker sheetId={id} name={sheet.name} portrait={sheet.portrait} />
+            <Input
+              aria-label="Nome da ficha"
+              value={name.draft}
+              maxLength={100}
+              onChange={(event) => name.change(event.target.value)}
+              onBlur={() => {
+                name.blur();
+                if (!name.draft.trim()) name.setDraft(sheet.name);
+              }}
+              className="h-10 max-w-md min-w-40 flex-1 border-transparent text-xl font-bold shadow-none hover:border-input"
+            />
+          </>
+        )}
         <Badge variant="secondary">{template.name}</Badge>
         <div className="ml-auto flex items-center gap-1">
           <DiceButton className="max-md:hidden" />
@@ -278,32 +284,17 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
       <RollContext value={roller}>
         <BonusContext value={bonusEffects}>
           <BonusEditorContext value={bonusEditor}>
-            {/* Em telas largas, o painel vira uma coluna fixa à esquerda da ficha. */}
-            <div className="space-y-4 xl:grid xl:grid-cols-[22rem_minmax(0,1fr)] xl:items-start xl:gap-6 xl:space-y-0 xl:has-[>:first-child:empty]:grid-cols-1">
-              {/* Em telas largas, a coluna da esquerda é fixa: PV, defesa e as seções sempre à vista. */}
-              <div className="space-y-4 empty:hidden max-xl:contents xl:sticky xl:top-6 xl:max-h-[calc(100dvh-7.5rem)] xl:overflow-y-auto">
-                <SheetVitals
-                  compiled={compiled}
-                  values={values}
-                  derived={derived}
-                  onChange={onChange}
-                  hiddenFieldIds={hidden}
-                />
-                {wide && (
-                  <SheetLayout
-                    part="lateral"
-                    compiled={compiled}
-                    values={values}
-                    derived={derived}
-                    onChange={onChange}
-                    newItemId={() => crypto.randomUUID()}
-                    hiddenFieldIds={hidden}
-                    pinnedFieldIds={pinnedFieldIds(compiled, hidden)}
-                  />
-                )}
-              </div>
-              <SheetLayout
-                part={wide ? 'principal' : undefined}
+            {isMysterium ? (
+              <MysteriumSheet
+                sheetId={id}
+                sheetName={sheet.name}
+                onRename={(next) => void services.sheets.rename(id, next)}
+                portrait={sheet.portrait}
+                compiled={compiled}
+                values={values}
+                derived={derived}
+                onChange={onChange}
+                newItemId={() => crypto.randomUUID()}
                 notes={
                   <SheetNotes
                     sheetId={id}
@@ -312,15 +303,52 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
                     inCampaign={isPlayerSheet === true}
                   />
                 }
-                compiled={compiled}
-                values={values}
-                derived={derived}
-                onChange={onChange}
-                newItemId={() => crypto.randomUUID()}
-                hiddenFieldIds={hidden}
-                pinnedFieldIds={pinnedFieldIds(compiled, hidden)}
               />
-            </div>
+            ) : (
+              /* Em telas largas, o painel vira uma coluna fixa à esquerda da ficha. */
+              <div className="space-y-4 xl:grid xl:grid-cols-[22rem_minmax(0,1fr)] xl:items-start xl:gap-6 xl:space-y-0 xl:has-[>:first-child:empty]:grid-cols-1">
+                {/* Em telas largas, a coluna da esquerda é fixa: PV, defesa e as seções sempre à vista. */}
+                <div className="space-y-4 empty:hidden max-xl:contents xl:sticky xl:top-6 xl:max-h-[calc(100dvh-7.5rem)] xl:overflow-y-auto">
+                  <SheetVitals
+                    compiled={compiled}
+                    values={values}
+                    derived={derived}
+                    onChange={onChange}
+                    hiddenFieldIds={hidden}
+                  />
+                  {wide && (
+                    <SheetLayout
+                      part="lateral"
+                      compiled={compiled}
+                      values={values}
+                      derived={derived}
+                      onChange={onChange}
+                      newItemId={() => crypto.randomUUID()}
+                      hiddenFieldIds={hidden}
+                      pinnedFieldIds={pinnedFieldIds(compiled, hidden)}
+                    />
+                  )}
+                </div>
+                <SheetLayout
+                  part={wide ? 'principal' : undefined}
+                  notes={
+                    <SheetNotes
+                      sheetId={id}
+                      notes={sheet.notes ?? []}
+                      codex={codex}
+                      inCampaign={isPlayerSheet === true}
+                    />
+                  }
+                  compiled={compiled}
+                  values={values}
+                  derived={derived}
+                  onChange={onChange}
+                  newItemId={() => crypto.randomUUID()}
+                  hiddenFieldIds={hidden}
+                  pinnedFieldIds={pinnedFieldIds(compiled, hidden)}
+                />
+              </div>
+            )}
           </BonusEditorContext>
         </BonusContext>
       </RollContext>
