@@ -1,54 +1,85 @@
 import {
+  countStoryTags,
+  findCodexPage,
   notesInColumn,
-  searchCodex,
+  searchStory,
   wordCount,
+  type CodexPage,
   type StoryNote,
   type StoryOutline,
 } from '@tabula/domain';
 import { ArrowLeftIcon, ArrowRightIcon, NotebookPenIcon, PlusIcon, SearchIcon } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
+import { useLocation } from 'wouter';
 import { useServices } from '@/app/services-context';
 import { CodexText } from '@/components/codex/CodexText';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { campaignPath, type CampaignPlace } from '@/lib/campaign-path';
 import { cn } from '@/lib/utils';
 import { NameInput } from './NameInput';
 import { storyKind } from './story-kinds';
+import { useStoryHub } from './story-hub';
 import { StoryImage } from './StoryImage';
 import { StoryIndex, type StoryPage } from './StoryIndex';
 import { StoryNoteView } from './StoryNoteView';
 
-/** Onde o Mestre escreve: o índice por capítulos e, ao lado, a nota ou o capítulo aberto. */
+/**
+ * Onde o Mestre escreve: o índice por capítulos e, ao lado, a nota ou o capítulo aberto. O que
+ * está aberto fica no endereço: voltar leva à nota de antes.
+ */
 export function StoryWriter({
   campaignId,
   notes,
   outline,
+  place,
+  query,
+  onQuery,
 }: {
   campaignId: string;
   notes: readonly StoryNote[];
   outline: StoryOutline;
+  place: CampaignPlace;
+  query: string;
+  onQuery: (query: string) => void;
 }) {
   const { story } = useServices();
+  const [, navigate] = useLocation();
   const { chapters } = outline;
-  const [query, setQuery] = useState('');
-  const [open, setOpen] = useState<StoryPage | null>(null);
+  const open: StoryPage | null = place.item
+    ? { kind: place.part === 'capitulo' ? 'capitulo' : 'nota', id: place.item }
+    : null;
+  const go = (page: StoryPage | null) =>
+    navigate(
+      campaignPath(
+        campaignId,
+        'historia',
+        page?.kind === 'capitulo' ? 'capitulo' : 'escrever',
+        page?.id,
+      ),
+    );
+  /** A nota que acabou de ser criada. */
+  const [fresh, setFresh] = useState<string | null>(null);
   const [naming, setNaming] = useState(false);
-  const found = useMemo(() => (query.trim() ? searchCodex(notes, query) : null), [notes, query]);
+  const found = useMemo(() => (query.trim() ? searchStory(notes, query) : null), [notes, query]);
 
   // A ordem de leitura: capítulo por capítulo. As notas fora deles não entram.
   const reading = useMemo(
     () => chapters.flatMap((chapter) => notesInColumn(notes, chapter.id, 'chapter')),
     [notes, chapters],
   );
+  const tags = useMemo(() => countStoryTags(notes), [notes]);
   // Em telas largas, sempre há algo aberto (o começo da história, de início).
   const first = reading[0] ?? notes[0];
-  const page: StoryPage | null =
-    open ?? (first ? { kind: 'nota', id: first.id, writing: false } : null);
+  const page: StoryPage | null = open ?? (first ? { kind: 'nota', id: first.id } : null);
   const note = page?.kind === 'nota' ? notes.find((n) => n.id === page.id) : undefined;
   const chapter = page?.kind === 'capitulo' ? chapters.find((c) => c.id === page.id) : undefined;
 
-  const openNote = (id: string, writing = false) => setOpen({ kind: 'nota', id, writing });
+  const openNote = (id: string, isFresh = false) => {
+    setFresh(isFresh ? id : null);
+    go({ kind: 'nota', id });
+  };
   const create = async () => {
     const created = await story.create(campaignId);
     if (created.ok) openNote(created.value.id, true);
@@ -102,10 +133,10 @@ export function StoryWriter({
             <Input
               type="search"
               aria-label="Buscar nas notas"
-              placeholder="Buscar"
+              placeholder="Buscar ou #tag"
               value={query}
               className="pl-8"
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => onQuery(event.target.value)}
             />
           </div>
           <Button aria-label="Nova nota" onClick={() => void create()}>
@@ -118,7 +149,7 @@ export function StoryWriter({
             notes={notes}
             outline={outline}
             current={page}
-            onOpen={setOpen}
+            onOpen={go}
           />
         )}
         {found?.length === 0 && (
@@ -126,7 +157,7 @@ export function StoryWriter({
         )}
         {found && (
           <ul aria-label="Notas encontradas">
-            {found.map((result) => {
+            {found.map(({ note: result, excerpt }) => {
               const { icon: Icon } = storyKind(result.category);
               return (
                 <li key={result.id}>
@@ -139,12 +170,37 @@ export function StoryWriter({
                     onClick={() => openNote(result.id)}
                   >
                     <Icon className="text-muted-foreground size-3.5 shrink-0" />
-                    <span className="truncate">{result.title}</span>
+                    <span className="min-w-0">
+                      <span className="block truncate">{result.title}</span>
+                      {excerpt && (
+                        <span className="text-muted-foreground line-clamp-2 text-xs font-normal wrap-anywhere">
+                          {excerpt}
+                        </span>
+                      )}
+                    </span>
                   </button>
                 </li>
               );
             })}
           </ul>
+        )}
+        {tags.length > 0 && (
+          <section aria-label="Tags" className="flex flex-wrap gap-1 border-t px-2 pt-3">
+            {tags.map(({ tag, count }) => {
+              const chosen = query.trim().toLowerCase() === `#${tag.toLowerCase()}`;
+              return (
+                <button
+                  key={tag}
+                  type="button"
+                  aria-pressed={chosen}
+                  className="texto-tag text-xs pointer-coarse:py-1.5"
+                  onClick={() => onQuery(chosen ? '' : `#${tag}`)}
+                >
+                  #{tag} <span className="opacity-60">{count}</span>
+                </button>
+              );
+            })}
+          </section>
         )}
       </nav>
 
@@ -159,7 +215,7 @@ export function StoryWriter({
           <button
             type="button"
             className="text-muted-foreground hover:text-foreground mb-3 flex items-center gap-1 text-sm md:hidden"
-            onClick={() => setOpen(null)}
+            onClick={() => go(null)}
           >
             <ArrowLeftIcon className="size-4" /> Índice
           </button>
@@ -171,10 +227,9 @@ export function StoryWriter({
                 note={note}
                 notes={notes}
                 outline={outline}
-                writing={page.writing}
-                onWriting={(writing) => openNote(note.id, writing)}
+                fresh={fresh === note.id}
                 onOpen={openNote}
-                onDeleted={() => setOpen(null)}
+                onDeleted={() => go(null)}
               />
               {(before ?? after) && (
                 <div className="mt-6 flex justify-between gap-2 border-t pt-3">
@@ -183,7 +238,7 @@ export function StoryWriter({
                       variant="ghost"
                       size="sm"
                       className="min-w-0 shrink"
-                      onClick={() => openNote(before.id, page.writing)}
+                      onClick={() => openNote(before.id)}
                     >
                       <ArrowLeftIcon /> <span className="truncate">{before.title}</span>
                     </Button>
@@ -193,7 +248,7 @@ export function StoryWriter({
                       variant="ghost"
                       size="sm"
                       className="ml-auto min-w-0 shrink"
-                      onClick={() => openNote(after.id, page.writing)}
+                      onClick={() => openNote(after.id)}
                     >
                       <span className="truncate">{after.title}</span> <ArrowRightIcon />
                     </Button>
@@ -207,7 +262,6 @@ export function StoryWriter({
               campaignId={campaignId}
               name={chapter.name}
               scenes={notesInColumn(notes, chapter.id, 'chapter')}
-              notes={notes}
               onOpen={openNote}
             />
           )}
@@ -222,15 +276,19 @@ function ChapterReading({
   campaignId,
   name,
   scenes,
-  notes,
   onOpen,
 }: {
   campaignId: string;
   name: string;
   scenes: readonly StoryNote[];
-  notes: readonly StoryNote[];
-  onOpen: (noteId: string, writing?: boolean) => void;
+  onOpen: (noteId: string) => void;
 }) {
+  const { pages, consult, searchTag } = useStoryHub();
+  const openPage = ({ title }: CodexPage) => {
+    const page = findCodexPage(pages, title);
+    if (page?.from === 'nota') onOpen(page.id);
+    else if (page) consult(page);
+  };
   const words = scenes.reduce((sum, scene) => sum + wordCount(scene.body), 0);
   return (
     <div className="space-y-6">
@@ -266,9 +324,9 @@ function ChapterReading({
             />
           )}
           {scene.body.trim() ? (
-            <CodexText text={scene.body} pages={notes} onOpenPage={(target) => onOpen(target.id)} />
+            <CodexText text={scene.body} pages={pages} onOpenPage={openPage} onTag={searchTag} />
           ) : (
-            <Button variant="outline" size="sm" onClick={() => onOpen(scene.id, true)}>
+            <Button variant="outline" size="sm" onClick={() => onOpen(scene.id)}>
               Escrever
             </Button>
           )}

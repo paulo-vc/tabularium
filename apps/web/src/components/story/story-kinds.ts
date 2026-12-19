@@ -1,4 +1,5 @@
 import {
+  CalendarDaysIcon,
   ClapperboardIcon,
   FileTextIcon,
   FlagIcon,
@@ -28,6 +29,7 @@ export const STORY_KINDS: readonly StoryKind[] = [
   { name: 'Facção', icon: FlagIcon, color: '#6b4590', fresh: 'Nova facção' },
   { name: 'Item', icon: GemIcon, color: '#27706f', fresh: 'Novo item' },
   { name: 'Segredo', icon: KeyRoundIcon, color: '#4a4540', fresh: 'Novo segredo' },
+  { name: 'Sessão', icon: CalendarDaysIcon, color: '#8a4a2f', fresh: 'Nova sessão' },
 ];
 
 const OTHER = { icon: FileTextIcon, color: '#756a5c' };
@@ -64,5 +66,9 @@ export const STORY_TEMPLATES: readonly { kind: string; text: string }[] = [
   {
     kind: 'Pista',
     text: headings('O que é', 'Onde está', 'O que revela', 'Para onde aponta'),
+  },
+  {
+    kind: 'Sessão',
+    text: `## Preparar\n- [ ] \n\n${headings('O que aconteceu', 'Pontas soltas')}`,
   },
 ];

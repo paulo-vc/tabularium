@@ -1,9 +1,12 @@
 import { findCodexPage, parseCodexText, type CodexInline, type CodexPage } from '@tabula/domain';
+import { SquareCheckIcon, SquareIcon } from 'lucide-react';
 import { useMemo, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
+import { callout } from './callouts';
 
 /**
- * Texto com a formatação do códice (títulos, listas, tabelas, negrito, links `[[Página]]`).
+ * Texto com a formatação do códice (títulos, listas, tarefas, tabelas, quadros, links
+ * `[[Página]]`…).
  * Vira elementos React, nunca HTML: o texto vem de arquivos de outras pessoas. Um link para
  * uma página que não existe (ou que este leitor não pode ver) fica como texto.
  */
@@ -12,6 +15,8 @@ export function CodexText({
   pages = [],
   onOpenPage,
   onMissingPage,
+  onTag,
+  depth = 0,
   className,
 }: {
   text: string;
@@ -20,6 +25,10 @@ export function CodexText({
   onOpenPage?: ((page: CodexPage) => void) | undefined;
   /** Com isto, um link para uma página que não existe vira um botão para criá-la. */
   onMissingPage?: ((title: string) => void) | undefined;
+  /** Com isto, uma #tag vira um botão. */
+  onTag?: ((tag: string) => void) | undefined;
+  /** Quantas páginas há em volta desta, quando ela está embutida em outra. */
+  depth?: number;
   className?: string | undefined;
 }) {
   const blocks = useMemo(() => parseCodexText(text), [text]);
@@ -36,6 +45,37 @@ export function CodexText({
           );
         case 'italico':
           return <em key={index}>{inline(part.children)}</em>;
+        case 'riscado':
+          return (
+            <s key={index} className="text-muted-foreground">
+              {inline(part.children)}
+            </s>
+          );
+        case 'destaque':
+          return (
+            <mark key={index} className="texto-destaque">
+              {inline(part.children)}
+            </mark>
+          );
+        case 'codigo':
+          return (
+            <code key={index} className="texto-codigo">
+              {part.text}
+            </code>
+          );
+        case 'tag':
+          return onTag ? (
+            <button
+              key={index}
+              type="button"
+              className="texto-tag"
+              onClick={() => onTag(part.name)}
+            >
+              #{part.name}
+            </button>
+          ) : (
+            `#${part.name}`
+          );
         case 'link': {
           const target = onOpenPage ? findCodexPage(pages, part.title) : undefined;
           if (!target && onMissingPage) {
@@ -104,6 +144,46 @@ export function CodexText({
                 {lines(block.lines)}
               </blockquote>
             );
+          case 'quadro': {
+            const { icon: Icon, label, tone } = callout(block.type);
+            return (
+              <div key={index} className="texto-quadro" data-tom={tone}>
+                <p className="texto-quadro-titulo">
+                  <Icon aria-hidden className="size-4 shrink-0" />
+                  <span>{block.title.length > 0 ? inline(block.title) : label}</span>
+                </p>
+                {block.lines.length > 0 && <div>{lines(block.lines)}</div>}
+              </div>
+            );
+          }
+          case 'linha':
+            return <hr key={index} />;
+          case 'pagina': {
+            const target = findCodexPage(pages, block.title);
+            // Duas páginas podem se embutir uma na outra: depois de dois níveis, só a ligação.
+            if (!target || depth >= 2) {
+              return (
+                <p key={index}>
+                  {inline([{ kind: 'link', title: block.title, label: block.title }])}
+                </p>
+              );
+            }
+            return (
+              <section key={index} aria-label={target.title} className="texto-pagina">
+                <p className="font-heading text-base tracking-wide uppercase">
+                  {inline([{ kind: 'link', title: target.title, label: target.title }])}
+                </p>
+                <CodexText
+                  text={target.body}
+                  pages={pages}
+                  onOpenPage={onOpenPage}
+                  onMissingPage={onMissingPage}
+                  onTag={onTag}
+                  depth={depth + 1}
+                />
+              </section>
+            );
+          }
           case 'lista': {
             const List = block.ordered ? 'ol' : 'ul';
             return (
@@ -111,9 +191,34 @@ export function CodexText({
                 key={index}
                 className={cn('space-y-1 pl-5', block.ordered ? 'list-decimal' : 'list-disc')}
               >
-                {block.items.map((item, itemIndex) => (
-                  <li key={itemIndex}>{inline(item)}</li>
-                ))}
+                {block.items.map((item, itemIndex) => {
+                  const done = block.checks[itemIndex] ?? null;
+                  return (
+                    <li
+                      key={itemIndex}
+                      className={cn(
+                        done !== null && 'list-none',
+                        done && 'text-muted-foreground line-through',
+                      )}
+                      style={{ marginLeft: `${(block.depths[itemIndex] ?? 0) * 1.25}rem` }}
+                    >
+                      {done !== null && (
+                        <span
+                          role="img"
+                          aria-label={done ? 'Feito' : 'A fazer'}
+                          className="float-left -ml-5 pt-0.5"
+                        >
+                          {done ? (
+                            <SquareCheckIcon className="size-4" />
+                          ) : (
+                            <SquareIcon className="size-4" />
+                          )}
+                        </span>
+                      )}
+                      {inline(item)}
+                    </li>
+                  );
+                })}
               </List>
             );
           }

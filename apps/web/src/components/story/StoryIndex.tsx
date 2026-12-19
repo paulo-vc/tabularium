@@ -39,8 +39,7 @@ import { NameInput } from './NameInput';
 import { storyKind } from './story-kinds';
 
 /** O que está aberto ao lado do índice. */
-export type StoryPage =
-  { kind: 'nota'; id: string; writing: boolean } | { kind: 'capitulo'; id: string };
+export type StoryPage = { kind: 'nota'; id: string } | { kind: 'capitulo'; id: string };
 
 const LOOSE = 'capitulo:';
 const dropId = (chapterId: string) => `${LOOSE}${chapterId}`;
@@ -110,7 +109,7 @@ export function StoryIndex({
       siblings={siblings}
       chapters={chapters}
       current={current?.kind === 'nota' && current.id === note.id}
-      onOpen={() => onOpen({ kind: 'nota', id: note.id, writing: false })}
+      onOpen={() => onOpen({ kind: 'nota', id: note.id })}
       onMove={(chapter, index) => void story.moveToChapter(campaignId, note.id, chapter, index)}
     />
   );

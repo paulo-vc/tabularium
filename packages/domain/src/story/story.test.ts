@@ -75,6 +75,7 @@ describe('capítulos', () => {
   it('conta as palavras sem as marcas de formatação', () => {
     expect(wordCount('# A chegada\n- **Dona Marta** abre a porta-balcão.\n')).toBe(7);
     expect(wordCount(' \n')).toBe(0);
+    expect(wordCount('- [x] Separar o mapa')).toBe(3);
   });
 });
 

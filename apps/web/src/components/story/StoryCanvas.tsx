@@ -206,7 +206,7 @@ export function StoryCanvas({
   };
   const addCard = async (input: NewStoryNote) => {
     const note = created(await story.create(campaignId, { spot: emptySpot(), ...input }));
-    if (note) setOpen({ id: note.id, writing: true });
+    if (note) setOpen({ id: note.id, fresh: true });
   };
 
   const tie = (from: string, to: string) => {
@@ -221,7 +221,7 @@ export function StoryCanvas({
       dragged.current = false;
       return;
     }
-    if (!linking) setOpen({ id, writing: false });
+    if (!linking) setOpen({ id, fresh: false });
     else if (linking.from === null) setLinking({ from: id });
     else tie(linking.from, id);
   };

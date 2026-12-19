@@ -1,4 +1,4 @@
-import type { StoryNote } from '@tabula/domain';
+import { storyExcerpt, type StoryNote } from '@tabula/domain';
 import { EllipsisVerticalIcon } from 'lucide-react';
 import {
   DropdownMenu,
@@ -24,19 +24,6 @@ const ARROWS: Record<string, [number, number]> = {
   ArrowDown: [0, NUDGE],
 };
 
-/** O começo da nota, sem os títulos e as marcas de formatação. */
-const excerpt = (body: string) =>
-  body
-    .replace(/^#+ .*$/gm, '')
-    .replace(
-      /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g,
-      (_, title: string, label?: string) => label ?? title,
-    )
-    .replace(/[*>|]|^- /gm, '')
-    .replace(/\n{2,}/g, '\n')
-    .trim()
-    .slice(0, 160);
-
 /** Cartão de papel preso por um alfinete. O fio é puxado pelo alfinete. */
 export function CanvasCard({
   campaignId,
@@ -60,7 +47,7 @@ export function CanvasCard({
   onMove: (spot: Point | null) => void;
 }) {
   const { icon: Icon, color } = storyKind(note.category);
-  const text = excerpt(note.body);
+  const text = storyExcerpt(note.body);
   return (
     <li
       data-nota={note.id}

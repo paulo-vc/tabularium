@@ -1,9 +1,11 @@
 import { TabulaDatabase } from '@tabula/storage';
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { toast } from 'sonner';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { App } from './App';
 import { createServices, type Services } from './app/services';
+import { noteEditor, writeNote } from './testing/note-editor';
 
 let db: TabulaDatabase;
 let services: Services;
@@ -21,12 +23,14 @@ beforeEach(async () => {
 });
 
 afterEach(async () => {
+  // Um aviso ainda na tela apareceria também no teste seguinte.
+  toast.dismiss();
   cleanup();
   db.close();
   await db.delete();
 });
 
-async function openStory(part: 'Escrever' | 'Canvas' | 'Colunas') {
+async function openStory(part: 'Escrever' | 'Canvas' | 'Grafo' | 'Colunas') {
   window.location.hash = `#/campanhas/${campaignId}`;
   const user = userEvent.setup();
   render(<App services={services} />);
@@ -87,8 +91,7 @@ describe('colunas da história', () => {
     const user = await openStory('Colunas');
     await user.click(await screen.findByRole('button', { name: 'A capela' }));
     const dialog = await screen.findByRole('dialog', { name: 'A capela' });
-    await user.click(within(dialog).getByRole('button', { name: 'Escrever' }));
-    await user.type(within(dialog).getByLabelText('Texto'), 'O sino toca sozinho.');
+    writeNote(await within(dialog).findByLabelText('Texto'), 'O sino toca sozinho.');
     await user.keyboard('{Escape}');
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
     await waitFor(async () =>
@@ -133,15 +136,15 @@ describe('notas da história', () => {
     await createNote('A capela', 'Guardada por [[Dona Marta]].');
     const user = await openStory('Escrever');
     const note = await screen.findByRole('article', { name: 'A capela' });
-    await user.click(within(note).getByRole('button', { name: 'Dona Marta' }));
+    await within(note).findByLabelText('Texto');
+    await user.click(await within(note).findByText('Dona Marta'));
 
-    // Criada e aberta para escrever.
+    // Criada e aberta, com o cursor no título.
     const created = await screen.findByRole('article', { name: 'Dona Marta' });
-    await user.type(within(created).getByLabelText('Texto'), 'Zeladora.');
-    await user.click(within(created).getByRole('button', { name: 'Pronto' }));
-    expect(await within(created).findByText('Zeladora.')).toBeInTheDocument();
-    const citing = within(created).getByRole('region', { name: 'Citada em' });
-    await user.click(within(citing).getByRole('button', { name: 'A capela' }));
+    expect(within(created).getByLabelText('Título')).toHaveFocus();
+    writeNote(await within(created).findByLabelText('Texto'), 'Zeladora.');
+    const citing = await within(created).findByRole('region', { name: 'Citada em' });
+    await user.click(within(citing).getByRole('button', { name: /^A capela/ }));
     expect(await screen.findByRole('article', { name: 'A capela' })).toBeInTheDocument();
   });
 
@@ -150,8 +153,8 @@ describe('notas da história', () => {
     await createNote('Marta');
     const user = await openStory('Escrever');
     await user.click(await screen.findByRole('button', { name: 'Marta' }));
-    await user.click(screen.getByRole('button', { name: 'Escrever' }));
-    const title = screen.getByLabelText('Título');
+    const marta = await screen.findByRole('article', { name: 'Marta' });
+    const title = within(marta).getByLabelText('Título');
     await user.clear(title);
     await user.type(title, 'Dona Marta');
     await user.tab();
@@ -168,15 +171,15 @@ describe('notas da história', () => {
     await waitFor(() => expect(title).toHaveValue('Dona Marta'));
   });
 
-  it('insere a ligação pelo botão, põe no quadro e apaga com confirmação', async () => {
+  it('liga pela lista de sugestões e apaga com confirmação', async () => {
     await createNote('A capela');
     await createNote('Dona Marta');
     const user = await openStory('Escrever');
-    await user.click(await screen.findByRole('button', { name: 'Escrever' }));
-    await user.type(screen.getByLabelText('Texto'), 'Ver ');
-    await user.click(screen.getByRole('button', { name: 'Ligar a outra nota' }));
-    await user.click(await screen.findByRole('menuitem', { name: 'Dona Marta' }));
-    await waitFor(() => expect(screen.getByLabelText('Texto')).toHaveValue('Ver [[Dona Marta]]'));
+    const text = await screen.findByLabelText('Texto');
+    writeNote(text, 'Ver ');
+    await user.click(screen.getByRole('button', { name: 'Ligar' }));
+    await user.click(await screen.findByRole('option', { name: /Dona Marta/ }));
+    expect(noteEditor(text).state.doc.toString()).toBe('Ver [[Dona Marta]]');
 
     await user.click(screen.getByRole('button', { name: 'Apagar A capela' }));
     const confirm = await screen.findByRole('alertdialog');
@@ -184,6 +187,70 @@ describe('notas da história', () => {
     await waitFor(async () =>
       expect((await services.story.list(campaignId)).map((n) => n.title)).toEqual(['Dona Marta']),
     );
+  });
+
+  it('marca a tarefa pela caixa, e o texto guarda a marca', async () => {
+    await createNote('Sessão 1', '- [ ] Separar o mapa');
+    const user = await openStory('Escrever');
+    await user.click(await screen.findByRole('checkbox', { name: 'Feito' }));
+    await waitFor(async () =>
+      expect((await services.story.list(campaignId))[0]?.body).toBe('- [x] Separar o mapa'),
+    );
+  });
+
+  it('liga com um toque uma menção que estava só escrita', async () => {
+    await createNote('Dona Marta');
+    await createNote('A capela', 'A chave é da dona Marta.');
+    const user = await openStory('Escrever');
+    await user.click(await screen.findByRole('button', { name: 'Dona Marta' }));
+    const mentions = await screen.findByRole('region', { name: 'Mencionada sem ligação' });
+    await user.click(within(mentions).getByRole('button', { name: 'Ligar em A capela' }));
+    expect(await screen.findByRole('region', { name: 'Citada em' })).toBeInTheDocument();
+    const chapel = (await services.story.list(campaignId)).find((n) => n.title === 'A capela');
+    expect(chapel?.body).toBe('A chave é da [[Dona Marta|dona Marta]].');
+  });
+
+  it('uma tag filtra as notas, e a busca mostra o trecho encontrado', async () => {
+    await createNote('A capela', 'O sino toca. #mina');
+    await createNote('Dona Marta', 'Guarda uma chave.');
+    const user = await openStory('Escrever');
+    const index = await screen.findByRole('navigation', { name: 'Índice da história' });
+    await user.click(within(index).getByRole('button', { name: '#mina 1' }));
+    await waitFor(() =>
+      expect(within(index).queryByRole('button', { name: /^Dona Marta/ })).not.toBeInTheDocument(),
+    );
+    const search = within(index).getByLabelText('Buscar nas notas');
+    expect(search).toHaveValue('#mina');
+    await user.clear(search);
+    await user.type(search, 'chave');
+    expect(
+      await within(index).findByRole('button', { name: /Dona Marta.*Guarda uma chave/ }),
+    ).toBeInTheDocument();
+  });
+
+  it('Ctrl+O acha uma nota pelo nome ou cria a que falta; voltar leva à de antes', async () => {
+    await createNote('A capela');
+    await createNote('Dona Marta');
+    const user = await openStory('Canvas');
+    await user.keyboard('{Control>}o{/Control}');
+    await user.type(await screen.findByRole('combobox', { name: 'Nome da nota' }), 'marta{Enter}');
+    expect(await screen.findByRole('article', { name: 'Dona Marta' })).toBeInTheDocument();
+    await user.keyboard('{Control>}o{/Control}');
+    await user.type(await screen.findByRole('combobox', { name: 'Nome da nota' }), 'O rádio');
+    await user.click(await screen.findByRole('option', { name: 'Criar "O rádio"' }));
+    expect(await screen.findByRole('article', { name: 'O rádio' })).toBeInTheDocument();
+    window.history.back();
+    expect(await screen.findByRole('article', { name: 'Dona Marta' })).toBeInTheDocument();
+  });
+
+  it('o grafo mostra as notas, as que faltam e o que se liga', async () => {
+    await createNote('A capela', 'Guardada por [[Dona Marta]]. Ver [[O rádio]].');
+    await createNote('Dona Marta');
+    const user = await openStory('Grafo');
+    const graph = await screen.findByRole('region', { name: 'Grafo da história' });
+    expect(within(graph).getByRole('button', { name: 'Criar O rádio' })).toBeInTheDocument();
+    await user.click(within(graph).getByRole('button', { name: /^Dona Marta/ }));
+    expect(await screen.findByRole('dialog', { name: 'Dona Marta' })).toBeInTheDocument();
   });
 
   it('excluir a campanha apaga a história dela', async () => {
@@ -242,17 +309,15 @@ describe('capítulos', () => {
   it('começa de um modelo e formata o trecho selecionado', async () => {
     await createNote('Dona Marta');
     const user = await openStory('Escrever');
-    await user.click(await screen.findByRole('button', { name: 'Escrever' }));
+    const text = await screen.findByLabelText('Texto');
     await user.click(screen.getByRole('button', { name: 'Pessoa' }));
-    const text = screen.getByLabelText<HTMLTextAreaElement>('Texto');
-    expect(text.value).toMatch(/^## Aparência e jeito\n/);
+    expect(noteEditor(text).state.doc.toString()).toMatch(/^## Aparência e jeito\n/);
     expect(screen.getByLabelText('Tipo')).toHaveValue('Pessoa');
 
-    await user.clear(text);
-    await user.type(text, 'Sabe do rádio');
-    text.setSelectionRange(8, 13);
+    writeNote(text, 'Sabe do rádio', 0);
+    noteEditor(text).dispatch({ selection: { anchor: 8, head: 13 } });
     await user.click(screen.getByRole('button', { name: 'Negrito' }));
-    expect(text).toHaveValue('Sabe do **rádio**');
+    expect(noteEditor(text).state.doc.toString()).toBe('Sabe do **rádio**');
     await waitFor(async () =>
       expect((await services.story.list(campaignId))[0]).toMatchObject({
         body: 'Sabe do **rádio**',

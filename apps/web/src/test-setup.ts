@@ -18,6 +18,9 @@ beforeEach(() => {
 Element.prototype.scrollIntoView ??= function scrollIntoView() {};
 Element.prototype.hasPointerCapture ??= () => false;
 Element.prototype.releasePointerCapture ??= function releasePointerCapture() {};
+// O jsdom não mede texto; o editor das notas (CodeMirror) pergunta onde ele está.
+Range.prototype.getClientRects ??= () => [] as unknown as DOMRectList;
+Range.prototype.getBoundingClientRect ??= () => new DOMRect();
 globalThis.ResizeObserver ??= class {
   observe() {}
   unobserve() {}

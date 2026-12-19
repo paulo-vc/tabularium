@@ -165,7 +165,7 @@ export function StoryBoard({
               position={position}
               suggestions={offBoard}
               onAdd={(title) => addCard(column.id, title)}
-              onOpen={(id) => setOpen({ id, writing: false })}
+              onOpen={(id) => setOpen({ id, fresh: false })}
               onMove={(id, to, index) => void story.move(campaignId, id, to, index)}
               onRename={(name) => report(story.renameColumn(campaignId, column.id, name))}
               onShift={(step) => void report(story.moveColumn(campaignId, column.id, step))}

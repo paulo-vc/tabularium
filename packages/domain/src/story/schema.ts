@@ -189,7 +189,12 @@ export function setStoryThread(
 
 /** Quantas palavras um texto tem, sem contar as marcas de formatação. */
 export const wordCount = (body: string): number =>
-  (body.match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) ?? []).length;
+  // O x de uma tarefa feita não é uma palavra.
+  (
+    body
+      .replace(/^(\s*(?:[-*]|\d{1,3}[.)])\s+)\[[xX]\]/gm, '$1')
+      .match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) ?? []
+  ).length;
 
 const LINK = /\[\[([^\]|]{1,100})(\|[^\]]{1,100})?\]\]/g;
 
