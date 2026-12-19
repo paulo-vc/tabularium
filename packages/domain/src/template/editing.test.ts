@@ -188,6 +188,25 @@ describe('campos', () => {
     expect(removeField(template, 'f_des')).toHaveProperty('initiative', 'f_for');
   });
 
+  it('apagar um dado de passo o tira dos testes que o somavam', () => {
+    const base = clone(miniTemplate());
+    const test = (id: string, sources: string[]) => ({
+      id,
+      key: id,
+      label: id,
+      type: 'computed' as const,
+      formula: '0',
+      rollDiceFrom: sources,
+    });
+    const template = {
+      ...base,
+      fields: [...base.fields, test('um', ['f_for']), test('dois', ['f_for', 'f_des'])],
+    };
+    const after = removeField(template, 'f_for');
+    expect(after.fields.find((f) => f.id === 'um')).not.toHaveProperty('rollDiceFrom');
+    expect(after.fields.find((f) => f.id === 'dois')).toHaveProperty('rollDiceFrom', ['f_des']);
+  });
+
   it('lista quem usa um apelido, para avisar antes de excluir', () => {
     const users = fieldsReferencing(miniTemplate(), 'for_mod').map((f) => f.id);
     expect(users).toContain('f_atletismo');

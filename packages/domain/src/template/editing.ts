@@ -295,14 +295,28 @@ export function duplicateField(
   };
 }
 
-/** Remove o campo, o lugar dele na ficha e no resumo do Mestre. */
+/** Tira o campo apagado dos testes que usavam o valor dele como dados. */
+function withoutDiceSource(field: FieldDef, removedId: string): FieldDef {
+  if (field.type !== 'computed') return field;
+  const { checkDiceFrom, rollDiceFrom, ...rest } = field;
+  const steps = rollDiceFrom?.filter((id) => id !== removedId);
+  return {
+    ...rest,
+    ...(checkDiceFrom !== undefined && checkDiceFrom !== removedId && { checkDiceFrom }),
+    ...(steps && steps.length > 0 && { rollDiceFrom: steps }),
+  };
+}
+
+/** Remove o campo, o lugar dele na ficha e no resumo do Mestre, e os testes que o usavam. */
 export function removeField(template: SystemTemplate, fieldId: string): SystemTemplate {
   const gmSummary = template.layouts.gmSummary?.filter((id) => id !== fieldId);
   // O campo de iniciativa apagado: o sistema volta a não ter iniciativa pela ficha.
   const { initiative, ...rest } = template;
   return {
     ...(initiative === fieldId ? rest : template),
-    fields: template.fields.filter((f) => f.id !== fieldId),
+    fields: template.fields
+      .filter((f) => f.id !== fieldId)
+      .map((f) => withoutDiceSource(f, fieldId)),
     layouts: {
       ...template.layouts,
       full: removeFieldNodes(template.layouts.full, fieldId),

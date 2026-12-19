@@ -5,6 +5,7 @@ import {
   criticalDamage,
   describeRoll,
   isCriticalRoll,
+  expressionWithMode,
   shiftDieStep,
   stepDiceExpression,
   supportsRollMode,
@@ -122,12 +123,30 @@ describe('rollDice', () => {
     expect(isCriticalRoll(roll('1d100', sequence(100)), true)).toBe(false);
   });
 
+  it('aplica o modo à rolagem escrita numa arma', () => {
+    expect(expressionWithMode('1d8 + 1d6', 'normal', 'passo')).toBe('1d8 + 1d6');
+    expect(expressionWithMode('1d8 + 1d6', 'vantagem', 'passo')).toBe('1d10+1d6');
+    expect(expressionWithMode('2d6+1', 'desvantagem', 'passo')).toBe('2d4+1');
+    expect(expressionWithMode('1d20+5', 'vantagem', 'vantagem')).toBe('2d20kh1+5');
+    expect(expressionWithMode('1d100', 'vantagem', 'vantagem', { lowerIsBetter: true })).toBe(
+      '2d100kl1',
+    );
+    expect(expressionWithMode('2d6', 'vantagem', 'vantagem')).toBe('2d6');
+    expect(expressionWithMode('5', 'vantagem', 'passo')).toBe('5');
+    expect(expressionWithMode('faca', 'vantagem', 'passo')).toBe('faca');
+  });
+
   it('dados de passo: soma os dados e ajusta +1/-1 passo no primeiro dado', () => {
     expect(shiftDieStep(4, -1)).toBe(4);
     expect(shiftDieStep(6, 1)).toBe(8);
     expect(shiftDieStep(8, -1)).toBe(6);
     expect(shiftDieStep(12, 1)).toBe(20);
     expect(shiftDieStep(20, 1)).toBe(20);
+    // Fora da escala: o vizinho dela; além das pontas, o próprio dado.
+    expect(shiftDieStep(7, 1)).toBe(8);
+    expect(shiftDieStep(100, 1)).toBe(100);
+    expect(shiftDieStep(100, -1)).toBe(20);
+    expect(shiftDieStep(3, -1)).toBe(3);
     expect(stepDiceExpression([8, 6], 0)).toBe('1d8+1d6');
     expect(stepDiceExpression([8, 6], 2)).toBe('1d8+1d6+2');
     expect(stepDiceExpression([8, 6], -1)).toBe('1d8+1d6-1');

@@ -3,10 +3,10 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 /**
  * Estado de rascunho para campos de texto/número: a digitação é local e imediata, e o valor
  * é confirmado (`commit`) após uma pausa (`delay`) ou ao sair do campo; com `delay` 0, a cada
- * alteração. Enquanto o usuário não está editando, o rascunho acompanha o valor externo
+ * alteração; com `null`, só ao sair. Enquanto o usuário não está editando, o rascunho acompanha o valor externo
  * (ex.: alterado em outra aba ou pelo Mestre).
  */
-export function useDraft<T>(value: T, commit: (value: T) => void, delay = 0) {
+export function useDraft<T>(value: T, commit: (value: T) => void, delay: number | null = 0) {
   const [draft, setDraft] = useState(value);
   const editing = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -39,6 +39,7 @@ export function useDraft<T>(value: T, commit: (value: T) => void, delay = 0) {
       setDraft(next);
       clearTimeout(timer.current);
       pending.current = { value: next };
+      if (delay === null) return;
       if (delay <= 0) flush();
       else timer.current = setTimeout(flush, delay);
     },

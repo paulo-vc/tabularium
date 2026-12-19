@@ -756,10 +756,11 @@ export function FieldProperties({
             </Field>
           )}
           {!field.checkDiceFrom &&
-            fields.some(
-              (other) =>
-                other.id !== field.id && other.type === 'select' && other.display === 'dado',
-            ) && (
+            (field.rollDiceFrom !== undefined ||
+              fields.some(
+                (other) =>
+                  other.id !== field.id && other.type === 'select' && other.display === 'dado',
+              )) && (
               <Field label="Somar dados de passo no teste (opcional)" htmlFor={`${base}-passo-1`}>
                 <div className="grid gap-2 sm:grid-cols-2">
                   {[0, 1].map((slot) => {
@@ -788,9 +789,10 @@ export function FieldProperties({
                           {fields
                             .filter(
                               (other) =>
-                                other.id !== field.id &&
-                                other.type === 'select' &&
-                                other.display === 'dado',
+                                other.id === current ||
+                                (other.id !== field.id &&
+                                  other.type === 'select' &&
+                                  other.display === 'dado'),
                             )
                             .map((other) => (
                               <SelectItem key={other.id} value={other.id}>

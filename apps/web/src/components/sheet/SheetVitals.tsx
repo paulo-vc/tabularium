@@ -213,7 +213,7 @@ function BarButton({
   );
 }
 
-function ResourceVital({
+export function ResourceVital({
   field,
   value,
   max,

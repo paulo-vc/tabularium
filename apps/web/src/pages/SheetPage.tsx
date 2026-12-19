@@ -336,7 +336,7 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
                       sheetId={id}
                       notes={sheet.notes ?? []}
                       codex={codex}
-                      inCampaign={isPlayerSheet === true}
+                      campaignId={playerCampaign?.id}
                     />
                   }
                   compiled={compiled}

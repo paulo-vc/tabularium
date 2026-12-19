@@ -352,6 +352,14 @@ function CircleTile({
   );
 }
 
+/** Dado de passo que rola sozinho (ex.: um atributo): leva o botão de rolar ao lado. */
+const rollsStepDie = (field: FieldDef) =>
+  field.type === 'select' && field.display === 'dado' && field.rollsDice === true;
+
+/** Com botão de rolar em cada dado, a linha não cabe no celular: o nome fica em cima. */
+const stacksOnPhone = (cells: readonly CompactFieldProps[]) =>
+  cells.some((cell) => rollsStepDie(cell.field));
+
 /** Campo secundário, pequeno, embaixo do principal. */
 export function SecondaryValue({ field, value, derived, onChange }: CompactFieldProps) {
   if (field.type === 'computed') return <BigComputed field={field} derived={derived} size="md" />;
@@ -374,13 +382,16 @@ export function SecondaryValue({ field, value, derived, onChange }: CompactField
   }
   if (field.type === 'list' || field.type === 'resource') return null;
   return (
-    <PrimitiveInput
-      compact
-      field={field}
-      label={field.label}
-      value={currentOf(field, value) as PrimitiveValue}
-      onChange={(next) => onChange(next as FieldValue)}
-    />
+    <>
+      <PrimitiveInput
+        compact
+        field={field}
+        label={field.label}
+        value={currentOf(field, value) as PrimitiveValue}
+        onChange={(next) => onChange(next as FieldValue)}
+      />
+      {rollsStepDie(field) && <CheckButton label={field.label} modifier={0} fieldId={field.id} />}
+    </>
   );
 }
 
@@ -471,7 +482,10 @@ export function FieldLineHeader({
   return (
     <div
       aria-hidden
-      className="text-muted-foreground flex items-center gap-2 border-b pb-1 text-[11px] tracking-wide uppercase"
+      className={cn(
+        'text-muted-foreground flex items-center gap-2 border-b pb-1 text-[11px] tracking-wide uppercase',
+        stacksOnPhone(cells) && 'max-sm:hidden',
+      )}
     >
       {toggles.map((cell) => (
         // Mesma largura do marcador na linha: a abreviação inteira, sem reticências.
@@ -486,7 +500,7 @@ export function FieldLineHeader({
           className={cn(
             cell.field.type === 'select'
               ? cell.field.display === 'dado'
-                ? 'w-22 text-center'
+                ? cn('text-center', rollsStepDie(cell.field) ? 'w-40' : 'w-22')
                 : 'w-36'
               : 'w-16',
           )}
@@ -514,7 +528,12 @@ export function FieldLine({ cells }: { cells: CompactFieldProps[] }) {
   const trained = isTrainedRow(cells) === true;
 
   return (
-    <div className="flex min-h-9 items-center gap-2 border-b py-1 last:border-b-0">
+    <div
+      className={cn(
+        'flex min-h-9 items-center gap-2 border-b py-1 last:border-b-0',
+        stacksOnPhone(cells) && 'max-sm:flex-wrap',
+      )}
+    >
       {toggles.map((cell) => (
         <span key={cell.field.id} className="flex w-10 shrink-0 justify-center">
           <Toggle {...cell} />
@@ -523,6 +542,7 @@ export function FieldLine({ cells }: { cells: CompactFieldProps[] }) {
       <span
         className={cn(
           'flex min-w-0 flex-1 items-center gap-2 text-sm',
+          stacksOnPhone(cells) && 'max-sm:basis-full',
           trained && 'text-primary font-medium',
         )}
       >
@@ -536,7 +556,7 @@ export function FieldLine({ cells }: { cells: CompactFieldProps[] }) {
           className={cn(
             cell.field.type === 'select'
               ? cell.field.display === 'dado'
-                ? 'flex w-22 justify-center'
+                ? cn('flex justify-center', rollsStepDie(cell.field) ? 'w-40' : 'w-22')
                 : 'w-36'
               : 'w-16',
           )}

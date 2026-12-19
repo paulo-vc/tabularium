@@ -2,6 +2,7 @@ import {
   checkDiceCount,
   describeRoll,
   isCriticalRoll,
+  rollsOnlyStepDice,
   stepDiceSides,
   usesStepDice,
   type CompiledTemplate,
@@ -30,7 +31,8 @@ export function useRoller(
   useDiceAccent(compiled.template.accent);
   const checkDice = compiled.template.checkDice ?? '1d20';
   const lowerIsBetter = compiled.template.lowerIsBetter === true;
-  const stepMode = usesStepDice(compiled);
+  const stepDice = usesStepDice(compiled);
+  const stepMode = rollsOnlyStepDice(compiled);
   const dice = compiled.template.dice;
   const [mode, setMode] = useState<RollMode>('normal');
   return useMemo(
@@ -38,6 +40,7 @@ export function useRoller(
       checkDice,
       lowerIsBetter,
       stepMode,
+      stepDice,
       dice,
       mode,
       setMode,
@@ -92,6 +95,18 @@ export function useRoller(
         })();
       },
     }),
-    [session, diceTable, checkDice, lowerIsBetter, stepMode, dice, tray, mode, compiled, sheet],
+    [
+      session,
+      diceTable,
+      checkDice,
+      lowerIsBetter,
+      stepMode,
+      stepDice,
+      dice,
+      tray,
+      mode,
+      compiled,
+      sheet,
+    ],
   );
 }

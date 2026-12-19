@@ -16,6 +16,7 @@ import {
   type ResourceValue,
 } from '@tabula/domain';
 import type { ReactNode } from 'react';
+import { isSafeDataImage } from '@/lib/image-processing';
 import { cn } from '@/lib/utils';
 import { formatNumber } from './format';
 import { groupTabs } from './SheetLayout';
@@ -116,6 +117,14 @@ function FieldValueText({ field, ctx }: { field: FieldDef; ctx: Context }): Reac
   }
 }
 
+/** Valor de um item de lista; a foto guardada num campo de texto sai como imagem. */
+function ItemValue({ field, value }: { field: ListItemFieldDef; value: FieldValue | undefined }) {
+  if (field.type === 'text' && typeof value === 'string' && isSafeDataImage(value)) {
+    return <img src={value} alt="" className="size-10 object-contain" />;
+  }
+  return primitiveText(field, value);
+}
+
 /** Uma lista como tabela; textos longos ficam numa linha própria, embaixo do item. */
 function ListTable({ field, ctx }: { field: Extract<FieldDef, { type: 'list' }>; ctx: Context }) {
   const items = (ctx.values[field.id] ?? []) as ListItem[];
@@ -142,7 +151,7 @@ function ListTable({ field, ctx }: { field: Extract<FieldDef, { type: 'list' }>;
             <tr key={item.id} className="align-top">
               {inline.map((f) => (
                 <td key={f.id} className="border-b border-zinc-200 py-1 pr-2">
-                  {primitiveText(f, listItemValue(f, item))}
+                  <ItemValue field={f} value={listItemValue(f, item)} />
                 </td>
               ))}
             </tr>,

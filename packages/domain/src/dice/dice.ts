@@ -249,7 +249,10 @@ export const CHECK_DICE_MAX = 20;
 /** Escala padrão de dados de passo (step dice): d4 → d6 → d8 → d10 → d12 → d20. */
 export const STEP_DICE = [4, 6, 8, 10, 12, 20] as const;
 
-/** Sobe (+1) ou desce (-1) um dado na escala padrão de dados de passo. */
+/**
+ * Sobe (+1) ou desce (-1) um dado na escala padrão de dados de passo. Fora da escala, vai para o
+ * vizinho dela; além das pontas (d100, d2), não há para onde ir, e o dado fica como está.
+ */
 export function shiftDieStep(sides: number, delta: -1 | 0 | 1): number {
   if (delta === 0) return sides;
   const exact = STEP_DICE.indexOf(sides as (typeof STEP_DICE)[number]);
@@ -257,8 +260,37 @@ export function shiftDieStep(sides: number, delta: -1 | 0 | 1): number {
     const next = Math.max(0, Math.min(STEP_DICE.length - 1, exact + delta));
     return STEP_DICE[next] as number;
   }
-  if (delta > 0) return STEP_DICE.find((die) => die > sides) ?? (STEP_DICE.at(-1) as number);
-  return [...STEP_DICE].reverse().find((die) => die < sides) ?? STEP_DICE[0];
+  const next =
+    delta > 0 ? STEP_DICE.find((die) => die > sides) : STEP_DICE.findLast((die) => die < sides);
+  return next ?? sides;
+}
+
+/**
+ * Aplica o modo escolhido a uma expressão escrita na ficha (a rolagem de uma arma): `passo` muda
+ * o primeiro dado em um passo; `vantagem` rola esse dado duas vezes, se for um só. Sem um dado
+ * comum para mudar, a expressão fica como está.
+ */
+export function expressionWithMode(
+  expression: string,
+  mode: RollMode,
+  kind: 'passo' | 'vantagem',
+  options: { lowerIsBetter?: boolean; custom?: readonly CustomDie[] } = {},
+): string {
+  if (mode === 'normal') return expression;
+  const parsed = parseDice(expression, options.custom);
+  if (!parsed.ok) return expression;
+  const index = parsed.value.findIndex((term) => term.kind === 'dados');
+  const first = parsed.value[index];
+  if (first?.kind !== 'dados' || first.sign !== 1 || first.custom) return expression;
+  let changed: DiceTerm;
+  if (kind === 'passo') {
+    changed = { ...first, sides: shiftDieStep(first.sides, mode === 'vantagem' ? 1 : -1) };
+  } else {
+    if (first.count !== 1 || first.keep) return expression;
+    const highest = (mode === 'vantagem') !== (options.lowerIsBetter === true);
+    changed = { ...first, count: 2, keep: { mode: highest ? 'maiores' : 'menores', count: 1 } };
+  }
+  return printDice(parsed.value.with(index, changed)).replaceAll(' ', '');
 }
 
 /**

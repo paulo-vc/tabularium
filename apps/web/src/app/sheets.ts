@@ -185,13 +185,17 @@ export class SheetService {
 
   /**
    * Usa a imagem escolhida como retrato do personagem: reduzida no aparelho (lado maior até
-   * 384 px, WebP) e guardada na própria ficha, para ir junto ao Mestre e na exportação.
+   * `maxSide`, WebP) e guardada na própria ficha, para ir junto ao Mestre e na exportação.
    */
-  async setPortrait(id: string, file: Blob): Promise<Result<void, Issue>> {
+  async setPortrait(
+    id: string,
+    file: Blob,
+    maxSide: number = PORTRAIT_MAX_SIDE,
+  ): Promise<Result<void, Issue>> {
     let embedded;
     try {
       embedded = await embedImage(this.processImage, file, {
-        maxSide: PORTRAIT_MAX_SIDE,
+        maxSide,
         maxChars: PORTRAIT_MAX_CHARS,
       });
     } catch (error) {

@@ -1,3 +1,4 @@
+import { supportsRollMode } from '../dice/dice';
 import type { CompiledTemplate } from '../template/compile';
 import type { DerivedValues } from './compute';
 import type { SheetValues } from './schema';
@@ -42,8 +43,10 @@ function fieldDieSides(
   if (!field) return undefined;
   if (field.type === 'select' && !field.multiple) {
     const raw = values[field.id] ?? field.default;
-    if (typeof raw !== 'string') return undefined;
-    const option = field.options.find((item) => item.value === raw);
+    // Sem escolha ainda, o dado de passo vale o primeiro, que é o que a ficha mostra.
+    const option =
+      field.options.find((item) => item.value === raw) ??
+      (field.display === 'dado' ? field.options[0] : undefined);
     const faces = option?.number;
     return faces !== undefined && Number.isInteger(faces) && faces >= 2 ? faces : undefined;
   }
@@ -92,5 +95,20 @@ export function usesStepDice(compiled: CompiledTemplate): boolean {
     (field) =>
       (field.type === 'select' && field.display === 'dado') ||
       (field.type === 'computed' && field.rollDiceFrom !== undefined),
+  );
+}
+
+/**
+ * A escolha antes de rolar é só por passo (−1 / +1)? Não é, se o sistema também tem testes de um
+ * dado só (1d20): aí valem vantagem e desvantagem, e só os dados de passo mudam de passo.
+ */
+export function rollsOnlyStepDice(compiled: CompiledTemplate): boolean {
+  if (!usesStepDice(compiled)) return false;
+  if (!supportsRollMode(compiled.template.checkDice ?? '1d20')) return true;
+  return !compiled.template.fields.some(
+    (field) =>
+      (field.type === 'computed' && field.signed === true && field.rollDiceFrom === undefined) ||
+      (field.type === 'number' && field.rollsDice === true) ||
+      (field.type === 'list' && field.attack !== undefined && field.attack.roll === undefined),
   );
 }

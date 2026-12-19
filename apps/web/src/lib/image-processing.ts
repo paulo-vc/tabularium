@@ -1,4 +1,10 @@
-import { MAX_IMAGE_BYTES, MAX_IMAGE_SIDE, sniffImageMime, type ImageMime } from '@tabula/domain';
+import {
+  MAX_IMAGE_BYTES,
+  MAX_IMAGE_SIDE,
+  sniffImageMime,
+  type ImageMime,
+  type SheetValues,
+} from '@tabula/domain';
 
 export interface ProcessedImage {
   data: Uint8Array;
@@ -100,6 +106,27 @@ export function isSafeDataImage(src: string | undefined): src is string {
     src.length <= MINI_IMAGE_LIMITS.maxChars &&
     SAFE_DATA_IMAGE_RE.test(src)
   );
+}
+
+/**
+ * Quanto as fotos dos itens podem ocupar numa ficha, somadas. A ficha inteira vai ao Mestre numa
+ * mensagem de até 512 KB, junto com o retrato (até 120 mil caracteres) e os textos.
+ */
+export const SHEET_IMAGES_MAX_CHARS = 200_000;
+
+/** Caracteres já usados pelas fotos guardadas nas listas da ficha. */
+export function sheetImagesChars(values: SheetValues): number {
+  let total = 0;
+  for (const value of Object.values(values)) {
+    if (!Array.isArray(value)) continue;
+    for (const item of value) {
+      if (typeof item !== 'object') continue;
+      for (const entry of Object.values(item.values)) {
+        if (typeof entry === 'string' && entry.startsWith('data:image/')) total += entry.length;
+      }
+    }
+  }
+  return total;
 }
 
 /**

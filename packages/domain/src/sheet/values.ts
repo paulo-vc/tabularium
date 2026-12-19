@@ -19,7 +19,10 @@ export function defaultValue(field: FieldDef | ListItemFieldDef): FieldValue | u
     case 'boolean':
       return field.default ?? false;
     case 'select':
-      return field.default ?? (field.multiple ? [] : '');
+      if (field.default !== undefined) return field.default;
+      if (field.multiple) return [];
+      // O dado de passo sempre vale alguma coisa: começa no primeiro.
+      return field.display === 'dado' ? (field.options[0]?.value ?? '') : '';
     case 'resource': {
       const initial = field.default ?? 0;
       const value: ResourceValue = { current: initial };

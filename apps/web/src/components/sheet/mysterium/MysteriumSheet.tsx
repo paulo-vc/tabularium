@@ -24,7 +24,7 @@ import {
   TagIcon,
   Trash2Icon,
 } from 'lucide-react';
-import { useContext, useState, type CSSProperties, type ReactNode } from 'react';
+import { useContext, useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import {
@@ -45,8 +45,11 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import { sheetImagesChars } from '@/lib/image-processing';
 import { cn } from '@/lib/utils';
-import { RollContext, RollModeBar } from '../roll-context';
+import { attackExpression, RollContext, RollModeBar } from '../roll-context';
+import { ResourceVital } from '../SheetVitals';
+import { useDraft } from '../use-draft';
 import { MysteriumCustomizer } from './MysteriumCustomizer';
 import { BandTag, MysteriumDie, UmbralSigil } from './MysteriumGlyphs';
 import {
@@ -104,6 +107,16 @@ const derivedNum = (derived: DerivedValues, id: string, fallback = 0) => {
   const entry = derived.computed[id];
   return entry?.ok ? entry.value : fallback;
 };
+
+/**
+ * A rolagem de uma aptidão extra fica guardada no item: é ela que o Mestre rola e que sai na
+ * impressão. Acompanha o dado do atributo base.
+ */
+const extraRoll = (base: string, dado: string, attrSides: Record<MysteriumAttrId, number>) =>
+  `1d${attrSides[base as MysteriumAttrId] ?? 6}+1d${sidesOf(dado)}`;
+
+const withModifier = (modifier: number) =>
+  modifier === 0 ? '' : modifier > 0 ? `+${modifier}` : `−${Math.abs(modifier)}`;
 
 type FrontDialog =
   | { kind: 'ataque'; item: ListItem | null }
@@ -215,9 +228,25 @@ export function MysteriumSheet({
   const habilidades = listOf(values, 'habilidades');
   const periciasExtras = listOf(values, 'pericias_extras');
 
-  const rollStep = (label: string, sides: number[]) => {
+  // O atributo ou o dado da aptidão pode mudar aqui, pelo Mestre ou num backup.
+  useEffect(() => {
+    let stale = false;
+    const updated = periciasExtras.map((item) => {
+      const teste = extraRoll(
+        strItem(item, 'base', 'mente') || 'mente',
+        strItem(item, 'dado', 'd4'),
+        attrSides,
+      );
+      if (strItem(item, 'teste') === teste) return item;
+      stale = true;
+      return { ...item, values: { ...item.values, teste } };
+    });
+    if (stale) onChange('pericias_extras', updated);
+  });
+
+  const rollStep = (label: string, sides: number[], modifier = 0) => {
     if (!roller) return;
-    const expression = stepDiceExpression(sides, 0, roller.mode);
+    const expression = stepDiceExpression(sides, modifier, roller.mode);
     roller.roll(label, expression);
     roller.setMode('normal');
   };
@@ -337,7 +366,8 @@ export function MysteriumSheet({
         <div className="bg-card rounded border p-4">{notes}</div>
       ) : (
         <div
-          className={cn('mysterium-folio', `m-frame-${frameStyle}`)}
+          // A folha é sempre escura: dentro dela valem as cores do tema escuro.
+          className={cn('dark mysterium-folio', `m-frame-${frameStyle}`)}
           data-band={resolvedBand}
           data-theme={theme.id}
           style={themeVars(effectiveAccent, theme.font)}
@@ -352,6 +382,7 @@ export function MysteriumSheet({
                   <Input
                     aria-label="Editar nome do agente"
                     value={nameDraft}
+                    maxLength={100}
                     autoFocus
                     onChange={(event) => setNameDraft(event.target.value)}
                     onBlur={() => {
@@ -616,6 +647,8 @@ export function MysteriumSheet({
                                 const sSides = sidesOf(rawVal, 4);
                                 const trained = sSides > 4;
                                 const idx = stepIndexOf(rawVal);
+                                // O calculado da perícia já traz os bônus ativos da ficha.
+                                const bonus = Math.trunc(derivedNum(derived, skill.id));
                                 return (
                                   <div key={skill.id} className="m-sk group">
                                     <span
@@ -640,8 +673,10 @@ export function MysteriumSheet({
                                       <button
                                         type="button"
                                         aria-label={`Rolar ${skill.label}`}
-                                        title={`Rolar ${skill.label}: d${aSides} + d${sSides}`}
-                                        onClick={() => rollStep(skill.label, [aSides, sSides])}
+                                        title={`Rolar ${skill.label}: d${aSides} + d${sSides}${withModifier(bonus)}`}
+                                        onClick={() =>
+                                          rollStep(skill.label, [aSides, sSides], bonus)
+                                        }
                                         className="m-skcombo"
                                       >
                                         <MysteriumDie
@@ -657,6 +692,7 @@ export function MysteriumSheet({
                                           finish={resolvedFinish}
                                           size={20}
                                         />
+                                        {bonus !== 0 && <b>{withModifier(bonus)}</b>}
                                       </button>
                                       <button
                                         type="button"
@@ -911,6 +947,7 @@ export function MysteriumSheet({
                           const desc = strItem(item, 'descricao');
                           const validRoll =
                             roller && teste !== '' && parseDice(teste, roller.dice).ok;
+                          const ataque = roller ? attackExpression(roller, teste) : teste;
                           const validDmg = roller && dano !== '' && parseDice(dano, roller.dice).ok;
                           return (
                             <article key={item.id} className="m-p5c">
@@ -945,12 +982,12 @@ export function MysteriumSheet({
                                         className="h-7 gap-1 px-2 font-mono text-[11px]"
                                         onClick={() => {
                                           roller.rollAll(nome, [
-                                            { name: 'ataque', expression: teste },
+                                            { name: 'ataque', expression: ataque },
                                           ]);
                                           roller.setMode('normal');
                                         }}
                                       >
-                                        <SwordIcon className="size-3" /> {teste}
+                                        <SwordIcon className="size-3" /> {ataque}
                                       </Button>
                                     )}
                                     {validRoll && validDmg && (
@@ -961,7 +998,7 @@ export function MysteriumSheet({
                                         className="h-7 gap-1 px-2 font-mono text-[11px]"
                                         onClick={() => {
                                           roller.rollAll(nome, [
-                                            { name: 'ataque', expression: teste },
+                                            { name: 'ataque', expression: ataque },
                                             { name: 'dano', expression: dano },
                                           ]);
                                           roller.setMode('normal');
@@ -1094,26 +1131,36 @@ export function MysteriumSheet({
         aria-label="Ações rápidas"
         className="bg-background/95 fixed inset-x-0 bottom-0 z-30 flex gap-1 border-t px-2 pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden print:hidden"
       >
-        <button
-          type="button"
-          onClick={() => setResourceCur('pv', pv.current - 1, pvMax)}
-          className="hover:bg-muted flex h-12 min-w-0 flex-1 flex-col items-center justify-center rounded-md px-1 text-[11px]"
-        >
-          <span className="text-muted-foreground">PV</span>
-          <span className="font-mono text-sm font-semibold">
-            {pv.current}/{pvMax}
-          </span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setResourceCur('pd', pd.current - 1, pdMax)}
-          className="hover:bg-muted flex h-12 min-w-0 flex-1 flex-col items-center justify-center rounded-md px-1 text-[11px]"
-        >
-          <span className="text-muted-foreground">PD</span>
-          <span className="font-mono text-sm font-semibold">
-            {pd.current}/{pdMax}
-          </span>
-        </button>
+        {(['pv', 'pd'] as const).map((id) => {
+          const field = compiled.fieldsById.get(id);
+          if (field?.type !== 'resource') return null;
+          const value = id === 'pv' ? pv : pd;
+          const max = id === 'pv' ? pvMax : pdMax;
+          return (
+            <Popover key={id}>
+              <PopoverTrigger asChild>
+                <button
+                  type="button"
+                  aria-label={`${id.toUpperCase()}: ajustar`}
+                  className="hover:bg-muted flex h-12 min-w-0 flex-1 flex-col items-center justify-center rounded-md px-1 text-[11px]"
+                >
+                  <span className="text-muted-foreground">{id.toUpperCase()}</span>
+                  <span className="font-mono text-sm font-semibold">
+                    {value.current}/{max}
+                  </span>
+                </button>
+              </PopoverTrigger>
+              <PopoverContent side="top" align="start" className="w-[min(22rem,calc(100vw-1rem))]">
+                <ResourceVital
+                  field={field}
+                  value={value}
+                  max={max}
+                  onChange={(next) => onChange(id, next)}
+                />
+              </PopoverContent>
+            </Popover>
+          );
+        })}
         <button
           type="button"
           onClick={() => setView(view === 'frente' ? 'verso' : 'frente')}
@@ -1155,6 +1202,8 @@ export function MysteriumSheet({
       {dialog && (
         <FrontEditDialog
           target={dialog}
+          attrSides={attrSides}
+          imagesChars={sheetImagesChars(values)}
           onClose={() => setDialog(null)}
           onSave={(fieldId, id, next) => {
             upsertList(fieldId, id, next);
@@ -1189,13 +1238,22 @@ function BoxResource({
 }) {
   const safeMax = Math.max(0, Math.min(60, max));
   const safeCur = Math.max(0, Math.min(safeMax, current));
+  // Só vale ao sair do campo: "15" passa por "1", que cortaria o valor atual para 1.
+  const maxDraft = useDraft(
+    String(safeMax),
+    (text) => {
+      if (/^\d+$/.test(text.trim())) onMax(Number.parseInt(text, 10));
+    },
+    null,
+  );
   return (
     <div className="space-y-1.5" style={{ '--m-res': color } as CSSProperties}>
       <div className="flex items-center gap-2">
         <span className="m-rt">
           <span>{label}</span>
         </span>
-        <Popover>
+        {/* Fechar por qualquer caminho (Esc, toque fora) vale como sair do campo. */}
+        <Popover onOpenChange={(open) => !open && maxDraft.blur()}>
           <PopoverTrigger asChild>
             <button
               type="button"
@@ -1216,8 +1274,13 @@ function BoxResource({
               type="number"
               min={0}
               max={60}
-              value={safeMax}
-              onChange={(event) => onMax(Number.parseInt(event.target.value, 10) || 0)}
+              value={maxDraft.draft}
+              onChange={(event) => maxDraft.change(event.target.value)}
+              onBlur={() => {
+                maxDraft.blur();
+                if (!/^\d+$/.test(maxDraft.draft.trim())) maxDraft.setDraft(String(safeMax));
+              }}
+              onKeyDown={(event) => event.key === 'Enter' && event.currentTarget.blur()}
             />
             <p className="text-muted-foreground text-[11px]">{budgetInfo}</p>
           </PopoverContent>
@@ -1262,11 +1325,16 @@ function BoxResource({
 
 function FrontEditDialog({
   target,
+  attrSides,
+  imagesChars,
   onClose,
   onSave,
   onDelete,
 }: {
   target: FrontDialog;
+  attrSides: Record<MysteriumAttrId, number>;
+  /** Caracteres de todas as fotos da ficha. */
+  imagesChars: number;
   onClose: () => void;
   onSave: (fieldId: string, id: string | null, next: Record<string, unknown>) => void;
   onDelete: (fieldId: string, id: string) => void;
@@ -1329,7 +1397,7 @@ function FrontEditDialog({
         nome: nome.trim() || 'Aptidão',
         base,
         dado,
-        teste: `1d6+1${dado}`,
+        teste: extraRoll(base, dado, attrSides),
       });
     }
   };
@@ -1383,6 +1451,7 @@ function FrontEditDialog({
               </div>
               <MysteriumImagePicker
                 value={foto}
+                usedByOthers={imagesChars - (existing ? strItem(existing, 'foto').length : 0)}
                 label="Imagem da arma (opcional)"
                 onChange={setFoto}
               />

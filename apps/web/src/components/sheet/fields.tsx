@@ -17,8 +17,10 @@ import {
   NotebookPenIcon,
   PlusIcon,
   Trash2Icon,
+  XIcon,
 } from 'lucide-react';
 import { useId, useState } from 'react';
+import { isSafeDataImage } from '@/lib/image-processing';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -145,6 +147,24 @@ function TextInput({
   compact,
 }: PrimitiveProps<FieldOf<'text'> | FieldOf<'dice'>>) {
   const { draft, change, blur } = useDraft(typeof value === 'string' ? value : '', onChange);
+  // Foto guardada no campo pela ficha do jogador: mostra a imagem, não o texto dela.
+  if (field.type === 'text' && typeof value === 'string' && isSafeDataImage(value)) {
+    const name = label ?? field.label;
+    return (
+      <div className="flex items-center gap-1">
+        <img src={value} alt={name} className="size-9 shrink-0 rounded border object-contain" />
+        <Button
+          type="button"
+          size="icon"
+          variant="ghost"
+          aria-label={`Remover ${name}`}
+          onClick={() => onChange('')}
+        >
+          <XIcon />
+        </Button>
+      </div>
+    );
+  }
   const input = (
     <Input
       id={id}
@@ -686,6 +706,9 @@ export function FieldControl({
               value={current as PrimitiveValue}
               onChange={onChange}
             />
+            {field.type === 'select' && field.display === 'dado' && field.rollsDice && (
+              <CheckButton label={field.label} modifier={0} fieldId={field.id} />
+            )}
             {field.type === 'number' && (
               <BonusNote field={field} base={typeof current === 'number' ? current : undefined} />
             )}

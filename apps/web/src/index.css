@@ -1729,6 +1729,11 @@ html {
   font-size: 0.65rem;
   font-weight: 700;
 }
+.m-skcombo > b {
+  color: #ece8e1;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
 .m-skadj {
   width: 1rem;
   height: 1.1rem;

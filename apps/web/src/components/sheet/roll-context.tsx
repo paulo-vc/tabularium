@@ -1,6 +1,7 @@
 import {
   checkExpression,
   criticalDamage,
+  expressionWithMode,
   listItemValue,
   parseDice,
   shiftDieStep,
@@ -42,14 +43,23 @@ export interface Roller {
   checkCount?: ((fieldId: string) => number | undefined) | undefined;
   /** Faces dos dados de passo de um campo (ex.: `[8, 6]` → `1d8+1d6`). */
   stepSides?: ((fieldId: string) => number[] | undefined) | undefined;
-  /** O sistema usa dados de passo: a barra de rolagem oferece -1 passo / Normal / +1 passo. */
+  /** Só há testes por dados de passo: a barra oferece -1 passo / Normal / +1 passo. */
   stepMode?: boolean | undefined;
+  /** O sistema tem dados de passo, com ou sem testes comuns ao lado. */
+  stepDice?: boolean | undefined;
   /** Dados do sistema (`4dF`), aceitos nas expressões. */
   dice?: readonly CustomDie[] | undefined;
 }
 
 /** Sem provedor, a ficha não mostra botões de rolar (ex.: cards resumidos). */
 export const RollContext = createContext<Roller | null>(null);
+
+/** A rolagem escrita num ataque, com o modo escolhido (um passo, ou vantagem). */
+export const attackExpression = (roller: Roller, expression: string): string =>
+  expressionWithMode(expression, roller.mode, roller.stepMode ? 'passo' : 'vantagem', {
+    lowerIsBetter: roller.lowerIsBetter === true,
+    custom: roller.dice ?? [],
+  });
 
 /** Botão de rolar uma expressão de dados. Some se a expressão for inválida. */
 export function RollButton({ label, expression }: { label: string; expression: string }) {
@@ -205,7 +215,11 @@ export function RollModeBar({ className }: { className?: string | undefined }) {
           variant={roller.mode === mode ? (mode === 'normal' ? 'secondary' : 'default') : 'ghost'}
           aria-pressed={roller.mode === mode}
           aria-label={full}
-          title={hint}
+          title={
+            roller.stepDice && !usesStep && mode !== 'normal'
+              ? `${hint}; nos dados de passo, ${mode === 'vantagem' ? '+1' : '−1'} passo`
+              : hint
+          }
           className="h-7 gap-0 px-1.5 text-xs sm:px-2"
           onClick={() => roller.setMode(mode)}
         >
@@ -244,7 +258,8 @@ export function AttackButtons({
   const hasCustomRoll = customRoll !== '' && parseDice(customRoll, roller.dice).ok;
   let hit: string | null = null;
   if (hasCustomRoll) {
-    hit = bonus === 0 ? customRoll : `${customRoll}${bonus > 0 ? '+' : '-'}${Math.abs(bonus)}`;
+    const base = attackExpression(roller, customRoll);
+    hit = bonus === 0 ? base : `${base}${bonus > 0 ? '+' : '-'}${Math.abs(bonus)}`;
   } else if (bonusField) {
     hit = checkExpression(roller.checkDice, bonus, roller.mode, undefined, roller.lowerIsBetter);
   }

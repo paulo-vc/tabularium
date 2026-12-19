@@ -1,4 +1,4 @@
-import type { FieldValue, Portrait } from '@tabula/domain';
+import { PORTRAIT_LARGE_SIDE, type FieldValue, type Portrait } from '@tabula/domain';
 import {
   FlipHorizontal2Icon,
   FlipVertical2Icon,
@@ -22,6 +22,7 @@ import {
   isSafeDataImage,
   MINI_IMAGE_LIMITS,
   processImage,
+  SHEET_IMAGES_MAX_CHARS,
 } from '@/lib/image-processing';
 import { cn } from '@/lib/utils';
 import { MysteriumEmblem } from './MysteriumGlyphs';
@@ -40,7 +41,8 @@ function approxKb(dataUrl: string): string {
 
 /**
  * Palco interativo do retrato do personagem na Frente da ficha Mysterium:
- * - arraste direto na imagem para enquadrar (X/Y);
+ * - com o mouse, arraste direto na imagem para enquadrar (X/Y); no toque, arrastar rola a
+ *   página, e o enquadramento fica nos controles de "Enquadrar";
  * - popover de ajustes (zoom 1×–3,5×, posição, inverter H/V, moldura ou PNG recortado, reset);
  * - soltar arquivo direto sobre o quadro para subir em WebP otimizado (até 768 px).
  */
@@ -88,7 +90,7 @@ export function MysteriumPortraitStage({
     if (!file) return;
     setBusy(true);
     try {
-      const result = await sheets.setPortrait(sheetId, file);
+      const result = await sheets.setPortrait(sheetId, file, PORTRAIT_LARGE_SIDE);
       if (!result.ok) {
         toast.error('Não foi possível usar a imagem', { description: result.error.message });
       }
@@ -106,7 +108,7 @@ export function MysteriumPortraitStage({
   };
 
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
-    if (!portrait || event.button !== 0) return;
+    if (!portrait || event.button !== 0 || event.pointerType === 'touch') return;
     const target = event.target as HTMLElement;
     if (target.closest('button')) return;
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -147,6 +149,12 @@ export function MysteriumPortraitStage({
     setDragPos(null);
   };
 
+  // O navegador tomou o gesto: nada foi escolhido, volta ao que estava.
+  const cancelDrag = () => {
+    dragStart.current = null;
+    setDragPos(null);
+  };
+
   const resetFraming = () => {
     onChange('retrato_zoom', 1);
     onChange('retrato_x', 50);
@@ -170,7 +178,7 @@ export function MysteriumPortraitStage({
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={finishDrag}
-      onPointerCancel={finishDrag}
+      onPointerCancel={cancelDrag}
       className={cn(
         'm-portrait group relative flex-1 select-none',
         portraitStyle === 'livre' && 'm-portrait-livre',
@@ -395,9 +403,12 @@ export function MysteriumPortraitStage({
 export function MysteriumImagePicker({
   value,
   label = 'Imagem (opcional)',
+  usedByOthers,
   onChange,
 }: {
   value: string;
+  /** Caracteres das fotos dos outros itens da ficha (ver `SHEET_IMAGES_MAX_CHARS`). */
+  usedByOthers: number;
   label?: string | undefined;
   onChange: (next: string) => void;
 }) {
@@ -410,9 +421,12 @@ export function MysteriumImagePicker({
     setBusy(true);
     try {
       const embedded = await embedImage(processImage, file, MINI_IMAGE_LIMITS);
+      if (usedByOthers + embedded.src.length > SHEET_IMAGES_MAX_CHARS) {
+        throw new Error('Esta ficha já tem fotos demais. Remova a de outro item antes.');
+      }
       onChange(embedded.src);
     } catch (error) {
-      toast.error('Não foi possível otimizar a imagem', {
+      toast.error('Não foi possível usar a imagem', {
         description: error instanceof Error ? error.message : 'Use PNG, JPEG ou WebP.',
       });
     } finally {

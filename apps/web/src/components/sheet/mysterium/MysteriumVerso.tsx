@@ -19,6 +19,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import { sheetImagesChars } from '@/lib/image-processing';
 import { cn } from '@/lib/utils';
 import { BandTag, UmbralSigil } from './MysteriumGlyphs';
 import { MysteriumImagePicker, MysteriumLightbox, MysteriumThumb } from './MysteriumMedia';
@@ -334,6 +335,7 @@ export function MysteriumVerso({
       {editing && (
         <VersoEditDialog
           target={editing}
+          imagesChars={sheetImagesChars(values)}
           onClose={() => setEditing(null)}
           onSave={(fieldId, id, next) => {
             upsert(fieldId, id, next);
@@ -464,11 +466,14 @@ function RelationSection({
 
 function VersoEditDialog({
   target,
+  imagesChars,
   onClose,
   onSave,
   onDelete,
 }: {
   target: EditTarget;
+  /** Caracteres de todas as fotos da ficha. */
+  imagesChars: number;
   onClose: () => void;
   onSave: (fieldId: string, id: string | null, next: Record<string, unknown>) => void;
   onDelete: (fieldId: string, id: string) => void;
@@ -549,6 +554,7 @@ function VersoEditDialog({
           </div>
           <MysteriumImagePicker
             value={foto}
+            usedByOthers={imagesChars - (existing ? strOf(existing, 'foto').length : 0)}
             label={
               target.kind === 'relacao'
                 ? 'Retrato do personagem (opcional)'

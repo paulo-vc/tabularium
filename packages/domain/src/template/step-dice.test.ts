@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { checkExpressionFor, checkFields } from '../dice/request';
 import { initiativeExpression } from '../initiative/roll';
-import { stepDiceSides, usesStepDice } from '../sheet/check';
+import { rollsOnlyStepDice, stepDiceSides, usesStepDice } from '../sheet/check';
 import { computeDerived } from '../sheet/compute';
 import type { SystemTemplate } from './schema';
 import { validateTemplate } from './validate';
@@ -114,6 +114,38 @@ describe('dados de passo (step dice)', () => {
     expect(checkExpressionFor(c, values, derived, 'fisico')).toBe('1d10');
     expect(checkExpressionFor(c, values, derived, 'luta')).toBe('1d10+1d6');
     expect(initiativeExpression(c, values, derived)).toBe('1d10+1d4');
+  });
+
+  it('sem opção inicial, vale o primeiro dado, que é o que a ficha mostra', () => {
+    const compiled = validateTemplate({
+      ...STEP_TEMPLATE,
+      fields: STEP_TEMPLATE.fields.map((field) => {
+        if (field.type !== 'select') return field;
+        const { default: _, ...rest } = field;
+        return rest;
+      }),
+    });
+    if (!compiled.ok) throw new Error('template inválido');
+    const c = compiled.value;
+    for (const values of [{}, { fisico: '', luta_dado: '' }]) {
+      const derived = computeDerived(c, values);
+      expect(stepDiceSides(c, values, derived, 'luta')).toEqual([4, 4]);
+    }
+  });
+
+  it('com testes comuns de um dado só, a escolha continua sendo vantagem', () => {
+    const only = validateTemplate(STEP_TEMPLATE);
+    const mixed = validateTemplate({
+      ...STEP_TEMPLATE,
+      fields: [
+        ...STEP_TEMPLATE.fields,
+        { id: 'sorte', key: 'sorte', label: 'Sorte', type: 'computed', formula: '2', signed: true },
+      ],
+    });
+    if (!only.ok || !mixed.ok) throw new Error('template inválido');
+    expect(rollsOnlyStepDice(only.value)).toBe(true);
+    expect(usesStepDice(mixed.value)).toBe(true);
+    expect(rollsOnlyStepDice(mixed.value)).toBe(false);
   });
 
   it('recusa dado de passo sem número de faces ou com múltipla escolha', () => {
