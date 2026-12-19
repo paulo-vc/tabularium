@@ -25,7 +25,9 @@ import {
   SharedDocumentSchema,
   type SharedDocument,
   MuralSchema,
+  ShipSchema,
   type Mural,
+  type Ship,
   type PublicTracker,
   RollEntrySchema,
   type RollEntry,
@@ -71,6 +73,7 @@ import { SealedWhisperSchema, WhisperKeySchema, type SealedWhisper } from './whi
  *   DOCUMENT_KEEP    [22][json]       documentos que este jogador continua vendo (apaga os outros)
  *   MURAL            [23][json]       o que mudou no mural, nos dois sentidos (ver `encodeMural`). As
  *                                     imagens dele vão por IMAGE_REQUEST e IMAGE_PART, também nos dois
+ *   SHIP             [24][json]       o que mudou no navio do bando, nos dois sentidos
  *
  * Topologia em estrela: jogadores só conversam com o Mestre; cada ficha é um documento
  * separado, sincronizado apenas entre o dono e o Mestre (jogadores não recebem as fichas
@@ -106,6 +109,7 @@ const MessageType = {
   DocumentPut: 21,
   DocumentKeep: 22,
   Mural: 23,
+  Ship: 24,
 } as const;
 
 const base = {
@@ -180,7 +184,8 @@ export type IncomingMessage =
   | { type: 'seal'; seal: SealMessage }
   | { type: 'document-put'; document: SharedDocument; present: boolean }
   | { type: 'document-keep'; ids: string[] }
-  | { type: 'mural'; changes: Mural; done: boolean };
+  | { type: 'mural'; changes: Mural; done: boolean }
+  | { type: 'ship'; changes: Ship; done: boolean };
 
 /** Quantos lacres abertos a mesa guarda (os mais antigos saem). */
 export const SEAL_LIMIT = 100;
@@ -356,6 +361,12 @@ export function encodeMural(changes: Mural, done = false): Uint8Array[] {
     }),
   );
 }
+
+const ShipMessageSchema = z.object({ changes: ShipSchema, done: z.boolean().optional() });
+
+/** O que mudou no navio do bando: cabe inteiro numa mensagem. `done` como em `encodeMural`. */
+export const encodeShip = (changes: Ship, done = false): Uint8Array =>
+  encodeJson(MessageType.Ship, { changes, ...(done && { done }) });
 
 const CutsceneMessageSchema = z.object({ cutscene: CutsceneSchema.nullable() });
 const ImageRequestSchema = z.object({ hash: ImageHashSchema });
@@ -546,6 +557,12 @@ export function decodeMessage(data: Uint8Array): IncomingMessage | null {
         const mural = MuralMessageSchema.safeParse(parseJson(decoding.readVarString(decoder)));
         return mural.success
           ? { type: 'mural', changes: mural.data.changes, done: mural.data.done ?? false }
+          : null;
+      }
+      case MessageType.Ship: {
+        const ship = ShipMessageSchema.safeParse(parseJson(decoding.readVarString(decoder)));
+        return ship.success
+          ? { type: 'ship', changes: ship.data.changes, done: ship.data.done ?? false }
           : null;
       }
       case MessageType.Turn: {

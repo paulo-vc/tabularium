@@ -10,6 +10,7 @@ import {
   MusicIcon,
   PinIcon,
   SettingsIcon,
+  ShipIcon,
   SkullIcon,
   SwordsIcon,
   Trash2Icon,
@@ -29,6 +30,7 @@ import { useServices } from '@/app/services-context';
 import { useDiceAccent } from '@/components/live/use-dice-table';
 import { systemTheme } from '@/components/use-system-accent';
 import { CampaignBestiary } from '@/components/bestiary/CampaignBestiary';
+import { CampaignShip } from '@/components/campaign/CampaignShip';
 import { CampaignMenu, type CampaignSection } from '@/components/campaign/CampaignMenu';
 import { CampaignCoverEditor } from '@/components/campaign/CampaignCover';
 import { CodexReader } from '@/components/codex/CodexReader';
@@ -43,6 +45,7 @@ import { RollLog } from '@/components/live/RollLog';
 import { GameMasterSeals, RequestRollDialog } from '@/components/live/SealPanels';
 import { GameMasterPlayers, GameMasterSessionBar } from '@/components/live/SessionPanels';
 import { useLiveSession } from '@/components/live/use-live-session';
+import { ONE_PIECE_TEMPLATE_ID } from '@/components/sheet/one-piece/rules';
 import { CampaignStory } from '@/components/story/CampaignStory';
 import { TabBar, type TabItem } from '@/components/TabBar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -71,7 +74,10 @@ export function GameMasterView({ campaign, place }: { campaign: Campaign; place:
     [catalog, campaign.templateRef.id],
   );
   const [, navigate] = useLocation();
-  const tab = oneOf(CAMPAIGN_SECTIONS, place.section) ?? 'mesa';
+  // O navio do bando é só das campanhas de One Piece.
+  const hasShip = campaign.templateRef.id === ONE_PIECE_TEMPLATE_ID;
+  const section = oneOf(CAMPAIGN_SECTIONS, place.section) ?? 'mesa';
+  const tab = section === 'navio' && !hasShip ? 'mesa' : section;
   const collection = oneOf(COLLECTIONS, place.part) ?? 'documentos';
   const reference = oneOf(REFERENCES, place.part) ?? 'bestiario';
   // Cada parte lembra o que estava aberto enquanto o Mestre passeia pelo menu.
@@ -94,7 +100,10 @@ export function GameMasterView({ campaign, place }: { campaign: Campaign; place:
   const side = SIDE.includes(tab);
   // Sem sessão não há cena para conduzir: história, mural e documentos ganham a largura toda.
   const roomy =
-    tab === 'historia' || tab === 'mural' || (tab === 'acervo' && collection === 'documentos');
+    tab === 'historia' ||
+    tab === 'mural' ||
+    tab === 'navio' ||
+    (tab === 'acervo' && collection === 'documentos');
   const wide = roomy && !active;
   // No computador, o combate e as rolagens não são abas: o painel ao lado mostra a mesa.
   const main: CampaignSectionId = side ? 'mesa' : tab;
@@ -106,6 +115,7 @@ export function GameMasterView({ campaign, place }: { campaign: Campaign; place:
     { ...to('rolagens'), label: 'Rolagens', icon: DicesIcon, narrow: true },
     { ...to('historia'), label: 'História', icon: BookOpenIcon },
     { ...to('mural'), label: 'Mural', icon: PinIcon, more: true },
+    ...(hasShip ? [{ ...to('navio'), label: 'Navio', icon: ShipIcon, more: true }] : []),
     { ...to('acervo'), label: 'Acervo', icon: ArchiveIcon, live: playing, more: true },
     { ...to('consulta'), label: 'Consulta', icon: LibraryBigIcon, more: true },
     { ...to('ajustes'), label: 'Ajustes', icon: SettingsIcon, more: true },
@@ -202,6 +212,7 @@ export function GameMasterView({ campaign, place }: { campaign: Campaign; place:
             <CampaignStory campaign={campaign} template={template} place={place} />
           )}
           {main === 'mural' && <CampaignMural campaign={campaign} userId={campaign.gmId} />}
+          {main === 'navio' && compiled && <CampaignShip campaign={campaign} compiled={compiled} />}
           {main === 'acervo' && (
             <>
               {/* No celular, um documento aberto usa a tela: a seta dele volta à lista. */}

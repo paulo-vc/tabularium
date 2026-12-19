@@ -2,6 +2,9 @@ import {
   mergeMural,
   type Mural,
   type MuralRepository,
+  mergeShip,
+  type Ship,
+  type ShipRepository,
   type MusicState,
   RECEIVED_TRACKS_BYTES,
   type TrackRepository,
@@ -267,6 +270,7 @@ export class LiveSessionManager {
     private readonly tracks: TrackRepository,
     private readonly documents: DocumentRepository,
     private readonly murals: MuralRepository,
+    private readonly ships: ShipRepository,
   ) {
     this.rooms = new TransportPool(createTransport);
   }
@@ -333,7 +337,16 @@ export class LiveSessionManager {
     host.keepMuralImages(this.muralImages(campaignId));
     host.setMural(await this.murals.get(campaignId));
     const stopMural = host.onMural((changes) => this.receiveMural(campaignId, changes, true));
-    const unwatchMural = this.watchMural(campaignId, (mural) => host.setMural(mural));
+    const unwatchMural = this.watch(
+      () => this.murals.get(campaignId),
+      (mural) => host.setMural(mural),
+    );
+    host.setShip(await this.ships.get(campaignId));
+    const stopShip = host.onShip((changes) => this.receiveShip(campaignId, changes));
+    const unwatchShip = this.watch(
+      () => this.ships.get(campaignId),
+      (ship) => host.setShip(ship),
+    );
     host.seedRolls(await this.rollLog.list(campaignId));
     host.seedChat(await this.chatLog.list(campaignId));
     const stopChat = host.onChat((message) => this.recordChat(campaignId, [message]));
@@ -450,6 +463,8 @@ export class LiveSessionManager {
         coverWatch.unsubscribe();
         unwatchMural();
         stopMural();
+        unwatchShip();
+        stopShip();
         stopRolls();
         stopChat();
         unsubscribe();
@@ -778,6 +793,7 @@ export class LiveSessionManager {
             .catch((error: unknown) => console.error('Falha ao atualizar os documentos', error));
         },
         onMural: (changes) => this.receiveMural(campaignId, changes),
+        onShip: (changes) => this.receiveShip(campaignId, changes),
         muralStore: this.muralImages(campaignId),
         onTurnOrder: (tracker) => {
           initiative = tracker;
@@ -852,7 +868,15 @@ export class LiveSessionManager {
     });
 
     client.setMural(await this.murals.get(campaignId));
-    const unwatchMural = this.watchMural(campaignId, (mural) => client.setMural(mural));
+    const unwatchMural = this.watch(
+      () => this.murals.get(campaignId),
+      (mural) => client.setMural(mural),
+    );
+    client.setShip(await this.ships.get(campaignId));
+    const unwatchShip = this.watch(
+      () => this.ships.get(campaignId),
+      (ship) => client.setShip(ship),
+    );
 
     const save = () =>
       this.states.save([
@@ -866,6 +890,7 @@ export class LiveSessionManager {
         clearInterval(measuring);
         watch.unsubscribe();
         unwatchMural();
+        unwatchShip();
         unsubscribe();
         await client.stop();
       },
@@ -1356,13 +1381,19 @@ export class LiveSessionManager {
     ).catch((error: unknown) => console.error('Falha ao gravar o mural', error));
   }
 
-  /** Cada mudança no mural deste aparelho segue para a mesa, sem um envio por tecla. */
-  private watchMural(campaignId: string, send: (mural: Mural) => void): () => void {
-    let latest: Mural | undefined;
+  private receiveShip(campaignId: string, changes: Ship): void {
+    this.ships
+      .change(campaignId, (ship) => mergeShip(ship, changes))
+      .catch((error: unknown) => console.error('Falha ao gravar o navio', error));
+  }
+
+  /** Cada mudança no mural ou no navio deste aparelho segue para a mesa, sem um envio por tecla. */
+  private watch<T>(read: () => Promise<T>, send: (value: T) => void): () => void {
+    let latest: T | undefined;
     let timer: ReturnType<typeof setTimeout> | undefined;
-    const watch = liveQuery(() => this.murals.get(campaignId)).subscribe({
-      next: (mural) => {
-        latest = mural;
+    const watch = liveQuery(read).subscribe({
+      next: (value) => {
+        latest = value;
         timer ??= setTimeout(() => {
           timer = undefined;
           if (latest) send(latest);

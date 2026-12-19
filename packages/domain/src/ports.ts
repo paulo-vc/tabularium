@@ -6,6 +6,7 @@ import type { StoredDocument } from './document/schema';
 import type { JournalEntry } from './journal/schema';
 import type { StoredImage } from './cutscene/schema';
 import type { Mural } from './mural/schema';
+import type { Ship } from './ship/schema';
 import type { StoredTrack } from './music/schema';
 import type { StoryNote, StoryOutline } from './story/schema';
 import type { CharacterSheet, FieldValue } from './sheet/schema';
@@ -221,6 +222,14 @@ export interface MuralRepository {
    * numa transação: o que chega da mesa e o que se faz aqui não se atropelam.
    */
   change(campaignId: string, change: (mural: Mural) => Mural): Promise<Mural>;
+  deleteCampaign(campaignId: string): Promise<void>;
+}
+
+/** Navio do bando: a cópia deste aparelho, por campanha. Funciona como o mural. */
+export interface ShipRepository {
+  get(campaignId: string): Promise<Ship>;
+  /** Como em `MuralRepository.change`: lê e grava numa transação. */
+  change(campaignId: string, change: (ship: Ship) => Ship): Promise<Ship>;
   deleteCampaign(campaignId: string): Promise<void>;
 }
 

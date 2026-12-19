@@ -1,4 +1,5 @@
 import {
+  boardShip,
   checkExpression,
   defaultValue,
   parseDice,
@@ -15,6 +16,7 @@ import {
 } from '@tabula/domain';
 import {
   useContext,
+  useEffect,
   useRef,
   useState,
   type CSSProperties,
@@ -35,8 +37,9 @@ import { BonusesButton, type BonusEditor } from '../Bonuses';
 import { formatNumber } from '../format';
 import { RollContext } from '../roll-context';
 import { useDraft } from '../use-draft';
-import { BellySign, DevilFruit, Engraving, SeaChart } from './OnePieceArt';
+import { BellySign, DevilFruit, Engraving } from './OnePieceArt';
 import { FieldsDialog, ItemDialog, RestDialog, ThemeDialog, VitalDialog } from './OnePieceDialogs';
+import { Folio, Mark, Section } from './parts';
 import {
   ABILITIES,
   computedOf,
@@ -57,9 +60,9 @@ import {
   type HakiId,
   type VitalId,
 } from './rules';
-import './one-piece.css';
+import { ShipPanel } from './ShipPanel';
 
-type Side = 'ficha' | 'poderes' | 'pirata' | 'anotacoes';
+type Side = 'ficha' | 'poderes' | 'pirata' | 'navio' | 'anotacoes';
 
 type OpenDialog =
   | { kind: 'recurso'; id: VitalId }
@@ -83,38 +86,6 @@ const VITAL_LABELS: Record<VitalId, string> = {
 const MODE_LABELS = { normal: 'Normal', vantagem: 'Vantagem', desvantagem: 'Desvantagem' } as const;
 const ACCEPT = 'image/png,image/jpeg,image/webp';
 
-function Section({
-  title,
-  aside,
-  className,
-  action,
-  onAction,
-  children,
-}: {
-  title: string;
-  aside?: ReactNode;
-  className?: string;
-  /** O que o botão do título faz (ex.: "Editar perícias"); a primeira palavra fica à vista. */
-  action?: string;
-  onAction?: () => void;
-  children: ReactNode;
-}) {
-  return (
-    <section className={className} aria-label={title}>
-      <div className="op-cabeca">
-        <h2 className="op-titulo">{title}</h2>
-        {aside && <span className="op-mudo">{aside}</span>}
-        {action && (
-          <button type="button" className="op-link" aria-label={action} onClick={onAction}>
-            {action.split(' ')[0]}
-          </button>
-        )}
-      </div>
-      {children}
-    </section>
-  );
-}
-
 function Pair({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div>
@@ -136,6 +107,7 @@ export function OnePieceSheet({
   newItemId,
   bonusEditor,
   notes,
+  table,
 }: {
   sheetId: string;
   sheetName: string;
@@ -148,9 +120,11 @@ export function OnePieceSheet({
   newItemId: () => string;
   bonusEditor: BonusEditor;
   notes: ReactNode;
+  /** A campanha em que o personagem joga: com ela, a ficha mostra o navio do bando. */
+  table?: { campaignId: string; gmId: string; userId: string } | undefined;
 }) {
   const roller = useContext(RollContext);
-  const { session } = useServices();
+  const { session, ship } = useServices();
   const [side, setSide] = useState<Side>('ficha');
   const [dialog, setDialog] = useState<OpenDialog | null>(null);
   const tabs = useRef<HTMLDivElement>(null);
@@ -171,6 +145,19 @@ export function OnePieceSheet({
     if (field?.type !== 'select') return '';
     return field.options.find((option) => option.value === textOf(values, fieldId))?.label ?? '';
   };
+
+  // O personagem sobe no navio da campanha, e o bando vê o nome e a profissão dele.
+  const campaignId = table?.campaignId;
+  const role = optionLabel('profissao');
+  const spirit = calc('esp_mod');
+  useEffect(() => {
+    if (!campaignId) return;
+    void ship
+      .change(campaignId, (current, actor) =>
+        boardShip(current, actor, { name: sheetName, role, spirit }),
+      )
+      .catch((error: unknown) => console.error('Falha ao subir no navio', error));
+  }, [ship, campaignId, sheetName, role, spirit]);
 
   // ---------- Rolagens ----------
 
@@ -945,6 +932,7 @@ export function OnePieceSheet({
     ['ficha', 'Ficha'],
     ['poderes', 'Poderes'],
     ['pirata', 'Pirata'],
+    ...(table ? ([['navio', 'Navio']] as const) : []),
     ['anotacoes', 'Anotações'],
   ];
   const onTabKey = (event: KeyboardEvent) => {
@@ -1003,15 +991,23 @@ export function OnePieceSheet({
       {side === 'anotacoes' ? (
         <div className="bg-card rounded border p-4">{notes}</div>
       ) : (
-        <div className="op-palco">
-          {/* A folha é sempre escura: dentro dela valem as cores do tema escuro. */}
-          <div className="dark op-cores op-folha" data-tema={theme} role="tabpanel">
-            <SeaChart />
-            <div className="op-conteudo">
-              {side === 'ficha' ? front : side === 'poderes' ? powers : pirate}
-            </div>
-          </div>
-        </div>
+        <Folio theme={theme} role="tabpanel">
+          {side === 'ficha' && front}
+          {side === 'poderes' && powers}
+          {side === 'pirata' && pirate}
+          {side === 'navio' && table && (
+            <ShipPanel
+              {...table}
+              theme={theme}
+              roller={roller}
+              character={{
+                dexterity: calc('des_mod'),
+                money: numberOf(values, 'dinheiro'),
+                onMoney: (money) => onChange('dinheiro', money),
+              }}
+            />
+          )}
+        </Folio>
       )}
 
       {/* Barra do polegar no celular: os recursos e o modo da próxima rolagem. */}
@@ -1059,11 +1055,6 @@ const gradeOf = (item: ListItem) => {
   const grade = itemText(item, 'grau');
   return grade === 'aux' ? 0 : Number(grade) || 1;
 };
-
-/** O X de proficiência, ou um ponto sem ela. */
-function Mark({ on }: { on: boolean }) {
-  return <i aria-hidden className={cn('op-x', on && 'op-x-sim')} />;
-}
 
 function Conditions({ compiled, values }: { compiled: CompiledTemplate; values: SheetValues }) {
   const field = compiled.fieldsById.get('condicoes');

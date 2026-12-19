@@ -6,6 +6,11 @@ import {
   CHAT_LIMIT,
   documentsForPlayer,
   EMPTY_MURAL,
+  EMPTY_SHIP,
+  isEmptyShip,
+  mergeShip,
+  reviewShipChanges,
+  shipChanges,
   isDocumentShared,
   isEmptyMural,
   mergeMural,
@@ -21,6 +26,7 @@ import {
   type JournalEntry,
   type Cutscene,
   type Mural,
+  type Ship,
   type PublicTracker,
   type RollEntry,
   type RollRequest,
@@ -53,6 +59,7 @@ import {
   encodeDocumentKeep,
   encodeDocumentPut,
   encodeMural,
+  encodeShip,
   encodeCutscene,
   encodeImagePart,
   encodeSeal,
@@ -87,7 +94,7 @@ export interface HostCampaign {
  */
 export const TALK_LIMIT = { max: 20, windowMs: 10_000 };
 export const ROLL_LIMIT = { max: 40, windowMs: 10_000 };
-/** Mudanças no mural: quem o usa arrasta bastante, e quem volta manda tudo o que fez. */
+/** Mudanças no mural ou no navio: quem o usa arrasta bastante, e quem volta manda tudo o que fez. */
 export const MURAL_LIMIT = { max: 150, windowMs: 10_000 };
 
 /** Quantas vezes um participante pode pedir a mesma imagem numa conexão. */
@@ -133,6 +140,7 @@ export class SessionHost {
   private readonly talk = new RateLimiter(TALK_LIMIT.max, TALK_LIMIT.windowMs);
   private readonly rolling = new RateLimiter(ROLL_LIMIT.max, ROLL_LIMIT.windowMs);
   private readonly pinning = new RateLimiter(MURAL_LIMIT.max, MURAL_LIMIT.windowMs);
+  private readonly sailing = new RateLimiter(MURAL_LIMIT.max, MURAL_LIMIT.windowMs);
   private readonly sheetOfPeer = new Map<string, string>();
   /** Quem já recebeu o sistema nesta conexão (evita reenviar sem parar a quem insiste). */
   private readonly templateSent = new Set<string>();
@@ -153,6 +161,9 @@ export class SessionHost {
   private mural: Mural = EMPTY_MURAL;
   private muralImages: MuralImages | null = null;
   private readonly muralListeners = new Set<(changes: Mural) => void>();
+  /** O navio do bando (One Piece), que a mesa toda vê e muda. */
+  private ship: Ship = EMPTY_SHIP;
+  private readonly shipListeners = new Set<(changes: Ship) => void>();
   /** Música que toca na mesa agora (e o conteúdo da trilha, enviado a quem pedir). */
   private music: { state: MusicState; data: Uint8Array } | null = null;
   /** Quantas vezes cada participante pediu a trilha atual (contra pedidos sem fim). */
@@ -537,6 +548,43 @@ export class SessionHost {
     void this.muralImages?.want(peerId);
   }
 
+  /** O navio do bando como está no aparelho do Mestre. O que for novo segue para a mesa. */
+  setShip(ship: Ship): void {
+    if (!this.stopped) this.joinShip(ship, null);
+  }
+
+  /** Avisa o que os jogadores mudaram no navio (já conferido e repassado). */
+  onShip(listener: (changes: Ship) => void): () => void {
+    this.shipListeners.add(listener);
+    return () => this.shipListeners.delete(listener);
+  }
+
+  /** Junta as mudanças e manda aos jogadores o que há de novo, exceto a `except`. */
+  private joinShip(theirs: Ship, except: string | null): void {
+    const before = this.ship;
+    this.ship = mergeShip(before, theirs);
+    const changes = shipChanges(before, this.ship);
+    if (isEmptyShip(changes)) return;
+    const message = encodeShip(changes);
+    for (const peerId of this.sheetOfPeer.keys()) {
+      if (peerId !== except) this.send(peerId, message);
+    }
+  }
+
+  private receiveShip(peerId: string, theirs: Ship): void {
+    const sheetId = this.sheetOfPeer.get(peerId);
+    const player = sheetId === undefined ? undefined : this.entries.get(sheetId);
+    if (!player || !this.sailing.allow(peerId)) return;
+    const before = this.ship;
+    const { allowed, corrections } = reviewShipChanges(before, theirs, player.userId);
+    this.joinShip(allowed, peerId);
+    // O que foi recusado volta ao valor certo também para quem mandou.
+    this.joinShip(corrections, null);
+    const changes = shipChanges(before, this.ship);
+    if (isEmptyShip(changes)) return;
+    for (const listener of this.shipListeners) listener(changes);
+  }
+
   /**
    * Mostra uma imagem à mesa em tela cheia (`null` fecha). O conteúdo só vai a quem pedir
    * (quem ainda não tem a imagem) e só o da imagem mostrada: ninguém baixa o resto da galeria.
@@ -715,6 +763,8 @@ export class SessionHost {
       void this.muralImages?.part(peerId, message);
     } else if (message.type === 'mural') {
       this.receiveMural(peerId, message.changes);
+    } else if (message.type === 'ship') {
+      this.receiveShip(peerId, message.changes);
     } else if (message.type === 'track-request') {
       this.sendTrack(peerId, message.hash);
     } else if (message.type === 'bye') {
@@ -828,6 +878,7 @@ export class SessionHost {
       for (const doc of visibleDocs) this.send(peerId, encodeDocumentPut(doc));
       // O mural inteiro: depois dele, o jogador manda o que fez enquanto estava fora.
       for (const message of encodeMural(this.mural, true)) this.send(peerId, message);
+      this.send(peerId, encodeShip(this.ship, true));
       void this.muralImages?.want(peerId);
     }
     this.notify();
@@ -885,6 +936,7 @@ export class SessionHost {
     this.talk.forget(peerId);
     this.rolling.forget(peerId);
     this.pinning.forget(peerId);
+    this.sailing.forget(peerId);
     this.muralImages?.forget(peerId);
     const sheetId = this.sheetOfPeer.get(peerId);
     if (sheetId === undefined) return;

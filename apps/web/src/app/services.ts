@@ -11,6 +11,7 @@ import {
   DexieTrackRepository,
   DexieJournalRepository,
   DexieMuralRepository,
+  DexieShipRepository,
   DexieSecretValuesRepository,
   DexieSessionStateRepository,
   DexieSheetRepository,
@@ -31,6 +32,7 @@ import { FileService } from './files';
 import { FriendsService } from './friends';
 import { JournalService } from './journal';
 import { MuralService } from './mural';
+import { ShipService } from './ship';
 import { MusicService } from './music';
 import { SoundService } from './sounds';
 import { createWebAudioPlayer, type SoundPlayer } from '@/lib/sounds';
@@ -79,6 +81,8 @@ export interface Services {
   /** História do Mestre: notas ligadas e o quadro. */
   story: StoryService;
   mural: MuralService;
+  /** Navio do bando (One Piece), um por campanha. */
+  ship: ShipService;
   music: MusicService;
   /** Cópia de segurança do aparelho (fazer, conferir e restaurar). */
   backup: BackupService;
@@ -171,6 +175,7 @@ export function createServices(
   const story = new DexieStoryRepository(db);
   const images = new DexieImageRepository(db);
   const murals = new DexieMuralRepository(db);
+  const ships = new DexieShipRepository(db);
   const chat = new DexieChatRepository(db);
   const tracks = new DexieTrackRepository(db);
   const files = new FileService(sheetRepository, templateRepository, catalog, clock, ids);
@@ -195,6 +200,7 @@ export function createServices(
     tracks,
     documents,
     murals,
+    ships,
   );
   const friendRepository = new DexieFriendRepository(db);
   return {
@@ -231,6 +237,7 @@ export function createServices(
     documents: new DocumentService(documents, clock, ids),
     story: new StoryService(story, clock, ids),
     mural: new MuralService(murals, images, campaignRepository, device, processImage, clock, ids),
+    ship: new ShipService(ships, campaignRepository, device, clock, ids),
     diceTable: new DiceTable(session),
     sounds: new SoundService(device, soundPlayer ?? createWebAudioPlayer()),
     attention: attention ?? createBrowserAttention(),
@@ -258,6 +265,7 @@ export function createServices(
       story,
       documents,
       murals,
+      ships,
     ),
   };
 }

@@ -9,6 +9,7 @@ import type {
   StoredTrack,
   JournalEntry,
   Mural,
+  Ship,
   RollEntry,
   SecretValuesRecord,
   SessionStateRecord,
@@ -81,6 +82,11 @@ export interface MuralRecord extends Mural {
   campaignId: string;
 }
 
+/** A cópia do navio do bando neste aparelho. */
+export interface ShipRecord extends Ship {
+  campaignId: string;
+}
+
 /** Uma mensagem do chat de uma campanha. */
 export interface ChatRecord {
   campaignId: string;
@@ -122,6 +128,7 @@ export class TabulaDatabase extends Dexie {
   storyBoards!: EntityTable<StoryBoardRecord, 'campaignId'>;
   documents!: Table<DocumentRecord, [string, string]>;
   murals!: EntityTable<MuralRecord, 'campaignId'>;
+  ships!: EntityTable<ShipRecord, 'campaignId'>;
 
   constructor(name: string = DEFAULT_DATABASE_NAME) {
     super(name);
@@ -186,6 +193,10 @@ export class TabulaDatabase extends Dexie {
     // v15: mural de investigação (uma cópia em cada aparelho da mesa).
     this.version(15).stores({
       murals: 'campaignId',
+    });
+    // v16: navio do bando (uma cópia em cada aparelho da mesa).
+    this.version(16).stores({
+      ships: 'campaignId',
     });
   }
 }

@@ -23,7 +23,7 @@ import { applyToResource } from '../SheetVitals';
 import { THEMES } from './rules';
 
 /** Janela nas cores da ficha (ela abre fora da folha, então leva o tema junto). */
-function Shell({
+export function Shell({
   theme,
   title,
   aside,
@@ -56,6 +56,96 @@ function Shell({
   );
 }
 
+/** Quantidade digitada ou mudada de passo em passo. */
+function useAmount(initial: number, size = 1) {
+  const [draft, setDraft] = useState(String(initial));
+  const parsed = parseNumber(draft);
+  const amount = parsed !== null && parsed > 0 ? Math.trunc(parsed) : 0;
+  const button = (sign: 1 | -1) => (
+    <button
+      type="button"
+      className="op-bt"
+      aria-label={`${sign > 0 ? 'Mais' : 'Menos'} ${formatNumber(size)}`}
+      onClick={() => setDraft(String(Math.max(0, amount + sign * size)))}
+    >
+      {sign > 0 ? '+' : '−'}
+    </button>
+  );
+  const input = (
+    <div className="op-quantia">
+      {button(-1)}
+      <input
+        aria-label="Quantidade"
+        inputMode="numeric"
+        autoFocus
+        value={draft}
+        onFocus={(event) => event.target.select()}
+        onChange={(event) => setDraft(event.target.value)}
+      />
+      {button(1)}
+    </div>
+  );
+  return { amount, input };
+}
+
+interface AmountAction {
+  label: string;
+  run: (amount: number) => void;
+  disabled?: boolean;
+}
+
+/** Uma quantidade e o que fazer com ela. Enter faz a primeira ação. */
+export function AmountDialog({
+  theme,
+  title,
+  aside,
+  initial,
+  step = 1,
+  first,
+  second,
+  onClose,
+}: {
+  theme: string;
+  title: string;
+  aside?: string | undefined;
+  initial: number;
+  step?: number;
+  first: AmountAction;
+  second: AmountAction;
+  onClose: () => void;
+}) {
+  const { amount, input } = useAmount(initial, step);
+  return (
+    <Shell theme={theme} title={title} aside={aside} onClose={onClose}>
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (amount > 0 && !first.disabled) first.run(amount);
+        }}
+      >
+        {input}
+        <div className="op-dupla">
+          <button
+            type="submit"
+            className="op-bt op-forte"
+            disabled={amount === 0 || first.disabled === true}
+          >
+            {first.label}
+          </button>
+          <button
+            type="button"
+            className="op-bt"
+            disabled={amount === 0 || second.disabled === true}
+            onClick={() => second.run(amount)}
+          >
+            {second.label}
+          </button>
+        </div>
+      </form>
+    </Shell>
+  );
+}
+
 /** Dano, cura e temporários (ou gasto e recuperação), digitando a quantidade. */
 export function VitalDialog({
   theme,
@@ -75,11 +165,8 @@ export function VitalDialog({
   onChange: (value: ResourceValue) => void;
   onClose: () => void;
 }) {
-  const [amount, setAmount] = useState(life ? '10' : '1');
+  const { amount: quantity, input } = useAmount(life ? 10 : 1);
   const [maxDraft, setMaxDraft] = useState(String(value.max ?? 0));
-  const parsed = parseNumber(amount);
-  const quantity = parsed !== null && parsed > 0 ? Math.trunc(parsed) : 0;
-  const step = (delta: number) => setAmount(String(Math.max(0, quantity + delta)));
   const save = (next: ResourceValue) => {
     onChange(next);
     onClose();
@@ -107,22 +194,7 @@ export function VitalDialog({
           lower();
         }}
       >
-        <div className="op-quantia">
-          <button type="button" className="op-bt" aria-label="Menos 1" onClick={() => step(-1)}>
-            −
-          </button>
-          <input
-            aria-label="Quantidade"
-            inputMode="numeric"
-            autoFocus
-            value={amount}
-            onFocus={(event) => event.target.select()}
-            onChange={(event) => setAmount(event.target.value)}
-          />
-          <button type="button" className="op-bt" aria-label="Mais 1" onClick={() => step(1)}>
-            +
-          </button>
-        </div>
+        {input}
         <div className="op-dupla">
           <button type="submit" className="op-bt op-forte" disabled={quantity === 0}>
             {life ? 'Dano' : 'Gastar'}
@@ -315,6 +387,7 @@ export function ItemDialog({
   field,
   item,
   preset,
+  adjust,
   onSave,
   onDelete,
   onClose,
@@ -325,8 +398,11 @@ export function ItemDialog({
   item: ListItem | null;
   /** Valores de partida de um item novo (ex.: a origem da técnica). */
   preset?: ListItem['values'] | undefined;
+  /** Muda outros campos a partir do que acabou de mudar. */
+  adjust?: (values: ListItem['values'], changed: string) => ListItem['values'];
   onSave: (values: ListItem['values']) => void;
-  onDelete: () => void;
+  /** Sem isto, o item não pode ser excluído. */
+  onDelete?: () => void;
   onClose: () => void;
 }) {
   const [draft, setDraft] = useState<ListItem['values']>(() => {
@@ -337,7 +413,10 @@ export function ItemDialog({
     }
     return { ...initial, ...preset, ...item?.values };
   });
-  const named = typeof draft.nome === 'string' && draft.nome.trim() !== '';
+  const named =
+    !field.itemFields.some((itemField) => itemField.id === 'nome') ||
+    (typeof draft.nome === 'string' && draft.nome.trim() !== '');
+  const deletable = item !== null && onDelete !== undefined;
   return (
     <Shell theme={theme} title={title} wide onClose={onClose}>
       <form
@@ -352,7 +431,12 @@ export function ItemDialog({
               key={itemField.id}
               field={itemField}
               value={draft[itemField.id] ?? ''}
-              onChange={(value) => setDraft((old) => ({ ...old, [itemField.id]: value }))}
+              onChange={(value) =>
+                setDraft((old) => {
+                  const next = { ...old, [itemField.id]: value };
+                  return adjust ? adjust(next, itemField.id) : next;
+                })
+              }
             />
           ))}
         </div>
@@ -360,8 +444,8 @@ export function ItemDialog({
           <button type="submit" className="op-bt op-forte" disabled={!named}>
             Salvar
           </button>
-          <button type="button" className="op-bt" onClick={item ? onDelete : onClose}>
-            {item ? 'Excluir' : 'Cancelar'}
+          <button type="button" className="op-bt" onClick={deletable ? onDelete : onClose}>
+            {deletable ? 'Excluir' : 'Cancelar'}
           </button>
         </div>
       </form>

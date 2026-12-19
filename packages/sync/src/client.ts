@@ -1,6 +1,10 @@
 import {
   canSee,
   EMPTY_MURAL,
+  EMPTY_SHIP,
+  isEmptyShip,
+  mergeShip,
+  shipChanges,
   isEmptyMural,
   mergeMural,
   muralChanges,
@@ -16,6 +20,7 @@ import {
   type JournalEntry,
   type Cutscene,
   type Mural,
+  type Ship,
   type PublicTracker,
   type RollEntry,
   type RollRequest,
@@ -34,6 +39,7 @@ import {
   encodeWhisper,
   encodeImageRequest,
   encodeMural,
+  encodeShip,
   encodeTrackRequest,
   encodeSeal,
   PROTOCOL_VERSION,
@@ -114,6 +120,8 @@ export interface ClientCallbacks {
   onDocumentKeep?: (ids: string[]) => void;
   /** O que mudou no mural: do Mestre ou, por ele, dos outros jogadores. */
   onMural?: (changes: Mural) => void;
+  /** O que mudou no navio do bando, pelo Mestre ou pelos outros jogadores. */
+  onShip?: (changes: Ship) => void;
   /** Onde ficam as imagens do mural neste aparelho. */
   muralStore?: MuralImageStore;
   /** O Mestre mostrou uma imagem à mesa (`null`: fechou). */
@@ -167,6 +175,10 @@ export class SessionClient {
   /** O mural do Mestre chegou inteiro: o que mudar aqui segue na hora. */
   private muralLive = false;
   private readonly muralImages: MuralImages | null;
+  /** O navio do bando funciona como o mural. */
+  private ship: Ship = EMPTY_SHIP;
+  private shipAtGm: Ship = EMPTY_SHIP;
+  private shipLive = false;
   /** Música atual (para saber qual trilha aceitar) e a trilha sendo recebida. */
   private music: MusicState | null = null;
   private trackAssembler: FileAssembler | null = null;
@@ -239,7 +251,7 @@ export class SessionClient {
         this.challenged.delete(peerId);
         if (peerId !== this.gmPeer) return;
         this.gmPeer = null;
-        this.leaveMural(peerId);
+        this.leaveTable(peerId);
         this.setWhisperPeers([]);
         if (this.current.state !== 'recusado') this.setStatus({ state: 'procurando-mestre' });
       },
@@ -298,6 +310,31 @@ export class SessionClient {
     this.sendMural();
   }
 
+  /** A cópia do navio do bando neste aparelho. O que for novo segue para a mesa. */
+  setShip(ship: Ship): void {
+    this.ship = mergeShip(this.ship, ship);
+    this.sendShip();
+  }
+
+  private sendShip(): void {
+    if (!this.shipLive || this.gmPeer === null || this.stopped) return;
+    const changes = shipChanges(this.shipAtGm, this.ship);
+    if (isEmptyShip(changes)) return;
+    this.shipAtGm = mergeShip(this.shipAtGm, changes);
+    this.transport.send(this.gmPeer, encodeShip(changes));
+  }
+
+  private receiveShip(changes: Ship, done: boolean): void {
+    this.shipAtGm = mergeShip(this.shipAtGm, changes);
+    const before = this.ship;
+    this.ship = mergeShip(before, changes);
+    const news = shipChanges(before, this.ship);
+    if (!isEmptyShip(news)) this.callbacks.onShip?.(news);
+    if (!done) return;
+    this.shipLive = true;
+    this.sendShip();
+  }
+
   /** Se o mural está ao vivo: o do Mestre chegou inteiro, e as mudanças vão e vêm na hora. */
   muralIsLive(): boolean {
     return this.muralLive;
@@ -325,10 +362,12 @@ export class SessionClient {
     for (const listener of this.listeners) listener();
   }
 
-  private leaveMural(peerId: string): void {
+  private leaveTable(peerId: string): void {
     this.muralLive = false;
     this.muralAtGm = EMPTY_MURAL;
     this.muralImages?.forget(peerId);
+    this.shipLive = false;
+    this.shipAtGm = EMPTY_SHIP;
   }
 
   /** Caminho e latência da conexão com o Mestre (`null` sem Mestre ou sem medida). */
@@ -486,7 +525,7 @@ export class SessionClient {
     if (message.type === 'bye') {
       // O Mestre encerrou a sessão (a conexão pode continuar aberta).
       this.gmPeer = null;
-      this.leaveMural(peerId);
+      this.leaveTable(peerId);
       this.challenged.delete(peerId);
       if (this.current.state !== 'recusado') this.setStatus({ state: 'procurando-mestre' });
       return;
@@ -580,6 +619,11 @@ export class SessionClient {
 
     if (message.type === 'mural') {
       this.receiveMural(peerId, message.changes, message.done);
+      return;
+    }
+
+    if (message.type === 'ship') {
+      this.receiveShip(message.changes, message.done);
       return;
     }
 
