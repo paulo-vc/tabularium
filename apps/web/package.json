@@ -27,6 +27,7 @@
     "@fontsource/im-fell-english": "^5.3.1",
     "@fontsource/libre-caslon-text": "^5.3.1",
     "@fontsource/old-standard-tt": "^5.3.1",
+    "@fontsource/playfair-display": "^5.3.1",
     "@fontsource/special-elite": "^5.3.1",
     "@tabula/domain": "workspace:*",
     "@tabula/storage": "workspace:*",

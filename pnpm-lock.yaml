@@ -271,6 +271,9 @@ importers:
       '@fontsource/old-standard-tt':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource/playfair-display':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/special-elite':
         specifier: ^5.3.1
         version: 5.3.1
@@ -1260,6 +1263,9 @@ packages:
 
   '@fontsource/old-standard-tt@5.3.1':
     resolution: {integrity: sha512-8Yo61jl479XLeEOxOMBDKff0v3hw8LcrXwt5NQ9pXcCZmpwv5/cd4sz92s5q5izAjOclJNJ+cxsMGkd0wJLTYQ==}
+
+  '@fontsource/playfair-display@5.3.1':
+    resolution: {integrity: sha512-PiMKXAJBm2zIICOFnOMVF/RR4i3ebwyrS/YSMq6w1qLEkQchKAJjHuDG73ikB0VPQ5yZk/h2K6tUxX+oFrubiQ==}
 
   '@fontsource/special-elite@5.3.1':
     resolution: {integrity: sha512-FhXVJhNc+h6NCekbrLItM74x7maX1qg0PxCYVjJ9E20a5O6qqXJcH9BMvzoZlt3Cha9+y0Yio7rTsGerK5eTQA==}
@@ -6313,6 +6319,8 @@ snapshots:
   '@fontsource/libre-caslon-text@5.3.1': {}
 
   '@fontsource/old-standard-tt@5.3.1': {}
+
+  '@fontsource/playfair-display@5.3.1': {}
 
   '@fontsource/special-elite@5.3.1': {}
 
