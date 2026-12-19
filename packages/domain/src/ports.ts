@@ -5,6 +5,7 @@ import type { Friend, FriendSelf } from './friends/schema';
 import type { JournalEntry } from './journal/schema';
 import type { StoredImage } from './cutscene/schema';
 import type { StoredTrack } from './music/schema';
+import type { StoryNote, StoryOutline } from './story/schema';
 import type { CharacterSheet, FieldValue } from './sheet/schema';
 import type { Portrait } from './sheet/portrait';
 import type { SoundSettings } from './preferences/sounds';
@@ -178,6 +179,24 @@ export interface JournalRepository {
   delete(campaignId: string, entryId: string): Promise<void>;
   /** Apaga as entradas que não estão em `keep` (o Mestre deixou de compartilhar). */
   keepOnly(campaignId: string, keep: readonly string[]): Promise<void>;
+  deleteCampaign(campaignId: string): Promise<void>;
+}
+
+/** História do Mestre (notas e colunas do quadro), guardada por campanha. */
+export interface StoryRepository {
+  list(campaignId: string): Promise<StoryNote[]>;
+  /**
+   * Lê as notas, grava as que `change` devolver e devolve o que gravou, tudo numa transação:
+   * escrever o texto e arrastar o cartão ao mesmo tempo não desfaz nenhum dos dois.
+   */
+  change(
+    campaignId: string,
+    change: (notes: readonly StoryNote[]) => readonly StoryNote[],
+  ): Promise<readonly StoryNote[]>;
+  delete(campaignId: string, noteId: string): Promise<void>;
+  /** Colunas e capítulos; `undefined` enquanto o Mestre não mexeu neles. */
+  getOutline(campaignId: string): Promise<StoryOutline | undefined>;
+  saveOutline(campaignId: string, outline: StoryOutline): Promise<void>;
   deleteCampaign(campaignId: string): Promise<void>;
 }
 

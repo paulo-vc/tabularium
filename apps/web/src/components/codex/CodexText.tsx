@@ -11,12 +11,15 @@ export function CodexText({
   text,
   pages = [],
   onOpenPage,
+  onMissingPage,
   className,
 }: {
   text: string;
   /** Páginas que os links podem abrir. */
   pages?: readonly CodexPage[] | undefined;
   onOpenPage?: ((page: CodexPage) => void) | undefined;
+  /** Com isto, um link para uma página que não existe vira um botão para criá-la. */
+  onMissingPage?: ((title: string) => void) | undefined;
   className?: string | undefined;
 }) {
   const blocks = useMemo(() => parseCodexText(text), [text]);
@@ -35,6 +38,19 @@ export function CodexText({
           return <em key={index}>{inline(part.children)}</em>;
         case 'link': {
           const target = onOpenPage ? findCodexPage(pages, part.title) : undefined;
+          if (!target && onMissingPage) {
+            return (
+              <button
+                key={index}
+                type="button"
+                className="text-muted-foreground hover:text-foreground underline decoration-dotted underline-offset-2"
+                title={`Criar "${part.title}"`}
+                onClick={() => onMissingPage(part.title)}
+              >
+                {part.label}
+              </button>
+            );
+          }
           if (!target || !onOpenPage) return part.label;
           return (
             <button

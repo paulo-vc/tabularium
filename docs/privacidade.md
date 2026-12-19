@@ -4,7 +4,7 @@ O Tabularium RPG não tem conta, servidor próprio, anúncios nem rastreamento. 
 
 ## O que fica no seu aparelho
 
-Tudo: fichas, campanhas, sistemas, diário, chat, rolagens, imagens, músicas e preferências ficam no banco local do app, no seu computador ou celular. Eles só saem dali quando você exporta um arquivo, faz uma cópia de segurança ou joga uma sessão.
+Tudo: fichas, campanhas, sistemas, diário, notas da história, chat, rolagens, imagens, músicas e preferências ficam no banco local do app, no seu computador ou celular. Eles só saem dali quando você exporta um arquivo, faz uma cópia de segurança ou joga uma sessão.
 
 ## O que passa pela rede, e por onde
 

@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import {
   HouseIcon,
   LayersIcon,
+  LayoutGridIcon,
   PanelLeftCloseIcon,
   PanelLeftOpenIcon,
   ScrollTextIcon,
@@ -10,13 +11,20 @@ import {
   UsersIcon,
   type LucideIcon,
 } from 'lucide-react';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link, useRoute } from 'wouter';
 import { cn } from '@/lib/utils';
 import { useServices } from '@/app/services-context';
 import { FriendNotices } from './friends/FriendNotices';
 import { useFriendRequests } from './friends/use-friends';
 import { Marca } from './Marca';
+import { SectionSlotContext, type SectionSlot } from './section-slot';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from './ui/dropdown-menu';
 import { useMediaQuery } from './use-media-query';
 import { ChatDock } from './live/ChatDock';
 import { CutsceneOverlay } from './live/CutsceneOverlay';
@@ -161,12 +169,51 @@ function SessaoNoTrilho({ aberto }: { aberto: boolean }) {
   );
 }
 
+/** Os destinos do app num menu só, enquanto o trilho mostra as seções da página aberta. */
+function IrPara({ novos }: { novos: number }) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button
+          type="button"
+          aria-label="Ir para outra parte do app"
+          title="Ir para outra parte do app"
+          className="text-muted-foreground hover:text-foreground hover:bg-secondary/60 relative grid h-10 place-items-center rounded-sm"
+        >
+          <LayoutGridIcon className="size-[1.125rem]" strokeWidth={1.8} />
+          {novos > 0 && (
+            <span
+              aria-hidden
+              className="bg-foreground absolute top-1.5 right-4 size-2 rounded-full"
+            />
+          )}
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent side="right" align="end" className="w-44">
+        {[...DESTINOS, DESTINO_AMIGOS].map(({ href, label, icon: Icon }) => (
+          <DropdownMenuItem key={href} className="gap-2.5 px-2 py-2" asChild>
+            <Link href={href}>
+              <Icon /> {label}
+            </Link>
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
 /**
  * Trilho lateral (PC e tablet): a marca, os destinos, a sessão ao vivo e as Configurações. Abre
  * em cerca de 13 rem ou recolhe em 64 px; na ficha e na campanha fica sempre recolhido, para a
- * folha ter a largura toda.
+ * folha ter a largura toda. Uma página com seções próprias (`secoes`) ocupa o lugar dos destinos.
  */
-function Trilho() {
+function Trilho({
+  secoes,
+  slot,
+}: {
+  secoes: boolean;
+  slot: (element: HTMLElement | null) => void;
+}) {
   const [escolha, setEscolha] = useState(() => localStorage.getItem(TRILHO) !== 'recolhido');
   const pedidos = useFriendRequests();
   const [naFicha] = useRoute('/fichas/*');
@@ -183,7 +230,7 @@ function Trilho() {
       aria-label="Principal"
       className={cn(
         'trilho sticky top-0 flex h-dvh shrink-0 flex-col gap-1 px-3 py-5 print:hidden',
-        aberto ? 'w-52' : 'w-16 px-2',
+        aberto ? 'w-52' : secoes ? 'w-[5.5rem] overflow-y-auto px-2' : 'w-16 px-2',
       )}
     >
       <Link
@@ -201,12 +248,18 @@ function Trilho() {
           </span>
         )}
       </Link>
-      {DESTINOS.map((destino) => (
-        <ItemTrilho key={destino.href} destino={destino} aberto={aberto} />
-      ))}
-      <ItemTrilho destino={DESTINO_AMIGOS} aberto={aberto} novos={pedidos} />
-      <SessaoNoTrilho aberto={aberto} />
+      <div ref={slot} className={cn(!secoes && 'hidden')} />
+      {!secoes && (
+        <>
+          {DESTINOS.map((destino) => (
+            <ItemTrilho key={destino.href} destino={destino} aberto={aberto} />
+          ))}
+          <ItemTrilho destino={DESTINO_AMIGOS} aberto={aberto} novos={pedidos} />
+          <SessaoNoTrilho aberto={aberto} />
+        </>
+      )}
       <span className="mt-auto" />
+      {secoes && <IrPara novos={pedidos} />}
       <ItemTrilho destino={DESTINO_CONFIG} aberto={aberto} />
       {!fixo && (
         <button
@@ -283,9 +336,15 @@ function ItemBarra({ destino: { href, also, label, icon: Icon } }: { destino: De
 
 /**
  * Barra inferior do celular, com os quatro destinos. Na ficha ela sai: lá fica a barra de ações
- * da própria ficha. A altura vai para `--barra-polegar`, para o chat e a música subirem.
+ * da própria ficha. Uma página com seções próprias ocupa o lugar dos destinos. A altura vai para `--barra-polegar`, para o chat e a música subirem.
  */
-function BarraInferior() {
+function BarraInferior({
+  secoes,
+  slot,
+}: {
+  secoes: boolean;
+  slot: (element: HTMLElement | null) => void;
+}) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const element = ref.current;
@@ -306,9 +365,8 @@ function BarraInferior() {
       aria-label="Principal"
       className="bg-background/95 fixed inset-x-0 bottom-0 z-30 flex border-t pb-[env(safe-area-inset-bottom)] backdrop-blur print:hidden"
     >
-      {DESTINOS.map((destino) => (
-        <ItemBarra key={destino.href} destino={destino} />
-      ))}
+      <div ref={slot} className={cn('min-w-0 flex-1', secoes ? 'flex' : 'hidden')} />
+      {!secoes && DESTINOS.map((destino) => <ItemBarra key={destino.href} destino={destino} />)}
     </nav>
   );
 }
@@ -355,9 +413,21 @@ export function AppShell({ children }: { children: ReactNode }) {
   const [naFicha] = useRoute('/fichas/*');
   const [naFichaDeJogador] = useRoute('/campanhas/:id/jogadores/:sheetId');
   const comBarra = !largo && !naFicha && !naFichaDeJogador;
+  const [element, setElement] = useState<HTMLElement | null>(null);
+  const [claims, setClaims] = useState(0);
+  const claim = useCallback(() => {
+    setClaims((count) => count + 1);
+    return () => setClaims((count) => count - 1);
+  }, []);
+  const secoes = claims > 0;
+  const layout = largo ? 'trilho' : 'barra';
+  const sectionSlot = useMemo<SectionSlot>(
+    () => ({ element, layout, claim }),
+    [element, layout, claim],
+  );
   return (
     <div className="bg-background text-foreground flex min-h-dvh print:block print:bg-white">
-      {largo && <Trilho />}
+      {largo && <Trilho secoes={secoes} slot={setElement} />}
       <div className="flex min-w-0 flex-1 flex-col">
         {!largo && (
           <header className="cabecalho sticky top-0 z-10 backdrop-blur print:hidden">
@@ -377,12 +447,12 @@ export function AppShell({ children }: { children: ReactNode }) {
           </header>
         )}
         <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 print:max-w-none print:p-0 md:px-6">
-          {children}
+          <SectionSlotContext value={sectionSlot}>{children}</SectionSlotContext>
         </main>
         {/* Na ficha, o rodapé sai: a folha ocupa a tela toda, sem rolar no PC. */}
         {!naFicha && !naFichaDeJogador && <Rodape inSession={inSession || comBarra} />}
       </div>
-      {comBarra && <BarraInferior />}
+      {comBarra && <BarraInferior secoes={secoes} slot={setElement} />}
       {/* Avisos e o chat não saem na impressão. */}
       <div className="print:hidden">
         <UpdateNotice />

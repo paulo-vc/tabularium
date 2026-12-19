@@ -6,6 +6,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { App } from './App';
 import { createServices, type Services } from './app/services';
+import { openFromMore } from './testing/campaign-menu';
 
 let network: MemoryNetwork;
 let gmDb: TabulaDatabase;
@@ -79,7 +80,7 @@ describe('música do Mestre', () => {
     await player.session.joinAsPlayer(campaign.id);
     await until(() => expect(playerMusic()).toBeNull());
 
-    await user.click(screen.getByRole('tab', { name: /Acervo/ }));
+    await openFromMore(user, 'Acervo');
     await user.click(screen.getByRole('tab', { name: /Música/ }));
     await user.upload(
       screen.getByLabelText('Arquivo da trilha'),

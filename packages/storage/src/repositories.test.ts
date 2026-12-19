@@ -29,6 +29,7 @@ import {
   DexieJournalRepository,
   DexieSecretValuesRepository,
   DexieSheetRepository,
+  DexieStoryRepository,
   DexieTemplateRepository,
   InvalidDataError,
 } from './repositories';
@@ -325,7 +326,7 @@ describe('migração do banco', () => {
     try {
       expect(await new DexieSheetRepository(current).get('antiga')).toBeDefined();
       expect(await new DexieCampaignRepository(current).list()).toEqual([]);
-      expect(current.verno).toBe(12);
+      expect(current.verno).toBe(13);
     } finally {
       current.close();
       await Dexie.delete(name);
@@ -526,6 +527,56 @@ describe('DexieRollLogRepository', () => {
     const forged = roll('f', 1);
     forged.result.total = 99;
     await expect(log.add('c1', [forged])).rejects.toBeInstanceOf(InvalidDataError);
+  });
+});
+
+describe('DexieStoryRepository', () => {
+  const note = (id: string) => ({
+    id,
+    title: `Nota ${id}`,
+    body: '',
+    place: { column: 'ideias', order: 0 },
+    createdAt: 1,
+    updatedAt: 1,
+  });
+
+  it('guarda notas, colunas e capítulos por campanha e apaga tudo com ela', async () => {
+    const outline = {
+      columns: [{ id: 'ideias', name: 'Ideias' }],
+      chapters: [{ id: 'cap-1', name: 'A chegada' }],
+    };
+    const story = new DexieStoryRepository(db);
+    await story.change('c1', () => [note('n1'), note('n2')]);
+    await story.change('c2', () => [note('n1')]);
+    expect(await story.getOutline('c1')).toBeUndefined();
+    await story.saveOutline('c1', outline);
+    await story.delete('c1', 'n2');
+    expect(await story.list('c1')).toEqual([note('n1')]);
+    expect(await story.getOutline('c1')).toEqual(outline);
+    await story.deleteCampaign('c1');
+    expect(await story.list('c1')).toEqual([]);
+    expect(await story.getOutline('c1')).toBeUndefined();
+    expect(await story.list('c2')).toHaveLength(1);
+  });
+
+  it('duas mudanças ao mesmo tempo na mesma nota valem as duas', async () => {
+    const story = new DexieStoryRepository(db);
+    await story.change('c1', () => [note('n1')]);
+    await Promise.all([
+      story.change('c1', (notes) => notes.map((n) => ({ ...n, body: 'Texto' }))),
+      story.change('c1', (notes) => notes.map((n) => ({ ...n, title: 'Outro' }))),
+    ]);
+    expect(await story.list('c1')).toEqual([{ ...note('n1'), title: 'Outro', body: 'Texto' }]);
+  });
+
+  it('uma nota inválida não grava nada', async () => {
+    const story = new DexieStoryRepository(db);
+    const broken = story.change('c1', () => [note('n1'), { ...note('n2'), title: '' }]);
+    await expect(broken).rejects.toThrow(InvalidDataError);
+    expect(await story.list('c1')).toEqual([]);
+    await expect(story.saveOutline('c1', { columns: [], chapters: [] })).rejects.toThrow(
+      InvalidDataError,
+    );
   });
 });
 

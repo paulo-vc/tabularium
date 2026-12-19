@@ -34,7 +34,15 @@ Na sessão, o Mestre também tem: o **combate** (ordem de turno, com criaturas o
 
 ![Combate com uma criatura](imagens/combate.png)
 
-**As abas da campanha.** **Mesa** (os jogadores e o convite), **História** (o diário), **Acervo** (imagens e música), **Consulta** (bestiário e códice) e **Ajustes** (capa, convite e excluir). No computador, o combate e as rolagens ficam sempre ao lado; no celular, viram abas.
+**As partes da campanha.** **Mesa** (os jogadores e o convite), **História** (capítulos, canvas, colunas e diário), **Acervo** (imagens e música), **Consulta** (bestiário e códice) e **Ajustes** (capa, convite e excluir). No computador, elas ficam no menu lateral, e o combate e as rolagens aparecem ao lado; para ir a outra parte do app, use o botão de quadradinhos embaixo do menu. No celular, ficam na barra de baixo, junto com o combate e as rolagens, e o resto está em **Mais**.
+
+**História.** É onde você prepara a campanha. São as mesmas notas, vistas de três jeitos:
+
+- **Escrever:** crie capítulos e ponha as cenas na ordem, arrastando (no celular, segure um instante) ou pelo menu de cada uma. Tocar no nome do capítulo mostra ele inteiro para ler. As notas fora dos capítulos ficam embaixo, por tipo (Pessoa, Lugar, Pista…). Uma nota em branco oferece modelos com perguntas.
+- **Canvas:** um quadro de investigação. Toque duas vezes no fundo, ou em **Cartão**, para criar; **Trazer nota** prende uma que já existe. Arraste os cartões, e puxe um fio pelo alfinete até outro cartão (ou use **Ligar com fio** e toque nos dois). Tocar no fio deixa escrever o que liga os dois ou cortá-lo. A roda do mouse, ou a pinça, amplia.
+- **Colunas:** os cartões em etapas, para ver o que falta preparar. Mude as colunas pelo menu de cada uma.
+
+Escreva `[[Nome da nota]]`, ou use **Ligar a outra nota**, para ir de uma a outra; se ela ainda não existe, o toque cria. No fim de cada nota, **Citada em** mostra quem aponta para ela. O texto salva sozinho. Tudo isso é só seu, mesmo com a sessão aberta; para contar algo à mesa, use o **Diário** e deixe a entrada compartilhada.
 
 **Bestiário.** Em **Consulta → Bestiário**, na campanha, ficam as criaturas: as que vêm com o sistema (o D&D 5e traz algumas do SRD) e as suas, criadas ali ou copiadas do sistema para ajustar. Cada uma tem PV, iniciativa, características, ataques e habilidades. No combate, escolha a criatura em **Do bestiário**: nome, iniciativa e PV já vêm preenchidos. Na ordem de turno, toque no PV para dar dano ou curar, e na ficha da criatura para rolar os ataques dela (se quiser, em segredo). Os jogadores veem só se ela está ilesa, ferida, muito ferida ou caída.
 

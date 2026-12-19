@@ -219,6 +219,7 @@ test.describe('mesa ao vivo, de ponta a ponta', () => {
     await startTable(gm, player, 'Ana');
 
     await gm.getByRole('tab', { name: /História/ }).click();
+    await gm.getByRole('tab', { name: 'Diário' }).click();
     const write = async (title: string, text: string, shared: boolean) => {
       await gm.getByRole('button', { name: 'Nova entrada' }).click();
       const dialog = gm.getByRole('dialog', { name: 'Nova entrada' });

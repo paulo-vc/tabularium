@@ -69,6 +69,7 @@ export type {
   SessionStateRepository,
   SheetChanges,
   SheetRepository,
+  StoryRepository,
   TemplateDraft,
   TemplateRepository,
 } from './ports';
@@ -108,6 +109,7 @@ export * from './bestiary/check';
 export * from './codex/schema';
 export * from './initiative/roll';
 export * from './journal/schema';
+export * from './story/schema';
 export * from './cutscene/schema';
 export * from './chat/schema';
 export * from './preferences/sounds';
