@@ -45,6 +45,10 @@ import {
   type JournalEntry,
   type JournalRepository,
   EMPTY_MURAL,
+  EMPTY_SHIP,
+  ShipSchema,
+  type Ship,
+  type ShipRepository,
   MuralSchema,
   type Mural,
   type MuralRepository,
@@ -515,6 +519,35 @@ export class DexieMuralRepository implements MuralRepository {
 
   async deleteCampaign(campaignId: string): Promise<void> {
     await this.db.murals.delete(campaignId);
+  }
+}
+
+export class DexieShipRepository implements ShipRepository {
+  constructor(private readonly db: TabulaDatabase) {}
+
+  async get(campaignId: string): Promise<Ship> {
+    const record = await this.db.ships.get(campaignId);
+    if (!record) return EMPTY_SHIP;
+    const { campaignId: _campaignId, ...ship } = record;
+    return ship;
+  }
+
+  async change(campaignId: string, change: (ship: Ship) => Ship): Promise<Ship> {
+    return this.db.transaction('rw', this.db.ships, async () => {
+      const current = await this.get(campaignId);
+      const next = change(current);
+      if (next === current) return current;
+      const parsed = ShipSchema.safeParse(next);
+      if (!parsed.success) {
+        throw new InvalidDataError('Navio inválido', zodIssues(parsed.error.issues));
+      }
+      await this.db.ships.put({ campaignId, ...parsed.data });
+      return parsed.data;
+    });
+  }
+
+  async deleteCampaign(campaignId: string): Promise<void> {
+    await this.db.ships.delete(campaignId);
   }
 }
 

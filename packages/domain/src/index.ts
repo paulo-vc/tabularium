@@ -65,6 +65,7 @@ export type {
   ImageWithData,
   JournalRepository,
   MuralRepository,
+  ShipRepository,
   RollLogRepository,
   SecretValuesRecord,
   SecretValuesRepository,
@@ -118,6 +119,9 @@ export * from './story/links';
 export * from './cutscene/schema';
 export * from './mural/schema';
 export * from './mural/merge';
+export * from './ship/schema';
+export * from './ship/merge';
+export * from './ship/actions';
 export * from './chat/schema';
 export * from './preferences/sounds';
 export * from './music/schema';

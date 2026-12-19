@@ -6,6 +6,7 @@ Como jogar com o Tabularium RPG: para quem mestra, para quem joga e para quem cr
 - [Para o Mestre](#para-o-mestre)
 - [Para o jogador](#para-o-jogador)
 - [Mural](#mural)
+- [Navio do bando](#navio-do-bando)
 - [Na sessão](#na-sessão)
 - [Para quem cria sistemas](#para-quem-cria-sistemas)
 - [Não perder nada](#não-perder-nada)
@@ -95,6 +96,19 @@ O quadro de investigação da campanha, em **Mural**, no menu dela. O Mestre e o
 - **Ao vivo:** com a sessão do Mestre aberta, e você nela, as mudanças aparecem para todos na hora. Fora da sessão, cada um mexe na própria cópia, e tudo se junta na próxima. Se dois mudaram o mesmo texto, fica o mais recente.
 
 Cabem 300 cartões, até 100 com imagem. Todos na mesa precisam da mesma versão do app: quem estiver numa antiga não vê o mural.
+
+## Navio do bando
+
+Nas campanhas de One Piece (OP RPG), o grupo divide um navio só. O jogador o abre na aba **Navio** da ficha; o Mestre, em **Navio**, no menu da campanha.
+
+- **Criar:** o Mestre toca em **Criar navio** e escolhe o nome e o tamanho. O navio já vem pronto, e em **Editar** dá para mudar madeira, velas, canhões e o resto. Trocar o tamanho troca tudo pelo modelo dele.
+- **A bordo:** cada personagem sobe a bordo quando o jogador abre a própria ficha. O Mestre toca na pessoa para torná-la capitã ou tirá-la do navio.
+- **Postos:** toque em **Assumir** para entrar num posto. Cada pessoa tem até 3 funções, e ser capitão conta como uma. Cada posto mostra o que acontece quando falta gente. Em **Tripulantes** ficam os contratados.
+- **Casco:** toque nos pontos de vida para dar dano ou reparar. **Acerto** rola o ataque do canhão com o maior entre o Espírito do capitão e a sua Destreza.
+- **Cômodos:** toque num deles para ver o que faz. Só o capitão e o Mestre constroem ou tiram.
+- **Cofre do bando:** em **Movimentar**, o que você guarda sai do dinheiro da sua ficha, e o que retira volta para ela.
+
+Com a sessão aberta, as mudanças aparecem para todos na hora. Fora dela, cada um mexe na própria cópia, e tudo se junta na próxima: danos e dinheiro se somam. Todos precisam da mesma versão do app.
 
 ## Amigos
 

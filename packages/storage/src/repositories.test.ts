@@ -10,6 +10,7 @@ import {
   compileTemplate,
   createCampaign,
   createSheet,
+  EMPTY_SHIP,
   type CharacterSheet,
   type SystemTemplate,
 } from '@tabula/domain';
@@ -29,6 +30,7 @@ import {
   DexieTrackRepository,
   DexieJournalRepository,
   DexieMuralRepository,
+  DexieShipRepository,
   DexieSecretValuesRepository,
   DexieSheetRepository,
   DexieStoryRepository,
@@ -332,6 +334,31 @@ describe('DexieDeviceRepository: nome de exibição', () => {
   });
 });
 
+describe('DexieShipRepository', () => {
+  it('soma mudanças simultâneas, recusa o inválido e apaga com a campanha', async () => {
+    const ships = new DexieShipRepository(db);
+    expect(await ships.get('c1')).toEqual(EMPTY_SHIP);
+    await Promise.all(
+      ['ana', 'bruno'].map((id) =>
+        ships.change('c1', (ship) => ({
+          ...ship,
+          tallies: [...ship.tallies, { id, at: 1, damage: 10, belly: 0 }],
+        })),
+      ),
+    );
+    expect((await ships.get('c1')).tallies.map(({ id }) => id)).toEqual(['ana', 'bruno']);
+    await expect(
+      ships.change('c1', (ship) => ({
+        ...ship,
+        tallies: [{ id: '', at: 1, damage: 0, belly: 0 }],
+      })),
+    ).rejects.toThrow();
+    expect((await ships.get('c1')).tallies).toHaveLength(2);
+    await ships.deleteCampaign('c1');
+    expect(await ships.get('c1')).toEqual(EMPTY_SHIP);
+  });
+});
+
 describe('DexieMuralRepository', () => {
   const card = (id: string) => ({
     id,
@@ -408,7 +435,7 @@ describe('migração do banco', () => {
     try {
       expect(await new DexieSheetRepository(current).get('antiga')).toBeDefined();
       expect(await new DexieCampaignRepository(current).list()).toEqual([]);
-      expect(current.verno).toBe(15);
+      expect(current.verno).toBe(16);
     } finally {
       current.close();
       await Dexie.delete(name);

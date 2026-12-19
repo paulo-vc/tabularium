@@ -3,6 +3,7 @@ import {
   compileTemplate,
   createCampaign,
   createSheet,
+  EMPTY_SHIP,
   type CharacterSheet,
   type SystemTemplate,
 } from '@tabula/domain';
@@ -11,6 +12,7 @@ import { createBackup, readBackup, restoreBackup, summarize } from './backup';
 import { TabulaDatabase } from './database';
 import {
   DexieMuralRepository,
+  DexieShipRepository,
   DexieImageRepository,
   DexieCampaignRepository,
   DexieDeviceRepository,
@@ -119,6 +121,19 @@ describe('cópia de segurança', () => {
     const mine = await tracks.get('c1', 'minha');
     expect(mine?.data).toEqual(mp3(50));
     expect(await tracks.get('c1', 'recebida')).toBeUndefined();
+  });
+
+  it('leva o navio do bando', async () => {
+    const ship = {
+      ...EMPTY_SHIP,
+      tallies: [{ id: 'ana', at: 3, damage: 40, belly: 900 }],
+      items: [{ id: 'i1', at: 3, name: 'Bala de canhão', amount: '24' }],
+    };
+    await new DexieShipRepository(old).change('c1', () => ship);
+    const read = readBackup(await createBackup(old, { media: false }), fresh.verno);
+    if (!read.ok) throw new Error(read.error.message);
+    await restoreBackup(fresh, read.value);
+    expect(await new DexieShipRepository(fresh).get('c1')).toEqual(ship);
   });
 
   it('leva o mural, com as imagens dele se a pessoa quiser', async () => {

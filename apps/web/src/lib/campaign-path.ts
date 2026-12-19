@@ -5,6 +5,7 @@ export const CAMPAIGN_SECTIONS = [
   'rolagens',
   'historia',
   'mural',
+  'navio',
   'acervo',
   'consulta',
   'ajustes',

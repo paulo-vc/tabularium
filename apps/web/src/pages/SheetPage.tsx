@@ -324,6 +324,15 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
                 onChange={onChange}
                 newItemId={() => crypto.randomUUID()}
                 bonusEditor={bonusEditor}
+                table={
+                  playerCampaign && deviceId
+                    ? {
+                        campaignId: playerCampaign.id,
+                        gmId: playerCampaign.gmId,
+                        userId: deviceId,
+                      }
+                    : undefined
+                }
                 notes={
                   <SheetNotes
                     sheetId={id}

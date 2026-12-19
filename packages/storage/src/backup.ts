@@ -6,6 +6,7 @@ import {
   FriendSchema,
   JournalEntrySchema,
   MuralSchema,
+  ShipSchema,
   ok,
   RollEntrySchema,
   sniffAudioMime,
@@ -53,6 +54,7 @@ const DATA_TABLES = [
   'storyBoards',
   'documents',
   'murals',
+  'ships',
 ] as const;
 const MEDIA_TABLES = ['images', 'tracks'] as const;
 type TableName = (typeof DATA_TABLES)[number] | (typeof MEDIA_TABLES)[number];
@@ -219,6 +221,7 @@ const RECORD_CHECKS: Record<TableName, (record: Row) => boolean> = {
   documents: (record) =>
     inCampaign(record) && StoredDocumentSchema.safeParse(record.document).success,
   murals: (record) => isText(record.campaignId) && MuralSchema.safeParse(record).success,
+  ships: (record) => isText(record.campaignId) && ShipSchema.safeParse(record).success,
   friends: (record) => FriendSchema.safeParse(record).success,
   rollLog: (record) => inCampaign(record) && RollEntrySchema.safeParse(record.entry).success,
   images: (record) => {
