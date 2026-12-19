@@ -34,7 +34,9 @@ Na sessão, o Mestre também tem: o **combate** (ordem de turno, com criaturas o
 
 ![Combate com uma criatura](imagens/combate.png)
 
-**As abas da campanha.** **Mesa** (os jogadores e o convite), **História** (o diário), **Acervo** (imagens e música), **Consulta** (bestiário e códice) e **Ajustes** (capa, convite e excluir). No computador, o combate e as rolagens ficam sempre ao lado; no celular, viram abas.
+**As abas da campanha.** **Mesa** (os jogadores e o convite), **História** (quadro, notas e diário), **Acervo** (imagens e música), **Consulta** (bestiário e códice) e **Ajustes** (capa, convite e excluir). No computador, o combate e as rolagens ficam sempre ao lado; no celular, viram abas.
+
+**História.** É onde você prepara a campanha. O **Quadro** tem colunas com cartões: comece por **Cartão**, arraste entre as colunas (no celular, segure um instante) e mude as colunas pelo menu de cada uma. Cada cartão é uma nota: toque nele para ler e escrever. Em **Notas** ficam todas, dentro ou fora do quadro, por tipo (Cena, Pessoa, Lugar…) e com busca. Escreva `[[Nome da nota]]`, ou use **Ligar a outra nota**, para ir de uma a outra; se ela ainda não existe, o toque cria. No fim de cada nota, **Citada em** mostra quem aponta para ela. O texto salva sozinho. O quadro e as notas são só seus, mesmo com a sessão aberta; para contar algo à mesa, use o **Diário** e deixe a entrada compartilhada.
 
 **Bestiário.** Em **Consulta → Bestiário**, na campanha, ficam as criaturas: as que vêm com o sistema (o D&D 5e traz algumas do SRD) e as suas, criadas ali ou copiadas do sistema para ajustar. Cada uma tem PV, iniciativa, características, ataques e habilidades. No combate, escolha a criatura em **Do bestiário**: nome, iniciativa e PV já vêm preenchidos. Na ordem de turno, toque no PV para dar dano ou curar, e na ficha da criatura para rolar os ataques dela (se quiser, em segredo). Os jogadores veem só se ela está ilesa, ferida, muito ferida ou caída.
 

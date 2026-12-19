@@ -50,6 +50,11 @@ import {
   type SessionStateRepository,
   type SheetChanges,
   type SheetRepository,
+  type StoryColumn,
+  StoryColumnsSchema,
+  type StoryNote,
+  StoryNoteSchema,
+  type StoryRepository,
   type SystemTemplate,
   type TemplateDraft,
   type TemplateRepository,
@@ -414,6 +419,53 @@ export class DexieJournalRepository implements JournalRepository {
 
   async deleteCampaign(campaignId: string): Promise<void> {
     await this.db.journal.where('campaignId').equals(campaignId).delete();
+  }
+}
+
+export class DexieStoryRepository implements StoryRepository {
+  constructor(private readonly db: TabulaDatabase) {}
+
+  async list(campaignId: string): Promise<StoryNote[]> {
+    const records = await this.db.storyNotes.where('campaignId').equals(campaignId).toArray();
+    return records.map((record) => record.note);
+  }
+
+  async change(
+    campaignId: string,
+    change: (notes: readonly StoryNote[]) => readonly StoryNote[],
+  ): Promise<readonly StoryNote[]> {
+    return this.db.transaction('rw', this.db.storyNotes, async () => {
+      const changed = change(await this.list(campaignId)).map((note) => {
+        const parsed = StoryNoteSchema.safeParse(note);
+        if (!parsed.success) {
+          throw new InvalidDataError('Nota inválida', zodIssues(parsed.error.issues));
+        }
+        return parsed.data;
+      });
+      await this.db.storyNotes.bulkPut(changed.map((note) => ({ campaignId, id: note.id, note })));
+      return changed;
+    });
+  }
+
+  async delete(campaignId: string, noteId: string): Promise<void> {
+    await this.db.storyNotes.delete([campaignId, noteId]);
+  }
+
+  async getColumns(campaignId: string): Promise<StoryColumn[] | undefined> {
+    return (await this.db.storyBoards.get(campaignId))?.columns;
+  }
+
+  async saveColumns(campaignId: string, columns: readonly StoryColumn[]): Promise<void> {
+    const parsed = StoryColumnsSchema.safeParse(columns);
+    if (!parsed.success) {
+      throw new InvalidDataError('Colunas inválidas', zodIssues(parsed.error.issues));
+    }
+    await this.db.storyBoards.put({ campaignId, columns: parsed.data });
+  }
+
+  async deleteCampaign(campaignId: string): Promise<void> {
+    await this.db.storyNotes.where('campaignId').equals(campaignId).delete();
+    await this.db.storyBoards.delete(campaignId);
   }
 }
 

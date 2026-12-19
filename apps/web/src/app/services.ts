@@ -12,6 +12,7 @@ import {
   DexieSecretValuesRepository,
   DexieSessionStateRepository,
   DexieSheetRepository,
+  DexieStoryRepository,
   DexieTemplateRepository,
   TabulaDatabase,
 } from '@tabula/storage';
@@ -37,6 +38,7 @@ import { LiveSessionManager, type TransportFactory } from './live-session';
 import { RegistryService, type RegistrySource, type Sha256 } from './registry';
 import { BackupService } from './backup';
 import { HttpRegistrySource, webSha256 } from './registry-http';
+import { StoryService } from './story';
 import { SheetService, type Clock, type IdGenerator } from './sheets';
 
 /**
@@ -66,6 +68,8 @@ export interface Services {
   editor: TemplateEditorService;
   /** Diário da campanha (notas do Mestre e entradas compartilhadas). */
   journal: JournalService;
+  /** História do Mestre: notas ligadas e o quadro. */
+  story: StoryService;
   music: MusicService;
   /** Cópia de segurança do aparelho (fazer, conferir e restaurar). */
   backup: BackupService;
@@ -146,6 +150,7 @@ export function createServices(
   const rollLog = new DexieRollLogRepository(db);
   const gmKeys = new DexieGmKeyRepository(db);
   const journal = new DexieJournalRepository(db);
+  const story = new DexieStoryRepository(db);
   const images = new DexieImageRepository(db);
   const chat = new DexieChatRepository(db);
   const tracks = new DexieTrackRepository(db);
@@ -201,6 +206,7 @@ export function createServices(
     session,
     backup: new BackupService(db, session, clock),
     journal: new JournalService(journal, clock, ids),
+    story: new StoryService(story, clock, ids),
     diceTable: new DiceTable(session),
     sounds: new SoundService(device, soundPlayer ?? createWebAudioPlayer()),
     attention: attention ?? createBrowserAttention(),
@@ -225,6 +231,7 @@ export function createServices(
       chat,
       processImage,
       tracks,
+      story,
     ),
   };
 }

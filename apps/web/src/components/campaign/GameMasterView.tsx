@@ -25,12 +25,12 @@ import { CutscenePanel } from '@/components/campaign/CutscenePanel';
 import { MusicPanel } from '@/components/campaign/MusicPanel';
 import { InviteButton } from '@/components/friends/CampaignInviteDialog';
 import { DangerZone } from '@/components/campaign/DangerZone';
-import { GameMasterJournal } from '@/components/campaign/JournalPanel';
 import { GameMasterInitiative } from '@/components/live/InitiativePanel';
 import { RollLog } from '@/components/live/RollLog';
 import { GameMasterSeals, RequestRollDialog } from '@/components/live/SealPanels';
 import { GameMasterPlayers, GameMasterSessionBar } from '@/components/live/SessionPanels';
 import { useLiveSession } from '@/components/live/use-live-session';
+import { CampaignStory, type StoryPart } from '@/components/story/CampaignStory';
 import { TabBar, type TabItem } from '@/components/TabBar';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -58,6 +58,7 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
   );
   const [tab, setTab] = useState<Tab>('mesa');
   // Cada grupo lembra a parte aberta enquanto o Mestre passeia pelas outras abas.
+  const [storyPart, setStoryPart] = useState<StoryPart>('quadro');
   const [collection, setCollection] = useState<Collection>('imagens');
   const [reference, setReference] = useState<Reference>('bestiario');
   // Pedir rolagem: aberto pela barra da sessão (todos) ou pelo card de um jogador (só ele).
@@ -209,7 +210,9 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
               />
             </>
           )}
-          {main === 'historia' && <GameMasterJournal campaignId={campaign.id} />}
+          {main === 'historia' && (
+            <CampaignStory campaignId={campaign.id} part={storyPart} onPart={setStoryPart} />
+          )}
           {main === 'acervo' && (
             <>
               <TabBar

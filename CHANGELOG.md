@@ -6,8 +6,12 @@ As mudanças de cada versão, para quem usa o Tabularium RPG. Detalhes técnicos
 
 ### Campanha
 
-- **Abas agrupadas para o Mestre:** **Mesa** (os jogadores e o convite), **História** (o diário), **Acervo** (imagens e música), **Consulta** (bestiário e códice) e **Ajustes** (capa, convite e excluir). No celular, o combate e as rolagens continuam como abas. Nada se perde: só muda de lugar.
+- **Abas agrupadas para o Mestre:** **Mesa** (os jogadores e o convite), **História** (quadro, notas e diário), **Acervo** (imagens e música), **Consulta** (bestiário e códice) e **Ajustes** (capa, convite e excluir). No celular, o combate e as rolagens continuam como abas. Nada se perde: só muda de lugar.
 - **O diário sai de baixo da mesa** nas telas largas e fica na aba **História**, igual em todo tamanho de tela.
+- **Quadro da história:** colunas com cartões para planejar a campanha (**Ideias**, **Preparar**, **Em jogo** e **Feito**, ou as que você criar). Arraste os cartões, ou use o menu de cada um. No celular, segure o cartão um instante para arrastar.
+- **Notas da história:** uma por cena, pessoa ou lugar, com tipo, busca e a formatação do códice. `[[Nome da nota]]` liga uma a outra: um toque abre, ou cria a que ainda não existe, e cada nota mostra onde é citada. Trocar o título acompanha as ligações.
+- **O cartão é a própria nota:** abrir um no quadro mostra o texto dela. Tirar do quadro não apaga nada.
+- **Só o Mestre vê** o quadro e as notas: ficam no aparelho dele e entram na cópia de segurança. O que vai para a mesa continua sendo o diário.
 
 ### Amigos
 

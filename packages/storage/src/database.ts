@@ -10,6 +10,8 @@ import type {
   RollEntry,
   SecretValuesRecord,
   SessionStateRecord,
+  StoryColumn,
+  StoryNote,
   SystemTemplate,
   TemplateDraft,
 } from '@tabula/domain';
@@ -50,6 +52,19 @@ export interface JournalRecord {
   entry: JournalEntry;
 }
 
+/** Uma nota da história do Mestre, guardada por campanha. */
+export interface StoryNoteRecord {
+  campaignId: string;
+  id: string;
+  note: StoryNote;
+}
+
+/** As colunas do quadro da história de uma campanha. */
+export interface StoryBoardRecord {
+  campaignId: string;
+  columns: StoryColumn[];
+}
+
 /** Uma mensagem do chat de uma campanha. */
 export interface ChatRecord {
   campaignId: string;
@@ -87,6 +102,8 @@ export class TabulaDatabase extends Dexie {
   chat!: Table<ChatRecord, [string, string]>;
   tracks!: Table<TrackRecord, [string, string]>;
   friends!: EntityTable<Friend, 'code'>;
+  storyNotes!: Table<StoryNoteRecord, [string, string]>;
+  storyBoards!: EntityTable<StoryBoardRecord, 'campaignId'>;
 
   constructor(name: string = DEFAULT_DATABASE_NAME) {
     super(name);
@@ -138,6 +155,11 @@ export class TabulaDatabase extends Dexie {
     // v12: amigos, pedidos de amizade e bloqueados (as chaves ficam em `settings`).
     this.version(12).stores({
       friends: 'code',
+    });
+    // v13: história do Mestre (notas e colunas do quadro). Só acrescenta tabelas.
+    this.version(13).stores({
+      storyNotes: '[campaignId+id], campaignId',
+      storyBoards: 'campaignId',
     });
   }
 }

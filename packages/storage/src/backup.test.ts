@@ -14,6 +14,7 @@ import {
   DexieDeviceRepository,
   DexieGmKeyRepository,
   DexieSheetRepository,
+  DexieStoryRepository,
   DexieTemplateRepository,
   DexieTrackRepository,
 } from './repositories';
@@ -116,6 +117,22 @@ describe('cópia de segurança', () => {
     const mine = await tracks.get('c1', 'minha');
     expect(mine?.data).toEqual(mp3(50));
     expect(await tracks.get('c1', 'recebida')).toBeUndefined();
+  });
+
+  it('leva a história do Mestre e recusa uma nota alterada', async () => {
+    const note = { id: 'n1', title: 'A capela', body: 'Ver [[Marta]]', createdAt: 1, updatedAt: 1 };
+    const columns = [{ id: 'ato-1', name: 'Ato 1' }];
+    const source = new DexieStoryRepository(old);
+    await source.change('c1', () => [note]);
+    await source.saveColumns('c1', columns);
+    const text = await createBackup(old, { media: false });
+    const read = readBackup(text, fresh.verno);
+    if (!read.ok) throw new Error(read.error.message);
+    await restoreBackup(fresh, read.value);
+    const restored = new DexieStoryRepository(fresh);
+    expect(await restored.list('c1')).toEqual([note]);
+    expect(await restored.getColumns('c1')).toEqual(columns);
+    expect(readBackup(text.replace('"A capela"', '""'), fresh.verno).ok).toBe(false);
   });
 
   it('sem imagens e trilhas, as do aparelho ficam como estavam', async () => {

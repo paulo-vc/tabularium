@@ -26,10 +26,10 @@ export type CodexPage = z.infer<typeof CodexPageSchema>;
 export const CODEX_DEFAULT_CATEGORY = 'Geral';
 
 /** Páginas agrupadas por categoria, na ordem em que cada categoria aparece primeiro. */
-export function codexByCategory(
-  pages: readonly CodexPage[],
-): { category: string; pages: CodexPage[] }[] {
-  const groups = new Map<string, CodexPage[]>();
+export function codexByCategory<T extends CodexPage>(
+  pages: readonly T[],
+): { category: string; pages: T[] }[] {
+  const groups = new Map<string, T[]>();
   for (const page of pages) {
     const category = page.category?.trim() || CODEX_DEFAULT_CATEGORY;
     const group = groups.get(category);
@@ -42,7 +42,7 @@ export function codexByCategory(
 const normalize = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 /** Busca no título, na categoria e no texto, ignorando acentos e maiúsculas. */
-export function searchCodex(pages: readonly CodexPage[], query: string): CodexPage[] {
+export function searchCodex<T extends CodexPage>(pages: readonly T[], query: string): T[] {
   const terms = normalize(query).split(/\s+/).filter(Boolean);
   if (terms.length === 0) return [...pages];
   return pages.filter((page) => {
@@ -51,10 +51,16 @@ export function searchCodex(pages: readonly CodexPage[], query: string): CodexPa
   });
 }
 
+/** Dois títulos são o mesmo, sem diferenciar acentos e maiúsculas. */
+export const sameTitle = (a: string, b: string): boolean =>
+  normalize(a.trim()) === normalize(b.trim());
+
 /** A página com esse título (para os links `[[Título]]`), sem diferenciar acentos e maiúsculas. */
-export function findCodexPage(pages: readonly CodexPage[], title: string): CodexPage | undefined {
-  const wanted = normalize(title.trim());
-  return pages.find((page) => normalize(page.title.trim()) === wanted);
+export function findCodexPage<T extends CodexPage>(
+  pages: readonly T[],
+  title: string,
+): T | undefined {
+  return pages.find((page) => sameTitle(page.title, title));
 }
 
 /**
