@@ -32,6 +32,21 @@ export function useSeesGmContent(template: SystemTemplate | undefined): boolean 
   return template?.source === 'local' || mastering === true;
 }
 
+/** O que dá para ler num sistema: o códice e o bestiário, só com o que cabe a quem lê. */
+export function readableParts(template: SystemTemplate, seesGm: boolean) {
+  return {
+    pages: (template.codex ?? []).filter((page) => seesGm || !page.gmOnly),
+    creatures: seesGm || template.bestiaryForPlayers ? (template.bestiary ?? []) : [],
+  };
+}
+
+/** Rótulo do botão que abre a leitura do sistema, ou `null` se não há nada para ler. */
+export function readingLabel({ pages, creatures }: ReturnType<typeof readableParts>) {
+  if (pages.length > 0 && creatures.length > 0) return 'Códice e bestiário';
+  if (pages.length > 0) return 'Códice';
+  return creatures.length > 0 ? 'Bestiário' : null;
+}
+
 /** O códice do sistema da campanha, com a volta para a campanha (o jogador consulta na mesa). */
 export function CampaignCodexPage({ campaignId }: { campaignId: string }) {
   const { campaignRepository } = useServices();
@@ -59,7 +74,7 @@ export function CampaignCodexPage({ campaignId }: { campaignId: string }) {
   );
 }
 
-/** Um sistema por dentro: o códice e, para o Mestre, o bestiário. */
+/** Um sistema por dentro: o códice e o bestiário (este, se for o Mestre ou se o autor o abriu). */
 export function SystemPage({
   id,
   back = { href: '/sistemas', label: 'Voltar aos sistemas' },
@@ -70,7 +85,7 @@ export function SystemPage({
   const { catalog } = useServices();
   const template = useLiveQuery(async () => (await catalog.get(id)) ?? null, [catalog, id]);
   const seesGm = useSeesGmContent(template ?? undefined);
-  const [tab, setTab] = useState<Tab>('codice');
+  const [tab, setTab] = useState<Tab | null>(null);
 
   if (template === undefined) return null;
   if (template === null) {
@@ -85,15 +100,17 @@ export function SystemPage({
     );
   }
 
-  const pages = (template.codex ?? []).filter((page) => seesGm || !page.gmOnly);
-  const bestiary = template.bestiary ?? [];
+  const { pages, creatures: bestiary } = readableParts(template, seesGm);
+  const showsBestiary = seesGm || bestiary.length > 0;
   const tabs: { id: Tab; label: string; icon: typeof BookOpenIcon; count: number }[] = [
     { id: 'codice', label: 'Códice', icon: BookOpenIcon, count: pages.length },
-    ...(seesGm
+    ...(showsBestiary
       ? [{ id: 'bestiario' as const, label: 'Bestiário', icon: SkullIcon, count: bestiary.length }]
       : []),
   ];
-  const current = seesGm ? tab : 'codice';
+  // Sem escolha, abre na parte que tem conteúdo.
+  const first: Tab = pages.length === 0 && bestiary.length > 0 ? 'bestiario' : 'codice';
+  const current = showsBestiary ? (tab ?? first) : 'codice';
 
   return (
     <div className="space-y-4">

@@ -381,6 +381,8 @@ export const SystemTemplateSchema = z.object({
   codex: z.array(CodexPageSchema).max(CODEX_PAGE_LIMIT).optional(),
   /** Criaturas prontas do sistema, para o Mestre usar no combate ou copiar para a campanha. */
   bestiary: BestiarySchema.optional(),
+  /** O autor abriu o bestiário para leitura: os jogadores também o veem. Sem isso, só o Mestre. */
+  bestiaryForPlayers: z.boolean().optional(),
   /** Características de uma criatura nova (ex.: "CA", "Deslocamento"); sem isso, as padrão. */
   creatureStats: z.array(z.string().trim().min(1).max(40)).max(CREATURE_STAT_LIMIT).optional(),
   fields: z.array(FieldDefSchema).min(1).max(LIMITS.fields),

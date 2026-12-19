@@ -38,6 +38,7 @@ import {
 } from '@/components/ui/card';
 import { downloadFile } from '@/lib/browser-files';
 import { SystemIcon } from '@/components/SystemIcon';
+import { readableParts, readingLabel, useSeesGmContent } from '@/pages/SystemPage';
 
 const SOURCE_LABEL: Record<SystemTemplate['source'], string> = {
   builtin: 'Nativo',
@@ -127,14 +128,7 @@ export function SystemsPage() {
                   </p>
                 )}
                 <div className="flex flex-wrap gap-2">
-                  {(template.codex?.length ?? 0) + (template.bestiary?.length ?? 0) > 0 && (
-                    <Button variant="outline" size="sm" asChild>
-                      <Link href={`/sistemas/${template.id}`}>
-                        <BookOpenIcon />
-                        {template.codex?.length ? 'Códice' : 'Bestiário'}
-                      </Link>
-                    </Button>
-                  )}
+                  <ReadButton template={template} />
                   <Button
                     variant="outline"
                     size="sm"
@@ -200,6 +194,19 @@ export function SystemsPage() {
         </AlertDialogContent>
       </AlertDialog>
     </div>
+  );
+}
+
+/** Abre a leitura do sistema (códice e bestiário), para o Mestre e para os jogadores. */
+function ReadButton({ template }: { template: SystemTemplate }) {
+  const label = readingLabel(readableParts(template, useSeesGmContent(template)));
+  if (!label) return null;
+  return (
+    <Button variant="outline" size="sm" asChild>
+      <Link href={`/sistemas/${template.id}`}>
+        <BookOpenIcon /> {label}
+      </Link>
+    </Button>
   );
 }
 
