@@ -198,14 +198,19 @@ export function GameMasterView({ campaign, place }: { campaign: Campaign; place:
           )}
           {main === 'acervo' && (
             <>
-              <TabBar
-                label="Partes do acervo"
-                variant="pilulas"
-                tabs={collections}
-                active={collection}
-                onChange={(part) => navigate(campaignPath(campaign.id, 'acervo', part))}
-              />
-              {collection === 'documentos' && <DocumentsPanel campaign={campaign} />}
+              {/* No celular, um documento aberto usa a tela: a seta dele volta à lista. */}
+              <div className={cn(collection === 'documentos' && place.item && 'max-md:hidden')}>
+                <TabBar
+                  label="Partes do acervo"
+                  variant="pilulas"
+                  tabs={collections}
+                  active={collection}
+                  onChange={(part) => navigate(campaignPath(campaign.id, 'acervo', part))}
+                />
+              </div>
+              {collection === 'documentos' && (
+                <DocumentsPanel campaign={campaign} openId={place.item} />
+              )}
               {collection === 'imagens' && <CutscenePanel campaignId={campaign.id} />}
               {collection === 'musica' && <MusicPanel campaignId={campaign.id} />}
             </>

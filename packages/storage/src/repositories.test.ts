@@ -20,6 +20,7 @@ import {
   DexieCampaignRepository,
   DexieSessionStateRepository,
   DexieDeviceRepository,
+  DexieDocumentRepository,
   DexieDraftRepository,
   DexieRollLogRepository,
   DexieChatRepository,
@@ -327,6 +328,35 @@ describe('DexieDeviceRepository: nome de exibição', () => {
     expect(await device.getDisplayName()).toBeUndefined();
     await device.setDisplayName('  Paulo  ');
     expect(await device.getDisplayName()).toBe('Paulo');
+  });
+});
+
+describe('DexieDocumentRepository', () => {
+  it('muda a partir do documento de agora; o jogador só perde os recebidos que saíram', async () => {
+    const documents = new DexieDocumentRepository(db);
+    const doc = (id: string, origin: 'mestre' | 'recebido') => ({
+      id,
+      template: 'carta' as const,
+      title: id,
+      body: '',
+      origin,
+      createdAt: 1,
+      updatedAt: 1,
+    });
+    await documents.save('c1', doc('rascunho', 'mestre'));
+    await Promise.all(
+      ['a', 'b'].map((letter) =>
+        documents.change('c1', 'rascunho', (d) => ({ ...d, body: d.body + letter })),
+      ),
+    );
+    expect((await documents.list('c1'))[0]?.body).toBe('ab');
+    expect(await documents.change('c1', 'nenhum', (d) => d)).toBeUndefined();
+
+    await documents.save('c1', doc('recebido', 'recebido'));
+    await documents.keepOnly('c1', []);
+    expect((await documents.list('c1')).map((d) => d.id)).toEqual(['rascunho']);
+    await documents.deleteCampaign('c1');
+    expect(await documents.list('c1')).toEqual([]);
   });
 });
 

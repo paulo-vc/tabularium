@@ -446,17 +446,25 @@ export class DexieDocumentRepository implements DocumentRepository {
     return records.map((record) => record.document);
   }
 
-  async get(campaignId: string, documentId: string): Promise<StoredDocument | undefined> {
-    const record = await this.db.documents.get([campaignId, documentId]);
-    return record?.document;
-  }
-
   async save(campaignId: string, document: StoredDocument): Promise<void> {
     const parsed = StoredDocumentSchema.safeParse(document);
     if (!parsed.success) {
       throw new InvalidDataError('Documento inválido', zodIssues(parsed.error.issues));
     }
     await this.db.documents.put({ campaignId, id: parsed.data.id, document: parsed.data });
+  }
+
+  async change(
+    campaignId: string,
+    documentId: string,
+    change: (document: StoredDocument) => StoredDocument | null,
+  ): Promise<StoredDocument | undefined> {
+    return this.db.transaction('rw', this.db.documents, async () => {
+      const current = (await this.db.documents.get([campaignId, documentId]))?.document;
+      const next = current && change(current);
+      if (next) await this.save(campaignId, next);
+      return next ?? current;
+    });
   }
 
   async delete(campaignId: string, documentId: string): Promise<void> {

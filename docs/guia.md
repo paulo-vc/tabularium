@@ -30,11 +30,11 @@ A ficha calcula sozinha o que depende de outros valores (modificadores, perícia
 
 ![O Mestre com a sessão aberta](imagens/mestre-sessao.png)
 
-Na sessão, o Mestre também tem: o **combate** (ordem de turno, com criaturas ocultas que só ele vê e criaturas com PV, dano e cura em um toque), as **rolagens** (inclusive secretas), **cutscene** (imagens em tela cheia para a mesa), **música** (trilhas que tocam no aparelho de todos), o **diário** (notas só suas e entradas para a mesa) e a ficha de cada jogador, que ele pode alterar.
+Na sessão, o Mestre também tem: o **combate** (ordem de turno, com criaturas ocultas que só ele vê e criaturas com PV, dano e cura em um toque), as **rolagens** (inclusive secretas), **cutscene** (imagens em tela cheia para a mesa), **documentos** (cartas, jornais e outros papéis para os jogadores), **música** (trilhas que tocam no aparelho de todos), o **diário** (notas só suas e entradas para a mesa) e a ficha de cada jogador, que ele pode alterar.
 
 ![Combate com uma criatura](imagens/combate.png)
 
-**As partes da campanha.** **Mesa** (os jogadores e o convite), **História** (capítulos, canvas, grafo, colunas e diário), **Acervo** (imagens e música), **Consulta** (bestiário e códice) e **Ajustes** (capa, convite e excluir). No computador, elas ficam numa coluna ao lado do menu do app, e o combate e as rolagens aparecem ao lado da mesa. No celular, ficam na barra de baixo, junto com o combate e as rolagens, e o resto está em **Mais**.
+**As partes da campanha.** **Mesa** (os jogadores e o convite), **História** (capítulos, canvas, grafo, colunas e diário), **Acervo** (documentos, imagens e música), **Consulta** (bestiário e códice) e **Ajustes** (capa, convite e excluir). No computador, elas ficam numa coluna ao lado do menu do app, e o combate e as rolagens aparecem ao lado da mesa. No celular, ficam na barra de baixo, junto com o combate e as rolagens, e o resto está em **Mais**.
 
 **História.** É onde você prepara a campanha. São as mesmas notas, vistas de quatro jeitos:
 
@@ -58,6 +58,8 @@ Um toque na ligação abre a página, ou cria a nota que falta; com o cursor em 
 
 **Bestiário.** Em **Consulta → Bestiário**, na campanha, ficam as criaturas: as que vêm com o sistema (o D&D 5e traz algumas do SRD) e as suas, criadas ali ou copiadas do sistema para ajustar. Cada uma tem PV, iniciativa, características, ataques e habilidades. No combate, escolha a criatura em **Do bestiário**: nome, iniciativa e PV já vêm preenchidos. Na ordem de turno, toque no PV para dar dano ou curar, e na ficha da criatura para rolar os ataques dela (se quiser, em segredo). Os jogadores veem só se ela está ilesa, ferida, muito ferida ou caída.
 
+**Documentos.** Em **Acervo → Documentos**, escolha o modelo (pergaminho, carta, jornal, ficha policial, e-mail ou celular) e escreva: o papel aparece ao lado ou, no celular, na aba **Ver**. O texto salva sozinho. No modelo de celular, cada mensagem tem uma seta que troca o lado dela, e **Enter** começa a próxima. **Mandar** escolhe entre todos ou um jogador: quem está na mesa vê o papel abrir em tela cheia, e quem está fora recebe ao entrar na sessão. Se você mudar o texto depois, os jogadores continuam com a versão mandada até você mandar de novo. **Tirar dos jogadores**, no mesmo menu, recolhe o documento.
+
 **Dados lacrados.** Em **Pedir rolagem**, na barra da sessão ou no card de um jogador, escolha o teste, quem rola, a DT (só você vê) e deixe **Lacrada** ligada: cada um vê só o próprio resultado, e você e a mesa veem o selo com o cadeado. Revele todos de uma vez ou um a um. Com **Dados lacrados** ligado na barra da sessão, toda rolagem dos jogadores chega lacrada. O resultado revelado vem conferido com o lacre: ninguém troca o número depois de rolar. A mesa toda precisa estar na mesma versão do app.
 
 **Condições no combate.** O botão de etiqueta, em cada linha da ordem de turno, marca condições em quem está no combate, jogador ou criatura: as do códice do sistema num toque (no D&D 5e, Caído, Envenenado, Atordoado…) ou qualquer outra digitada ("Concentrado em Bênção"). Em **Duração**, escolha antes de marcar por quantas rodadas ela vale: a condição pega as próximas vezes do participante (contando a atual, se for a vez dele) e some sozinha quando a última termina; o número ao lado mostra as rodadas que faltam. A mesa toda vê. Tocando numa condição que tem página no códice, ela abre ali mesmo, para todos; na ficha, as condições marcadas abrem a página do mesmo jeito.
@@ -73,6 +75,8 @@ Um toque na ligação abre a página, ou cria a nota que falta; com o cursor em 
 ![A campanha do lado do jogador](imagens/jogador-campanha.png)
 
 **Anotações.** A aba **Anotações** da ficha guarda um cartão para cada pista, pessoa, lugar, missão ou sessão. Toque em **+ Anotação** para criar e no cartão para abrir. O texto aceita a mesma formatação da [História](#para-o-mestre): `[[` liga a outra anotação, ou a uma página do códice, e `#` põe uma tag. Só você vê o que anota. Numa campanha, **Mostrar ao Mestre** deixa o Mestre ler aquela anotação, e **Esconder do Mestre** volta atrás. As anotações vão junto com a ficha quando você a exporta, também as que só você vê.
+
+**Documentos.** O que o Mestre manda abre em tela cheia e fica guardado em **Documentos**, na página da campanha, para reler mesmo fora da sessão.
 
 Quando chega a sua vez no combate, o app avisa com uma faixa grande na tela e um som (e, no computador, o ícone pisca na barra de tarefas).
 

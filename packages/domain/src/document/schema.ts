@@ -19,34 +19,52 @@ export const DOCUMENT_BODY_LIMIT = 20_000;
 /** Quantos documentos compartilhados o Mestre mantém em sincronia com cada jogador. */
 export const DOCUMENT_SHARED_LIMIT = 200;
 
+/** Quantas letras cabem em cada detalhe do documento. */
+export const DOCUMENT_META_LIMITS = {
+  publication: 80,
+  date: 80,
+  stamp: 30,
+  from: 100,
+  to: 100,
+  caseNumber: 60,
+} as const;
+export type DocumentMetaKey = keyof typeof DOCUMENT_META_LIMITS;
+
 /**
- * Campos extras opcionais conforme o modelo (ex.: nome do jornal, carimbo da ficha policial,
- * remetente e destinatário do e-mail). Ficam guardados mesmo ao trocar de modelo.
+ * Os detalhes de cada modelo (o nome do jornal, o carimbo, quem assina). Ficam guardados ao
+ * trocar de modelo; um que ficou vazio não aparece no documento.
  */
 export const DocumentMetaSchema = z.object({
-  /** Nome da publicação (jornal). */
-  publication: z.string().trim().max(80).optional(),
-  /** Data, edição ou horário (jornal, carta, policial, e-mail). */
-  date: z.string().trim().max(80).optional(),
-  /** Carimbo (ficha policial, ex.: "SIGILOSO"). */
-  stamp: z.string().trim().max(30).optional(),
-  /** Remetente ou responsável (e-mail, carta, policial). */
-  from: z.string().trim().max(100).optional(),
-  /** Destinatário ou número do caso (e-mail, carta, policial). */
-  to: z.string().trim().max(100).optional(),
+  /** Nome do jornal. */
+  publication: z.string().trim().max(DOCUMENT_META_LIMITS.publication).optional(),
+  /** Data, edição ou hora. */
+  date: z.string().trim().max(DOCUMENT_META_LIMITS.date).optional(),
+  /** Carimbo da ficha policial. */
+  stamp: z.string().trim().max(DOCUMENT_META_LIMITS.stamp).optional(),
+  /** Quem assina, manda ou responde pelo documento. */
+  from: z.string().trim().max(DOCUMENT_META_LIMITS.from).optional(),
+  /** Para quem é. */
+  to: z.string().trim().max(DOCUMENT_META_LIMITS.to).optional(),
+  /** Número do caso, na ficha policial. */
+  caseNumber: z.string().trim().max(DOCUMENT_META_LIMITS.caseNumber).optional(),
 });
 export type DocumentMeta = z.infer<typeof DocumentMetaSchema>;
+
+/** O que se escreve num documento. */
+export const DocumentContentSchema = z.object({
+  template: DocumentTemplateSchema,
+  title: LabelSchema,
+  body: z.string().max(DOCUMENT_BODY_LIMIT),
+  meta: DocumentMetaSchema.optional(),
+});
+export type DocumentContent = z.infer<typeof DocumentContentSchema>;
 
 /**
  * O que viaja pela sessão ao vivo quando o Mestre manda um documento: só texto e modelo
  * (leve, sem imagem) e sem a lista de quem mais recebeu.
  */
-export const SharedDocumentSchema = z.object({
+export const SharedDocumentSchema = DocumentContentSchema.extend({
   id: IdSchema,
-  template: DocumentTemplateSchema,
-  title: LabelSchema,
-  body: z.string().max(DOCUMENT_BODY_LIMIT),
-  meta: DocumentMetaSchema.optional(),
   createdAt: TimestampSchema,
   updatedAt: TimestampSchema,
 });
@@ -73,6 +91,11 @@ export const StoredDocumentSchema = SharedDocumentSchema.extend({
   origin: z.enum(['mestre', 'recebido']),
   audience: DocumentAudienceSchema.optional(),
   sentAt: TimestampSchema.optional(),
+  /**
+   * Como estava ao ser mandado, que é o que os jogadores veem. O Mestre continua escrevendo sem
+   * que eles acompanhem; mandar de novo troca esta versão.
+   */
+  sent: DocumentContentSchema.optional(),
 });
 export type StoredDocument = z.infer<typeof StoredDocumentSchema>;
 
@@ -98,16 +121,40 @@ export function addDocumentRecipient(
   return existing.includes(target) ? existing : [...existing, target];
 }
 
-/** Remove campos privados do Mestre antes de enviar o documento pela sessão. */
+/** Só o que se escreve, sem os campos de quem guarda. */
+export const documentContent = ({
+  template,
+  title,
+  body,
+  meta,
+}: DocumentContent): DocumentContent => ({
+  template,
+  title,
+  body,
+  ...(meta ? { meta } : {}),
+});
+
+export function sameDocumentContent(a: DocumentContent, b: DocumentContent): boolean {
+  const keys = Object.keys(DOCUMENT_META_LIMITS) as DocumentMetaKey[];
+  return (
+    a.template === b.template &&
+    a.title === b.title &&
+    a.body === b.body &&
+    keys.every((key) => (a.meta?.[key] ?? '') === (b.meta?.[key] ?? ''))
+  );
+}
+
+/** O Mestre mexeu no documento depois de mandar: os jogadores ainda veem o de antes. */
+export const changedSinceSent = (doc: StoredDocument): boolean =>
+  isDocumentShared(doc) && doc.sent !== undefined && !sameDocumentContent(doc, doc.sent);
+
+/** O documento como os jogadores o veem: a versão mandada, sem os campos privados do Mestre. */
 export function toSharedDocument(doc: StoredDocument): SharedDocument {
   return {
+    ...documentContent(doc.sent ?? doc),
     id: doc.id,
-    template: doc.template,
-    title: doc.title,
-    body: doc.body,
-    ...(doc.meta ? { meta: doc.meta } : {}),
     createdAt: doc.createdAt,
-    updatedAt: doc.updatedAt,
+    updatedAt: doc.sentAt ?? doc.updatedAt,
   };
 }
 
@@ -125,8 +172,30 @@ export const newestDocumentsFirst = <
 export const documentsForPlayer = (
   docs: readonly StoredDocument[],
   userId: string,
-): StoredDocument[] =>
-  newestDocumentsFirst(docs.filter((doc) => canSeeDocument(doc, userId))).slice(
-    0,
-    DOCUMENT_SHARED_LIMIT,
-  );
+): SharedDocument[] =>
+  newestDocumentsFirst(
+    docs.filter((doc) => canSeeDocument(doc, userId)).map(toSharedDocument),
+  ).slice(0, DOCUMENT_SHARED_LIMIT);
+
+// ---------- Conversa de celular ----------
+
+/** Uma mensagem da conversa: `mine` é de quem tem o aparelho na mão (à direita). */
+export interface ConversationMessage {
+  text: string;
+  mine: boolean;
+}
+
+/** As mensagens no texto do documento: uma por linha, com `>` nas de quem tem o aparelho. */
+export const parseConversation = (body: string): ConversationMessage[] =>
+  body.split(/\r?\n/).flatMap((line) => {
+    const mine = /^\s*>/.test(line);
+    const text = (mine ? line.replace(/^\s*>/, '') : line).trim();
+    return text ? [{ text, mine }] : [];
+  });
+
+export const formatConversation = (messages: readonly ConversationMessage[]): string =>
+  messages
+    .map(({ text, mine }) => ({ text: text.replace(/\s+/g, ' ').trim(), mine }))
+    .filter(({ text }) => text)
+    .map(({ text, mine }) => (mine ? `> ${text}` : text.replace(/^>+\s*/, '')))
+    .join('\n');

@@ -104,6 +104,29 @@ describe('documentos na sessão', () => {
     expect(ana.presented).toEqual([]);
   });
 
+  it('o que o Mestre escreve depois de mandar só chega quando ele manda de novo', async () => {
+    const network = new MemoryNetwork();
+    const host = startHost(network);
+    const ana = startPlayer(network, 'ana', 's1', 'Ana');
+    await network.settle();
+
+    const sent = { template: 'carta', title: 'A carta', body: 'Venha logo.' } as const;
+    host.setDocuments([doc('d1', { ...sent, sent, sentAt: 2, updatedAt: 2 })]);
+    await network.settle();
+    expect(ana.docs.get('d1')?.body).toBe('Venha logo.');
+
+    const body = 'Venha logo. O barão é o culpado.';
+    host.setDocuments([doc('d1', { ...sent, body, sent, sentAt: 2, updatedAt: 3 })]);
+    await network.settle();
+    expect(ana.docs.get('d1')?.body).toBe('Venha logo.');
+
+    host.setDocuments([
+      doc('d1', { ...sent, body, sent: { ...sent, body }, sentAt: 4, updatedAt: 4 }),
+    ]);
+    await network.settle();
+    expect(ana.docs.get('d1')?.body).toBe(body);
+  });
+
   it('retirar ou apagar um documento remove da lista de quem tinha acesso', async () => {
     const network = new MemoryNetwork();
     const host = startHost(network);

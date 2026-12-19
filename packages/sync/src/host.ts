@@ -450,9 +450,10 @@ export class SessionHost {
       }
       for (const doc of visible) {
         const before = prev.get(doc.id);
-        const wasVisible = before !== undefined && canSeeDocument(before, entry.userId);
-        if (!wasVisible || before.updatedAt !== doc.updatedAt) {
-          this.send(entry.peerId, encodeDocumentPut(toSharedDocument(doc), false));
+        const known = before !== undefined && canSeeDocument(before, entry.userId);
+        // Só uma versão mandada de novo segue: o que o Mestre escreve depois não aparece.
+        if (!known || toSharedDocument(before).updatedAt !== doc.updatedAt) {
+          this.send(entry.peerId, encodeDocumentPut(doc));
         }
       }
     }
@@ -756,9 +757,7 @@ export class SessionHost {
       // Os documentos que este jogador pode ver (sem abrir em tela cheia na reconexão).
       const visibleDocs = documentsForPlayer([...this.documents.values()], hello.userId);
       this.send(peerId, encodeDocumentKeep(visibleDocs.map((doc) => doc.id)));
-      for (const doc of visibleDocs) {
-        this.send(peerId, encodeDocumentPut(toSharedDocument(doc), false));
-      }
+      for (const doc of visibleDocs) this.send(peerId, encodeDocumentPut(doc));
     }
     this.notify();
   }

@@ -196,8 +196,16 @@ export interface JournalRepository {
  */
 export interface DocumentRepository {
   list(campaignId: string): Promise<StoredDocument[]>;
-  get(campaignId: string, documentId: string): Promise<StoredDocument | undefined>;
   save(campaignId: string, document: StoredDocument): Promise<void>;
+  /**
+   * Lê o documento, grava o que `change` devolver (`null` não muda nada) e o devolve, tudo numa
+   * transação: o texto salva sozinho enquanto o Mestre manda o documento.
+   */
+  change(
+    campaignId: string,
+    documentId: string,
+    change: (document: StoredDocument) => StoredDocument | null,
+  ): Promise<StoredDocument | undefined>;
   delete(campaignId: string, documentId: string): Promise<void>;
   /** Apaga os documentos recebidos que não estão em `keep` (o Mestre retirou ou apagou). */
   keepOnly(campaignId: string, keep: readonly string[]): Promise<void>;

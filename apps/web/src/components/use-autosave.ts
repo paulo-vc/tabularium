@@ -38,6 +38,7 @@ export function useAutosave<T extends object>(save: (changes: Partial<T>) => Pro
       clearTimeout(timer.current);
       timer.current = setTimeout(() => void write.current(), SAVE_DELAY);
     },
-    flush: () => void write.current(),
+    /** Grava já; a promessa termina quando gravou. */
+    flush: () => write.current(),
   };
 }

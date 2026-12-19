@@ -72,7 +72,7 @@ function renderApp(services: Services, hash: string) {
 }
 
 describe('documentos da campanha', () => {
-  it('o Mestre cria um documento com prévia ao vivo e manda só para uma jogadora; ela vê em tela cheia e relê na campanha', async () => {
+  it('o Mestre escolhe o modelo, escreve e manda só para uma jogadora, que lê e relê', async () => {
     const { campaign } = await setUpTable();
     await ana.session.joinAsPlayer(campaign.id);
     await bruno.session.joinAsPlayer(campaign.id);
@@ -85,34 +85,83 @@ describe('documentos da campanha', () => {
     });
 
     await openFromMore(user, 'Acervo');
-    // Documentos é a primeira parte do Acervo.
-    await user.click(screen.getByRole('button', { name: 'Ficha policial' }));
-    await user.type(screen.getByLabelText('Título da ficha'), 'Relatório da Trilha');
+    await user.click(await screen.findByRole('button', { name: 'Ficha policial' }));
+    const title = await screen.findByLabelText('Título');
+    await user.clear(title);
+    await user.type(title, 'Relatório da Trilha');
     await user.type(screen.getByLabelText('Texto'), 'Pegadas descalças indo para a mata.');
+    expect(screen.getByRole('heading', { name: 'Relatório da Trilha' })).toBeInTheDocument();
 
-    // Prévia ao vivo reflete o texto digitado e o modelo escolhido.
-    expect(screen.getByText('Relatório da Trilha')).toBeInTheDocument();
-
-    const anaId = await ana.device.getDeviceId();
-    await user.selectOptions(screen.getByLabelText('Mandar para'), anaId);
-    await user.click(screen.getByRole('button', { name: /Mandar agora/ }));
-
+    // Mandar leva o que acabou de ser escrito, sem botão de guardar.
+    await user.click(screen.getByRole('button', { name: 'Mandar' }));
+    await user.click(await screen.findByRole('menuitem', { name: 'Ana' }));
+    expect(await screen.findByText('Aberto na tela de Ana.')).toBeInTheDocument();
     await until(async () => {
-      expect((await ana.documents.list(campaign.id)).length).toBe(1);
-      expect((await bruno.documents.list(campaign.id)).length).toBe(0);
+      expect(await ana.documents.list(campaign.id)).toMatchObject([
+        { title: 'Relatório da Trilha', body: 'Pegadas descalças indo para a mata.' },
+      ]);
     });
+    expect(await bruno.documents.list(campaign.id)).toEqual([]);
 
-    // Na tela da Ana, o documento abre em tela cheia (como a cutscene) e fica na campanha.
+    // O que o Mestre escreve depois não aparece para ela até ele mandar de novo.
+    await user.type(screen.getByLabelText('Texto'), ' Foi o barão.');
+    expect(await screen.findByText('Ana · mudou depois de mandar')).toBeInTheDocument();
+    await network.settle();
+    expect((await ana.documents.list(campaign.id))[0]?.body).not.toContain('barão');
+
     cleanup();
     const anaUser = renderApp(ana, `#/campanhas/${campaign.id}`);
-    const dialog = await screen.findByRole('dialog', { name: 'Relatório da Trilha' });
-    expect(within(dialog).getByText(/Pegadas descalças/)).toBeInTheDocument();
+    const reader = await screen.findByRole('dialog', { name: 'Relatório da Trilha' });
+    expect(within(reader).getByText(/Pegadas descalças/)).toBeInTheDocument();
+    await anaUser.click(within(reader).getByRole('button', { name: 'Fechar' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
-    await anaUser.click(within(dialog).getByRole('button', { name: 'Fechar' }));
-    expect(screen.queryByRole('dialog', { name: 'Relatório da Trilha' })).not.toBeInTheDocument();
+    const received = await screen.findByRole('list', { name: 'Documentos recebidos' });
+    await anaUser.click(within(received).getByRole('button', { name: /Relatório da Trilha/ }));
+    expect(await screen.findByRole('dialog', { name: 'Relatório da Trilha' })).toBeInTheDocument();
+    await anaUser.keyboard('{Escape}');
 
-    // Mesmo depois de fechar o overlay, o documento continua na seção Documentos da campanha.
-    const receivedList = screen.getByRole('list', { name: 'Documentos recebidos' });
-    expect(within(receivedList).getByText('Relatório da Trilha')).toBeInTheDocument();
+    // Retirado pelo Mestre, some da lista dela.
+    const [doc] = await gm.documents.list(campaign.id);
+    await gm.documents.unshare(campaign.id, doc?.id ?? '');
+    await until(() => {
+      expect(screen.queryByRole('list', { name: 'Documentos recebidos' })).not.toBeInTheDocument();
+    });
+  });
+
+  it('salva sozinho ao sair, e sem sessão o documento espera a jogadora entrar', async () => {
+    const { campaign } = await setUpTable();
+    const user = renderApp(gm, `#/campanhas/${campaign.id}/acervo/documentos`);
+    await user.click(await screen.findByRole('button', { name: 'Celular' }));
+
+    const first = await screen.findByLabelText('Mensagem 1, do contato');
+    await user.type(first, 'Você ouviu o rádio?{Enter}Não volte lá.');
+    await user.click(screen.getByRole('button', { name: 'Mensagem' }));
+    await user.type(
+      await screen.findByLabelText('Mensagem 3, de quem tem o celular'),
+      'Quem é você?',
+    );
+    // Sem título não fica: volta o anterior.
+    await user.clear(screen.getByLabelText('Contato'));
+    await user.click(screen.getByRole('link', { name: 'Voltar aos documentos' }));
+
+    const saved = await screen.findByRole('list', { name: 'Documentos guardados' });
+    expect(within(saved).getByText('Rascunho')).toBeInTheDocument();
+    const [doc] = await gm.documents.list(campaign.id);
+    expect(doc).toMatchObject({
+      title: 'Número desconhecido',
+      body: 'Você ouviu o rádio?\nNão volte lá.\n> Quem é você?',
+    });
+
+    await user.click(within(saved).getByRole('link'));
+    await user.click(await screen.findByRole('button', { name: 'Mandar' }));
+    await user.click(await screen.findByRole('menuitem', { name: 'Todos' }));
+    expect(
+      await screen.findByText('Os jogadores recebem quando entrarem na sessão.'),
+    ).toBeInTheDocument();
+
+    await gm.session.startAsGameMaster(campaign.id);
+    await ana.session.joinAsPlayer(campaign.id);
+    await until(async () => expect(await ana.documents.list(campaign.id)).toHaveLength(1));
   });
 });

@@ -750,6 +750,11 @@ export class LiveSessionManager {
           }
         },
         onDocumentKeep: (ids) => {
+          // O Mestre retirou o que estava aberto na tela.
+          if (presentedDocument && !ids.includes(presentedDocument.doc.id)) {
+            presentedDocument = null;
+            publish();
+          }
           this.documents
             .keepOnly(campaignId, ids)
             .catch((error: unknown) => console.error('Falha ao atualizar os documentos', error));
@@ -801,8 +806,8 @@ export class LiveSessionManager {
         connection = null;
         // Sem o Mestre, a imagem que ele mostrava fecha e a música para; o modo e o pedido
         // voltam com ele (e os lacres da mesa, de novo).
+        // O documento fica: quem está lendo já o tem.
         cutscene = null;
-        presentedDocument = null;
         music = null;
         seals = { ...NO_PLAYER_SEALS, mine: seals.mine };
       }

@@ -75,7 +75,12 @@ export function App({ services }: { services: Services }) {
             </Switch>
           </AppShell>
         </Router>
-        <Toaster richColors position="bottom-center" />
+        <Toaster
+          richColors
+          position="bottom-center"
+          // No celular, acima da barra de baixo.
+          mobileOffset={{ bottom: 'calc(var(--barra-polegar, 0px) + 0.75rem)' }}
+        />
       </TooltipProvider>
     </ServicesProvider>
   );

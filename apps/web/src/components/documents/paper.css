@@ -1,0 +1,222 @@
+/*
+ * Os papéis dos documentos. Tudo em `em`: quem mostra escolhe o tamanho da letra e o papel
+ * acompanha (`--letra`). As cores são do papel, não do tema do app.
+ */
+@import '@fontsource/im-fell-english/400.css';
+@import '@fontsource/im-fell-english/400-italic.css';
+@import '@fontsource/old-standard-tt/400.css';
+@import '@fontsource/old-standard-tt/700.css';
+@import '@fontsource/special-elite/400.css';
+@import '@fontsource-variable/caveat';
+
+.papel {
+  container-type: inline-size;
+  width: 100%;
+  max-width: 28em;
+  font-size: var(--letra, 1rem);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.papel > div {
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+}
+.papel h3 {
+  font-family: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.papel .texto {
+  white-space: pre-wrap;
+}
+
+.papel-pergaminho > div {
+  padding: 1.9em 1.6em;
+  border-radius: 0.35em 0.35em 0.8em 0.8em;
+  background: radial-gradient(ellipse at center, #efdcae 55%, #c9a86a);
+  color: #3b2a14;
+  font:
+    1.125em/1.5 'IM Fell English',
+    Georgia,
+    serif;
+}
+.papel-pergaminho h3 {
+  margin-bottom: 0.5em;
+  font-size: 1.45em;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: center;
+}
+.papel-pergaminho .assina {
+  margin-top: 1.2em;
+  font-style: italic;
+  text-align: right;
+}
+
+/* A altura da linha é uma medida só: cada linha do texto cai na pauta. */
+.papel-carta > div {
+  --pauta: 1.25em;
+  padding: var(--pauta) 1.1em calc(2 * var(--pauta));
+  background: #f7f1e3
+    repeating-linear-gradient(
+      transparent 0 calc(var(--pauta) - 1px),
+      #c9d6e6 calc(var(--pauta) - 1px) var(--pauta)
+    );
+  color: #1f2a44;
+  font:
+    1.4em/1.25em 'Caveat Variable',
+    cursive;
+}
+.papel-carta h3 {
+  font-size: 1em;
+  font-weight: 700;
+}
+.papel-carta :is(.data, .assina) {
+  text-align: right;
+}
+.papel-carta .assina {
+  margin-top: 1.25em;
+}
+
+.papel-jornal > div {
+  padding: 1.1em 1.25em 1.4em;
+  background: #e8e3d6;
+  color: #1a1a1a;
+  font:
+    1em/1.4 'Old Standard TT',
+    Georgia,
+    serif;
+}
+.papel-jornal .nome {
+  padding-bottom: 0.1em;
+  border-bottom: 3px double currentColor;
+  font-size: 1.9em;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+}
+.papel-jornal .data {
+  padding: 0.25em 0;
+  border-bottom: 1px solid currentColor;
+  font-size: 0.8em;
+  text-align: center;
+}
+.papel-jornal h3 {
+  margin: 0.45em 0 0.35em;
+  font-size: 1.5em;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.papel-jornal .texto {
+  hyphens: auto;
+}
+@container (min-width: 24rem) {
+  .papel-jornal .texto {
+    columns: 2;
+    column-gap: 1.1em;
+    text-align: justify;
+  }
+}
+
+.papel-policial > div {
+  padding: 1.5em;
+  background: #e4dcc6;
+  color: #222;
+  font:
+    1em/1.5 'Special Elite',
+    'Courier New',
+    monospace;
+}
+.papel-policial .carimbo {
+  float: right;
+  max-width: 55%;
+  margin: 0.2em 0 0.6em 0.8em;
+  padding: 0.1em 0.5em;
+  border: 3px solid #b3261e;
+  color: #b3261e;
+  text-align: center;
+  text-transform: uppercase;
+  transform: rotate(-8deg);
+}
+.papel-policial h3 {
+  display: flow-root;
+  margin-bottom: 0.6em;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid currentColor;
+  font-size: 1.15em;
+  font-weight: 400;
+  line-height: 1.3;
+}
+.papel-policial dl {
+  clear: both;
+  margin-bottom: 1em;
+}
+.papel :is(dt, dd) {
+  display: inline;
+}
+
+.papel-email > div {
+  overflow: hidden;
+  border-radius: 0.4em;
+  background: #fff;
+  color: #222;
+  font:
+    1em/1.5 'Barlow',
+    sans-serif;
+}
+.papel-email header {
+  padding: 0.8em 1.1em;
+  background: #f1f3f4;
+  color: #555;
+  font-size: 0.9em;
+}
+.papel-email h3 {
+  margin-bottom: 0.25em;
+  color: #222;
+  font-size: 1.25em;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.papel-email .texto {
+  padding: 1.1em;
+}
+
+.papel-celular {
+  max-width: 21em;
+}
+.papel-celular > div {
+  min-height: 14em;
+  padding: 0.9em;
+  border: 0.4em solid #262421;
+  border-radius: 1.5em;
+  background: #0f1720;
+  color: #e8eef4;
+  font:
+    1em/1.35 'Barlow',
+    sans-serif;
+}
+.papel-celular header {
+  margin-bottom: 0.8em;
+  text-align: center;
+}
+.papel-celular h3 {
+  font-size: 1em;
+  font-weight: 600;
+}
+.papel-celular .data {
+  color: #9fb0c0;
+  font-size: 0.8em;
+}
+.papel-celular li {
+  width: fit-content;
+  max-width: 82%;
+  margin-bottom: 0.4em;
+  padding: 0.5em 0.8em;
+  border-radius: 1em 1em 1em 0.25em;
+  background: #22303d;
+}
+.papel-celular li.minha {
+  margin-left: auto;
+  border-radius: 1em 1em 0.25em;
+  background: #2f6d4f;
+}
