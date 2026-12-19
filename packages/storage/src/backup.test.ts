@@ -120,18 +120,31 @@ describe('cópia de segurança', () => {
   });
 
   it('leva a história do Mestre e recusa uma nota alterada', async () => {
-    const note = { id: 'n1', title: 'A capela', body: 'Ver [[Marta]]', createdAt: 1, updatedAt: 1 };
-    const columns = [{ id: 'ato-1', name: 'Ato 1' }];
+    const note = {
+      id: 'n1',
+      title: 'A capela',
+      body: 'Ver [[Marta]]',
+      chapter: { column: 'cap-1', order: 0 },
+      spot: { x: -40, y: 120 },
+      threads: [{ to: 'n2', label: 'guarda' }],
+      image: 'img-1',
+      createdAt: 1,
+      updatedAt: 1,
+    };
+    const outline = {
+      columns: [{ id: 'ideias', name: 'Ideias' }],
+      chapters: [{ id: 'cap-1', name: 'A chegada' }],
+    };
     const source = new DexieStoryRepository(old);
     await source.change('c1', () => [note]);
-    await source.saveColumns('c1', columns);
+    await source.saveOutline('c1', outline);
     const text = await createBackup(old, { media: false });
     const read = readBackup(text, fresh.verno);
     if (!read.ok) throw new Error(read.error.message);
     await restoreBackup(fresh, read.value);
     const restored = new DexieStoryRepository(fresh);
     expect(await restored.list('c1')).toEqual([note]);
-    expect(await restored.getColumns('c1')).toEqual(columns);
+    expect(await restored.getOutline('c1')).toEqual(outline);
     expect(readBackup(text.replace('"A capela"', '""'), fresh.verno).ok).toBe(false);
   });
 

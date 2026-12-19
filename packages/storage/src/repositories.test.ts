@@ -540,18 +540,22 @@ describe('DexieStoryRepository', () => {
     updatedAt: 1,
   });
 
-  it('guarda notas e colunas por campanha e apaga tudo com ela', async () => {
+  it('guarda notas, colunas e capítulos por campanha e apaga tudo com ela', async () => {
+    const outline = {
+      columns: [{ id: 'ideias', name: 'Ideias' }],
+      chapters: [{ id: 'cap-1', name: 'A chegada' }],
+    };
     const story = new DexieStoryRepository(db);
     await story.change('c1', () => [note('n1'), note('n2')]);
     await story.change('c2', () => [note('n1')]);
-    expect(await story.getColumns('c1')).toBeUndefined();
-    await story.saveColumns('c1', [{ id: 'ato-1', name: 'Ato 1' }]);
+    expect(await story.getOutline('c1')).toBeUndefined();
+    await story.saveOutline('c1', outline);
     await story.delete('c1', 'n2');
     expect(await story.list('c1')).toEqual([note('n1')]);
-    expect(await story.getColumns('c1')).toEqual([{ id: 'ato-1', name: 'Ato 1' }]);
+    expect(await story.getOutline('c1')).toEqual(outline);
     await story.deleteCampaign('c1');
     expect(await story.list('c1')).toEqual([]);
-    expect(await story.getColumns('c1')).toBeUndefined();
+    expect(await story.getOutline('c1')).toBeUndefined();
     expect(await story.list('c2')).toHaveLength(1);
   });
 
@@ -570,7 +574,9 @@ describe('DexieStoryRepository', () => {
     const broken = story.change('c1', () => [note('n1'), { ...note('n2'), title: '' }]);
     await expect(broken).rejects.toThrow(InvalidDataError);
     expect(await story.list('c1')).toEqual([]);
-    await expect(story.saveColumns('c1', [])).rejects.toThrow(InvalidDataError);
+    await expect(story.saveOutline('c1', { columns: [], chapters: [] })).rejects.toThrow(
+      InvalidDataError,
+    );
   });
 });
 

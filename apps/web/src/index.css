@@ -881,3 +881,101 @@ html {
     animation: os-marca 200ms ease-out;
   }
 }
+
+/*
+ * Canvas da história: o quadro de investigação. Cartões de papel claro, presos por alfinetes
+ * num fundo escuro e ligados por fios vermelhos. São as cores do objeto, iguais nos dois temas.
+ */
+.canvas-mesa {
+  background-color: #211b16;
+  background-image: radial-gradient(#ffffff17 1px, transparent 1px);
+  color: #e9e2d6;
+}
+.canvas-cartao {
+  position: absolute;
+  background: #efe6d2;
+  color: #2a221a;
+  border-radius: 2px;
+  box-shadow: 2px 4px 12px #0008;
+}
+.canvas-cartao:has([data-cartao]:focus-visible) {
+  outline: 2px solid #e9e2d6;
+  outline-offset: 3px;
+}
+.canvas-cartao-origem {
+  outline: 2px solid #d9443c;
+  outline-offset: 3px;
+}
+.canvas-trecho {
+  color: #5a4d3e;
+  line-height: 1.35;
+}
+.canvas-opcoes {
+  color: #6b5d4c;
+}
+.canvas-opcoes:hover {
+  background: #2a221a1a;
+}
+/* A área de toque é bem maior que o alfinete. */
+.canvas-alfinete {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  width: 36px;
+  height: 32px;
+  transform: translateX(-50%);
+  cursor: crosshair;
+  outline: none;
+}
+.canvas-alfinete::before {
+  content: '';
+  position: absolute;
+  top: 11px;
+  left: 11px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f0766e, #8f1a14 75%);
+  box-shadow: 1px 3px 4px #0007;
+  transition: transform 0.12s;
+}
+.canvas-alfinete:is(:hover, :focus-visible)::before {
+  transform: scale(1.35);
+}
+.canvas-fio {
+  fill: none;
+  stroke: #c8372f;
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.canvas-fio-alvo {
+  cursor: pointer;
+  outline: none;
+}
+.canvas-fio-alvo:is(:hover, :focus-visible) .canvas-fio,
+.canvas-fio-aberto {
+  stroke: #ff6258;
+  stroke-width: 3.5;
+}
+/* O que o texto já liga, mais discreto que um fio posto pelo Mestre. */
+.canvas-citacao {
+  fill: none;
+  stroke: #b3a898a0;
+  stroke-width: 1.5;
+  stroke-dasharray: 2 6;
+  stroke-linecap: round;
+}
+.canvas-etiqueta {
+  position: absolute;
+  width: max-content;
+  max-width: 12rem;
+  transform: translate(-50%, -50%);
+  padding: 0.0625rem 0.5rem;
+  background: #b52f28;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 2px;
+  cursor: pointer;
+}

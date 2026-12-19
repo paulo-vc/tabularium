@@ -2,16 +2,23 @@ import {
   DEFAULT_STORY_COLUMNS,
   err,
   moveStoryNote,
+  notesInColumn,
   ok,
   renameLinks,
   sameTitle,
+  setStoryThread,
+  STORY_CANVAS_REACH,
+  STORY_CHAPTER_LIMIT,
   STORY_BODY_LIMIT,
   STORY_COLUMN_LIMIT,
   storyTitleProblem,
   type Issue,
   type Result,
+  type StoryChapter,
   type StoryColumn,
+  type StoryList,
   type StoryNote,
+  type StoryOutline,
   type StoryRepository,
 } from '@tabula/domain';
 import type { Clock, IdGenerator } from './sheets';
@@ -19,9 +26,24 @@ import type { Clock, IdGenerator } from './sheets';
 const invalid = (message: string): Result<never, Issue> =>
   err({ code: 'historia-invalida', path: [], message });
 
+export interface NewStoryNote {
+  title?: string;
+  /** Sem `title`: o título provisório, numerado se já existir ("Nova pista 2"). */
+  fresh?: string;
+  category?: string;
+  body?: string;
+  image?: string;
+  /** No fim desta coluna do quadro. */
+  column?: string;
+  /** No fim deste capítulo. */
+  chapter?: string;
+  /** Neste ponto do canvas. */
+  spot?: { x: number; y: number };
+}
+
 /**
- * História da campanha, do lado do Mestre: notas ligadas por `[[Título]]` e o quadro, em que
- * cada cartão é uma nota. Nada daqui vai para a mesa.
+ * História da campanha, do lado do Mestre: notas ligadas por `[[Título]]`, organizadas em
+ * capítulos, nas colunas do quadro e no canvas. Nada daqui vai para a mesa.
  */
 export class StoryService {
   constructor(
@@ -36,23 +58,44 @@ export class StoryService {
     return notes.sort((a, b) => a.title.localeCompare(b.title, 'pt-BR', { numeric: true }));
   }
 
-  /** Nota nova. Sem título, ganha um provisório ("Nova nota 2"). */
+  /** Nota nova. Sem título, ganha um provisório. */
   async create(
     campaignId: string,
-    { title, column }: { title?: string; column?: string } = {},
+    { title, fresh = 'Nova nota', column, chapter, spot, ...details }: NewStoryNote = {},
   ): Promise<Result<StoryNote, Issue>> {
     const id = this.ids.newId();
     const now = this.clock.now();
     let problem: string | null = null;
     const changed = await this.story.change(campaignId, (notes) => {
-      let name = title?.trim() ?? 'Nova nota';
+      const base =
+        fresh
+          .replace(/[[\]|]/g, ' ')
+          .trim()
+          .slice(0, 90) || 'Nova nota';
+      let name = title?.trim() ?? base;
       if (title === undefined) {
-        for (let n = 2; storyTitleProblem(notes, name); n++) name = `Nova nota ${n}`;
+        for (let n = 2; storyTitleProblem(notes, name); n++) name = `${base} ${n}`;
       }
       problem = storyTitleProblem(notes, name);
       if (problem) return [];
-      const note: StoryNote = { id, title: name, body: '', createdAt: now, updatedAt: now };
-      return column === undefined ? [note] : moveStoryNote([...notes, note], id, column);
+      let note: StoryNote = {
+        id,
+        title: name,
+        body: '',
+        ...details,
+        ...(spot ? { spot: onCanvas(spot) } : {}),
+        createdAt: now,
+        updatedAt: now,
+      };
+      // No fim da lista, só a nota nova muda.
+      if (column !== undefined) {
+        note = { ...note, place: { column, order: notesInColumn(notes, column).length } };
+      }
+      if (chapter !== undefined) {
+        const order = notesInColumn(notes, chapter, 'chapter').length;
+        note = { ...note, chapter: { column: chapter, order } };
+      }
+      return [note];
     });
     const created = changed.find((note) => note.id === id);
     return created ? ok(created) : invalid(problem ?? 'Não foi possível criar a nota.');
@@ -106,12 +149,99 @@ export class StoryService {
     await this.story.change(campaignId, (notes) => moveStoryNote(notes, noteId, column, index));
   }
 
+  /** Leva a nota para um capítulo (no fim, sem `index`); `null` a deixa fora dos capítulos. */
+  async moveToChapter(
+    campaignId: string,
+    noteId: string,
+    chapter: string | null,
+    index?: number,
+  ): Promise<void> {
+    await this.story.change(campaignId, (notes) =>
+      moveStoryNote(notes, noteId, chapter, index, 'chapter'),
+    );
+  }
+
+  /** Põe o cartão num ponto do canvas; `null` o tira de lá (a nota e os fios ficam). */
+  async place(
+    campaignId: string,
+    noteId: string,
+    spot: { x: number; y: number } | null,
+  ): Promise<void> {
+    await this.story.change(campaignId, (notes) =>
+      notes
+        .filter((note) => note.id === noteId)
+        .map(({ spot: _spot, ...note }) => (spot ? { ...note, spot: onCanvas(spot) } : note)),
+    );
+  }
+
+  /** Liga duas notas com um fio, muda o que está escrito nele ou, com `null`, o tira. */
+  async thread(
+    campaignId: string,
+    from: string,
+    to: string,
+    thread: { label?: string } | null,
+  ): Promise<void> {
+    await this.story.change(campaignId, (notes) => setStoryThread(notes, from, to, thread));
+  }
+
+  /** A imagem da galeria que ilustra a nota; `null` a tira. */
+  async illustrate(campaignId: string, noteId: string, image: string | null): Promise<void> {
+    await this.story.change(campaignId, (notes) =>
+      notes
+        .filter((note) => note.id === noteId)
+        .map(({ image: _image, ...note }) => (image ? { ...note, image } : note)),
+    );
+  }
+
   async delete(campaignId: string, noteId: string): Promise<void> {
     await this.story.delete(campaignId, noteId);
   }
 
   async columns(campaignId: string): Promise<StoryColumn[]> {
-    return (await this.story.getColumns(campaignId)) ?? [...DEFAULT_STORY_COLUMNS];
+    return (await this.outline(campaignId)).columns;
+  }
+
+  async outline(campaignId: string): Promise<StoryOutline> {
+    return (
+      (await this.story.getOutline(campaignId)) ?? {
+        columns: [...DEFAULT_STORY_COLUMNS],
+        chapters: [],
+      }
+    );
+  }
+
+  async addChapter(campaignId: string, name: string): Promise<Result<void, Issue>> {
+    return this.changeChapters(campaignId, (chapters) => [
+      ...chapters,
+      { id: this.ids.newId(), name: name.trim() },
+    ]);
+  }
+
+  async renameChapter(
+    campaignId: string,
+    chapterId: string,
+    name: string,
+  ): Promise<Result<void, Issue>> {
+    return this.changeChapters(campaignId, (chapters) =>
+      chapters.map((c) => (c.id === chapterId ? { ...c, name: name.trim() } : c)),
+    );
+  }
+
+  async moveChapter(
+    campaignId: string,
+    chapterId: string,
+    step: -1 | 1,
+  ): Promise<Result<void, Issue>> {
+    return this.changeChapters(campaignId, (chapters) => shifted(chapters, chapterId, step));
+  }
+
+  /** Apaga o capítulo. As notas dele ficam fora dos capítulos. */
+  async deleteChapter(campaignId: string, chapterId: string): Promise<Result<void, Issue>> {
+    const result = await this.changeChapters(campaignId, (chapters) =>
+      chapters.filter((c) => c.id !== chapterId),
+    );
+    if (result.ok) await this.emptyList(campaignId, chapterId, 'chapter');
+    return result;
   }
 
   async addColumn(campaignId: string, name: string): Promise<Result<void, Issue>> {
@@ -136,14 +266,7 @@ export class StoryService {
     columnId: string,
     step: -1 | 1,
   ): Promise<Result<void, Issue>> {
-    return this.changeColumns(campaignId, (columns) => {
-      const from = columns.findIndex((c) => c.id === columnId);
-      const to = from + step;
-      const next = [...columns];
-      const [column] = from >= 0 && to >= 0 && to < next.length ? next.splice(from, 1) : [];
-      if (column) next.splice(to, 0, column);
-      return next;
-    });
+    return this.changeColumns(campaignId, (columns) => shifted(columns, columnId, step));
   }
 
   /** Apaga a coluna. As notas dela saem do quadro, mas continuam em Notas. */
@@ -151,20 +274,41 @@ export class StoryService {
     const result = await this.changeColumns(campaignId, (columns) =>
       columns.filter((c) => c.id !== columnId),
     );
-    if (!result.ok) return result;
+    if (result.ok) await this.emptyList(campaignId, columnId, 'place');
+    return result;
+  }
+
+  /** Tira da coluna (ou do capítulo) todas as notas. */
+  private async emptyList(campaignId: string, id: string, list: StoryList): Promise<void> {
     await this.story.change(campaignId, (notes) =>
       notes
-        .filter((note) => note.place?.column === columnId)
-        .flatMap((note) => moveStoryNote(notes, note.id, null)),
+        .filter((note) => note[list]?.column === id)
+        .flatMap((note) => moveStoryNote(notes, note.id, null, undefined, list)),
     );
-    return result;
+  }
+
+  private async changeChapters(
+    campaignId: string,
+    change: (chapters: StoryChapter[]) => StoryChapter[],
+  ): Promise<Result<void, Issue>> {
+    const outline = await this.outline(campaignId);
+    const chapters = change(outline.chapters);
+    if (chapters.length > STORY_CHAPTER_LIMIT) {
+      return invalid(`A história pode ter até ${STORY_CHAPTER_LIMIT} capítulos.`);
+    }
+    if (chapters.some((c) => !c.name || c.name.length > 100)) {
+      return invalid('O nome do capítulo precisa ter de 1 a 100 caracteres.');
+    }
+    await this.story.saveOutline(campaignId, { ...outline, chapters });
+    return ok(undefined);
   }
 
   private async changeColumns(
     campaignId: string,
     change: (columns: StoryColumn[]) => StoryColumn[],
   ): Promise<Result<void, Issue>> {
-    const columns = change(await this.columns(campaignId));
+    const outline = await this.outline(campaignId);
+    const columns = change(outline.columns);
     if (columns.length === 0) return invalid('O quadro precisa de pelo menos uma coluna.');
     if (columns.length > STORY_COLUMN_LIMIT) {
       return invalid(`O quadro pode ter até ${STORY_COLUMN_LIMIT} colunas.`);
@@ -175,7 +319,7 @@ export class StoryService {
     if (columns.some((c, i) => columns.some((d, j) => j < i && sameTitle(c.name, d.name)))) {
       return invalid('Já existe uma coluna com esse nome.');
     }
-    await this.story.saveColumns(campaignId, columns);
+    await this.story.saveOutline(campaignId, { ...outline, columns });
     return ok(undefined);
   }
 
@@ -186,3 +330,17 @@ export class StoryService {
 
 /** O texto novo, se couber numa nota; senão, o de antes. */
 const fits = (body: string, before: string) => (body.length <= STORY_BODY_LIMIT ? body : before);
+
+/** O item uma posição antes ou depois, se houver lugar. */
+function shifted<T extends { id: string }>(items: readonly T[], id: string, step: -1 | 1): T[] {
+  const from = items.findIndex((item) => item.id === id);
+  const to = from + step;
+  const next = [...items];
+  const [item] = from >= 0 && to >= 0 && to < next.length ? next.splice(from, 1) : [];
+  if (item) next.splice(to, 0, item);
+  return next;
+}
+
+const onCanvas = ({ x, y }: { x: number; y: number }) => ({ x: coordinate(x), y: coordinate(y) });
+const coordinate = (value: number) =>
+  Math.round(Math.max(-STORY_CANVAS_REACH, Math.min(STORY_CANVAS_REACH, value)));

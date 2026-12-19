@@ -11,8 +11,8 @@ import {
   sniffImageMime,
   StoredImageSchema,
   StoredTrackSchema,
-  StoryColumnsSchema,
   StoryNoteSchema,
+  StoryOutlineSchema,
   SystemTemplateSchema,
   type Issue,
   type Result,
@@ -211,7 +211,7 @@ const RECORD_CHECKS: Record<TableName, (record: Row) => boolean> = {
   chat: (record) => inCampaign(record) && ChatMessageSchema.safeParse(record.message).success,
   storyNotes: (record) => inCampaign(record) && StoryNoteSchema.safeParse(record.note).success,
   storyBoards: (record) =>
-    isText(record.campaignId) && StoryColumnsSchema.safeParse(record.columns).success,
+    isText(record.campaignId) && StoryOutlineSchema.safeParse(record).success,
   friends: (record) => FriendSchema.safeParse(record).success,
   rollLog: (record) => inCampaign(record) && RollEntrySchema.safeParse(record.entry).success,
   images: (record) => {

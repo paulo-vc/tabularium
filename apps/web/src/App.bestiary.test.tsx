@@ -6,6 +6,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { App } from './App';
 import { createServices, type Services } from './app/services';
+import { openFromMore } from './testing/campaign-menu';
 
 let network: MemoryNetwork;
 let gmDb: TabulaDatabase;
@@ -192,7 +193,7 @@ describe('bestiário e criaturas no combate', () => {
   it('o Mestre copia uma criatura do sistema para a campanha e a ajusta', async () => {
     const campaign = await setUpTable();
     const user = renderApp(gm, `#/campanhas/${campaign.id}`);
-    await user.click(await screen.findByRole('tab', { name: /Consulta/ }));
+    await openFromMore(user, 'Consulta');
     await user.click(screen.getByRole('tab', { name: /Bestiário/ }));
     await user.click(await screen.findByRole('button', { name: 'Copiar Lobo para a campanha' }));
     const own = await screen.findByRole('region', { name: 'Criaturas da campanha' });
@@ -215,7 +216,7 @@ describe('bestiário e criaturas no combate', () => {
   it('recusa um ataque que não rola, com a mensagem na janela', async () => {
     const campaign = await setUpTable();
     const user = renderApp(gm, `#/campanhas/${campaign.id}`);
-    await user.click(await screen.findByRole('tab', { name: /Consulta/ }));
+    await openFromMore(user, 'Consulta');
     await user.click(screen.getByRole('tab', { name: /Bestiário/ }));
     await user.click(await screen.findByRole('button', { name: 'Nova criatura' }));
     const dialog = await screen.findByRole('dialog', { name: 'Nova criatura' });
@@ -278,7 +279,7 @@ describe('códice do sistema', () => {
     await gm.files.installTemplate(homebrew);
     const campaign = await setUpTable('laminas');
     const user = renderApp(gm, `#/campanhas/${campaign.id}`);
-    await user.click(await screen.findByRole('tab', { name: /Consulta/ }));
+    await openFromMore(user, 'Consulta');
     await user.click(screen.getByRole('tab', { name: /Códice/ }));
     const pages = await screen.findByRole('navigation', { name: 'Páginas do códice' });
     expect(within(pages).getByRole('button', { name: /O Traidor/ })).toBeInTheDocument();

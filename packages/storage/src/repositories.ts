@@ -50,8 +50,8 @@ import {
   type SessionStateRepository,
   type SheetChanges,
   type SheetRepository,
-  type StoryColumn,
-  StoryColumnsSchema,
+  type StoryOutline,
+  StoryOutlineSchema,
   type StoryNote,
   StoryNoteSchema,
   type StoryRepository,
@@ -451,16 +451,17 @@ export class DexieStoryRepository implements StoryRepository {
     await this.db.storyNotes.delete([campaignId, noteId]);
   }
 
-  async getColumns(campaignId: string): Promise<StoryColumn[] | undefined> {
-    return (await this.db.storyBoards.get(campaignId))?.columns;
+  async getOutline(campaignId: string): Promise<StoryOutline | undefined> {
+    const record = await this.db.storyBoards.get(campaignId);
+    return record && { columns: record.columns, chapters: record.chapters ?? [] };
   }
 
-  async saveColumns(campaignId: string, columns: readonly StoryColumn[]): Promise<void> {
-    const parsed = StoryColumnsSchema.safeParse(columns);
+  async saveOutline(campaignId: string, outline: StoryOutline): Promise<void> {
+    const parsed = StoryOutlineSchema.safeParse(outline);
     if (!parsed.success) {
-      throw new InvalidDataError('Colunas inválidas', zodIssues(parsed.error.issues));
+      throw new InvalidDataError('Organização inválida', zodIssues(parsed.error.issues));
     }
-    await this.db.storyBoards.put({ campaignId, columns: parsed.data });
+    await this.db.storyBoards.put({ campaignId, ...parsed.data });
   }
 
   async deleteCampaign(campaignId: string): Promise<void> {

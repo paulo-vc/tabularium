@@ -1,5 +1,23 @@
-import { notesLinkingTo, STORY_BODY_LIMIT, type StoryColumn, type StoryNote } from '@tabula/domain';
-import { CheckIcon, Link2Icon, PencilIcon, Trash2Icon } from 'lucide-react';
+import {
+  notesLinkingTo,
+  STORY_BODY_LIMIT,
+  wordCount,
+  type StoryNote,
+  type StoryOutline,
+} from '@tabula/domain';
+import {
+  BoldIcon,
+  CheckIcon,
+  HeadingIcon,
+  ImageIcon,
+  ImageOffIcon,
+  ItalicIcon,
+  Link2Icon,
+  ListIcon,
+  PencilIcon,
+  Trash2Icon,
+  type LucideIcon,
+} from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { useServices } from '@/app/services-context';
@@ -32,19 +50,20 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import { StoryImage, StoryImageDialog } from './StoryImage';
+import { applyMark, type TextMark } from './text-marks';
+import { STORY_KINDS, STORY_TEMPLATES } from './story-kinds';
 
-/** Tipos sugeridos; o Mestre pode escrever outros. */
-const CATEGORIES = ['Cena', 'Pessoa', 'Lugar', 'Facção', 'Item', 'Segredo'];
 /** Pausa na digitação até gravar. */
 const SAVE_DELAY = 400;
-const OFF_BOARD = 'fora';
+const NOWHERE = 'fora';
 
 /** Uma nota aberta: leitura, com as ligações levando às outras, ou escrita. */
 export function StoryNoteView({
   campaignId,
   note,
   notes,
-  columns,
+  outline,
   writing,
   onWriting,
   onOpen,
@@ -53,7 +72,7 @@ export function StoryNoteView({
   campaignId: string;
   note: StoryNote;
   notes: readonly StoryNote[];
-  columns: readonly StoryColumn[];
+  outline: StoryOutline;
   writing: boolean;
   onWriting: (writing: boolean) => void;
   /** Abre outra nota (`writing`: recém-criada, pronta para escrever). */
@@ -63,7 +82,8 @@ export function StoryNoteView({
   const { story } = useServices();
   const [removing, setRemoving] = useState(false);
   const citing = notesLinkingTo(notes, note);
-  const column = columns.find((c) => c.id === note.place?.column);
+  const column = outline.columns.find((c) => c.id === note.place?.column);
+  const chapter = outline.chapters.find((c) => c.id === note.chapter?.column);
 
   const createLinked = async (title: string) => {
     const created = await story.create(campaignId, { title });
@@ -80,6 +100,7 @@ export function StoryNoteView({
               {note.title}
             </h2>
             {note.category && <Badge variant="secondary">{note.category}</Badge>}
+            {chapter && <Badge variant="outline">{chapter.name}</Badge>}
             {column && <Badge variant="outline">{column.name}</Badge>}
           </>
         )}
@@ -102,8 +123,16 @@ export function StoryNoteView({
         </div>
       </header>
 
+      {!writing && note.image && (
+        <StoryImage
+          campaignId={campaignId}
+          imageId={note.image}
+          className="max-h-72 w-full rounded-md object-contain"
+        />
+      )}
+
       {writing ? (
-        <NoteForm campaignId={campaignId} note={note} notes={notes} columns={columns} />
+        <NoteForm campaignId={campaignId} note={note} notes={notes} outline={outline} />
       ) : note.body.trim() ? (
         <CodexText
           text={note.body}
@@ -135,8 +164,8 @@ export function StoryNoteView({
           <AlertDialogHeader>
             <AlertDialogTitle>Apagar "{note.title}"?</AlertDialogTitle>
             <AlertDialogDescription>
-              {column
-                ? 'A nota e o cartão dela no quadro são apagados deste aparelho.'
+              {column || chapter || note.spot
+                ? 'A nota é apagada deste aparelho e some do capítulo, do canvas e das colunas.'
                 : 'A nota é apagada deste aparelho.'}
             </AlertDialogDescription>
           </AlertDialogHeader>
@@ -163,12 +192,12 @@ function NoteForm({
   campaignId,
   note,
   notes,
-  columns,
+  outline,
 }: {
   campaignId: string;
   note: StoryNote;
   notes: readonly StoryNote[];
-  columns: readonly StoryColumn[];
+  outline: StoryOutline;
 }) {
   const { story } = useServices();
   const base = useId();
@@ -176,6 +205,7 @@ function NoteForm({
   const [title, setTitle] = useState(note.title);
   const [category, setCategory] = useState(note.category ?? '');
   const [body, setBody] = useState(note.body);
+  const [choosing, setChoosing] = useState(false);
   // O que ainda não foi gravado, para não se perder ao trocar de aba ou fechar a janela.
   const unsaved = useRef<{ title?: string; category?: string; body?: string }>({});
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -210,24 +240,45 @@ function NoteForm({
     timer.current = setTimeout(() => void flush.current(), SAVE_DELAY);
   };
 
-  const insertLink = (target: string) => {
-    const at = text.current?.selectionStart ?? body.length;
-    const end = text.current?.selectionEnd ?? at;
-    const link = `[[${target}]]`;
-    const next = `${body.slice(0, at)}${link}${body.slice(end)}`;
+  const replaceBody = (next: string, from: number, to = from) => {
     if (next.length > STORY_BODY_LIMIT) return;
     setBody(next);
     later({ body: next });
     requestAnimationFrame(() => {
       text.current?.focus();
-      text.current?.setSelectionRange(at + link.length, at + link.length);
+      text.current?.setSelectionRange(from, to);
     });
+  };
+  const selection = (): [number, number] => [
+    text.current?.selectionStart ?? body.length,
+    text.current?.selectionEnd ?? body.length,
+  ];
+  const mark = (kind: TextMark) => {
+    const marked = applyMark(body, ...selection(), kind);
+    replaceBody(marked.text, marked.from, marked.to);
+  };
+  const insertLink = (target: string) => {
+    const [from, to] = selection();
+    const link = `[[${target}]]`;
+    replaceBody(`${body.slice(0, from)}${link}${body.slice(to)}`, from + link.length);
+  };
+  const startFrom = (kind: string, template: string) => {
+    if (!category.trim()) {
+      setCategory(kind);
+      later({ category: kind });
+    }
+    // O cursor fica logo abaixo do primeiro título.
+    replaceBody(template, template.indexOf('\n') + 1);
   };
 
   const categories = [
-    ...new Set([...CATEGORIES, ...notes.flatMap((n) => (n.category ? [n.category] : []))]),
+    ...new Set([
+      ...STORY_KINDS.map((kind) => kind.name),
+      ...notes.flatMap((n) => (n.category ? [n.category] : [])),
+    ]),
   ];
   const others = notes.filter((n) => n.id !== note.id);
+  const words = wordCount(body);
 
   return (
     <div className="space-y-3">
@@ -248,7 +299,7 @@ function NoteForm({
           }}
         />
       </div>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-3">
         <div className="space-y-1">
           <Label htmlFor={`${base}-tipo`}>Tipo</Label>
           <Input
@@ -268,31 +319,58 @@ function NoteForm({
             ))}
           </datalist>
         </div>
-        <div className="space-y-1">
-          <Label htmlFor={`${base}-coluna`}>No quadro</Label>
-          <Select
-            value={columns.find((c) => c.id === note.place?.column)?.id ?? OFF_BOARD}
-            onValueChange={(value) =>
-              void story.move(campaignId, note.id, value === OFF_BOARD ? null : value)
-            }
-          >
-            <SelectTrigger id={`${base}-coluna`} className="w-full">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value={OFF_BOARD}>Fora do quadro</SelectItem>
-              {columns.map((c) => (
-                <SelectItem key={c.id} value={c.id}>
-                  {c.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
+        <SlotSelect
+          label="Capítulo"
+          nowhere="Nenhum"
+          options={outline.chapters}
+          value={note.chapter?.column}
+          onChange={(chapter) => void story.moveToChapter(campaignId, note.id, chapter)}
+        />
+        <SlotSelect
+          label="Coluna"
+          nowhere="Nenhuma"
+          options={outline.columns}
+          value={note.place?.column}
+          onChange={(column) => void story.move(campaignId, note.id, column)}
+        />
       </div>
       <div className="space-y-1">
-        <div className="flex items-center justify-between gap-2">
-          <Label htmlFor={`${base}-texto`}>Texto</Label>
+        <div className="flex flex-wrap items-center gap-0.5">
+          <Label htmlFor={`${base}-texto`} className="mr-auto">
+            Texto
+          </Label>
+          {MARKS.map(({ kind, label, icon: Icon }) => (
+            <Button
+              key={kind}
+              size="icon-sm"
+              variant="ghost"
+              aria-label={label}
+              title={label}
+              onClick={() => mark(kind)}
+            >
+              <Icon />
+            </Button>
+          ))}
+          <Button
+            size="icon-sm"
+            variant="ghost"
+            aria-label={note.image ? 'Trocar a imagem' : 'Pôr uma imagem'}
+            title={note.image ? 'Trocar a imagem' : 'Pôr uma imagem'}
+            onClick={() => setChoosing(true)}
+          >
+            <ImageIcon />
+          </Button>
+          {note.image && (
+            <Button
+              size="icon-sm"
+              variant="ghost"
+              aria-label="Tirar a imagem"
+              title="Tirar a imagem"
+              onClick={() => void story.illustrate(campaignId, note.id, null)}
+            >
+              <ImageOffIcon />
+            </Button>
+          )}
           {others.length > 0 && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -302,7 +380,7 @@ function NoteForm({
               </DropdownMenuTrigger>
               <DropdownMenuContent
                 align="end"
-                className="max-h-72 max-w-72"
+                className="max-h-72 w-64"
                 onCloseAutoFocus={(event) => event.preventDefault()}
               >
                 {others.map((other) => (
@@ -318,23 +396,99 @@ function NoteForm({
           ref={text}
           id={`${base}-texto`}
           value={body}
-          rows={14}
           maxLength={STORY_BODY_LIMIT}
-          className="leading-relaxed"
+          className="min-h-72 leading-relaxed"
           placeholder="O que acontece, quem está lá, o que os jogadores podem descobrir…"
           onChange={(event) => {
             setBody(event.target.value);
             later({ body: event.target.value });
           }}
           onBlur={() => void flush.current()}
+          onKeyDown={(event) => {
+            if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
+            const shortcut = { b: 'negrito', i: 'italico' } as const;
+            const kind = shortcut[event.key.toLowerCase() as 'b' | 'i'];
+            if (!kind) return;
+            event.preventDefault();
+            mark(kind);
+          }}
         />
+        {!body.trim() && (
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-muted-foreground text-xs">Começar com um modelo:</span>
+            {STORY_TEMPLATES.map(({ kind, text: template }) => (
+              <Button
+                key={kind}
+                size="sm"
+                variant="outline"
+                onClick={() => startFrom(kind, template)}
+              >
+                {kind}
+              </Button>
+            ))}
+          </div>
+        )}
         <p className="text-muted-foreground text-xs">
-          Salva sozinho. <code className="text-foreground"># Título</code>,{' '}
+          {words === 1 ? '1 palavra' : `${words} palavras`}. Salva sozinho.{' '}
+          <code className="text-foreground"># Título</code>,{' '}
           <code className="text-foreground">- lista</code>,{' '}
           <code className="text-foreground">**negrito**</code> e{' '}
           <code className="text-foreground">[[Nome da nota]]</code> para ligar a outra.
         </p>
       </div>
+      {choosing && (
+        <StoryImageDialog
+          campaignId={campaignId}
+          onClose={() => setChoosing(false)}
+          onPick={(image) => void story.illustrate(campaignId, note.id, image.id)}
+        />
+      )}
+    </div>
+  );
+}
+
+const MARKS: { kind: TextMark; label: string; icon: LucideIcon }[] = [
+  { kind: 'titulo', label: 'Subtítulo', icon: HeadingIcon },
+  { kind: 'negrito', label: 'Negrito', icon: BoldIcon },
+  { kind: 'italico', label: 'Itálico', icon: ItalicIcon },
+  { kind: 'lista', label: 'Lista', icon: ListIcon },
+];
+
+/** Em que coluna ou capítulo a nota está. */
+function SlotSelect({
+  label,
+  nowhere,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  /** Como se chama não estar em nenhum. */
+  nowhere: string;
+  options: readonly { id: string; name: string }[];
+  value: string | undefined;
+  onChange: (id: string | null) => void;
+}) {
+  const id = useId();
+  return (
+    <div className="space-y-1">
+      <Label htmlFor={id}>{label}</Label>
+      <Select
+        value={options.find((option) => option.id === value)?.id ?? NOWHERE}
+        onValueChange={(next) => onChange(next === NOWHERE ? null : next)}
+      >
+        <SelectTrigger id={id} className="w-full min-w-0">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value={NOWHERE}>{nowhere}</SelectItem>
+          {options.map((option) => (
+            <SelectItem key={option.id} value={option.id}>
+              {option.name}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
     </div>
   );
 }

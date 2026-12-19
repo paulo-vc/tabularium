@@ -5,7 +5,7 @@ import type { Friend, FriendSelf } from './friends/schema';
 import type { JournalEntry } from './journal/schema';
 import type { StoredImage } from './cutscene/schema';
 import type { StoredTrack } from './music/schema';
-import type { StoryColumn, StoryNote } from './story/schema';
+import type { StoryNote, StoryOutline } from './story/schema';
 import type { CharacterSheet, FieldValue } from './sheet/schema';
 import type { Portrait } from './sheet/portrait';
 import type { SoundSettings } from './preferences/sounds';
@@ -194,9 +194,9 @@ export interface StoryRepository {
     change: (notes: readonly StoryNote[]) => readonly StoryNote[],
   ): Promise<readonly StoryNote[]>;
   delete(campaignId: string, noteId: string): Promise<void>;
-  /** `undefined` enquanto o Mestre não mexeu nas colunas. */
-  getColumns(campaignId: string): Promise<StoryColumn[] | undefined>;
-  saveColumns(campaignId: string, columns: readonly StoryColumn[]): Promise<void>;
+  /** Colunas e capítulos; `undefined` enquanto o Mestre não mexeu neles. */
+  getOutline(campaignId: string): Promise<StoryOutline | undefined>;
+  saveOutline(campaignId: string, outline: StoryOutline): Promise<void>;
   deleteCampaign(campaignId: string): Promise<void>;
 }
 

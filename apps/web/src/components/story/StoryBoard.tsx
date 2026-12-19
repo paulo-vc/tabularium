@@ -23,19 +23,13 @@ import {
   type Result,
   type StoryColumn,
   type StoryNote,
+  type StoryOutline,
 } from '@tabula/domain';
 import { EllipsisVerticalIcon, PlusIcon } from 'lucide-react';
-import { useId, useRef, useState } from 'react';
+import { useState } from 'react';
 import { toast } from 'sonner';
 import { useServices } from '@/app/services-context';
 import { Button } from '@/components/ui/button';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -43,9 +37,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
-import { StoryNoteView } from './StoryNoteView';
+import { NameInput } from './NameInput';
+import { StoryNoteDialog, type OpenNote } from './StoryNoteDialog';
 
 const dropId = (columnId: string) => `coluna:${columnId}`;
 
@@ -63,14 +57,15 @@ const withChanges = (notes: readonly StoryNote[], changed: readonly StoryNote[])
 export function StoryBoard({
   campaignId,
   notes,
-  columns,
+  outline,
 }: {
   campaignId: string;
   notes: readonly StoryNote[];
-  columns: readonly StoryColumn[];
+  outline: StoryOutline;
 }) {
   const { story } = useServices();
-  const [open, setOpen] = useState<{ id: string; writing: boolean } | null>(null);
+  const { columns } = outline;
+  const [open, setOpen] = useState<OpenNote | null>(null);
   const [adding, setAdding] = useState(false);
   const [draggingId, setDraggingId] = useState<string | null>(null);
   // Como fica o quadro durante o arrasto, e até o banco devolver a mudança.
@@ -138,7 +133,6 @@ export function StoryBoard({
   };
 
   const dragging = shown.find((n) => n.id === draggingId);
-  const opened = open ? notes.find((n) => n.id === open.id) : undefined;
 
   return (
     <>
@@ -209,30 +203,13 @@ export function StoryBoard({
         </DragOverlay>
       </DndContext>
 
-      <Dialog open={opened !== undefined} onOpenChange={(next) => !next && setOpen(null)}>
-        {opened && open && (
-          <DialogContent
-            className="max-h-[85dvh] overflow-y-auto pt-12 sm:max-w-2xl"
-            onOpenAutoFocus={(event) => event.preventDefault()}
-          >
-            <DialogHeader className="sr-only">
-              <DialogTitle>{opened.title}</DialogTitle>
-              <DialogDescription>Nota da história</DialogDescription>
-            </DialogHeader>
-            <StoryNoteView
-              key={opened.id}
-              campaignId={campaignId}
-              note={opened}
-              notes={notes}
-              columns={columns}
-              writing={open.writing}
-              onWriting={(writing) => setOpen({ id: opened.id, writing })}
-              onOpen={(id, writing = false) => setOpen({ id, writing })}
-              onDeleted={() => setOpen(null)}
-            />
-          </DialogContent>
-        )}
-      </Dialog>
+      <StoryNoteDialog
+        campaignId={campaignId}
+        notes={notes}
+        outline={outline}
+        open={open}
+        onOpen={setOpen}
+      />
     </>
   );
 }
@@ -426,7 +403,7 @@ function BoardCard({
               </DropdownMenuItem>
             ))}
           <DropdownMenuItem onSelect={() => onMove(null)}>
-            Tirar do quadro (a nota fica)
+            Tirar das colunas (a nota fica)
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -440,70 +417,6 @@ function CardFace({ note }: { note: StoryNote }) {
       <span className="block leading-snug wrap-anywhere">{note.title}</span>
       {note.category && (
         <span className="text-muted-foreground mt-1 block font-mono text-xs">{note.category}</span>
-      )}
-    </>
-  );
-}
-
-/** Campo de um nome: Enter salva, Esc desiste, sair do campo salva o que foi escrito. */
-function NameInput({
-  label,
-  initial = '',
-  maxLength,
-  suggestions = [],
-  keepOpen = false,
-  onSave,
-  onClose,
-}: {
-  label: string;
-  initial?: string;
-  maxLength: number;
-  suggestions?: readonly string[];
-  /** Depois do Enter, continua aberto para o próximo. */
-  keepOpen?: boolean;
-  onSave: (name: string) => Promise<boolean>;
-  onClose: () => void;
-}) {
-  const list = useId();
-  const [name, setName] = useState(initial);
-  const saving = useRef(false);
-  const save = async (stay: boolean) => {
-    // Enter e a saída do campo podem vir juntos: vale um só.
-    if (saving.current) return;
-    const value = name.trim();
-    if (!value || value === initial) {
-      onClose();
-      return;
-    }
-    saving.current = true;
-    const saved = await onSave(value);
-    saving.current = false;
-    if (!saved) return;
-    if (stay) setName('');
-    else onClose();
-  };
-  return (
-    <>
-      <Input
-        autoFocus
-        aria-label={label}
-        placeholder={label}
-        value={name}
-        maxLength={maxLength}
-        list={suggestions.length > 0 ? list : undefined}
-        onChange={(event) => setName(event.target.value)}
-        onBlur={() => void save(false)}
-        onKeyDown={(event) => {
-          if (event.key === 'Enter') void save(keepOpen);
-          if (event.key === 'Escape') onClose();
-        }}
-      />
-      {suggestions.length > 0 && (
-        <datalist id={list}>
-          {suggestions.map((option) => (
-            <option key={option} value={option} />
-          ))}
-        </datalist>
       )}
     </>
   );

@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { App } from './App';
 import { createServices, type Services } from './app/services';
 import { fakePng, fakeProcessImage } from './testing/fake-images';
+import { openFromMore } from './testing/campaign-menu';
 
 let network: MemoryNetwork;
 let gmDb: TabulaDatabase;
@@ -74,7 +75,7 @@ describe('cutscene', () => {
       expect(screen.getByRole('article', { name: 'Jogador Ana' })).toBeInTheDocument();
     });
 
-    await user.click(screen.getByRole('tab', { name: /Acervo/ }));
+    await openFromMore(user, 'Acervo');
     await user.click(screen.getByRole('tab', { name: /Imagens/ }));
     const file = new File([fakePng(2000)], 'dragao-vermelho.png', { type: 'image/png' });
     await user.upload(screen.getByLabelText('Escolher imagem'), file);
@@ -106,7 +107,7 @@ describe('cutscene', () => {
     const { campaign } = await setUpTable();
     await gm.gallery.add(campaign.id, new Blob([fakePng(1000)]), { title: 'Mapa', caption: '' });
     const user = renderApp(gm, `#/campanhas/${campaign.id}`);
-    await user.click(await screen.findByRole('tab', { name: /Acervo/ }));
+    await openFromMore(user, 'Acervo');
     await user.click(screen.getByRole('tab', { name: /Imagens/ }));
     expect(await screen.findByRole('button', { name: 'Mostrar Mapa à mesa' })).toBeDisabled();
   });

@@ -10,6 +10,7 @@ import type {
   RollEntry,
   SecretValuesRecord,
   SessionStateRecord,
+  StoryChapter,
   StoryColumn,
   StoryNote,
   SystemTemplate,
@@ -59,10 +60,11 @@ export interface StoryNoteRecord {
   note: StoryNote;
 }
 
-/** As colunas do quadro da história de uma campanha. */
+/** As colunas do quadro e os capítulos da história de uma campanha. */
 export interface StoryBoardRecord {
   campaignId: string;
   columns: StoryColumn[];
+  chapters?: StoryChapter[];
 }
 
 /** Uma mensagem do chat de uma campanha. */

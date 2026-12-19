@@ -5,7 +5,10 @@ import {
   notesInColumn,
   notesLinkingTo,
   renameLinks,
+  setStoryThread,
+  storyCanvasLinks,
   storyTitleProblem,
+  wordCount,
   type StoryNote,
 } from './schema';
 
@@ -54,6 +57,58 @@ describe('quadro da história', () => {
     expect(moveStoryNote(notes, 'a', 'x', 0)).toEqual([]);
     expect(moveStoryNote(notes, 'some', 'x', 0)).toEqual([]);
     expect(moveStoryNote(notes, 'c', 'x', 1).map((n) => n.id)).toEqual(['c', 'b']);
+  });
+});
+
+describe('capítulos', () => {
+  it('a nota muda de capítulo sem sair da coluna do quadro', () => {
+    const notes = [
+      { ...note('a', ['x', 0]), chapter: { column: 'c1', order: 0 } },
+      { ...note('b'), chapter: { column: 'c2', order: 0 } },
+    ];
+    const changed = moveStoryNote(notes, 'a', 'c2', 0, 'chapter');
+    expect(notesInColumn(changed, 'c2', 'chapter').map((n) => n.id)).toEqual(['a', 'b']);
+    expect(changed[0]?.place).toEqual({ column: 'x', order: 0 });
+    expect(moveStoryNote(notes, 'a', null, undefined, 'chapter')[0]).not.toHaveProperty('chapter');
+  });
+
+  it('conta as palavras sem as marcas de formatação', () => {
+    expect(wordCount('# A chegada\n- **Dona Marta** abre a porta-balcão.\n')).toBe(7);
+    expect(wordCount(' \n')).toBe(0);
+  });
+});
+
+describe('canvas', () => {
+  const pinned = (id: string, body = ''): StoryNote => ({
+    ...note(id, undefined, body),
+    spot: { x: 0, y: 0 },
+  });
+
+  it('mostra os fios e, sem repetir o par, as ligações do texto', () => {
+    const a = { ...pinned('a', 'Ver [[Nota b]] e [[Nota c]].'), threads: [{ to: 'b' }] };
+    const c = pinned('c', 'Volta para [[Nota a]].');
+    expect(storyCanvasLinks([a, pinned('b'), c])).toEqual([
+      { from: 'a', to: 'b', label: undefined, kind: 'fio' },
+      { from: 'a', to: 'c', kind: 'texto' },
+    ]);
+  });
+
+  it('não mostra fio para nota apagada ou fora do canvas', () => {
+    const a = { ...pinned('a'), threads: [{ to: 'b' }, { to: 'sumiu' }] };
+    expect(storyCanvasLinks([a, note('b')])).toEqual([]);
+  });
+
+  it('põe, escreve e tira um fio, seja qual for a ponta', () => {
+    const notes = [pinned('a'), pinned('b')];
+    const [linked] = setStoryThread(notes, 'a', 'b', {});
+    expect(linked?.threads).toEqual([{ to: 'b' }]);
+    const withThread = [linked as StoryNote, pinned('b')];
+    const [named] = setStoryThread(withThread, 'b', 'a', { label: ' irmãos ' });
+    expect(named).toMatchObject({ id: 'a', threads: [{ to: 'b', label: 'irmãos' }] });
+    const [cut] = setStoryThread(withThread, 'b', 'a', null);
+    expect(cut).not.toHaveProperty('threads');
+    expect(setStoryThread(notes, 'a', 'a', {})).toEqual([]);
+    expect(setStoryThread(notes, 'a', 'sumiu', {})).toEqual([]);
   });
 });
 

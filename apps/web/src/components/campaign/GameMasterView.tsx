@@ -19,6 +19,7 @@ import { useServices } from '@/app/services-context';
 import { useDiceAccent } from '@/components/live/use-dice-table';
 import { systemTheme } from '@/components/use-system-accent';
 import { CampaignBestiary } from '@/components/bestiary/CampaignBestiary';
+import { CampaignMenu, type CampaignSection } from '@/components/campaign/CampaignMenu';
 import { CampaignCoverEditor } from '@/components/campaign/CampaignCover';
 import { CodexReader } from '@/components/codex/CodexReader';
 import { CutscenePanel } from '@/components/campaign/CutscenePanel';
@@ -32,20 +33,19 @@ import { GameMasterPlayers, GameMasterSessionBar } from '@/components/live/Sessi
 import { useLiveSession } from '@/components/live/use-live-session';
 import { CampaignStory, type StoryPart } from '@/components/story/CampaignStory';
 import { TabBar, type TabItem } from '@/components/TabBar';
-import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 type Tab = 'mesa' | 'combate' | 'rolagens' | 'historia' | 'acervo' | 'consulta' | 'ajustes';
 type Collection = 'imagens' | 'musica';
 type Reference = 'bestiario' | 'codice';
 
-/** Abas que no computador ficam na coluna da direita (no celular, viram abas). */
+/** Seções que no computador ficam na coluna ao lado (em telas estreitas, entram no menu). */
 const SIDE: readonly Tab[] = ['combate', 'rolagens'];
 
 /**
- * Painel do Mestre. De um lado, as abas (mesa, história, acervo, consulta, ajustes); do outro,
- * uma coluna sempre à vista com o combate e as rolagens, para conduzir a cena sem trocar de aba.
- * No celular, o combate e as rolagens também viram abas.
+ * Painel do Mestre. As seções (mesa, história, acervo, consulta, ajustes) ficam na navegação do
+ * app; ao lado da seção aberta, uma coluna com o combate e as rolagens, para conduzir a cena sem
+ * sair dela. Em telas estreitas, o combate e as rolagens também viram seções.
  */
 export function GameMasterView({ campaign }: { campaign: Campaign }) {
   const { catalog } = useServices();
@@ -57,8 +57,8 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
     [catalog, campaign.templateRef.id],
   );
   const [tab, setTab] = useState<Tab>('mesa');
-  // Cada grupo lembra a parte aberta enquanto o Mestre passeia pelas outras abas.
-  const [storyPart, setStoryPart] = useState<StoryPart>('quadro');
+  // Cada grupo lembra a parte aberta enquanto o Mestre passeia pelo menu.
+  const [storyPart, setStoryPart] = useState<StoryPart>('escrever');
   const [collection, setCollection] = useState<Collection>('imagens');
   const [reference, setReference] = useState<Reference>('bestiario');
   // Pedir rolagem: aberto pela barra da sessão (todos) ou pelo card de um jogador (só ele).
@@ -71,72 +71,20 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
   const online = active ? live.players.filter((p) => p.online).length : 0;
   const inCombat = active && live.initiative !== null;
   const side = SIDE.includes(tab);
+  // Sem sessão não há cena para conduzir: escrever a história ganha a largura toda.
+  const wide = tab === 'historia' && !active;
   // No computador, o combate e as rolagens não são abas: o painel ao lado mostra a mesa.
   const main: Tab = side ? 'mesa' : tab;
   const playing = active && live.music?.playing === true;
 
-  const tabs: TabItem<Tab>[] = [
-    {
-      id: 'mesa',
-      label: (
-        <>
-          <UsersIcon className="size-4" /> Mesa
-          {online > 0 && <Badge variant="secondary">{online}</Badge>}
-        </>
-      ),
-    },
-    {
-      id: 'combate',
-      className: 'lg:hidden',
-      label: (
-        <>
-          <SwordsIcon className="size-4" /> Combate
-          {inCombat && <span className="size-2 rounded-full bg-(--sucesso,#2f7a4e)" aria-hidden />}
-        </>
-      ),
-    },
-    {
-      id: 'rolagens',
-      className: 'lg:hidden',
-      label: (
-        <>
-          <DicesIcon className="size-4" /> Rolagens
-        </>
-      ),
-    },
-    {
-      id: 'historia',
-      label: (
-        <>
-          <BookOpenIcon className="size-4" /> História
-        </>
-      ),
-    },
-    {
-      id: 'acervo',
-      label: (
-        <>
-          <ArchiveIcon className="size-4" /> Acervo
-          {playing && <span className="bg-primary size-2 rounded-full" aria-hidden />}
-        </>
-      ),
-    },
-    {
-      id: 'consulta',
-      label: (
-        <>
-          <LibraryBigIcon className="size-4" /> Consulta
-        </>
-      ),
-    },
-    {
-      id: 'ajustes',
-      label: (
-        <>
-          <SettingsIcon className="size-4" /> Ajustes
-        </>
-      ),
-    },
+  const sections: CampaignSection<Tab>[] = [
+    { id: 'mesa', label: 'Mesa', icon: UsersIcon, live: online },
+    { id: 'combate', label: 'Combate', icon: SwordsIcon, live: inCombat, narrow: true },
+    { id: 'rolagens', label: 'Rolagens', icon: DicesIcon, narrow: true },
+    { id: 'historia', label: 'História', icon: BookOpenIcon },
+    { id: 'acervo', label: 'Acervo', icon: ArchiveIcon, live: playing, more: true },
+    { id: 'consulta', label: 'Consulta', icon: LibraryBigIcon, more: true },
+    { id: 'ajustes', label: 'Ajustes', icon: SettingsIcon, more: true },
   ];
   const collections: TabItem<Collection>[] = [
     {
@@ -191,15 +139,24 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
           onOpenChange={(open) => !open && setRequesting(null)}
         />
       )}
-      <TabBar label="Partes da campanha" tabs={tabs} active={tab} onChange={setTab} />
+      <CampaignMenu sections={sections} active={tab} onChange={setTab} />
       {/*
         Telas largas: combate e rolagens à esquerda e, no centro, a mesa redonda com os
         jogadores. Telas médias: mesa e, ao lado, combate e rolagens. Celular: abas.
       */}
-      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_24rem] xl:grid-cols-[22rem_minmax(0,1fr)]">
+      <div
+        className={cn(
+          'grid grid-cols-1 items-start gap-4',
+          !wide && 'lg:grid-cols-[minmax(0,1fr)_24rem] xl:grid-cols-[22rem_minmax(0,1fr)]',
+        )}
+      >
         <div
           role="tabpanel"
-          className={cn('min-w-0 space-y-4 xl:col-start-2 xl:row-start-1', side && 'max-lg:hidden')}
+          className={cn(
+            'min-w-0 space-y-4',
+            !wide && 'xl:col-start-2 xl:row-start-1',
+            side && 'max-lg:hidden',
+          )}
         >
           {main === 'mesa' && (
             <>
@@ -271,6 +228,7 @@ export function GameMasterView({ campaign }: { campaign: Campaign }) {
           className={cn(
             'space-y-4 lg:sticky lg:top-6 lg:max-h-[calc(100dvh-3rem)] lg:overflow-y-auto xl:col-start-1 xl:row-start-1',
             !side && 'max-lg:hidden',
+            wide && 'hidden',
           )}
         >
           <div className={cn('space-y-4', tab === 'combate' && 'max-lg:hidden')}>
