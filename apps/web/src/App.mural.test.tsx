@@ -102,8 +102,13 @@ describe('mural da campanha', () => {
     await gm.session.startAsGameMaster(campaign.id);
     await ana.session.joinAsPlayer(campaign.id);
     await until(async () => {
-      expect(await titles(gm, campaign.id)).toEqual(['O barão mentiu', 'Pegadas na trilha']);
-      expect(await titles(ana, campaign.id)).toEqual(['O barão mentiu', 'Pegadas na trilha']);
+      const gmCards = (await gm.mural.get(campaign.id)).cards;
+      const anaCards = (await ana.mural.get(campaign.id)).cards;
+      expect(gmCards.map((c) => c.title).sort()).toEqual(['O barão mentiu', 'Pegadas na trilha']);
+      expect(anaCards.map((c) => c.title).sort()).toEqual(['O barão mentiu', 'Pegadas na trilha']);
+      // Cartões criados fora da sessão não ficam um por cima do outro ao juntar.
+      expect(gmCards[0]?.spot).not.toEqual(gmCards[1]?.spot);
+      expect(anaCards[0]?.spot).not.toEqual(anaCards[1]?.spot);
     });
     expect(
       await screen.findByText('Ao vivo: a sessão do Mestre está aberta. 2 pessoas na mesa.'),

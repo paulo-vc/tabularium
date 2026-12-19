@@ -941,6 +941,13 @@ html {
 .canvas-opcoes:hover {
   background: #2a221a1a;
 }
+.canvas-cartao[data-papel='imagem'] .canvas-opcoes {
+  background: #fafafad9;
+  color: #2a221a;
+}
+.canvas-cartao[data-papel='imagem'] .canvas-opcoes:hover {
+  background: #fafafa;
+}
 /* A área de toque é bem maior que o alfinete. */
 .canvas-alfinete {
   position: absolute;

@@ -91,7 +91,7 @@ export function PinCard({
             <EllipsisVerticalIcon className="size-4" />
           </button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-56">
+        <DropdownMenuContent data-fixo align="end" className="w-56">
           <DropdownMenuItem onSelect={onOpen}>{openLabel}</DropdownMenuItem>
           <DropdownMenuItem onSelect={onLink}>Ligar com fio</DropdownMenuItem>
           {options && (

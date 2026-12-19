@@ -78,7 +78,7 @@ import { liveQuery, type Subscription } from 'dexie';
 import type { TemplateCatalog } from './catalog';
 import { ensureGmIdentity } from './gm-identity';
 import type { FileService, ImportResult } from './files';
-import { changeMural, storeMuralImage } from './mural';
+import { changeMural, separateNewCards, storeMuralImage } from './mural';
 import type { Clock } from './sheets';
 import { TransportPool, type TransportFactory } from './transport-pool';
 import {
@@ -332,7 +332,7 @@ export class LiveSessionManager {
     // O mural antes de abrir a mesa: o que os jogadores mandam é conferido com ele.
     host.keepMuralImages(this.muralImages(campaignId));
     host.setMural(await this.murals.get(campaignId));
-    const stopMural = host.onMural((changes) => this.receiveMural(campaignId, changes));
+    const stopMural = host.onMural((changes) => this.receiveMural(campaignId, changes, true));
     const unwatchMural = this.watchMural(campaignId, (mural) => host.setMural(mural));
     host.seedRolls(await this.rollLog.list(campaignId));
     host.seedChat(await this.chatLog.list(campaignId));
@@ -1350,10 +1350,10 @@ export class LiveSessionManager {
   }
 
   /** O que chegou da mesa entra na cópia do mural deste aparelho. */
-  private receiveMural(campaignId: string, changes: Mural): void {
-    changeMural(this.murals, this.images, campaignId, (mural) => mergeMural(mural, changes)).catch(
-      (error: unknown) => console.error('Falha ao gravar o mural', error),
-    );
+  private receiveMural(campaignId: string, changes: Mural, separate = false): void {
+    changeMural(this.murals, this.images, campaignId, (mural) =>
+      mergeMural(mural, separate ? separateNewCards(mural, changes, this.clock.now()) : changes),
+    ).catch((error: unknown) => console.error('Falha ao gravar o mural', error));
   }
 
   /** Cada mudança no mural deste aparelho segue para a mesa, sem um envio por tecla. */

@@ -241,7 +241,9 @@ export function PinBoard<T extends BoardCard>({
 
   const onPointerDown = (event: ReactPointerEvent) => {
     const target = event.target as HTMLElement;
-    if (event.button !== 0 || target.closest('[data-fixo]')) return;
+    if (event.button !== 0 || !frame.current?.contains(target) || target.closest('[data-fixo]')) {
+      return;
+    }
     const at = local(event);
     pointers.current.set(event.pointerId, at);
     dragged.current = false;

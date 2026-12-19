@@ -251,6 +251,28 @@ const coordinate = (value: number) =>
   Math.round(Math.max(-STORY_CANVAS_REACH, Math.min(STORY_CANVAS_REACH, value)));
 const onBoard = ({ x, y }: Point) => ({ x: coordinate(x), y: coordinate(y) });
 
+/**
+ * Se cartões novos (criados com a sessão fechada) chegam cobrindo outro que já está no quadro,
+ * afasta-os para o lugar livre mais perto. O Mestre faz isso ao juntar; a mesa toda recebe o
+ * ajuste pela regra normal de movimento mais recente.
+ */
+export function separateNewCards(current: Mural, incoming: Mural, now: number): Mural {
+  if (incoming.cards.length === 0) return incoming;
+  const known = new Set(current.cards.map((card) => card.id));
+  const gone = new Set([...current.removed, ...incoming.removed]);
+  const occupied = current.cards.filter((card) => !gone.has(card.id)).map((card) => card.spot);
+  let moved = false;
+  const cards = incoming.cards.map((card) => {
+    if (known.has(card.id) || gone.has(card.id)) return card;
+    const spot = onBoard(freeSpot(occupied, card.spot));
+    occupied.push(spot);
+    if (spot.x === card.spot.x && spot.y === card.spot.y) return card;
+    moved = true;
+    return { ...card, spot, movedAt: Math.max(now, card.movedAt + 1) };
+  });
+  return moved ? { ...incoming, cards } : incoming;
+}
+
 /** Um lugar livre perto do meio dos cartões. */
 function nearOthers({ cards }: Mural): Point {
   const middle = (axis: 'x' | 'y') =>

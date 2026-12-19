@@ -185,7 +185,7 @@ test('mural: fixa uma anotação da ficha', async ({ browser }) => {
   await ana.getByRole('tab', { name: 'Anotações' }).click();
   await ana.getByRole('button', { name: 'Anotação', exact: true }).click();
   const note = ana.getByRole('dialog');
-  await note.getByLabel('Título').fill('O símbolo na árvore');
+  await note.getByLabel('Título', { exact: true }).fill('O símbolo na árvore');
   await note.getByRole('textbox', { name: 'Texto' }).click();
   await ana.keyboard.type('Igual ao do anel do barão.');
   await fits(ana);
