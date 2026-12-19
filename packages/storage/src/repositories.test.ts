@@ -28,6 +28,7 @@ import {
   DexieImageRepository,
   DexieTrackRepository,
   DexieJournalRepository,
+  DexieMuralRepository,
   DexieSecretValuesRepository,
   DexieSheetRepository,
   DexieStoryRepository,
@@ -331,6 +332,37 @@ describe('DexieDeviceRepository: nome de exibição', () => {
   });
 });
 
+describe('DexieMuralRepository', () => {
+  const card = (id: string) => ({
+    id,
+    kind: 'pista' as const,
+    title: id,
+    text: '',
+    author: { id: 'ana', name: 'Ana' },
+    createdAt: 1,
+    editedAt: 1,
+    spot: { x: 0, y: 0 },
+    movedAt: 1,
+  });
+
+  it('muda a partir do mural de agora, recusa o inválido e apaga com a campanha', async () => {
+    const murals = new DexieMuralRepository(db);
+    expect(await murals.get('c1')).toEqual({ cards: [], threads: [], removed: [] });
+    await Promise.all(
+      ['a', 'b'].map((id) =>
+        murals.change('c1', (mural) => ({ ...mural, cards: [...mural.cards, card(id)] })),
+      ),
+    );
+    expect((await murals.get('c1')).cards.map((c) => c.id)).toEqual(['a', 'b']);
+    await expect(
+      murals.change('c1', (mural) => ({ ...mural, cards: [{ ...card('x'), title: '' }] })),
+    ).rejects.toThrow('Mural inválido');
+    expect((await murals.get('c1')).cards).toHaveLength(2);
+    await murals.deleteCampaign('c1');
+    expect((await murals.get('c1')).cards).toEqual([]);
+  });
+});
+
 describe('DexieDocumentRepository', () => {
   it('muda a partir do documento de agora; o jogador só perde os recebidos que saíram', async () => {
     const documents = new DexieDocumentRepository(db);
@@ -376,7 +408,7 @@ describe('migração do banco', () => {
     try {
       expect(await new DexieSheetRepository(current).get('antiga')).toBeDefined();
       expect(await new DexieCampaignRepository(current).list()).toEqual([]);
-      expect(current.verno).toBe(14);
+      expect(current.verno).toBe(15);
     } finally {
       current.close();
       await Dexie.delete(name);

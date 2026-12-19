@@ -10,6 +10,8 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createBackup, readBackup, restoreBackup, summarize } from './backup';
 import { TabulaDatabase } from './database';
 import {
+  DexieMuralRepository,
+  DexieImageRepository,
   DexieCampaignRepository,
   DexieDeviceRepository,
   DexieGmKeyRepository,
@@ -117,6 +119,48 @@ describe('cópia de segurança', () => {
     const mine = await tracks.get('c1', 'minha');
     expect(mine?.data).toEqual(mp3(50));
     expect(await tracks.get('c1', 'recebida')).toBeUndefined();
+  });
+
+  it('leva o mural, com as imagens dele se a pessoa quiser', async () => {
+    const data = new Uint8Array(40);
+    data.set([0xff, 0xd8, 0xff]);
+    const image = {
+      hash: 'd'.repeat(64),
+      mime: 'image/jpeg' as const,
+      size: 40,
+      width: 4,
+      height: 3,
+    };
+    const mural = {
+      cards: [
+        {
+          id: 'foto',
+          kind: 'imagem' as const,
+          title: 'A porteira',
+          text: '',
+          image,
+          author: { id: 'ana', name: 'Ana' },
+          createdAt: 1,
+          editedAt: 1,
+          spot: { x: 1, y: 2 },
+          movedAt: 1,
+        },
+      ],
+      threads: [],
+      removed: ['velho'],
+    };
+    await new DexieMuralRepository(old).change('c1', () => mural);
+    await new DexieImageRepository(old).save('c1', {
+      meta: { ...image, id: image.hash, origin: 'mural', title: '', caption: '', createdAt: 1 },
+      data,
+    });
+    const text = await createBackup(old, { media: true });
+    const read = readBackup(text, fresh.verno);
+    if (!read.ok) throw new Error(read.error.message);
+    await restoreBackup(fresh, read.value);
+    expect(await new DexieMuralRepository(fresh).get('c1')).toEqual(mural);
+    expect((await new DexieImageRepository(fresh).get('c1', image.hash))?.data).toEqual(data);
+    expect(readBackup(text.replace('"A porteira"', '""'), fresh.verno).ok).toBe(false);
   });
 
   it('leva a história do Mestre e recusa uma nota alterada', async () => {

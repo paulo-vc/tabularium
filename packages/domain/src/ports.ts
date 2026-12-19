@@ -5,6 +5,7 @@ import type { Friend, FriendSelf } from './friends/schema';
 import type { StoredDocument } from './document/schema';
 import type { JournalEntry } from './journal/schema';
 import type { StoredImage } from './cutscene/schema';
+import type { Mural } from './mural/schema';
 import type { StoredTrack } from './music/schema';
 import type { StoryNote, StoryOutline } from './story/schema';
 import type { CharacterSheet, FieldValue } from './sheet/schema';
@@ -209,6 +210,17 @@ export interface DocumentRepository {
   delete(campaignId: string, documentId: string): Promise<void>;
   /** Apaga os documentos recebidos que não estão em `keep` (o Mestre retirou ou apagou). */
   keepOnly(campaignId: string, keep: readonly string[]): Promise<void>;
+  deleteCampaign(campaignId: string): Promise<void>;
+}
+
+/** Mural de investigação: a cópia deste aparelho, por campanha. */
+export interface MuralRepository {
+  get(campaignId: string): Promise<Mural>;
+  /**
+   * Lê o mural, grava o que `change` devolver (o mesmo objeto não grava nada) e o devolve, tudo
+   * numa transação: o que chega da mesa e o que se faz aqui não se atropelam.
+   */
+  change(campaignId: string, change: (mural: Mural) => Mural): Promise<Mural>;
   deleteCampaign(campaignId: string): Promise<void>;
 }
 

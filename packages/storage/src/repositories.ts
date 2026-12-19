@@ -44,6 +44,10 @@ import {
   JournalEntrySchema,
   type JournalEntry,
   type JournalRepository,
+  EMPTY_MURAL,
+  MuralSchema,
+  type Mural,
+  type MuralRepository,
   StoredDocumentSchema,
   type StoredDocument,
   type DocumentRepository,
@@ -482,6 +486,35 @@ export class DexieDocumentRepository implements DocumentRepository {
 
   async deleteCampaign(campaignId: string): Promise<void> {
     await this.db.documents.where('campaignId').equals(campaignId).delete();
+  }
+}
+
+export class DexieMuralRepository implements MuralRepository {
+  constructor(private readonly db: TabulaDatabase) {}
+
+  async get(campaignId: string): Promise<Mural> {
+    const record = await this.db.murals.get(campaignId);
+    if (!record) return EMPTY_MURAL;
+    const { campaignId: _campaignId, ...mural } = record;
+    return mural;
+  }
+
+  async change(campaignId: string, change: (mural: Mural) => Mural): Promise<Mural> {
+    return this.db.transaction('rw', this.db.murals, async () => {
+      const current = await this.get(campaignId);
+      const next = change(current);
+      if (next === current) return current;
+      const parsed = MuralSchema.safeParse(next);
+      if (!parsed.success) {
+        throw new InvalidDataError('Mural inválido', zodIssues(parsed.error.issues));
+      }
+      await this.db.murals.put({ campaignId, ...parsed.data });
+      return parsed.data;
+    });
+  }
+
+  async deleteCampaign(campaignId: string): Promise<void> {
+    await this.db.murals.delete(campaignId);
   }
 }
 

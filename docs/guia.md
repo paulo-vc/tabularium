@@ -5,6 +5,7 @@ Como jogar com o Tabularium RPG: para quem mestra, para quem joga e para quem cr
 - [Primeiros passos](#primeiros-passos)
 - [Para o Mestre](#para-o-mestre)
 - [Para o jogador](#para-o-jogador)
+- [Mural](#mural)
 - [Na sessão](#na-sessão)
 - [Para quem cria sistemas](#para-quem-cria-sistemas)
 - [Não perder nada](#não-perder-nada)
@@ -34,7 +35,7 @@ Na sessão, o Mestre também tem: o **combate** (ordem de turno, com criaturas o
 
 ![Combate com uma criatura](imagens/combate.png)
 
-**As partes da campanha.** **Mesa** (os jogadores e o convite), **História** (capítulos, canvas, grafo, colunas e diário), **Acervo** (documentos, imagens e música), **Consulta** (bestiário e códice) e **Ajustes** (capa, convite e excluir). No computador, elas ficam numa coluna ao lado do menu do app, e o combate e as rolagens aparecem ao lado da mesa. No celular, ficam na barra de baixo, junto com o combate e as rolagens, e o resto está em **Mais**.
+**As partes da campanha.** **Mesa** (os jogadores e o convite), **História** (capítulos, canvas, grafo, colunas e diário), **Mural** (o quadro de investigação da mesa), **Acervo** (documentos, imagens e música), **Consulta** (bestiário e códice) e **Ajustes** (capa, convite e excluir). No computador, elas ficam numa coluna ao lado do menu do app, e o combate e as rolagens aparecem ao lado da mesa. No celular, ficam na barra de baixo, junto com o combate e as rolagens, e o resto está em **Mais**.
 
 **História.** É onde você prepara a campanha. São as mesmas notas, vistas de quatro jeitos:
 
@@ -60,6 +61,10 @@ Um toque na ligação abre a página, ou cria a nota que falta; com o cursor em 
 
 **Documentos.** Em **Acervo → Documentos**, escolha o modelo (pergaminho, carta, jornal, ficha policial, e-mail ou celular) e escreva: o papel aparece ao lado ou, no celular, na aba **Ver**. O texto salva sozinho. No modelo de celular, cada mensagem tem uma seta que troca o lado dela, e **Enter** começa a próxima. **Mandar** escolhe entre todos ou um jogador: quem está na mesa vê o papel abrir em tela cheia, e quem está fora recebe ao entrar na sessão. Se você mudar o texto depois, os jogadores continuam com a versão mandada até você mandar de novo. **Tirar dos jogadores**, no mesmo menu, recolhe o documento.
 
+Em **Mandar → Fixar no mural**, o documento vira um cartão que toda a mesa abre quando quiser.
+
+**Mural.** O quadro é o mesmo para o Mestre e os jogadores: veja [como ele funciona](#mural). O Mestre muda e tira o cartão de qualquer um, e em **Cartão → Imagem** escolhe entre as imagens do Acervo ou do aparelho. O **Canvas** da História continua só dele.
+
 **Dados lacrados.** Em **Pedir rolagem**, na barra da sessão ou no card de um jogador, escolha o teste, quem rola, a DT (só você vê) e deixe **Lacrada** ligada: cada um vê só o próprio resultado, e você e a mesa veem o selo com o cadeado. Revele todos de uma vez ou um a um. Com **Dados lacrados** ligado na barra da sessão, toda rolagem dos jogadores chega lacrada. O resultado revelado vem conferido com o lacre: ninguém troca o número depois de rolar. A mesa toda precisa estar na mesma versão do app.
 
 **Condições no combate.** O botão de etiqueta, em cada linha da ordem de turno, marca condições em quem está no combate, jogador ou criatura: as do códice do sistema num toque (no D&D 5e, Caído, Envenenado, Atordoado…) ou qualquer outra digitada ("Concentrado em Bênção"). Em **Duração**, escolha antes de marcar por quantas rodadas ela vale: a condição pega as próximas vezes do participante (contando a atual, se for a vez dele) e some sozinha quando a última termina; o número ao lado mostra as rodadas que faltam. A mesa toda vê. Tocando numa condição que tem página no códice, ela abre ali mesmo, para todos; na ficha, as condições marcadas abrem a página do mesmo jeito.
@@ -74,11 +79,22 @@ Um toque na ligação abre a página, ou cria a nota que falta; com o cursor em 
 
 ![A campanha do lado do jogador](imagens/jogador-campanha.png)
 
-**Anotações.** A aba **Anotações** da ficha guarda um cartão para cada pista, pessoa, lugar, missão ou sessão. Toque em **+ Anotação** para criar e no cartão para abrir. O texto aceita a mesma formatação da [História](#para-o-mestre): `[[` liga a outra anotação, ou a uma página do códice, e `#` põe uma tag. Só você vê o que anota. Numa campanha, **Mostrar ao Mestre** deixa o Mestre ler aquela anotação, e **Esconder do Mestre** volta atrás. As anotações vão junto com a ficha quando você a exporta, também as que só você vê.
+**Anotações.** A aba **Anotações** da ficha guarda um cartão para cada pista, pessoa, lugar, missão ou sessão. Toque em **+ Anotação** para criar e no cartão para abrir. O texto aceita a mesma formatação da [História](#para-o-mestre): `[[` liga a outra anotação, ou a uma página do códice, e `#` põe uma tag. Só você vê o que anota. Numa campanha, **Mostrar ao Mestre** deixa o Mestre ler aquela anotação, e **Esconder do Mestre** volta atrás. As anotações vão junto com a ficha quando você a exporta, também as que só você vê. O alfinete do cartão, ou **Fixar no mural** com a anotação aberta, coloca uma cópia dela no [mural](#mural), que toda a mesa vê; fixar de novo atualiza o cartão.
 
-**Documentos.** O que o Mestre manda abre em tela cheia e fica guardado em **Documentos**, na página da campanha, para reler mesmo fora da sessão.
+**Documentos.** O que o Mestre manda abre em tela cheia e fica guardado em **Documentos**, no menu da campanha, para reler mesmo fora da sessão. Com ele aberto, **Fixar no mural** o prende no quadro de todos.
 
 Quando chega a sua vez no combate, o app avisa com uma faixa grande na tela e um som (e, no computador, o ícone pisca na barra de tarefas).
+
+## Mural
+
+O quadro de investigação da campanha, em **Mural**, no menu dela. O Mestre e os jogadores montam juntos.
+
+- **Cartões:** em **Cartão**, escolha **Pista**, **Pessoa** ou **Imagem**, ou toque duas vezes no fundo. Toque num cartão para abrir. Cada um mostra quem o colocou.
+- **Arrastar e ligar:** todos podem arrastar qualquer cartão e ligar dois deles com um fio, puxando pelo alfinete ou com **Ligar com fio**. Toque no fio para escrever o que liga os dois ou para cortá-lo.
+- **Escrever e tirar:** só quem colocou o cartão e o Mestre. **Tirar do mural**, no menu do cartão, vale para todos e não tem volta.
+- **Ao vivo:** com a sessão do Mestre aberta, e você nela, as mudanças aparecem para todos na hora. Fora da sessão, cada um mexe na própria cópia, e tudo se junta na próxima. Se dois mudaram o mesmo texto, fica o mais recente.
+
+Cabem 300 cartões, até 100 com imagem. Todos na mesa precisam da mesma versão do app: quem estiver numa antiga não vê o mural.
 
 ## Amigos
 

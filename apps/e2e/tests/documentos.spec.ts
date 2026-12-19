@@ -55,6 +55,7 @@ test('documentos: o Mestre cria, manda, e a jogadora lê no celular', async ({ b
   await reader.getByRole('button', { name: 'Fechar' }).click();
   await expect(reader).toBeHidden();
 
+  await ana.getByRole('link', { name: 'Documentos' }).click();
   const received = ana.getByRole('list', { name: 'Documentos recebidos' });
   await received.scrollIntoViewIfNeeded();
   await capture(ana, 'jogadora-celular-lista');

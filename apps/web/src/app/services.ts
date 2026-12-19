@@ -10,6 +10,7 @@ import {
   DexieImageRepository,
   DexieTrackRepository,
   DexieJournalRepository,
+  DexieMuralRepository,
   DexieSecretValuesRepository,
   DexieSessionStateRepository,
   DexieSheetRepository,
@@ -29,6 +30,7 @@ import { TemplateCatalog } from './catalog';
 import { FileService } from './files';
 import { FriendsService } from './friends';
 import { JournalService } from './journal';
+import { MuralService } from './mural';
 import { MusicService } from './music';
 import { SoundService } from './sounds';
 import { createWebAudioPlayer, type SoundPlayer } from '@/lib/sounds';
@@ -76,6 +78,7 @@ export interface Services {
   documents: DocumentService;
   /** História do Mestre: notas ligadas e o quadro. */
   story: StoryService;
+  mural: MuralService;
   music: MusicService;
   /** Cópia de segurança do aparelho (fazer, conferir e restaurar). */
   backup: BackupService;
@@ -167,6 +170,7 @@ export function createServices(
   const documents = new DexieDocumentRepository(db);
   const story = new DexieStoryRepository(db);
   const images = new DexieImageRepository(db);
+  const murals = new DexieMuralRepository(db);
   const chat = new DexieChatRepository(db);
   const tracks = new DexieTrackRepository(db);
   const files = new FileService(sheetRepository, templateRepository, catalog, clock, ids);
@@ -190,6 +194,7 @@ export function createServices(
     chat,
     tracks,
     documents,
+    murals,
   );
   const friendRepository = new DexieFriendRepository(db);
   return {
@@ -225,6 +230,7 @@ export function createServices(
     journal: new JournalService(journal, clock, ids),
     documents: new DocumentService(documents, clock, ids),
     story: new StoryService(story, clock, ids),
+    mural: new MuralService(murals, images, campaignRepository, device, processImage, clock, ids),
     diceTable: new DiceTable(session),
     sounds: new SoundService(device, soundPlayer ?? createWebAudioPlayer()),
     attention: attention ?? createBrowserAttention(),
@@ -251,6 +257,7 @@ export function createServices(
       tracks,
       story,
       documents,
+      murals,
     ),
   };
 }

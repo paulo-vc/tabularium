@@ -32,10 +32,12 @@ export function StoryImage({
 /** Escolhe uma imagem da galeria da campanha ou traz uma nova para ela. */
 export function StoryImageDialog({
   campaignId,
+  description = 'As imagens são as mesmas do Acervo. Os jogadores só veem as que você mostrar.',
   onPick,
   onClose,
 }: {
   campaignId: string;
+  description?: string;
   onPick: (image: StoredImage) => void;
   onClose: () => void;
 }) {
@@ -60,9 +62,7 @@ export function StoryImageDialog({
       <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-xl">
         <DialogHeader>
           <DialogTitle>Escolher imagem</DialogTitle>
-          <DialogDescription>
-            As imagens são as mesmas do Acervo. Os jogadores só veem as que você mostrar.
-          </DialogDescription>
+          <DialogDescription>{description}</DialogDescription>
         </DialogHeader>
         <Button
           className="justify-self-start"

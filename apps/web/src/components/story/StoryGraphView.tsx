@@ -22,7 +22,7 @@ import { useServices } from '@/app/services-context';
 import { Button } from '@/components/ui/button';
 import { useMediaQuery } from '@/components/use-media-query';
 import { cn } from '@/lib/utils';
-import { toCanvas, zoomAt, type Point, type View } from './canvas-view';
+import { toCanvas, zoomAt, type Point, type View } from '@/lib/canvas-view';
 import { fitLayout, settleLayout, stepLayout, type Layout } from './force-layout';
 import { storyKind } from './story-kinds';
 import { useStoryHub } from './story-hub';

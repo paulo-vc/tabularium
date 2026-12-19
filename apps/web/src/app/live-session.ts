@@ -1,4 +1,7 @@
 import {
+  mergeMural,
+  type Mural,
+  type MuralRepository,
   type MusicState,
   RECEIVED_TRACKS_BYTES,
   type TrackRepository,
@@ -59,6 +62,7 @@ import {
   type GmIdentity,
   type GmKeyPair,
   type HostPlayer,
+  type MuralImageStore,
   type RemoteChanges,
   type SavedSheetState,
   type ConnectionInfo,
@@ -74,6 +78,7 @@ import { liveQuery, type Subscription } from 'dexie';
 import type { TemplateCatalog } from './catalog';
 import { ensureGmIdentity } from './gm-identity';
 import type { FileService, ImportResult } from './files';
+import { changeMural, storeMuralImage } from './mural';
 import type { Clock } from './sheets';
 import { TransportPool, type TransportFactory } from './transport-pool';
 import {
@@ -143,6 +148,8 @@ export type LiveSession =
        * para distinguir o mesmo documento enviado de novo), ou `null`.
        */
       presentedDocument: { doc: SharedDocument; since: number } | null;
+      /** O mural do Mestre já chegou: o que cada um muda aparece para todos na hora. */
+      muralLive: boolean;
       /**
        * Música da mesa: o estado mandado pelo Mestre, se a trilha já está neste aparelho
        * (`ready`), o progresso do download (`received` de `total` partes) e quando o estado
@@ -170,6 +177,9 @@ export type TemplateReceipt =
 
 /** Pausa antes de salvar o estado da sessão (as alterações chegam em rajadas). */
 const SAVE_DELAY = 2000;
+
+/** Espera para mandar o que mudou no mural: arrastar e escrever mudam em rajadas. */
+const MURAL_SEND_DELAY = 120;
 
 const IDLE: LiveSession = { kind: 'nenhuma' };
 
@@ -256,6 +266,7 @@ export class LiveSessionManager {
     private readonly chatLog: ChatRepository,
     private readonly tracks: TrackRepository,
     private readonly documents: DocumentRepository,
+    private readonly murals: MuralRepository,
   ) {
     this.rooms = new TransportPool(createTransport);
   }
@@ -318,6 +329,11 @@ export class LiveSessionManager {
     const closeLobby = lobbyCode
       ? serveInviteLobby(this.rooms.lease(inviteLobbyRoom(lobbyCode)), invite, identity)
       : null;
+    // O mural antes de abrir a mesa: o que os jogadores mandam é conferido com ele.
+    host.keepMuralImages(this.muralImages(campaignId));
+    host.setMural(await this.murals.get(campaignId));
+    const stopMural = host.onMural((changes) => this.receiveMural(campaignId, changes));
+    const unwatchMural = this.watchMural(campaignId, (mural) => host.setMural(mural));
     host.seedRolls(await this.rollLog.list(campaignId));
     host.seedChat(await this.chatLog.list(campaignId));
     const stopChat = host.onChat((message) => this.recordChat(campaignId, [message]));
@@ -432,6 +448,8 @@ export class LiveSessionManager {
         journalWatch.unsubscribe();
         documentsWatch.unsubscribe();
         coverWatch.unsubscribe();
+        unwatchMural();
+        stopMural();
         stopRolls();
         stopChat();
         unsubscribe();
@@ -759,6 +777,8 @@ export class LiveSessionManager {
             .keepOnly(campaignId, ids)
             .catch((error: unknown) => console.error('Falha ao atualizar os documentos', error));
         },
+        onMural: (changes) => this.receiveMural(campaignId, changes),
+        muralStore: this.muralImages(campaignId),
         onTurnOrder: (tracker) => {
           initiative = tracker;
           publish();
@@ -789,6 +809,7 @@ export class LiveSessionManager {
         connection,
         cutscene,
         presentedDocument,
+        muralLive: client.muralIsLive(),
         music,
         ...(gmChange && { gmChange }),
         seals,
@@ -830,6 +851,9 @@ export class LiveSessionManager {
       },
     });
 
+    client.setMural(await this.murals.get(campaignId));
+    const unwatchMural = this.watchMural(campaignId, (mural) => client.setMural(mural));
+
     const save = () =>
       this.states.save([
         { campaignId, key, state: client.exportState(), updatedAt: this.clock.now() },
@@ -841,6 +865,7 @@ export class LiveSessionManager {
       stop: async () => {
         clearInterval(measuring);
         watch.unsubscribe();
+        unwatchMural();
         unsubscribe();
         await client.stop();
       },
@@ -1314,6 +1339,40 @@ export class LiveSessionManager {
     }
     this.active?.presentDocument?.(doc, target);
     return ok(undefined);
+  }
+
+  private muralImages(campaignId: string): MuralImageStore {
+    return {
+      read: async (hash) => (await this.images.findByHash(campaignId, hash))?.data,
+      save: (image, data) =>
+        storeMuralImage(this.images, campaignId, image, data, this.clock.now()),
+    };
+  }
+
+  /** O que chegou da mesa entra na cópia do mural deste aparelho. */
+  private receiveMural(campaignId: string, changes: Mural): void {
+    changeMural(this.murals, this.images, campaignId, (mural) => mergeMural(mural, changes)).catch(
+      (error: unknown) => console.error('Falha ao gravar o mural', error),
+    );
+  }
+
+  /** Cada mudança no mural deste aparelho segue para a mesa, sem um envio por tecla. */
+  private watchMural(campaignId: string, send: (mural: Mural) => void): () => void {
+    let latest: Mural | undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const watch = liveQuery(() => this.murals.get(campaignId)).subscribe({
+      next: (mural) => {
+        latest = mural;
+        timer ??= setTimeout(() => {
+          timer = undefined;
+          if (latest) send(latest);
+        }, MURAL_SEND_DELAY);
+      },
+    });
+    return () => {
+      clearTimeout(timer);
+      watch.unsubscribe();
+    };
   }
 
   /** Encerra a sessão atual, salvando o estado para continuar depois. */

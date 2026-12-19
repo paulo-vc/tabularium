@@ -5,6 +5,7 @@ import {
   err,
   FriendSchema,
   JournalEntrySchema,
+  MuralSchema,
   ok,
   RollEntrySchema,
   sniffAudioMime,
@@ -26,8 +27,8 @@ import type { TabulaDatabase } from './database';
  * aparelho e as chaves de Mestre). É assim que uma campanha muda de aparelho: o novo passa a
  * ser "o mesmo" Mestre e o mesmo jogador.
  *
- * Imagens e trilhas são opcionais (pesam): só as do próprio Mestre (galeria e biblioteca); as
- * recebidas voltam a baixar na sessão.
+ * Imagens e trilhas são opcionais (pesam): as do próprio Mestre (galeria e biblioteca) e as do
+ * mural; as outras recebidas voltam a baixar na sessão.
  */
 export const BACKUP_FORMAT = 'tabula/backup';
 export const BACKUP_VERSION = 1;
@@ -51,6 +52,7 @@ const DATA_TABLES = [
   'storyNotes',
   'storyBoards',
   'documents',
+  'murals',
 ] as const;
 const MEDIA_TABLES = ['images', 'tracks'] as const;
 type TableName = (typeof DATA_TABLES)[number] | (typeof MEDIA_TABLES)[number];
@@ -106,9 +108,9 @@ const reviver = (_key: string, value: unknown) => {
   return value;
 };
 
-/** Imagem ou trilha do próprio Mestre (as recebidas não entram na cópia). */
+/** Imagem ou trilha do próprio Mestre, ou do mural (as recebidas não entram na cópia). */
 const isOwnMedia = (record: { origin?: unknown }) =>
-  record.origin === 'galeria' || record.origin === 'biblioteca';
+  record.origin === 'galeria' || record.origin === 'mural' || record.origin === 'biblioteca';
 
 export async function createBackup(
   db: TabulaDatabase,
@@ -216,6 +218,7 @@ const RECORD_CHECKS: Record<TableName, (record: Row) => boolean> = {
     isText(record.campaignId) && StoryOutlineSchema.safeParse(record).success,
   documents: (record) =>
     inCampaign(record) && StoredDocumentSchema.safeParse(record.document).success,
+  murals: (record) => isText(record.campaignId) && MuralSchema.safeParse(record).success,
   friends: (record) => FriendSchema.safeParse(record).success,
   rollLog: (record) => inCampaign(record) && RollEntrySchema.safeParse(record.entry).success,
   images: (record) => {

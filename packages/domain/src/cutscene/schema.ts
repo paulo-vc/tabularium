@@ -35,8 +35,11 @@ export type Cutscene = z.infer<typeof CutsceneSchema>;
 /** Imagem da galeria do Mestre (ou recebida pelo jogador, guardada para não baixar de novo). */
 export const StoredImageSchema = CutsceneSchema.extend({
   id: IdSchema,
-  /** `galeria`: do Mestre; `recebida`: guardada pelo jogador ao ver a cutscene. */
-  origin: z.enum(['galeria', 'recebida']),
+  /**
+   * `galeria`: do Mestre; `recebida`: guardada pelo jogador ao ver a cutscene; `mural`: de um
+   * cartão do mural, em cada aparelho da mesa.
+   */
+  origin: z.enum(['galeria', 'recebida', 'mural']),
   createdAt: TimestampSchema,
 });
 export type StoredImage = z.infer<typeof StoredImageSchema>;

@@ -8,11 +8,12 @@ import {
   type DocumentContent,
   type StoredDocument,
 } from '@tabula/domain';
-import { ArrowLeftIcon, EyeIcon, SendIcon, Trash2Icon, UndoIcon } from 'lucide-react';
+import { ArrowLeftIcon, EyeIcon, PinIcon, SendIcon, Trash2Icon, UndoIcon } from 'lucide-react';
 import { useId, useState } from 'react';
 import { toast } from 'sonner';
 import { Link, useLocation } from 'wouter';
 import { useServices } from '@/app/services-context';
+import { usePinToMural } from '@/components/mural/use-mural';
 import { TabBar } from '@/components/TabBar';
 import {
   AlertDialog,
@@ -41,6 +42,7 @@ import { cn } from '@/lib/utils';
 import { ConversationEditor } from './ConversationEditor';
 import { DocumentPaper } from './DocumentPaper';
 import { TEMPLATE_INFO } from './document-templates';
+import { pinnable } from './pinnable';
 import { audienceText, sentText, type Recipient } from './recipients';
 
 const VIEWS = [
@@ -251,6 +253,7 @@ function SendMenu({
   beforeSend: () => Promise<void>;
 }) {
   const { documents, session } = useServices();
+  const pin = usePinToMural(campaignId);
   const send = async (target: 'todos' | string) => {
     await beforeSend();
     const sent = await documents.send(campaignId, document.id, target);
@@ -284,19 +287,29 @@ function SendMenu({
             Ninguém entrou na campanha ainda.
           </DropdownMenuLabel>
         )}
+        <DropdownMenuSeparator className="pointer-coarse:min-h-0" />
+        <DropdownMenuItem
+          onSelect={() => {
+            void beforeSend()
+              .then(() => documents.list(campaignId))
+              .then((list) => {
+                const saved = list.find(({ id }) => id === document.id);
+                if (saved) void pin(pinnable(saved));
+              });
+          }}
+        >
+          <PinIcon /> Fixar no mural
+        </DropdownMenuItem>
         {isDocumentShared(document) && (
-          <>
-            <DropdownMenuSeparator className="pointer-coarse:min-h-0" />
-            <DropdownMenuItem
-              onSelect={() => {
-                void documents
-                  .unshare(campaignId, document.id)
-                  .then(() => toast.success('Os jogadores não veem mais o documento.'));
-              }}
-            >
-              <UndoIcon /> Tirar dos jogadores
-            </DropdownMenuItem>
-          </>
+          <DropdownMenuItem
+            onSelect={() => {
+              void documents
+                .unshare(campaignId, document.id)
+                .then(() => toast.success('Os jogadores não veem mais o documento.'));
+            }}
+          >
+            <UndoIcon /> Tirar dos jogadores
+          </DropdownMenuItem>
         )}
       </DropdownMenuContent>
     </DropdownMenu>

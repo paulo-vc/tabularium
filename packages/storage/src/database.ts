@@ -8,6 +8,7 @@ import type {
   StoredImage,
   StoredTrack,
   JournalEntry,
+  Mural,
   RollEntry,
   SecretValuesRecord,
   SessionStateRecord,
@@ -75,6 +76,11 @@ export interface StoryBoardRecord {
   chapters?: StoryChapter[];
 }
 
+/** A cópia do mural de investigação neste aparelho. */
+export interface MuralRecord extends Mural {
+  campaignId: string;
+}
+
 /** Uma mensagem do chat de uma campanha. */
 export interface ChatRecord {
   campaignId: string;
@@ -115,6 +121,7 @@ export class TabulaDatabase extends Dexie {
   storyNotes!: Table<StoryNoteRecord, [string, string]>;
   storyBoards!: EntityTable<StoryBoardRecord, 'campaignId'>;
   documents!: Table<DocumentRecord, [string, string]>;
+  murals!: EntityTable<MuralRecord, 'campaignId'>;
 
   constructor(name: string = DEFAULT_DATABASE_NAME) {
     super(name);
@@ -175,6 +182,10 @@ export class TabulaDatabase extends Dexie {
     // v14: documentos da campanha (Acervo do Mestre e recebidos pelos jogadores).
     this.version(14).stores({
       documents: '[campaignId+id], campaignId',
+    });
+    // v15: mural de investigação (uma cópia em cada aparelho da mesa).
+    this.version(15).stores({
+      murals: 'campaignId',
     });
   }
 }

@@ -197,7 +197,7 @@ describe('anotações na campanha', () => {
 
     let user = renderApp(player, `#/fichas/${sheet.id}`);
     await user.click(await screen.findByRole('tab', { name: 'Anotações' }));
-    const card = (await screen.findByRole('button', { name: /A chave/ })).closest('li');
+    const card = (await screen.findByRole('button', { name: /^(?!Fixar).*A chave/ })).closest('li');
     if (!card) throw new Error('sem cartão');
     expect(within(card).getByText('Só eu')).toBeInTheDocument();
     await user.click(within(card).getByRole('button', { name: 'Mostrar ao Mestre' }));
@@ -214,7 +214,7 @@ describe('anotações na campanha', () => {
     cleanup();
     user = renderApp(gm, `#/campanhas/${campaign.id}/jogadores/${sheet.id}`);
     await user.click(await screen.findByRole('tab', { name: 'Anotações' }));
-    await user.click(screen.getByRole('button', { name: /A chave/ }));
+    await user.click(screen.getByRole('button', { name: /^(?!Fixar).*A chave/ }));
     expect(within(await screen.findByRole('dialog')).getByText('cripta')).toBeInTheDocument();
     expect(screen.queryByRole('textbox', { name: 'Título' })).not.toBeInTheDocument();
 
