@@ -3,7 +3,7 @@ import { defaultKeymap, history, historyKeymap } from '@codemirror/commands';
 import { Compartment, EditorState, Prec } from '@codemirror/state';
 import { EditorView, keymap, placeholder } from '@codemirror/view';
 import { findCodexPage, STORY_BODY_LIMIT } from '@tabula/domain';
-import { useEffect, useImperativeHandle, useRef, useState, type Ref } from 'react';
+import { useEffect, useImperativeHandle, useRef, useState, type Ref, type RefObject } from 'react';
 import type { TextMark } from '../text-marks';
 import { editorLibrary, type EditorLibrary } from './library';
 import { liveText } from './live-text';
@@ -38,6 +38,8 @@ interface StoryEditorProps {
   /** Mostrado enquanto não há texto. */
   hint: string;
   library: EditorLibrary;
+  /** Quem pediu para escrever antes de o editor chegar: ele já começa com o cursor. */
+  wanted: RefObject<boolean>;
   onChange: (text: string) => void;
   onBlur: () => void;
 }
@@ -108,6 +110,7 @@ export default function StoryEditor({ ref, ...props }: StoryEditorProps) {
       }),
     });
     view.current = editor;
+    if (initial.wanted.current) editor.focus();
     return () => {
       view.current = null;
       editor.destroy();

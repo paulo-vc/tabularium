@@ -23,6 +23,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { campaignPath, oneOf, type CampaignPlace } from '@/lib/campaign-path';
+import { preloadStoryEditor } from './lazy-editor';
 import { StoryBoard } from './StoryBoard';
 import { StoryCanvas } from './StoryCanvas';
 import { StoryGraphView } from './StoryGraphView';
@@ -63,6 +64,7 @@ export function CampaignStory({
   place: CampaignPlace;
 }) {
   const { story } = useServices();
+  useEffect(preloadStoryEditor, []);
   const [, navigate] = useLocation();
   const campaignId = campaign.id;
   const notes = useLiveQuery(() => story.list(campaignId), [story, campaignId]);

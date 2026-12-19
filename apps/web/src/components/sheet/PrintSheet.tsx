@@ -352,8 +352,11 @@ export function PrintSheet({
     effects: bonusEffects(sheet.bonuses),
     hidden,
   };
-  const tabs = groupTabs(compiled.template.layouts.full);
+  const printed = (node: LayoutNode): boolean =>
+    node.kind === 'section' ? node.children.some(printed) : !hidden.has(node.fieldId);
+  const tabs = groupTabs(compiled.template.layouts.full).filter((tab) => tab.nodes.some(printed));
   const active = (sheet.bonuses ?? []).filter((b) => b.active);
+  const notes = sheet.notes ?? [];
   const labelOf = (id: string) => compiled.fieldsById.get(id)?.label ?? id;
   return (
     <article
@@ -404,6 +407,28 @@ export function PrintSheet({
               </li>
             ))}
           </ul>
+        </section>
+      )}
+
+      {notes.length > 0 && (
+        <section className="space-y-2">
+          <h2 className="border-b border-zinc-300 pb-0.5 text-[11px] font-semibold tracking-widest text-zinc-500 uppercase">
+            Anotações
+          </h2>
+          {notes.map((note) => (
+            <div key={note.id} className="space-y-0.5">
+              <h3 className="text-sm font-semibold text-zinc-800">
+                {note.title}
+                {note.category && (
+                  <span className="font-normal text-zinc-500">
+                    {' '}
+                    ({note.category.toLowerCase()})
+                  </span>
+                )}
+              </h3>
+              <p className="whitespace-pre-wrap wrap-anywhere">{note.body}</p>
+            </div>
+          ))}
         </section>
       )}
     </article>

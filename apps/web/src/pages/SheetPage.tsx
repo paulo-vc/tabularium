@@ -17,7 +17,9 @@ import { Link, useLocation } from 'wouter';
 import type { OpenedSheet } from '@/app/sheets';
 import { useServices } from '@/app/services-context';
 import { RestButton } from '@/components/sheet/RestButton';
+import { replacedByNotes } from '@/components/sheet/hidden-fields';
 import { SheetLayout } from '@/components/sheet/SheetLayout';
+import { SheetNotes } from '@/components/sheet/SheetNotes';
 import { pinnedFieldIds, SheetVitals } from '@/components/sheet/SheetVitals';
 import { useDraft } from '@/components/sheet/use-draft';
 import { useSheetEditing } from '@/components/sheet/use-sheet-editing';
@@ -157,10 +159,17 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
   const isPlayerSheet = playerCampaign === undefined ? undefined : playerCampaign !== null;
   const hidden = useMemo(
     () =>
-      isPlayerSheet !== false
-        ? new Set(compiled.template.fields.filter((f) => f.visibility === 'gm').map((f) => f.id))
-        : undefined,
-    [isPlayerSheet, compiled],
+      new Set([
+        ...(isPlayerSheet !== false
+          ? compiled.template.fields.filter((f) => f.visibility === 'gm').map((f) => f.id)
+          : []),
+        ...replacedByNotes(compiled, values),
+      ]),
+    [isPlayerSheet, compiled, values],
+  );
+  const codex = useMemo(
+    () => (compiled.template.codex ?? []).filter((page) => !page.gmOnly),
+    [compiled],
   );
 
   const name = useDraft(
@@ -288,19 +297,27 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
                     derived={derived}
                     onChange={onChange}
                     newItemId={() => crypto.randomUUID()}
-                    {...(hidden && { hiddenFieldIds: hidden })}
+                    hiddenFieldIds={hidden}
                     pinnedFieldIds={pinnedFieldIds(compiled, hidden)}
                   />
                 )}
               </div>
               <SheetLayout
                 part={wide ? 'principal' : undefined}
+                notes={
+                  <SheetNotes
+                    sheetId={id}
+                    notes={sheet.notes ?? []}
+                    codex={codex}
+                    inCampaign={isPlayerSheet === true}
+                  />
+                }
                 compiled={compiled}
                 values={values}
                 derived={derived}
                 onChange={onChange}
                 newItemId={() => crypto.randomUUID()}
-                {...(hidden && { hiddenFieldIds: hidden })}
+                hiddenFieldIds={hidden}
                 pinnedFieldIds={pinnedFieldIds(compiled, hidden)}
               />
             </div>

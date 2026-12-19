@@ -136,6 +136,26 @@ describe('DexieSheetRepository', () => {
     expect((await sheets.listByTemplate('meu-sistema')).map((s) => s.id)).toEqual(['s1']);
   });
 
+  it('muda a partir da ficha de agora, sem perder mudanças simultâneas', async () => {
+    const note = (id: string) => ({
+      id,
+      title: id,
+      body: '',
+      shared: false,
+      createdAt: 1,
+      updatedAt: 1,
+    });
+    await sheets.save(sheet('s1', 1));
+    const add = (id: string) =>
+      sheets.change('s1', (s) => ({ notes: [...(s.notes ?? []), note(id)], updatedAt: 2 }));
+    expect(await Promise.all([add('a'), add('b'), add('c')])).toEqual([true, true, true]);
+    expect((await sheets.get('s1'))?.notes).toEqual([note('a'), note('b'), note('c')]);
+
+    expect(await sheets.change('s1', () => null)).toBe(false);
+    expect(await sheets.change('nenhuma', () => ({ updatedAt: 3 }))).toBe(false);
+    expect((await sheets.get('s1'))?.updatedAt).toBe(2);
+  });
+
   it('troca e remove o retrato, e recusa retrato que não é imagem', async () => {
     const portrait = {
       src: 'data:image/webp;base64,UklGRgEAAABXRUJQVlA4IA==',

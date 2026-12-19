@@ -8,7 +8,7 @@ Tudo: fichas, campanhas, sistemas, diário, notas da história, chat, rolagens, 
 
 ## O que passa pela rede, e por onde
 
-**Na sessão**, os aparelhos da mesa se falam direto, sem passar por servidor (WebRTC, conexão cifrada). Vai de um aparelho ao outro o que a mesa precisa: a ficha de cada jogador (para o Mestre), rolagens, mensagens do chat, imagens e músicas do Mestre. Os sussurros entre jogadores vão cifrados de ponta a ponta: o Mestre repassa, mas não consegue ler.
+**Na sessão**, os aparelhos da mesa se falam direto, sem passar por servidor (WebRTC, conexão cifrada). Vai de um aparelho ao outro o que a mesa precisa: a ficha de cada jogador (para o Mestre), com as anotações que ele escolheu mostrar, rolagens, mensagens do chat, imagens e músicas do Mestre. Os sussurros entre jogadores vão cifrados de ponta a ponta: o Mestre repassa, mas não consegue ler. As outras anotações da ficha não saem do aparelho do jogador.
 
 **Para os aparelhos se acharem**, o app usa serviços públicos de terceiros:
 
@@ -30,7 +30,7 @@ Tudo: fichas, campanhas, sistemas, diário, notas da história, chat, rolagens, 
 
 ## Arquivos que você gera
 
-Fichas e sistemas exportados, e a cópia de segurança, ficam onde você os salvar. A cópia de segurança leva a chave de Mestre das suas campanhas e a sua chave de amigo: quem tiver o arquivo pode abrir a sessão e falar com os seus amigos como você. Guarde-a só com você.
+Fichas e sistemas exportados, e a cópia de segurança, ficam onde você os salvar. A ficha exportada leva todas as anotações, também as que você não mostrou ao Mestre. A cópia de segurança leva a chave de Mestre das suas campanhas e a sua chave de amigo: quem tiver o arquivo pode abrir a sessão e falar com os seus amigos como você. Guarde-a só com você.
 
 ## Convites
 
