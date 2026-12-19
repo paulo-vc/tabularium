@@ -143,8 +143,15 @@ export function GameMasterPlayers({
   const selected =
     players.find((p) => p.sheetId === chosen) ?? seated.find((p) => p.online) ?? seated[0];
 
-  // Sessão fechada: a barra da sessão já diz; aqui não aparece nada.
-  if (!active) return null;
+  if (!active) {
+    return (
+      <div className="text-muted-foreground flex flex-col items-center gap-2 rounded-lg border border-dashed px-4 py-12 text-center text-sm">
+        <UsersIcon className="size-8" />
+        <p>A mesa aparece aqui quando a sessão começar.</p>
+        <p>Enquanto isso, prepare a história, as imagens e as criaturas nas outras abas.</p>
+      </div>
+    );
+  }
   const marks = seatMarks(live.seals, players, compiled?.template.lowerIsBetter === true);
   const cardExtras = (player: (typeof players)[number]) => ({
     actions: onRequestRoll && (

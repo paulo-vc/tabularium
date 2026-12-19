@@ -74,7 +74,8 @@ describe('cutscene', () => {
       expect(screen.getByRole('article', { name: 'Jogador Ana' })).toBeInTheDocument();
     });
 
-    await user.click(screen.getByRole('tab', { name: /Cutscene/ }));
+    await user.click(screen.getByRole('tab', { name: /Acervo/ }));
+    await user.click(screen.getByRole('tab', { name: /Imagens/ }));
     const file = new File([fakePng(2000)], 'dragao-vermelho.png', { type: 'image/png' });
     await user.upload(screen.getByLabelText('Escolher imagem'), file);
     const dialog = await screen.findByRole('dialog', { name: 'Adicionar imagem' });
@@ -105,7 +106,8 @@ describe('cutscene', () => {
     const { campaign } = await setUpTable();
     await gm.gallery.add(campaign.id, new Blob([fakePng(1000)]), { title: 'Mapa', caption: '' });
     const user = renderApp(gm, `#/campanhas/${campaign.id}`);
-    await user.click(await screen.findByRole('tab', { name: /Cutscene/ }));
+    await user.click(await screen.findByRole('tab', { name: /Acervo/ }));
+    await user.click(screen.getByRole('tab', { name: /Imagens/ }));
     expect(await screen.findByRole('button', { name: 'Mostrar Mapa à mesa' })).toBeDisabled();
   });
 });
