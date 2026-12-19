@@ -389,7 +389,14 @@ describe('rolagens (Fase 7b)', () => {
 
   it('rolagem secreta do Mestre fica só com ele; a pública chega à jogadora', async () => {
     const { campaign } = await liveTable();
-    await gm.session.roll({ label: 'Emboscada', expression: '1d20', secret: true });
+    const hidden = await gm.session.roll({
+      label: 'Emboscada',
+      expression: '1d20',
+      secret: true,
+    });
+    if (!hidden.ok) throw new Error('falhou');
+    // O registro segue o horário: no mesmo milissegundo, a ordem das duas seria sorteada.
+    await eventually(() => expect(Date.now()).toBeGreaterThan(hidden.value.at));
     const open = await gm.session.roll({ label: 'Iniciativa do dragão', expression: '1d20+2' });
     if (!open.ok) throw new Error('falhou');
 
