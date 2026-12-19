@@ -20,6 +20,7 @@ import {
   DexieCampaignRepository,
   DexieSessionStateRepository,
   DexieDeviceRepository,
+  DexieDocumentRepository,
   DexieDraftRepository,
   DexieRollLogRepository,
   DexieChatRepository,
@@ -330,6 +331,35 @@ describe('DexieDeviceRepository: nome de exibição', () => {
   });
 });
 
+describe('DexieDocumentRepository', () => {
+  it('muda a partir do documento de agora; o jogador só perde os recebidos que saíram', async () => {
+    const documents = new DexieDocumentRepository(db);
+    const doc = (id: string, origin: 'mestre' | 'recebido') => ({
+      id,
+      template: 'carta' as const,
+      title: id,
+      body: '',
+      origin,
+      createdAt: 1,
+      updatedAt: 1,
+    });
+    await documents.save('c1', doc('rascunho', 'mestre'));
+    await Promise.all(
+      ['a', 'b'].map((letter) =>
+        documents.change('c1', 'rascunho', (d) => ({ ...d, body: d.body + letter })),
+      ),
+    );
+    expect((await documents.list('c1'))[0]?.body).toBe('ab');
+    expect(await documents.change('c1', 'nenhum', (d) => d)).toBeUndefined();
+
+    await documents.save('c1', doc('recebido', 'recebido'));
+    await documents.keepOnly('c1', []);
+    expect((await documents.list('c1')).map((d) => d.id)).toEqual(['rascunho']);
+    await documents.deleteCampaign('c1');
+    expect(await documents.list('c1')).toEqual([]);
+  });
+});
+
 describe('migração do banco', () => {
   it('atualiza um banco da versão 1 para a 2 sem perder fichas', async () => {
     const name = `v1-${crypto.randomUUID()}`;
@@ -346,7 +376,7 @@ describe('migração do banco', () => {
     try {
       expect(await new DexieSheetRepository(current).get('antiga')).toBeDefined();
       expect(await new DexieCampaignRepository(current).list()).toEqual([]);
-      expect(current.verno).toBe(13);
+      expect(current.verno).toBe(14);
     } finally {
       current.close();
       await Dexie.delete(name);

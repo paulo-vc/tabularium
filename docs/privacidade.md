@@ -4,11 +4,11 @@ O Tabularium RPG não tem conta, servidor próprio, anúncios nem rastreamento. 
 
 ## O que fica no seu aparelho
 
-Tudo: fichas, campanhas, sistemas, diário, notas da história, chat, rolagens, imagens, músicas e preferências ficam no banco local do app, no seu computador ou celular. Eles só saem dali quando você exporta um arquivo, faz uma cópia de segurança ou joga uma sessão.
+Tudo: fichas, campanhas, sistemas, diário, notas da história, documentos, chat, rolagens, imagens, músicas e preferências ficam no banco local do app, no seu computador ou celular. Eles só saem dali quando você exporta um arquivo, faz uma cópia de segurança ou joga uma sessão.
 
 ## O que passa pela rede, e por onde
 
-**Na sessão**, os aparelhos da mesa se falam direto, sem passar por servidor (WebRTC, conexão cifrada). Vai de um aparelho ao outro o que a mesa precisa: a ficha de cada jogador (para o Mestre), com as anotações que ele escolheu mostrar, rolagens, mensagens do chat, imagens e músicas do Mestre. Os sussurros entre jogadores vão cifrados de ponta a ponta: o Mestre repassa, mas não consegue ler. As outras anotações da ficha não saem do aparelho do jogador.
+**Na sessão**, os aparelhos da mesa se falam direto, sem passar por servidor (WebRTC, conexão cifrada). Vai de um aparelho ao outro o que a mesa precisa: a ficha de cada jogador (para o Mestre), com as anotações que ele escolheu mostrar, rolagens, mensagens do chat, imagens e músicas do Mestre e os documentos que ele mandou, cada um só para quem ele escolheu. Os sussurros entre jogadores vão cifrados de ponta a ponta: o Mestre repassa, mas não consegue ler. As outras anotações da ficha não saem do aparelho do jogador.
 
 **Para os aparelhos se acharem**, o app usa serviços públicos de terceiros:
 

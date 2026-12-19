@@ -4,6 +4,7 @@ import type {
   ChatMessage,
   Friend,
   GmKeyRecord,
+  StoredDocument,
   StoredImage,
   StoredTrack,
   JournalEntry,
@@ -51,6 +52,13 @@ export interface JournalRecord {
   campaignId: string;
   id: string;
   entry: JournalEntry;
+}
+
+/** Um documento da campanha (do Mestre no Acervo ou recebido pelo jogador). */
+export interface DocumentRecord {
+  campaignId: string;
+  id: string;
+  document: StoredDocument;
 }
 
 /** Uma nota da história do Mestre, guardada por campanha. */
@@ -106,6 +114,7 @@ export class TabulaDatabase extends Dexie {
   friends!: EntityTable<Friend, 'code'>;
   storyNotes!: Table<StoryNoteRecord, [string, string]>;
   storyBoards!: EntityTable<StoryBoardRecord, 'campaignId'>;
+  documents!: Table<DocumentRecord, [string, string]>;
 
   constructor(name: string = DEFAULT_DATABASE_NAME) {
     super(name);
@@ -162,6 +171,10 @@ export class TabulaDatabase extends Dexie {
     this.version(13).stores({
       storyNotes: '[campaignId+id], campaignId',
       storyBoards: 'campaignId',
+    });
+    // v14: documentos da campanha (Acervo do Mestre e recebidos pelos jogadores).
+    this.version(14).stores({
+      documents: '[campaignId+id], campaignId',
     });
   }
 }

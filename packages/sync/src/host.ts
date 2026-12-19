@@ -1,7 +1,11 @@
 import {
   canSee,
+  canSeeDocument,
   CHAT_CATCH_UP,
   CHAT_LIMIT,
+  documentsForPlayer,
+  isDocumentShared,
+  toSharedDocument,
   type Bonus,
   type ChatMessage,
   type Cover,
@@ -15,6 +19,7 @@ import {
   type RollEntry,
   type RollRequest,
   type RollSeal,
+  type StoredDocument,
   type SystemTemplate,
 } from '@tabula/domain';
 import * as encoding from 'lib0/encoding';
@@ -39,6 +44,8 @@ import {
   encodeTrackPart,
   encodeJournalKeep,
   encodeJournalPut,
+  encodeDocumentKeep,
+  encodeDocumentPut,
   encodeCutscene,
   encodeImagePart,
   encodeSeal,
@@ -129,6 +136,8 @@ export class SessionHost {
   private turnOrder: PublicTracker | null = null;
   /** Entradas do diário compartilhadas com a mesa (por ID), já enviadas aos online. */
   private journal = new Map<string, JournalEntry>();
+  /** Documentos compartilhados com a mesa ou com jogadores específicos (por ID). */
+  private documents = new Map<string, StoredDocument>();
   /** Música que toca na mesa agora (e o conteúdo da trilha, enviado a quem pedir). */
   private music: { state: MusicState; data: Uint8Array } | null = null;
   /** Quantas vezes cada participante pediu a trilha atual (contra pedidos sem fim). */
@@ -419,6 +428,53 @@ export class SessionHost {
   }
 
   /**
+   * Atualiza os documentos compartilhados do Acervo. Cada jogador online recebe apenas os
+   * documentos que pode ver (os de todos e os destinados a ele) — nunca sabe da existência
+   * de rascunhos ou de documentos enviados a outro jogador.
+   */
+  setDocuments(docs: readonly StoredDocument[]): void {
+    if (this.stopped) return;
+    const prev = this.documents;
+    const next = new Map(docs.filter(isDocumentShared).map((doc) => [doc.id, doc]));
+    this.documents = next;
+    const nextList = [...next.values()];
+    for (const entry of this.entries.values()) {
+      if (entry.peerId === null) continue;
+      const visible = documentsForPlayer(nextList, entry.userId);
+      const visibleIds = new Set(visible.map((doc) => doc.id));
+      const hadRemoved = [...prev.values()].some(
+        (doc) => canSeeDocument(doc, entry.userId) && !visibleIds.has(doc.id),
+      );
+      if (hadRemoved) {
+        this.send(entry.peerId, encodeDocumentKeep(visible.map((doc) => doc.id)));
+      }
+      for (const doc of visible) {
+        const before = prev.get(doc.id);
+        const known = before !== undefined && canSeeDocument(before, entry.userId);
+        // Só uma versão mandada de novo segue: o que o Mestre escreve depois não aparece.
+        if (!known || toSharedDocument(before).updatedAt !== doc.updatedAt) {
+          this.send(entry.peerId, encodeDocumentPut(doc));
+        }
+      }
+    }
+  }
+
+  /**
+   * Manda um documento agora para toda a mesa (`'todos'`) ou para um jogador específico,
+   * abrindo-o em tela cheia na tela de quem recebe (como a cutscene).
+   */
+  presentDocument(doc: StoredDocument, target: 'todos' | string): void {
+    if (this.stopped || !isDocumentShared(doc)) return;
+    this.documents.set(doc.id, doc);
+    const message = encodeDocumentPut(toSharedDocument(doc), true);
+    if (target === 'todos') {
+      for (const peerId of this.sheetOfPeer.keys()) this.send(peerId, message);
+    } else {
+      this.sendTo([target], message);
+    }
+  }
+
+  /**
    * Mostra uma imagem à mesa em tela cheia (`null` fecha). O conteúdo só vai a quem pedir
    * (quem ainda não tem a imagem) e só o da imagem mostrada: ninguém baixa o resto da galeria.
    */
@@ -698,6 +754,10 @@ export class SessionHost {
       // O diário inteiro a quem chega: a lista das que valem e cada entrada.
       this.send(peerId, encodeJournalKeep([...this.journal.keys()]));
       for (const entry of this.journal.values()) this.send(peerId, encodeJournalPut(entry));
+      // Os documentos que este jogador pode ver (sem abrir em tela cheia na reconexão).
+      const visibleDocs = documentsForPlayer([...this.documents.values()], hello.userId);
+      this.send(peerId, encodeDocumentKeep(visibleDocs.map((doc) => doc.id)));
+      for (const doc of visibleDocs) this.send(peerId, encodeDocumentPut(doc));
     }
     this.notify();
   }

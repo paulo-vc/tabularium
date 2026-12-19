@@ -15,6 +15,7 @@ import {
   type RollEntry,
   type RollRequest,
   type RollSeal,
+  type SharedDocument,
 } from '@tabula/domain';
 import * as encoding from 'lib0/encoding';
 import * as syncProtocol from 'y-protocols/sync';
@@ -100,6 +101,10 @@ export interface ClientCallbacks {
   onJournalEntry?: (entry: JournalEntry) => void;
   /** As entradas que continuam compartilhadas: as outras devem ser apagadas. */
   onJournalKeep?: (ids: string[]) => void;
+  /** O Mestre enviou (ou atualizou) um documento; `present` indica abrir em tela cheia. */
+  onDocument?: (document: SharedDocument, present: boolean) => void;
+  /** Os documentos que continuam visíveis a este jogador: os outros devem ser apagados. */
+  onDocumentKeep?: (ids: string[]) => void;
   /** O Mestre mostrou uma imagem à mesa (`null`: fechou). */
   onCutscene?: (cutscene: Cutscene | null) => void;
   /** Chegou, completa e conferida, a imagem pedida com `requestImage`. */
@@ -508,6 +513,16 @@ export class SessionClient {
 
     if (message.type === 'journal-keep') {
       this.callbacks.onJournalKeep?.(message.ids);
+      return;
+    }
+
+    if (message.type === 'document-put') {
+      this.callbacks.onDocument?.(message.document, message.present);
+      return;
+    }
+
+    if (message.type === 'document-keep') {
+      this.callbacks.onDocumentKeep?.(message.ids);
       return;
     }
 
