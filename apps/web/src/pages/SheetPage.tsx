@@ -59,6 +59,8 @@ import { Input } from '@/components/ui/input';
 import { downloadFile } from '@/lib/browser-files';
 import { PortraitPicker } from '@/components/sheet/Portrait';
 import { MysteriumSheet } from '@/components/sheet/mysterium/MysteriumSheet';
+import { OnePieceSheet } from '@/components/sheet/one-piece/OnePieceSheet';
+import { ONE_PIECE_TEMPLATE_ID } from '@/components/sheet/one-piece/rules';
 
 export function SheetPage({ id }: { id: string }) {
   const services = useServices();
@@ -206,6 +208,9 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
   }
   const { template } = compiled;
   const isMysterium = template.id === 'ordem-paranormal-2-mysterium';
+  const isOnePiece = template.id === ONE_PIECE_TEMPLATE_ID;
+  // Fichas próprias: o nome e o retrato ficam na folha.
+  const ownSheet = isMysterium || isOnePiece;
   const bonusEditor: BonusEditor = {
     compiled,
     bonuses: sheet.bonuses ?? [],
@@ -225,7 +230,7 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
             <ArrowLeftIcon />
           </Link>
         </Button>
-        {!isMysterium && (
+        {!ownSheet && (
           <>
             <PortraitPicker sheetId={id} name={sheet.name} portrait={sheet.portrait} />
             <Input
@@ -244,7 +249,10 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
         <Badge variant="secondary">{template.name}</Badge>
         <div className="ml-auto flex items-center gap-1">
           <DiceButton className="max-md:hidden" />
-          <RestButton compiled={compiled} values={values} derived={derived} onChange={onChange} />
+          {/* A de One Piece descansa na própria folha, com os dados de vida. */}
+          {!isOnePiece && (
+            <RestButton compiled={compiled} values={values} derived={derived} onChange={onChange} />
+          )}
           {/* Sem aba própria no sistema, os bônus ficam neste botão. */}
           {!template.bonusTab && <BonusesButton editor={bonusEditor} />}
           <DropdownMenu>
@@ -295,6 +303,27 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
                 derived={derived}
                 onChange={onChange}
                 newItemId={() => crypto.randomUUID()}
+                notes={
+                  <SheetNotes
+                    sheetId={id}
+                    notes={sheet.notes ?? []}
+                    codex={codex}
+                    campaignId={playerCampaign?.id}
+                  />
+                }
+              />
+            ) : isOnePiece ? (
+              <OnePieceSheet
+                sheetId={id}
+                sheetName={sheet.name}
+                onRename={(next) => void services.sheets.rename(id, next)}
+                portrait={sheet.portrait}
+                compiled={compiled}
+                values={values}
+                derived={derived}
+                onChange={onChange}
+                newItemId={() => crypto.randomUUID()}
+                bonusEditor={bonusEditor}
                 notes={
                   <SheetNotes
                     sheetId={id}

@@ -34,6 +34,7 @@ As mudanças de cada versão, para quem usa o Tabularium RPG. Detalhes técnicos
 - O que já estava escrito no campo de anotações da ficha vira a primeira anotação. Se a ficha é de uma campanha, o Mestre, que já lia esse texto, continua vendo até você esconder.
 - **Dados de passo:** um sistema pode ter atributos e perícias em d4, d6, d8, d10 e d12. A ficha mostra o dado com menos e mais, soma os dados no teste e troca vantagem por **−1 passo** e **+1 passo**, que também valem nos ataques.
 - **Ficha própria de Ordem Paranormal 2 - Mysterium:** frente e verso, temas, retrato com enquadramento e fotos nas armas, itens, rituais e vínculos. As fotos também saem na impressão e na ficha que o Mestre abre.
+- **Ficha própria de One Piece (OP RPG):** cartaz de procurado com o retrato, o nome e a recompensa, e três lados: **Ficha**, **Poderes** (técnicas, Akuma no Mi e Haki) e **Pirata** (sonho, profissão e equipamentos). Usar uma técnica já gasta os pontos, **Descansar** faz as contas do descanso curto e do longo, e há quatro temas. O sistema se instala pelo catálogo da comunidade e não traz o texto do livro.
 
 ### Amigos
 
