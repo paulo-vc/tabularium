@@ -2,6 +2,15 @@
 
 As mudanças de cada versão, para quem usa o Tabularium RPG. Detalhes técnicos ficam nos PRs e em [`docs/`](docs/).
 
+## v1.4.1
+
+Correções nas fichas próprias de **One Piece** e **Ordem Paranormal 2 - Mysterium**.
+
+> **Ao atualizar:** no computador, a atualização chega sozinha; no Android, baixe o APK novo na página da versão. Nada muda nos seus dados.
+
+- **Ficha de One Piece em janelas médias:** em telas de notebook (perto de 1280 px), as habilidades, as resistências e o rótulo de Pontos de energia ficavam encavalados. Agora as perícias descem para baixo da ficha mais cedo e tudo cabe.
+- **Ajustes no celular** nas fichas de Mysterium e One Piece.
+
 ## v1.4.0
 
 As fichas próprias de **Ordem Paranormal 2 - Mysterium** e **One Piece** ganham tela cheia com animações e passam a abrir no mesmo visual quando o Mestre acompanha a ficha de um jogador. O Mestre também pode **colocar fichas na mesa** para quem ainda não tem personagem pegar, e qualquer pessoa pode **enviar uma cópia da ficha a um amigo**.
