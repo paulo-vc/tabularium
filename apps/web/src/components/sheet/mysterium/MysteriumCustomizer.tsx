@@ -50,14 +50,15 @@ export function MysteriumCustomizer({
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button type="button" variant="outline" size="sm" className="h-8 gap-1.5">
+        <Button type="button" variant="outline" size="sm" aria-label="Tema" className="h-8 gap-1.5">
           <PaletteIcon className="size-3.5" style={{ color: effectiveAccent }} />
           <span className="max-sm:hidden">Tema</span>
         </Button>
       </PopoverTrigger>
       <PopoverContent
         align="end"
-        className="bg-popover border-border max-h-[min(80dvh,38rem)] w-[min(24rem,calc(100vw-1rem))] space-y-4 overflow-y-auto border p-4 shadow-2xl"
+        collisionPadding={12}
+        className="bg-popover border-border max-h-[min(calc(100dvh-10rem),36rem)] w-[min(24rem,calc(100vw-1rem))] space-y-4 overflow-y-auto border p-4 shadow-2xl"
       >
         <div className="space-y-2.5">
           <div className="flex items-center justify-between">

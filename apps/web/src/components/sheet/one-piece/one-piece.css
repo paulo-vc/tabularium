@@ -1604,6 +1604,42 @@ form > .op-largo {
     columns: 1;
   }
 }
+/* Celulares estreitos: habilidades em 2 colunas e cartaz proporcional para não apertar. */
+@container palco (max-width: 420px) {
+  .op-esquerda {
+    grid-template-columns: 9.25rem minmax(0, 1fr);
+  }
+  .op-cartaz .op-recompensa {
+    font-size: 0.95rem;
+  }
+  .op-habilidades {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .op-habilidades > div,
+  .op-habilidades > div:nth-child(n + 4) {
+    grid-column: span 1;
+    padding: 0.7rem 0.4rem 0.4rem 0.65rem;
+  }
+  .op-habilidades > div:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .op-habilidades > div:nth-child(even) {
+    border-left: 1px solid var(--op-fio);
+  }
+  .op-habilidades > div:nth-child(n + 3) {
+    border-top: 1px solid var(--op-fio);
+  }
+  .op-habilidades > div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@media (pointer: coarse) {
+  .op-n {
+    min-width: 2.5rem;
+    text-align: left;
+  }
+}
 
 @container palco (max-width: 1060px) {
   .op-folha:not(.op-aberta) {

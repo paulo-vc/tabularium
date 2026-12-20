@@ -439,17 +439,17 @@ function RelationSection({
                         type="button"
                         aria-label={`Editar ${nome}`}
                         onClick={() => onEdit(item)}
-                        className="text-muted-foreground hover:text-foreground rounded p-0.5"
+                        className="text-muted-foreground hover:text-foreground pointer-coarse:size-8 grid size-6 place-items-center rounded"
                       >
-                        <PencilIcon className="size-3" />
+                        <PencilIcon className="size-3.5" />
                       </button>
                       <button
                         type="button"
                         aria-label={`Remover ${nome}`}
                         onClick={() => onRemove(item.id)}
-                        className="text-muted-foreground hover:text-destructive rounded p-0.5"
+                        className="text-muted-foreground hover:text-destructive pointer-coarse:size-8 grid size-6 place-items-center rounded"
                       >
-                        <Trash2Icon className="size-3" />
+                        <Trash2Icon className="size-3.5" />
                       </button>
                     </div>
                   </div>
@@ -459,7 +459,7 @@ function RelationSection({
                       aria-label={`Diminuir grau de ${nome}`}
                       disabled={tier.grade <= -3}
                       onClick={() => onShift(item, -1)}
-                      className="border-border hover:border-foreground/50 grid size-4 place-items-center rounded border text-[10px] disabled:opacity-30"
+                      className="border-border hover:border-foreground/50 pointer-coarse:size-8 pointer-coarse:text-sm grid size-5 place-items-center rounded border text-xs disabled:opacity-30"
                     >
                       −
                     </button>
@@ -476,7 +476,7 @@ function RelationSection({
                       aria-label={`Aumentar grau de ${nome}`}
                       disabled={tier.grade >= 3}
                       onClick={() => onShift(item, 1)}
-                      className="border-border hover:border-foreground/50 grid size-4 place-items-center rounded border text-[10px] disabled:opacity-30"
+                      className="border-border hover:border-foreground/50 pointer-coarse:size-8 pointer-coarse:text-sm grid size-5 place-items-center rounded border text-xs disabled:opacity-30"
                     >
                       +
                     </button>
