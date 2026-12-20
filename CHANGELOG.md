@@ -2,6 +2,10 @@
 
 As mudanças de cada versão, para quem usa o Tabularium RPG. Detalhes técnicos ficam nos PRs e em [`docs/`](docs/).
 
+## Próxima versão
+
+- **Avisos rápidos no tema do app:** com o app no escuro e o sistema operacional no claro, avisos como "Link copiado" apareciam brancos.
+
 ## v1.3.0
 
 A campanha ganha lugar para tudo o que fica em volta da mesa: a **História** do Mestre, com notas ligadas, grafo e canvas, os **Documentos** que ele manda aos jogadores e o **Mural** que todos montam juntos. Cada ficha tem **Anotações** que só você vê até mostrar. Os **Amigos** entram na mesa por um convite direto, e os dados caem numa **mesa 3D**, com a opção de arremessar à mão. Chegam também as fichas próprias de **Ordem Paranormal 2 - Mysterium** e de **One Piece**, com um navio para o bando inteiro.

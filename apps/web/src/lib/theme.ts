@@ -24,9 +24,21 @@ export function storedTheme(): ThemeChoice {
   }
 }
 
+const listeners = new Set<() => void>();
+
+/** O tema à vista agora, já resolvido. */
+export const isDark = (): boolean => document.documentElement.classList.contains('dark');
+
+/** Avisa quando o tema à vista pode ter mudado. @returns como parar de ouvir. */
+export function onThemeChange(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
 export function applyTheme(choice: ThemeChoice = storedTheme()): void {
   const dark = choice === 'escuro' || (choice === 'sistema' && systemQuery()?.matches === true);
   document.documentElement.classList.toggle('dark', dark);
+  for (const listener of listeners) listener();
 }
 
 export function setTheme(choice: ThemeChoice): void {

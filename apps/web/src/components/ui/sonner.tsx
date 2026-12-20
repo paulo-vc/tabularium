@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from 'react';
 import { Toaster as Sonner, type ToasterProps } from 'sonner';
 import {
   CircleCheckIcon,
@@ -6,12 +7,14 @@ import {
   OctagonXIcon,
   Loader2Icon,
 } from 'lucide-react';
+import { isDark, onThemeChange } from '@/lib/theme';
 
 const Toaster = ({ ...props }: ToasterProps) => {
+  const dark = useSyncExternalStore(onThemeChange, isDark);
   return (
     <Sonner
-      // O tema acompanha o sistema operacional (sem next-themes).
-      theme="system"
+      // O tema do app, que pode ser outro que não o do sistema operacional.
+      theme={dark ? 'dark' : 'light'}
       className="toaster group"
       icons={{
         success: <CircleCheckIcon className="size-4" />,

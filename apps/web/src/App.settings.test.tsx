@@ -1,6 +1,7 @@
 import { DexieTrackRepository, TabulaDatabase } from '@tabula/storage';
-import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { toast } from 'sonner';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { App } from './App';
 import { createServices, type Services } from './app/services';
@@ -66,6 +67,18 @@ describe('configurações', () => {
 
     await user.click(within(themes).getByRole('radio', { name: /Do sistema/ }));
     expect(localStorage.getItem('tabula:tema')).toBe('sistema');
+  });
+
+  it('os avisos rápidos seguem o tema do app, e mudam junto com ele', async () => {
+    const user = renderSettings();
+    const themes = await screen.findByRole('radiogroup', { name: 'Tema' });
+    const toaster = () => document.querySelector('[data-sonner-toaster]');
+    act(() => void toast.success('Link copiado', { duration: Infinity }));
+    await user.click(within(themes).getByRole('radio', { name: /Claro/ }));
+    await waitFor(() => expect(toaster()).toHaveAttribute('data-sonner-theme', 'light'));
+    await user.click(within(themes).getByRole('radio', { name: /Escuro/ }));
+    expect(toaster()).toHaveAttribute('data-sonner-theme', 'dark');
+    act(() => void toast.dismiss());
   });
 
   it('o nome salvo vem preenchido nas próximas campanhas', async () => {
