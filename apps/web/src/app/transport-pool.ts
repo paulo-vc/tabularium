@@ -72,6 +72,17 @@ export class TransportPool {
     };
   }
 
+  /** Descarta a sala da piscina e fecha o transporte (usado ao reconectar após falha). */
+  async drop(room: { roomId: string; secret: string }): Promise<void> {
+    const key = `${room.roomId}\n${room.secret}`;
+    const entry = this.rooms.get(key);
+    if (!entry) return;
+    clearTimeout(entry.idle);
+    this.rooms.delete(key);
+    entry.transport.setHandlers(IGNORE);
+    await entry.transport.leave();
+  }
+
   /** Fecha todas as salas sem uso (ex.: testes). */
   async closeIdle(): Promise<void> {
     for (const [key, entry] of this.rooms) {
