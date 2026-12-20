@@ -1,4 +1,6 @@
-import { joinRoom, resumeRelayReconnection } from 'trystero/nostr';
+import { joinRoom as joinNostrRoom, resumeRelayReconnection } from 'trystero/nostr';
+import { createMultiTransport } from './multi-transport';
+import { createNostrRelayTransport } from './nostr-relay-transport';
 import { MAX_MESSAGE_BYTES } from './protocol';
 import {
   MAX_EARLY_MESSAGES,
@@ -69,36 +71,13 @@ export interface WebRtcRoom {
   secret: string;
 }
 
-/**
- * Transporte real: WebRTC direto entre os navegadores, com sinalização por relays Nostr
- * públicos (Trystero). Sem servidor próprio e sem relay (ADR 0008).
- *
- * Só funciona no navegador; os testes usam `MemoryNetwork`.
- */
-export function createWebRtcTransport({ roomId, secret }: WebRtcRoom): SyncTransport {
+type TrysteroRoom = ReturnType<typeof joinNostrRoom>;
+
+function wrapTrysteroRoom(room: TrysteroRoom, onLeave?: () => void): SyncTransport {
   let handlers: TransportHandlers | null = null;
   const failures: string[] = [];
   const peers = new Set<string>();
-  /** Mensagens que chegaram antes de `setHandlers`: entregues logo depois. */
   const early: [string, Uint8Array][] = [];
-  const releaseWake = retainWakeListeners();
-
-  const room = joinRoom(
-    {
-      appId: APP_ID,
-      password: secret,
-      maxReceiveBytes: MAX_MESSAGE_BYTES,
-      relayConfig: { urls: [...SESSION_RELAYS], redundancy: SESSION_RELAYS.length },
-      rtcConfig: { iceCandidatePoolSize: 4 },
-    },
-    roomId,
-    {
-      onJoinError: ({ peerId }) => {
-        if (handlers?.onConnectionFailure) handlers.onConnectionFailure(peerId);
-        else failures.push(peerId); // avisado quando os tratadores forem definidos
-      },
-    },
-  );
   const channel = room.makeAction<Uint8Array>('sessao');
 
   room.onPeerJoin = (peerId) => {
@@ -110,7 +89,6 @@ export function createWebRtcTransport({ roomId, secret }: WebRtcRoom): SyncTrans
     handlers?.onPeerLeave(peerId);
   };
   channel.onMessage = (payload, { peerId }) => {
-    // Vem da rede: o formato real depende do navegador (Uint8Array, ArrayBuffer…).
     const data: unknown = payload;
     const bytes =
       data instanceof Uint8Array
@@ -136,7 +114,7 @@ export function createWebRtcTransport({ roomId, secret }: WebRtcRoom): SyncTrans
       for (const [peerId, bytes] of early.splice(0)) next.onMessage(peerId, bytes);
     },
     leave: async () => {
-      releaseWake();
+      onLeave?.();
       await room.leave();
     },
     connectionInfo: async (peerId) => {
@@ -144,6 +122,45 @@ export function createWebRtcTransport({ roomId, secret }: WebRtcRoom): SyncTrans
       return connection ? readConnectionInfo(connection) : null;
     },
   };
+}
+
+/**
+ * Transporte real em camadas, sem configuração pelo usuário:
+ * 1. WebRTC direto via Nostr (compatível com versões anteriores);
+ * 2. Relay cifrado na porta 443 (`wss://`, AES-256-GCM) ativado automaticamente se o
+ *    WebRTC direto demorar (4,5 s) ou falhar (4G/5G CGNAT, NAT simétrico, firewalls).
+ *
+ * Só funciona no navegador; os testes usam `MemoryNetwork`.
+ */
+export function createWebRtcTransport({ roomId, secret }: WebRtcRoom): SyncTransport {
+  const releaseWake = retainWakeListeners();
+
+  let nostrFailure: ((peerId: string) => void) | undefined;
+
+  const nostrRoom = joinNostrRoom(
+    {
+      appId: APP_ID,
+      password: secret,
+      maxReceiveBytes: MAX_MESSAGE_BYTES,
+      relayConfig: { urls: [...SESSION_RELAYS], redundancy: SESSION_RELAYS.length },
+      rtcConfig: { iceCandidatePoolSize: 4 },
+    },
+    roomId,
+    { onJoinError: ({ peerId }) => nostrFailure?.(peerId) },
+  );
+  const nostrLayer = wrapTrysteroRoom(nostrRoom, releaseWake);
+  const nostrSetHandlers = nostrLayer.setHandlers.bind(nostrLayer);
+  nostrLayer.setHandlers = (next) => {
+    nostrFailure = next.onConnectionFailure;
+    nostrSetHandlers(next);
+  };
+
+  const relayFallback = createNostrRelayTransport({ roomId, secret });
+
+  return createMultiTransport({
+    primaries: [{ prefix: 'n', transport: nostrLayer }],
+    fallback: relayFallback,
+  });
 }
 
 /**
