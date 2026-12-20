@@ -117,6 +117,7 @@ Em **Amigos** (no menu do computador; no celular, o ícone no alto da tela), cop
 ![A página Amigos](imagens/amigos.png)
 
 - **Convidar** chama o amigo para a campanha que você mestra. Com a sessão aberta, é a da sessão; sem ela, e com mais de uma campanha, o app pergunta qual. Com o app fechado, a pessoa recebe o convite quando abrir, até uma semana depois.
+- Para **mandar uma ficha**, abra o menu dela (ou clique com o botão direito no cartão; no celular, segure o dedo) e escolha **Enviar a um amigo**. Vai uma cópia, sem as suas anotações, quando vocês dois estiverem com o app aberto. Quem recebe escolhe no **Início** se guarda.
 - No **…** de cada amigo você muda o apelido (só você vê), remove ou bloqueia.
 - A lista fica neste aparelho. Para levá-la a outro, use a cópia de segurança.
 

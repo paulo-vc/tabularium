@@ -20,6 +20,7 @@ Tudo: fichas, campanhas, sistemas, diário, notas da história, mural, navio do 
 
 - **Os relays** veem o seu endereço de internet e quando você se conecta. Não conseguem ler nomes, códigos, convites nem em que mesa você está.
 - **Os seus amigos** veem o seu nome, se você está com o app aberto, o nome da mesa em que você está e quando foi visto por último. Quem você remove ou bloqueia deixa de ver.
+- **Uma ficha enviada a um amigo** vai direto do seu aparelho para o dele, cifrada, sem as suas anotações. Para isso os dois aparelhos se conectam como numa sessão, e ele vê o seu endereço de internet.
 - **Quem tem o seu código** pode mandar um pedido e descobrir quem mais mandou. Passe o código só a quem você quer adicionar.
 
 **Fora da sessão:**

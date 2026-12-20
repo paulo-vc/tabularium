@@ -15,6 +15,7 @@ Chamar alguém para a mesa exigia mandar um código por fora do app. Para ter am
   - _Pedidos:_ endereço e chave saem do código de quem recebe. O pedido vai assinado e amarrado ao código de destino.
   - _Bilhete:_ uma por direção entre dois amigos. Endereço, chave e a assinatura do Nostr saem do segredo X25519 dos dois. Leva o nome, o convite (o mesmo do link) e como ler a presença.
   - _Presença:_ uma por pessoa, a cada 2 minutos: no app ou não, e o nome da mesa. A chave troca quando ela remove ou bloqueia alguém.
+- **Fichas entre amigos** (2026-12-20) não passam pelos relays, que só guardam mensagens pequenas. O bilhete leva os identificadores dos envios; com os dois no app, os aparelhos abrem uma sala WebRTC cujo endereço e segredo saem do segredo X25519 do par, e cada mensagem vai cifrada também com a chave dele. O envio só termina quando o outro lado confirma que guardou.
 - **Cada amizade tem um identificador** (o do pedido que a criou). Bilhetes de uma amizade desfeita não valem na seguinte.
 - Cliente Nostr próprio e pequeno (`sync/src/friends/`), atrás da porta `PostOffice`.
 

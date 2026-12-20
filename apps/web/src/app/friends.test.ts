@@ -359,3 +359,106 @@ describe('presença', () => {
     expect((await only(bia)).name).toBe('Aninha');
   });
 });
+
+describe('ficha para um amigo', () => {
+  /** Os relays e a sala dos dois, até se acalmarem. */
+  const calm = async () => {
+    for (let round = 0; round < 12; round++) {
+      await settle();
+      await network.settle();
+    }
+  };
+  const sheetNames = async (device: Device) =>
+    (await device.app.sheetRepository.list()).map((sheet) => sheet.name);
+
+  it('vai uma cópia sem as anotações, e quem recebe guarda como sua', async () => {
+    const [ana, bia] = [await person('Ana'), await person('Bia')];
+    await befriend(ana, bia);
+    const told: string[] = [];
+    for (const device of [ana, bia]) {
+      device.app.friends.onSheet(({ kind, sheetName }) => told.push(`${kind} ${sheetName}`));
+    }
+    const nico = await ana.app.sheets.create({ name: 'Nico', templateId: 'dnd5e-srd' });
+    const notes = [{ id: 'n1', title: 'Plano', body: 'segredo', shared: false, updatedAt: 1 }];
+    const sheet = { ...nico, notes } as unknown as typeof nico;
+    expect(await ana.app.friends.sendSheet(bia.code, sheet)).toMatchObject({ ok: true });
+    await calm();
+
+    const { sheetsIn = [] } = await only(bia);
+    expect(sheetsIn.map((sent) => sent.sheet.name)).toEqual(['Nico']);
+    expect(JSON.stringify(sheetsIn)).not.toContain('segredo');
+    expect((await only(ana)).sheetsOut).toEqual([]);
+    expect(told.sort()).toEqual(['chegou Nico', 'entregue Nico']);
+    expect((await only(bia)).sheetsWaiting).toBeUndefined();
+
+    await bia.app.friends.keepSheet(ana.code, sheetsIn[0]?.id ?? '');
+    const [kept] = await bia.app.sheetRepository.list();
+    expect(kept).toMatchObject({ name: 'Nico', ownerId: await bia.app.device.getDeviceId() });
+    expect(kept?.id).not.toBe(nico.id);
+    expect((await only(bia)).sheetsIn).toEqual([]);
+    expect(await sheetNames(ana)).toEqual(['Nico']);
+  });
+
+  it('espera os dois estarem com o app aberto', async () => {
+    const [ana, bia] = [await person('Ana'), await person('Bia')];
+    await befriend(ana, bia);
+    close(bia);
+    await calm();
+    const nico = await ana.app.sheets.create({ name: 'Nico', templateId: 'dnd5e-srd' });
+    await ana.app.friends.sendSheet(bia.code, nico);
+    await calm();
+    expect((await only(ana)).sheetsOut).toHaveLength(1);
+
+    // Quem manda também fecha: a ficha continua na fila.
+    close(ana);
+    now += DAY;
+    await reopen(bia);
+    await calm();
+    expect((await only(bia)).sheetsIn).toBeUndefined();
+    await reopen(ana);
+    await calm();
+    expect((await only(bia)).sheetsIn).toHaveLength(1);
+    expect((await only(ana)).sheetsOut).toEqual([]);
+  });
+
+  it('"Agora não" descarta sem receber de novo, e dá para cancelar antes de chegar', async () => {
+    const [ana, bia] = [await person('Ana'), await person('Bia')];
+    await befriend(ana, bia);
+    const nico = await ana.app.sheets.create({ name: 'Nico', templateId: 'dnd5e-srd' });
+    await ana.app.friends.sendSheet(bia.code, nico);
+    await calm();
+    const sent = (await only(bia)).sheetsIn?.[0];
+    await bia.app.friends.dismissSheet(ana.code, sent?.id ?? '');
+    expect(await sheetNames(bia)).toEqual([]);
+    // A confirmação se perdeu: quem mandou ainda tem a ficha na fila, e o bilhete ainda a anuncia.
+    await ana.app.friendRepository.update(bia.code, { sheetsOut: sent ? [sent] : [] });
+    await bia.app.friendRepository.update(ana.code, { sheetsWaiting: [sent?.id ?? ''] });
+    close(ana);
+    await calm();
+    now += 60_000;
+    await reopen(ana);
+    await calm();
+    expect((await only(ana)).sheetsOut).toEqual([]);
+    expect((await only(bia)).sheetsIn).toEqual([]);
+
+    close(bia);
+    await calm();
+    await ana.app.friends.sendSheet(bia.code, nico);
+    await ana.app.friends.cancelSheet(bia.code, nico.id);
+    await reopen(bia);
+    await calm();
+    expect((await only(bia)).sheetsIn).toEqual([]);
+  });
+
+  it('só vai para amigos, e uma ficha grande demais é recusada', async () => {
+    const [ana, bia] = [await person('Ana'), await person('Bia')];
+    const nico = await ana.app.sheets.create({ name: 'Nico', templateId: 'dnd5e-srd' });
+    expect(await ana.app.friends.sendSheet(bia.code, nico)).toMatchObject({ ok: false });
+    await befriend(ana, bia);
+    const huge = { ...nico, values: { ...nico.values, historia: 'x'.repeat(600_000) } };
+    expect(await ana.app.friends.sendSheet(bia.code, huge)).toMatchObject({
+      ok: false,
+      error: { code: 'ficha-grande' },
+    });
+  });
+});

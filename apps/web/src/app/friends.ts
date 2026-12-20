@@ -2,11 +2,15 @@ import {
   err,
   FRIEND_INVITE_MS,
   inviteFor,
+  isOnline,
+  MAX_FRIEND_SHEETS,
+  MAX_SHEETS_SEEN,
   MAX_FRIEND_REQUESTS,
   MAX_FRIENDS,
   ok,
   roleOf,
   type CampaignRepository,
+  type CharacterSheet,
   type DeviceRepository,
   type Friend,
   type FriendInvite,
@@ -15,8 +19,11 @@ import {
   type FriendTable,
   type Issue,
   type Result,
+  type SentSheet,
+  type SheetRepository,
 } from '@tabula/domain';
 import {
+  fitsSheetTalk,
   friendCode,
   friendTableId,
   generateFriendKeys,
@@ -25,6 +32,7 @@ import {
   openLetter,
   openPresence,
   openRequest,
+  openSheetTalk,
   pairBoxes,
   parseShortCode,
   postAddress,
@@ -32,14 +40,19 @@ import {
   sealLetter,
   sealPresence,
   sealRequest,
+  sealSheetTalk,
   type FriendLetter,
   type FriendRequest,
   type PairBoxes,
   type PostEvent,
   type PostOffice,
+  type SheetTalk,
+  type SyncTransport,
 } from '@tabula/sync';
-import type { LiveSessionManager } from './live-session';
+import type { TemplateCatalog } from './catalog';
+import { withoutSecrets, type LiveSessionManager } from './live-session';
 import type { Clock, IdGenerator } from './sheets';
+import { TransportPool, type TransportFactory } from './transport-pool';
 
 /** De quanto em quanto tempo o app diz aos amigos que está aberto (ms). */
 export const HEARTBEAT_MS = 2 * 60_000;
@@ -50,6 +63,9 @@ const TABLE_DELAY_MS = 1_500;
 const MAX_HANDLED = 500;
 const MAX_OUTBOX = 200;
 
+/** Uma fala da sala, sem o que `talk` completa. */
+type Talk = SheetTalk extends infer T ? (T extends SheetTalk ? Omit<T, 'bond'> : never) : never;
+
 const failure = (code: string, message: string): { ok: false; error: Issue } =>
   err({ code, path: [], message });
 
@@ -57,6 +73,13 @@ const failure = (code: string, message: string): { ok: false; error: Issue } =>
 export interface InviteNotice {
   friend: Friend;
   invite: FriendInvite;
+}
+
+/** Uma ficha que chegou de um amigo, ou que ele acabou de receber. */
+export interface SheetNotice {
+  kind: 'chegou' | 'entregue';
+  friend: Friend;
+  sheetName: string;
 }
 
 /**
@@ -85,6 +108,10 @@ export class FriendsService {
   private beatTimer: ReturnType<typeof setInterval> | undefined;
   private stopSession: (() => void) | undefined;
   private readonly inviteListeners = new Set<(notice: InviteNotice) => void>();
+  private readonly sheetListeners = new Set<(notice: SheetNotice) => void>();
+  /** Salas abertas com amigos, só enquanto há ficha para passar. */
+  private readonly rooms: TransportPool;
+  private readonly open = new Map<string, { transport: SyncTransport; peers: Set<string> }>();
 
   constructor(
     private readonly friends: FriendRepository,
@@ -94,7 +121,12 @@ export class FriendsService {
     private readonly clock: Clock,
     private readonly ids: IdGenerator,
     private readonly createOffice: () => PostOffice,
-  ) {}
+    private readonly sheets: SheetRepository,
+    private readonly catalog: TemplateCatalog,
+    createTransport: TransportFactory,
+  ) {
+    this.rooms = new TransportPool(createTransport);
+  }
 
   // -------------------------------------------------------------------------------------------
   // Ligar e desligar
@@ -158,6 +190,7 @@ export class FriendsService {
     clearInterval(this.beatTimer);
     clearTimeout(this.tableTimer);
     this.stopSession?.();
+    for (const code of [...this.open.keys()]) this.closeRoom(code);
     this.office?.close();
     this.office = null;
   }
@@ -171,6 +204,11 @@ export class FriendsService {
   onInvite(listener: (notice: InviteNotice) => void): () => void {
     this.inviteListeners.add(listener);
     return () => this.inviteListeners.delete(listener);
+  }
+
+  onSheet(listener: (notice: SheetNotice) => void): () => void {
+    this.sheetListeners.add(listener);
+    return () => this.sheetListeners.delete(listener);
   }
 
   // -------------------------------------------------------------------------------------------
@@ -300,6 +338,191 @@ export class FriendsService {
   }
 
   // -------------------------------------------------------------------------------------------
+  // Fichas
+
+  /**
+   * Manda uma cópia da ficha, sem as anotações nem os campos do Mestre. Os relays só guardam
+   * mensagens pequenas: ela vai direto, quando os dois estiverem com o app aberto.
+   */
+  async sendSheet(code: string, sheet: CharacterSheet): Promise<Result<void, Issue>> {
+    const template = await this.catalog.get(sheet.templateRef.id);
+    const { notes: _notes, ...rest } = sheet;
+    const copy = withoutSecrets(rest, template && this.catalog.compile(template));
+    return this.run(async () => {
+      const friend = await this.friends.get(code);
+      if (friend?.status !== 'amigo')
+        return failure('nao-e-amigo', 'Esta pessoa não está na lista.');
+      const sent: SentSheet = {
+        id: this.ids.newId(),
+        templateName: template?.name ?? sheet.templateRef.id,
+        sheet: copy,
+      };
+      if (!fitsSheetTalk(sent)) {
+        return failure('ficha-grande', 'As imagens desta ficha são grandes demais para enviar.');
+      }
+      const others = (friend.sheetsOut ?? []).filter((other) => other.sheet.id !== sheet.id);
+      if (others.length >= MAX_FRIEND_SHEETS) {
+        return failure('fila-cheia', `Já há ${MAX_FRIEND_SHEETS} fichas esperando esta pessoa.`);
+      }
+      await this.changeSheetsOut(code, [...others, sent]);
+      return ok(undefined);
+    });
+  }
+
+  /** Desiste de mandar, se ela ainda não recebeu. */
+  cancelSheet(code: string, sheetId: string): Promise<void> {
+    return this.run(async () => {
+      const out = (await this.friends.get(code))?.sheetsOut ?? [];
+      await this.changeSheetsOut(
+        code,
+        out.filter((sent) => sent.sheet.id !== sheetId),
+      );
+    });
+  }
+
+  /** "Guardar": a ficha passa a ser deste aparelho. */
+  keepSheet(code: string, id: string): Promise<void> {
+    return this.run(async () => {
+      const sent = (await this.friends.get(code))?.sheetsIn?.find((other) => other.id === id);
+      if (!sent) return;
+      const now = this.clock.now();
+      await this.sheets.save({
+        ...sent.sheet,
+        id: this.ids.newId(),
+        ownerId: await this.device.getDeviceId(),
+        createdAt: now,
+        updatedAt: now,
+      });
+      await this.sheetAnswered(code, id);
+    });
+  }
+
+  /** "Agora não": a cópia some daqui. Quem mandou não fica sabendo. */
+  dismissSheet(code: string, id: string): Promise<void> {
+    return this.run(() => this.sheetAnswered(code, id));
+  }
+
+  private async sheetAnswered(code: string, id: string): Promise<void> {
+    const friend = await this.friends.get(code);
+    if (!friend) return;
+    const seen = [...(friend.sheetsSeen ?? []).filter((other) => other !== id), id];
+    await this.friends.update(code, {
+      sheetsIn: friend.sheetsIn?.filter((sent) => sent.id !== id),
+      sheetsSeen: seen.slice(-MAX_SHEETS_SEEN),
+    });
+    // Abriu lugar: pode haver outra esperando.
+    await this.talkToAll(code, { type: 'ola' });
+  }
+
+  private async changeSheetsOut(code: string, sheetsOut: SentSheet[]): Promise<void> {
+    const friend = await this.friends.update(code, { sheetsOut });
+    if (!friend) return;
+    await this.write(friend);
+    await this.meet();
+    await this.talkToAll(code, { type: 'tenho', ids: sheetsOut.map((sent) => sent.id) });
+  }
+
+  /** Abre a sala com cada amigo que está no app e tem ficha para passar; fecha as outras. */
+  private async meet(): Promise<void> {
+    if (!this.office) return;
+    const now = this.clock.now();
+    const wanted = new Set<string>();
+    for (const friend of await this.friends.list()) {
+      const { code, status, key, sheetsOut, sheetsWaiting } = friend;
+      if (status !== 'amigo' || !key || !isOnline(friend, now)) continue;
+      if (!sheetsOut?.length && !sheetsWaiting?.length) continue;
+      const boxes = this.boxesOf(key);
+      if (!boxes) continue;
+      wanted.add(code);
+      if (!this.open.has(code)) this.openRoom(code, boxes);
+    }
+    for (const code of [...this.open.keys()]) if (!wanted.has(code)) this.closeRoom(code);
+  }
+
+  private openRoom(code: string, boxes: PairBoxes): void {
+    const transport = this.rooms.lease(boxes.room);
+    const peers = new Set<string>();
+    this.open.set(code, { transport, peers });
+    transport.setHandlers({
+      onPeerJoin: (peerId) => {
+        peers.add(peerId);
+        void this.run(() => this.talk(code, peerId, { type: 'ola' }));
+      },
+      onPeerLeave: (peerId) => peers.delete(peerId),
+      onMessage: (peerId, data) =>
+        void this.run(async () => {
+          const message = await openSheetTalk(boxes, data);
+          if (message) await this.receiveTalk(code, peerId, message);
+        }),
+    });
+  }
+
+  private closeRoom(code: string): void {
+    const room = this.open.get(code);
+    this.open.delete(code);
+    void room?.transport.leave();
+  }
+
+  private async talk(code: string, peerId: string, message: Talk): Promise<void> {
+    const friend = await this.friends.get(code);
+    const boxes = friend?.key && this.boxesOf(friend.key);
+    if (!boxes || !friend.bond) return;
+    const data = await sealSheetTalk(boxes, { ...message, bond: friend.bond });
+    this.open.get(code)?.transport.send(peerId, data);
+  }
+
+  private async talkToAll(code: string, message: Talk): Promise<void> {
+    for (const peerId of this.open.get(code)?.peers ?? []) await this.talk(code, peerId, message);
+  }
+
+  private async receiveTalk(code: string, peerId: string, message: SheetTalk): Promise<void> {
+    const friend = await this.friends.get(code);
+    if (friend?.status !== 'amigo' || message.bond !== friend.bond) return;
+    const { sheetsOut = [], sheetsIn = [], sheetsSeen = [] } = friend;
+    const has = (id: string) => sheetsSeen.includes(id) || sheetsIn.some((sent) => sent.id === id);
+    switch (message.type) {
+      case 'ola':
+        if (sheetsOut.length === 0) return;
+        return this.talk(code, peerId, { type: 'tenho', ids: sheetsOut.map((sent) => sent.id) });
+      case 'tenho': {
+        let room = MAX_FRIEND_SHEETS - sheetsIn.length;
+        for (const id of message.ids) {
+          if (has(id)) await this.talk(code, peerId, { type: 'recebi', id });
+          else if (room-- > 0) await this.talk(code, peerId, { type: 'quero', id });
+        }
+        return;
+      }
+      case 'quero': {
+        const sent = sheetsOut.find((other) => other.id === message.id);
+        if (sent) await this.talk(code, peerId, { type: 'ficha', sent });
+        return;
+      }
+      case 'ficha': {
+        const { sent } = message;
+        if (!has(sent.id)) {
+          if (sheetsIn.length >= MAX_FRIEND_SHEETS) return;
+          await this.friends.update(code, { sheetsIn: [...sheetsIn, sent] });
+          this.tellSheet({ kind: 'chegou', friend, sheetName: sent.sheet.name });
+        }
+        return this.talk(code, peerId, { type: 'recebi', id: sent.id });
+      }
+      case 'recebi': {
+        const sent = sheetsOut.find((other) => other.id === message.id);
+        if (!sent) return;
+        const left = sheetsOut.filter((other) => other !== sent);
+        const updated = await this.friends.update(code, { sheetsOut: left });
+        if (updated) await this.write(updated);
+        this.tellSheet({ kind: 'entregue', friend, sheetName: sent.sheet.name });
+        await this.meet();
+      }
+    }
+  }
+
+  private tellSheet(notice: SheetNotice): void {
+    for (const listener of this.sheetListeners) listener(notice);
+  }
+
+  // -------------------------------------------------------------------------------------------
   // O que chega
 
   private receive(event: PostEvent): Promise<void> {
@@ -320,6 +543,7 @@ export class FriendsService {
         const presence = await openPresence(friend.presenceKey, event);
         if (presence && presence.at > (friend.presence?.at ?? 0)) {
           await this.friends.update(friend.code, { presence });
+          await this.meet();
         }
       }
     });
@@ -369,6 +593,7 @@ export class FriendsService {
   private async receiveLetter(friend: Friend, letter: FriendLetter): Promise<void> {
     if (letter.bond !== friend.bond || letter.at <= (friend.letterAt ?? 0)) return;
     if (letter.gone) {
+      this.closeRoom(friend.code);
       await this.friends.delete(friend.code);
       await this.renewPresence();
       return;
@@ -382,8 +607,10 @@ export class FriendsService {
       confirmed: true,
       presenceKey: letter.presence,
       received: isNew ? invite : invite && friend.received,
+      sheetsWaiting: letter.sheets,
     });
     await this.watch();
+    await this.meet();
     if (isNew && updated) {
       for (const listener of this.inviteListeners) listener({ friend: updated, invite });
     }
@@ -438,17 +665,19 @@ export class FriendsService {
     if (!this.self || !boxes || !friend.bond) return;
     const at = this.nextTime(`bilhete ${friend.code}`, friend.sentAt);
     const base = { bond: friend.bond, at, name: this.self.name };
-    const { sent } = friend;
+    const { sent, sheetsOut } = friend;
+    const sheets = sheetsOut?.length ? { sheets: sheetsOut.map(({ id }) => id) } : {};
     const invite = sent && at - sent.at < FRIEND_INVITE_MS ? { invite: sent } : {};
     const letter: FriendLetter = gone
       ? { ...base, gone }
-      : { ...base, presence: presenceKeyOf(this.self.presence), ...invite };
+      : { ...base, presence: presenceKeyOf(this.self.presence), ...invite, ...sheets };
     if (!gone) await this.friends.update(friend.code, { sentAt: at });
     await this.post(await sealLetter(boxes, letter));
   }
 
   /** Fim da amizade: avisa o app da pessoa e deixa de mostrar a presença a ela. */
   private async part(friend: Friend): Promise<void> {
+    this.closeRoom(friend.code);
     await this.write(friend, true);
     await this.renewPresence();
   }
@@ -485,6 +714,8 @@ export class FriendsService {
   /** "Estou no app", e a mesa em que estou. */
   private async beat(): Promise<void> {
     if (!this.self || !this.office) return;
+    // Quem saiu do app sem avisar só se percebe com o tempo.
+    await this.meet();
     const name = (await this.device.getDisplayName())?.trim();
     if (name && name !== this.self.name) await this.refresh();
     if (!(await this.friends.list()).some((friend) => friend.status === 'amigo')) {

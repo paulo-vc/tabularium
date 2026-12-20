@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { CampaignInviteSchema } from '../campaign/schema';
 import { IdSchema, LabelSchema, TimestampSchema } from '../schema/primitives';
+import { CharacterSheetSchema } from '../sheet/schema';
 
 /** Código de amigo: 20 letras e números em grupos de 4, como o convite curto. */
 export const FriendCodeSchema = z
@@ -49,6 +50,19 @@ export const FriendInviteSchema = z.object({
 });
 export type FriendInvite = z.infer<typeof FriendInviteSchema>;
 
+/** Fichas de um amigo esperando ao mesmo tempo (para mandar, ou para responder). */
+export const MAX_FRIEND_SHEETS = 5;
+/** Quantos envios já respondidos são lembrados, para não receber o mesmo de novo. */
+export const MAX_SHEETS_SEEN = 100;
+
+/** Uma cópia de ficha entre amigos. O ID é o do envio, não o da ficha. */
+export const SentSheetSchema = z.object({
+  id: IdSchema,
+  templateName: LabelSchema,
+  sheet: CharacterSheetSchema,
+});
+export type SentSheet = z.infer<typeof SentSheetSchema>;
+
 export const FriendStatusSchema = z.enum(['enviado', 'recebido', 'amigo', 'bloqueado']);
 export type FriendStatus = z.infer<typeof FriendStatusSchema>;
 
@@ -82,6 +96,14 @@ export const FriendSchema = z.object({
   received: FriendInviteSchema.extend({ answered: z.boolean().optional() }).optional(),
   /** Convite mandado a ela. */
   sent: FriendInviteSchema.optional(),
+  /** Fichas para mandar a ela, até o aparelho dela confirmar. */
+  sheetsOut: z.array(SentSheetSchema).max(MAX_FRIEND_SHEETS).optional(),
+  /** Envios que ela anunciou no bilhete. */
+  sheetsWaiting: z.array(IdSchema).max(MAX_FRIEND_SHEETS).optional(),
+  /** Fichas recebidas dela, esperando "Guardar" ou "Agora não". */
+  sheetsIn: z.array(SentSheetSchema).max(MAX_FRIEND_SHEETS).optional(),
+  /** Envios dela já respondidos. */
+  sheetsSeen: z.array(IdSchema).max(MAX_SHEETS_SEEN).optional(),
 });
 export type Friend = z.infer<typeof FriendSchema>;
 

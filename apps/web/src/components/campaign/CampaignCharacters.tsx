@@ -1,6 +1,6 @@
 import type { Campaign, CharacterSheet, SheetOffer } from '@tabula/domain';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useId, useState, type FormEvent, type ReactNode } from 'react';
+import { useId, useState, type FormEvent } from 'react';
 import { toast } from 'sonner';
 import { useServices } from '@/app/services-context';
 import { Initials } from '@/components/friends/FriendPerson';
@@ -8,6 +8,7 @@ import { useLiveSession } from '@/components/live/use-live-session';
 import { NewSheetDialog } from '@/components/NewSheetDialog';
 import { SheetPoster } from '@/components/SheetCard';
 import { Button } from '@/components/ui/button';
+import { Choice } from '@/components/ui/choice';
 import {
   Dialog,
   DialogContent,
@@ -18,35 +19,6 @@ import {
 } from '@/components/ui/dialog';
 
 type Person = NonNullable<SheetOffer['to']>;
-
-/** Uma opção grande de tocar, com a marca do navegador. */
-function Choice({
-  name,
-  value,
-  checked,
-  onChoose,
-  children,
-}: {
-  name: string;
-  value: string;
-  checked: boolean;
-  onChoose: (value: string) => void;
-  children: ReactNode;
-}) {
-  return (
-    <label className="has-checked:border-foreground has-checked:bg-accent has-focus-visible:ring-ring flex min-h-11 cursor-pointer items-center gap-3 rounded-md border px-3 py-1.5 has-focus-visible:ring-2">
-      <input
-        type="radio"
-        name={name}
-        value={value}
-        checked={checked}
-        onChange={() => onChoose(value)}
-        className="accent-foreground size-4 shrink-0"
-      />
-      <span className="min-w-0 truncate text-base">{children}</span>
-    </label>
-  );
-}
 
 /**
  * Personagens prontos que o Mestre coloca na mesa, para alguém ou para quem quiser. Quem ainda

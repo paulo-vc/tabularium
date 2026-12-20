@@ -2,11 +2,14 @@ import {
   FriendInviteSchema,
   IdSchema,
   LabelSchema,
+  MAX_FRIEND_SHEETS,
   PresenceKeySchema,
   PresenceSchema,
+  SentSheetSchema,
   TimestampSchema,
   type Presence,
   type PresenceKey,
+  type SentSheet,
 } from '@tabula/domain';
 import { ed25519, x25519 } from '@noble/curves/ed25519.js';
 import { schnorr } from '@noble/curves/secp256k1.js';
@@ -16,6 +19,7 @@ import { bytesToHex } from '@noble/hashes/utils.js';
 import { z } from 'zod';
 import { fromBase64Url, generateGmKeyPair, toBase64Url } from '../identity';
 import { concat, formatShortCode, text } from '../short-code';
+import { MAX_MESSAGE_BYTES } from '../protocol';
 import { createPost, type PostEvent } from './post-office';
 
 /**
@@ -77,15 +81,18 @@ const aesKey = (raw: Uint8Array) =>
   crypto.subtle.importKey('raw', toBuffer(raw), 'AES-GCM', false, ['encrypt', 'decrypt']);
 
 /** A caixa entra como "dado adicional": a mensagem de uma não vale em outra. */
-async function seal(key: Uint8Array, box: string, value: unknown): Promise<string> {
+async function sealBytes(key: Uint8Array, box: string, value: unknown): Promise<Uint8Array> {
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const sealed = await crypto.subtle.encrypt(
     { name: 'AES-GCM', iv, additionalData: toBuffer(text(box)) },
     await aesKey(key),
     toBuffer(text(JSON.stringify(value))),
   );
-  return toBase64Url(concat(iv, new Uint8Array(sealed)));
+  return concat(iv, new Uint8Array(sealed));
 }
+
+const seal = async (key: Uint8Array, box: string, value: unknown): Promise<string> =>
+  toBase64Url(await sealBytes(key, box, value));
 
 async function open<T>(
   key: Uint8Array,
@@ -94,7 +101,16 @@ async function open<T>(
   schema: z.ZodType<T>,
 ): Promise<T | null> {
   const data = fromBase64Url(content);
-  if (!data || data.length < 29) return null;
+  return data && openBytes(key, box, data, schema);
+}
+
+async function openBytes<T>(
+  key: Uint8Array,
+  box: string,
+  data: Uint8Array,
+  schema: z.ZodType<T>,
+): Promise<T | null> {
+  if (data.length < 29) return null;
   try {
     const plain = await crypto.subtle.decrypt(
       { name: 'AES-GCM', iv: toBuffer(data.slice(0, 12)), additionalData: toBuffer(text(box)) },
@@ -187,6 +203,8 @@ const LetterSchema = z.object({
   name: LabelSchema,
   presence: PresenceKeySchema.optional(),
   invite: FriendInviteSchema.optional(),
+  /** Fichas que ela tem para mandar: os dois aparelhos se encontram numa sala (`pairRoom`). */
+  sheets: z.array(IdSchema).max(MAX_FRIEND_SHEETS).optional(),
   /** A pessoa desfez a amizade. */
   gone: z.boolean().optional(),
 });
@@ -204,6 +222,8 @@ export interface PairBoxes {
   incoming: Box;
   /** Quem assina a caixa que eu leio. */
   author: string;
+  /** A sala só dos dois, para passar fichas direto de um aparelho ao outro. */
+  room: { roomId: string; secret: string };
 }
 
 export function pairBoxes(keys: FriendKeys, peerKey: string): PairBoxes | null {
@@ -228,6 +248,10 @@ export function pairBoxes(keys: FriendKeys, peerKey: string): PairBoxes | null {
     outgoing: boxFrom(keys.publicKey, peerKey),
     incoming,
     author: bytesToHex(schnorr.getPublicKey(incoming.signer)),
+    room: {
+      roomId: bytesToHex(derive(shared, 'sala\nendereco', 16)),
+      secret: toBase64Url(derive(shared, 'sala\nsegredo')),
+    },
   };
 }
 
@@ -238,6 +262,41 @@ export async function sealLetter(boxes: PairBoxes, letter: FriendLetter): Promis
 
 export const openLetter = (boxes: PairBoxes, event: PostEvent): Promise<FriendLetter | null> =>
   open(boxes.incoming.key, boxes.incoming.box, event.content, LetterSchema);
+
+// ---------------------------------------------------------------------------------------------
+// Fichas entre amigos, na sala dos dois
+
+const bond = { bond: IdSchema };
+
+/**
+ * Quem chega diz `ola`; o outro responde com o que tem (`tenho`). Quem recebe pede uma a uma
+ * (`quero`) e confirma depois de guardar (`recebi`): só então o envio termina. Se a conexão cair
+ * no meio, a conversa recomeça sem perder nem repetir ficha.
+ */
+const SheetTalkSchema = z.discriminatedUnion('type', [
+  z.object({ ...bond, type: z.literal('ola') }),
+  z.object({ ...bond, type: z.literal('tenho'), ids: z.array(IdSchema).max(MAX_FRIEND_SHEETS) }),
+  z.object({ ...bond, type: z.literal('quero'), id: IdSchema }),
+  z.object({ ...bond, type: z.literal('ficha'), sent: SentSheetSchema }),
+  z.object({ ...bond, type: z.literal('recebi'), id: IdSchema }),
+]);
+export type SheetTalk = z.infer<typeof SheetTalkSchema>;
+
+/** Cifrada com a chave do par: mesmo dentro da sala, só o amigo escreve e só ele lê. */
+export const sealSheetTalk = (boxes: PairBoxes, message: SheetTalk): Promise<Uint8Array> =>
+  sealBytes(boxes.outgoing.key, `${boxes.outgoing.box} ficha`, message);
+
+export const openSheetTalk = async (
+  boxes: PairBoxes,
+  data: Uint8Array,
+): Promise<SheetTalk | null> =>
+  data.length > MAX_MESSAGE_BYTES
+    ? null
+    : openBytes(boxes.incoming.key, `${boxes.incoming.box} ficha`, data, SheetTalkSchema);
+
+/** A ficha cabe numa mensagem? (Imagens grandes podem passar do limite; 500: o que vai em volta.) */
+export const fitsSheetTalk = (sent: SentSheet): boolean =>
+  text(JSON.stringify(sent)).length + 500 <= MAX_MESSAGE_BYTES;
 
 // ---------------------------------------------------------------------------------------------
 // Presença
