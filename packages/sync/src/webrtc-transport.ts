@@ -1,4 +1,4 @@
-import { joinRoom } from 'trystero/nostr';
+import { joinRoom, resumeRelayReconnection } from 'trystero/nostr';
 import { MAX_MESSAGE_BYTES } from './protocol';
 import {
   MAX_EARLY_MESSAGES,
@@ -13,6 +13,54 @@ import {
  * versão anterior à mudança de nome (Tabularium).
  */
 export const APP_ID = 'tabula-rpg';
+
+/**
+ * Relays públicos Nostr usados na sinalização da sessão.
+ * Mantém os 4 relays ativos da escolha padrão do Trystero para `tabula-rpg` (compatibilidade
+ * com versões anteriores) e troca o relay fora do ar por 3 relays públicos estáveis.
+ */
+export const SESSION_RELAYS = [
+  'wss://nos.lol',
+  'wss://relay.degmods.com',
+  'wss://relay.grigic.org',
+  'wss://nostr.rblb.it',
+  'wss://relay.damus.io',
+  'wss://relay.primal.net',
+  'wss://nostr.mom',
+] as const;
+
+let activeRooms = 0;
+let stopWakeListeners: (() => void) | null = null;
+
+/**
+ * Acorda a reconexão dos relays assim que o aparelho volta da suspensão (celular/aba)
+ * ou recupera rede, evitando esperar o intervalo longo de backoff do WebSocket.
+ */
+function retainWakeListeners(): () => void {
+  activeRooms += 1;
+  if (activeRooms === 1 && typeof window !== 'undefined' && typeof document !== 'undefined') {
+    const wake = () => {
+      if (document.visibilityState === 'hidden') return;
+      resumeRelayReconnection();
+    };
+    window.addEventListener('online', wake);
+    document.addEventListener('visibilitychange', wake);
+    stopWakeListeners = () => {
+      window.removeEventListener('online', wake);
+      document.removeEventListener('visibilitychange', wake);
+    };
+  }
+  let released = false;
+  return () => {
+    if (released) return;
+    released = true;
+    activeRooms = Math.max(0, activeRooms - 1);
+    if (activeRooms === 0) {
+      stopWakeListeners?.();
+      stopWakeListeners = null;
+    }
+  };
+}
 
 export interface WebRtcRoom {
   /** Sala: o ID da campanha. */
@@ -33,9 +81,16 @@ export function createWebRtcTransport({ roomId, secret }: WebRtcRoom): SyncTrans
   const peers = new Set<string>();
   /** Mensagens que chegaram antes de `setHandlers`: entregues logo depois. */
   const early: [string, Uint8Array][] = [];
+  const releaseWake = retainWakeListeners();
 
   const room = joinRoom(
-    { appId: APP_ID, password: secret, maxReceiveBytes: MAX_MESSAGE_BYTES },
+    {
+      appId: APP_ID,
+      password: secret,
+      maxReceiveBytes: MAX_MESSAGE_BYTES,
+      relayConfig: { urls: [...SESSION_RELAYS], redundancy: SESSION_RELAYS.length },
+      rtcConfig: { iceCandidatePoolSize: 4 },
+    },
     roomId,
     {
       onJoinError: ({ peerId }) => {
@@ -80,7 +135,10 @@ export function createWebRtcTransport({ roomId, secret }: WebRtcRoom): SyncTrans
       for (const peerId of failures.splice(0)) next.onConnectionFailure?.(peerId);
       for (const [peerId, bytes] of early.splice(0)) next.onMessage(peerId, bytes);
     },
-    leave: () => room.leave(),
+    leave: async () => {
+      releaseWake();
+      await room.leave();
+    },
     connectionInfo: async (peerId) => {
       const connection = room.getPeers()[peerId];
       return connection ? readConnectionInfo(connection) : null;

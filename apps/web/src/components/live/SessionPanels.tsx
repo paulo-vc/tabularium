@@ -6,6 +6,7 @@ import {
   LoaderCircleIcon,
   PlayIcon,
   RadioIcon,
+  RefreshCwIcon,
   SquareIcon,
   TriangleAlertIcon,
   UsersIcon,
@@ -250,15 +251,27 @@ export function PlayerSession({ campaign, hasSheet }: { campaign: Campaign; hasS
         <CardTitle className="flex flex-wrap items-center gap-3">
           <h2>Sessão</h2>
           {active ? (
-            <Button
-              size="sm"
-              variant="outline"
-              className="ml-auto"
-              disabled={busy}
-              onClick={() => run(() => session.stop())}
-            >
-              <SquareIcon /> Sair da sessão
-            </Button>
+            <div className="ml-auto flex items-center gap-1.5">
+              {status?.state === 'procurando-mestre' &&
+                (failed || (searchingSince !== null && now - searchingSince >= 8_000)) && (
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    disabled={busy}
+                    onClick={() => run(() => session.reconnect())}
+                  >
+                    <RefreshCwIcon /> Reconectar
+                  </Button>
+                )}
+              <Button
+                size="sm"
+                variant="outline"
+                disabled={busy}
+                onClick={() => run(() => session.stop())}
+              >
+                <SquareIcon /> Sair da sessão
+              </Button>
+            </div>
           ) : (
             <Button size="sm" className="ml-auto" disabled={busy || !hasSheet} onClick={join}>
               <PlayIcon /> Entrar na sessão

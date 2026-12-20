@@ -588,6 +588,28 @@ export class LiveSessionManager {
 
   /** O jogador entra na sessão com a ficha vinculada à campanha. */
   async joinAsPlayer(campaignId: string): Promise<Result<void, Issue>> {
+    return this.joinAsPlayerInternal(campaignId, 0);
+  }
+
+  /**
+   * Fecha a sala atual (sem reutilizar a conexão parada na piscina) e entra de novo.
+   * Útil quando a rede oscilou ou o celular voltou da suspensão.
+   */
+  async reconnect(): Promise<Result<void, Issue>> {
+    const current = this.snapshot;
+    if (current.kind === 'nenhuma') return ok(undefined);
+    const campaign = await this.campaigns.get(current.campaignId);
+    await this.stop();
+    if (campaign) await this.rooms.drop({ roomId: campaign.id, secret: campaign.secret });
+    return current.kind === 'mestre'
+      ? this.startAsGameMaster(current.campaignId)
+      : this.joinAsPlayerInternal(current.campaignId, 0);
+  }
+
+  private async joinAsPlayerInternal(
+    campaignId: string,
+    retryCount: number,
+  ): Promise<Result<void, Issue>> {
     const campaign = await this.campaigns.get(campaignId);
     if (!campaign) return failure('campanha-ausente', 'Campanha não encontrada.');
     const userId = await this.device.getDeviceId();
@@ -867,9 +889,42 @@ export class LiveSessionManager {
         seals,
       });
     // Tempo até conectar (e reconectar), para o jogador ver o progresso e relatar demoras.
+    const RETRY_DELAYS_MS = [18_000, 28_000, 45_000] as const;
+    let retryTimer: ReturnType<typeof setTimeout> | undefined;
+    let stopped = false;
+    const roomKey = { roomId: campaign.id, secret: campaign.secret };
+
+    const triggerFreshReconnect = (nextAttempt: number) => {
+      if (stopped || client.status().state !== 'procurando-mestre') return;
+      void (async () => {
+        if (stopped || client.status().state !== 'procurando-mestre') return;
+        await this.stop();
+        await this.rooms.drop(roomKey);
+        await this.joinAsPlayerInternal(campaignId, nextAttempt);
+      })();
+    };
+
+    const scheduleRetry = () => {
+      clearTimeout(retryTimer);
+      const delay = RETRY_DELAYS_MS[Math.min(retryCount, RETRY_DELAYS_MS.length - 1)] ?? 45_000;
+      retryTimer = setTimeout(() => triggerFreshReconnect(retryCount + 1), delay);
+    };
+
+    const onNetworkWake = () => {
+      if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+      if (client.status().state === 'procurando-mestre') {
+        triggerFreshReconnect(0);
+      }
+    };
+    if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+      window.addEventListener('online', onNetworkWake);
+      document.addEventListener('visibilitychange', onNetworkWake);
+    }
+
     const unsubscribe = client.subscribe(() => {
       const connected = client.status().state === 'conectado';
       if (connected && searchingSince !== null) {
+        clearTimeout(retryTimer);
         connectedInMs = this.clock.now() - searchingSince;
         searchingSince = null;
         // Lacres que não chegaram ao Mestre (rolados sem conexão) seguem agora.
@@ -883,9 +938,11 @@ export class LiveSessionManager {
         cutscene = null;
         music = null;
         seals = { ...NO_PLAYER_SEALS, mine: seals.mine };
+        if (client.status().state === 'procurando-mestre') scheduleRetry();
       }
       publish();
     });
+    scheduleRetry();
     const measuring = setInterval(() => {
       void client.connectionInfo().then((info) => {
         if (JSON.stringify(info) === JSON.stringify(connection)) return;
@@ -923,12 +980,21 @@ export class LiveSessionManager {
     this.active = {
       save,
       stop: async () => {
+        stopped = true;
+        clearTimeout(retryTimer);
+        if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+          window.removeEventListener('online', onNetworkWake);
+          document.removeEventListener('visibilitychange', onNetworkWake);
+        }
+        const wasConnected = client.status().state === 'conectado';
         clearInterval(measuring);
         watch.unsubscribe();
         unwatchMural();
         unwatchShip();
         unsubscribe();
         await client.stop();
+        // Se saiu sem conseguir conectar, descarta a sala parada para a próxima entrada ser limpa.
+        if (!wasConnected) await this.rooms.drop(roomKey);
       },
       campaignId,
       author: { id: userId, name: member?.displayName ?? 'Jogador' },

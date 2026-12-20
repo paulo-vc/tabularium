@@ -1583,19 +1583,14 @@ form > .op-largo {
     height: 2rem;
   }
 }
-@container palco (max-width: 560px) {
-  .op-recursos.op-sem-fruta,
-  .op-recursos:not(.op-sem-fruta) {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.6rem;
-  }
-  /* Três em cima, duas embaixo */
+/* Tablet retrato: habilidades em 3 + 2 para não apertar Resistência */
+@container palco (max-width: 740px) {
   .op-habilidades {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
   .op-habilidades > div {
     grid-column: span 2;
-    padding: 0.7rem 0.3rem 0.3rem 0.6rem;
+    padding: 0.7rem 0.35rem 0.35rem 0.65rem;
   }
   .op-habilidades > div:nth-child(n + 4) {
     grid-column: span 3;
@@ -1603,6 +1598,13 @@ form > .op-largo {
   .op-habilidades > div:nth-child(4) {
     padding-left: 0;
     border-left: 0;
+  }
+}
+@container palco (max-width: 560px) {
+  .op-recursos.op-sem-fruta,
+  .op-recursos:not(.op-sem-fruta) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
   }
   .op-pericias {
     columns: 1;

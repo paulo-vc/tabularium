@@ -381,7 +381,7 @@ function Tile({
     <div
       className={cn(
         'flex min-w-16 shrink-0 flex-col items-center justify-center gap-0.5 rounded-md border px-2.5 py-1',
-        wide && 'xl:col-span-2',
+        wide && 'col-span-2',
       )}
     >
       <span
@@ -578,9 +578,8 @@ export function SheetVitals({
               />
             );
           })}
-          {/* No celular, os números ficam numa linha só, com rolagem lateral: o painel fixo
-            não pode tomar a tela. */}
-          <div className="-mx-1 flex max-w-full gap-2 overflow-x-auto px-1 pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0 xl:mx-0 xl:grid xl:grid-cols-2 xl:px-0 xl:[&>*]:min-w-0">
+          {/* No celular, grade de 2 colunas para nenhum número sair cortado na borda. */}
+          <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap xl:grid xl:w-full xl:grid-cols-2 [&>*]:min-w-0">
             {tiles.map((field) => (
               <Tile
                 key={field.id}
@@ -668,6 +667,20 @@ const STEP_MODE_SHORT: Record<RollMode, string> = {
   desvantagem: '−1 passo',
 };
 
+/** Rótulo curto na barra do polegar: evita "Pontos de…" repetido para PV e PE. */
+function shortResourceLabel(label: string): string {
+  const norm = label.trim().toLowerCase();
+  if (norm === 'pontos de vida') return 'PV';
+  if (norm === 'pontos de esforço' || norm === 'pontos de energia') return 'PE';
+  if (norm === 'pontos de mana' || norm === 'pontos de magia') return 'PM';
+  if (norm === 'pontos de sanidade') return 'SAN';
+  if (norm === 'pontos de determinação') return 'PD';
+  if (norm === 'espaços de armadura') return 'Armadura';
+  const match = /^pontos\s+de\s+([a-záéíóúâêôãõç]+)/i.exec(label.trim());
+  if (match?.[1]) return `P${match[1][0]?.toUpperCase() ?? ''}`;
+  return label;
+}
+
 /**
  * No celular, o que mais se usa no jogo fica embaixo, ao alcance do polegar: os primeiros
  * recursos (dano e cura), as condições, uma rolagem rápida e a vantagem. Reserva a altura
@@ -728,7 +741,9 @@ function ThumbBar({
           <Popover key={field.id}>
             <PopoverTrigger asChild>
               <button type="button" className={slot} aria-label={`${field.label}: ajustar`}>
-                <span className="text-muted-foreground max-w-full truncate">{field.label}</span>
+                <span className="text-muted-foreground max-w-full truncate">
+                  {shortResourceLabel(field.label)}
+                </span>
                 <span
                   className={cn(
                     'text-sm font-semibold tabular-nums',
