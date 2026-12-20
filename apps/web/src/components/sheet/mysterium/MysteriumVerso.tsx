@@ -1,5 +1,5 @@
 import type { FieldValue, ListItem, SheetValues } from '@tabula/domain';
-import { MinusIcon, PencilIcon, PlusIcon, ShieldIcon, Trash2Icon } from 'lucide-react';
+import { PencilIcon, PlusIcon, ShieldIcon, Trash2Icon } from 'lucide-react';
 import { useState, type CSSProperties } from 'react';
 import { Button } from '@/components/ui/button';
 import {
@@ -53,6 +53,11 @@ const NEUTRAL_TIER = {
   polarity: 'neu' as const,
 };
 
+/** O sistema publicado não declara o máximo: ele vai junto no item, que aceita campos a mais. */
+const CHARGES_MAX = 'cargas_max';
+/** Acima disso, só o número: as marcas não caberiam na linha. */
+const MAX_MARKS = 20;
+
 export function MysteriumVerso({
   values,
   onChange,
@@ -99,9 +104,11 @@ export function MysteriumVerso({
     upsert(fieldId, item.id, { ...item.values, grau: nextTier.value });
   };
 
-  const adjustCharges = (item: ListItem, delta: -1 | 1) => {
-    const next = Math.max(0, numOf(item, 'cargas', 0) + delta);
-    upsert('equipamentos', item.id, { ...item.values, cargas: next });
+  // Sem máximo, o item que zerou agora mantém os botões: dá para desfazer o toque.
+  const [spent, setSpent] = useState<ReadonlySet<string>>(new Set());
+  const setCharges = (item: ListItem, cargas: number) => {
+    if (cargas === 0) setSpent((ids) => new Set(ids).add(item.id));
+    upsert('equipamentos', item.id, { ...item.values, cargas });
   };
 
   return (
@@ -169,6 +176,8 @@ export function MysteriumVerso({
                 const cat = strOf(item, 'categoria');
                 const alcance = strOf(item, 'alcance');
                 const cargas = numOf(item, 'cargas', 0);
+                const maximo = numOf(item, CHARGES_MAX, 0);
+                const counts = cargas > 0 || maximo > 0 || spent.has(item.id);
                 const foto = strOf(item, 'foto');
                 const desc = strOf(item, 'descricao');
                 return (
@@ -187,33 +196,55 @@ export function MysteriumVerso({
                         </button>
                       </span>
                     </div>
-                    {(alcance || cargas > 0) && (
-                      <div className="flex flex-wrap items-center gap-2 px-3 pt-2 text-[11px]">
-                        {alcance && (
-                          <span className="border-border bg-background/60 rounded border px-1.5 py-0.5 font-mono text-[10px]">
-                            {alcance}
-                          </span>
+                    {(alcance || counts) && (
+                      <div className="m-cargas">
+                        {alcance && <span>{alcance}</span>}
+                        {counts && (
+                          <div role="group" aria-label={`Cargas de ${nome}`}>
+                            {maximo > 0 && maximo <= MAX_MARKS && (
+                              <span aria-hidden className="m-marcas">
+                                {Array.from({ length: maximo }, (_, i) => (
+                                  <i key={i} data-cheia={i < cargas || undefined} />
+                                ))}
+                              </span>
+                            )}
+                            <div className="m-cargas-botoes">
+                              <button
+                                type="button"
+                                className="m-bt m-bt-q"
+                                aria-label={`Gastar carga de ${nome}`}
+                                disabled={cargas <= 0}
+                                onClick={() => setCharges(item, cargas - 1)}
+                              >
+                                −
+                              </button>
+                              <strong className="m-num">
+                                {cargas}
+                                {maximo > 0 && <small>/{maximo}</small>}
+                              </strong>
+                              <button
+                                type="button"
+                                className="m-bt m-bt-q"
+                                aria-label={`Repor carga de ${nome}`}
+                                disabled={maximo > 0 && cargas >= maximo}
+                                onClick={() => setCharges(item, cargas + 1)}
+                              >
+                                +
+                              </button>
+                              {maximo > 0 && (
+                                <button
+                                  type="button"
+                                  className="m-bt"
+                                  aria-label={`Recarregar ${nome}`}
+                                  disabled={cargas >= maximo}
+                                  onClick={() => setCharges(item, maximo)}
+                                >
+                                  Recarregar
+                                </button>
+                              )}
+                            </div>
+                          </div>
                         )}
-                        <span className="text-muted-foreground ml-auto inline-flex items-center gap-1 font-mono text-[11px]">
-                          Cargas:
-                          <button
-                            type="button"
-                            aria-label={`Gastar carga de ${nome}`}
-                            onClick={() => adjustCharges(item, -1)}
-                            className="border-border hover:border-foreground/50 grid size-5 place-items-center rounded border"
-                          >
-                            <MinusIcon className="size-2.5" />
-                          </button>
-                          <strong className="text-foreground min-w-4 text-center">{cargas}</strong>
-                          <button
-                            type="button"
-                            aria-label={`Repor carga de ${nome}`}
-                            onClick={() => adjustCharges(item, 1)}
-                            className="border-border hover:border-foreground/50 grid size-5 place-items-center rounded border"
-                          >
-                            <PlusIcon className="size-2.5" />
-                          </button>
-                        </span>
                       </div>
                     )}
                     <div className="m-p5b flex items-start gap-2.5">
@@ -485,6 +516,9 @@ function VersoEditDialog({
   const [categoria, setCategoria] = useState(existing ? strOf(existing, 'categoria') : '');
   const [alcance, setAlcance] = useState(existing ? strOf(existing, 'alcance') : '');
   const [cargas, setCargas] = useState(existing ? String(numOf(existing, 'cargas', 0)) : '0');
+  const [maximo, setMaximo] = useState(
+    existing ? String(numOf(existing, CHARGES_MAX, 0) || '') : '',
+  );
   const [tipo, setTipo] = useState(existing ? strOf(existing, 'tipo') : '');
   const [custo, setCusto] = useState(existing ? strOf(existing, 'custo') : '');
   const [elemento, setElemento] = useState(
@@ -516,11 +550,14 @@ function VersoEditDialog({
     if (target.kind === 'relacao') {
       onSave(fieldId, existing?.id ?? null, { nome: nome.trim() || 'Sem nome', grau, foto, nota });
     } else if (target.kind === 'equip') {
+      const max = Math.max(0, Number.parseInt(maximo, 10) || 0);
+      const charges = Math.max(0, Number.parseInt(cargas, 10) || 0);
       onSave(fieldId, existing?.id ?? null, {
         nome: nome.trim() || 'Sem nome',
         categoria,
         alcance,
-        cargas: Math.max(0, Number.parseInt(cargas, 10) || 0),
+        cargas: max > 0 ? Math.min(charges, max) : charges,
+        [CHARGES_MAX]: max,
         foto,
         descricao,
       });
@@ -594,7 +631,7 @@ function VersoEditDialog({
           )}
           {target.kind === 'equip' && (
             <>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-2 gap-2">
                 <div className="space-y-1">
                   <Label htmlFor="m-eq-cat">Categoria</Label>
                   <Input
@@ -621,6 +658,17 @@ function VersoEditDialog({
                     min={0}
                     value={cargas}
                     onChange={(event) => setCargas(event.target.value)}
+                  />
+                </div>
+                <div className="space-y-1">
+                  <Label htmlFor="m-eq-max">Máximo de cargas</Label>
+                  <Input
+                    id="m-eq-max"
+                    type="number"
+                    min={0}
+                    placeholder="Sem máximo"
+                    value={maximo}
+                    onChange={(event) => setMaximo(event.target.value)}
                   />
                 </div>
               </div>

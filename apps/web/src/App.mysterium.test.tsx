@@ -70,6 +70,16 @@ const TEMPLATE: SystemTemplate = {
       ],
     },
     {
+      id: 'equipamentos',
+      key: 'equipamentos',
+      label: 'Equipamentos',
+      type: 'list',
+      itemFields: [
+        { id: 'nome', key: 'nome', label: 'Item', type: 'text' },
+        { id: 'cargas', key: 'cargas', label: 'Cargas', type: 'number', min: 0, integer: true },
+      ],
+    },
+    {
       id: 'pericias_extras',
       key: 'pericias_extras',
       label: 'Aptidões',
@@ -118,6 +128,46 @@ describe('ficha Mysterium', () => {
     await user.keyboard('{ArrowRight}');
     expect(screen.getByRole('tab', { name: 'Verso' })).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByRole('tab', { name: 'Verso' })).toHaveFocus();
+  });
+
+  it('munição: gasta até zero, não passa do máximo e recarrega', async () => {
+    const { user, value } = await openSheet();
+    await user.click(screen.getByRole('tab', { name: 'Verso' }));
+    await user.click(screen.getByRole('button', { name: 'Item' }));
+    await user.type(await screen.findByLabelText('Nome'), 'Pistola');
+    await user.clear(screen.getByLabelText('Cargas'));
+    await user.type(screen.getByLabelText('Cargas'), '9');
+    await user.type(screen.getByLabelText('Máximo de cargas'), '2');
+    await user.click(screen.getByRole('button', { name: 'Salvar' }));
+
+    const spend = await screen.findByRole('button', { name: 'Gastar carga de Pistola' });
+    const reload = screen.getByRole('button', { name: 'Recarregar Pistola' });
+    const charges = async () => {
+      const items = (await value('equipamentos')) as { values: Record<string, unknown> }[];
+      return [items[0]?.values.cargas, items[0]?.values.cargas_max];
+    };
+    // Cargas acima do máximo param nele.
+    await waitFor(async () => expect(await charges()).toEqual([2, 2]));
+    expect(screen.getByRole('button', { name: 'Repor carga de Pistola' })).toBeDisabled();
+    await user.click(spend);
+    await user.click(spend);
+    expect(spend).toBeDisabled();
+    await waitFor(async () => expect(await charges()).toEqual([0, 2]));
+    await user.click(reload);
+    await waitFor(async () => expect(await charges()).toEqual([2, 2]));
+  });
+
+  it('sem máximo, dá para desfazer o toque que zerou as cargas', async () => {
+    const { user } = await openSheet((id) =>
+      services.sheets.setValue(id, 'equipamentos', [
+        { id: 'granada', values: { nome: 'Granada', cargas: 1 } },
+      ]),
+    );
+    await user.click(screen.getByRole('tab', { name: 'Verso' }));
+    await user.click(screen.getByRole('button', { name: 'Gastar carga de Granada' }));
+    await user.click(screen.getByRole('button', { name: 'Repor carga de Granada' }));
+    expect(screen.getByRole('group', { name: 'Cargas de Granada' })).toHaveTextContent('1');
+    expect(screen.queryByRole('button', { name: 'Recarregar Granada' })).not.toBeInTheDocument();
   });
 
   it('os passos das perícias só aparecem ao treinar', async () => {
