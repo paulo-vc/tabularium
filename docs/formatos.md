@@ -17,7 +17,7 @@ Antes da 1.0 (em 2026-10), sem usuários a proteger, saiu o que existia só por 
 | Cópia de segurança                   | `format: tabula/backup`, `version: 1` | `storage/backup.ts`                                                      |
 | Convite (link e código)              | formato binário `2`, convite `v: 1`   | `app/invite-codec.ts`, `app/invite-link.ts`                              |
 | Código curto do convite              | 20 caracteres (base32 de Crockford)   | `sync/invite-lobby.ts`                                                   |
-| Protocolo da sessão                  | `PROTOCOL_VERSION = 1`                | `sync/protocol.ts` (mensagens 0 a 24) e sala do convite (`0xC8`, `0xC9`) |
+| Protocolo da sessão                  | `PROTOCOL_VERSION = 1`                | `sync/protocol.ts` (mensagens 0 a 25) e sala do convite (`0xC8`, `0xC9`) |
 | Banco local (IndexedDB)              | versão 16                             | `storage/database.ts`                                                    |
 
 `apps/web/src/app/formats.test.ts` trava os bytes do convite e do código curto: se um deles mudar, o teste quebra.
@@ -33,6 +33,7 @@ Antes da 1.0 (em 2026-10), sem usuários a proteger, saiu o que existia só por 
 - **Bestiário aberto aos jogadores** (depois da 1.2): `bestiaryForPlayers` no sistema é opcional. Versões anteriores ignoram o campo e continuam mostrando o bestiário só ao Mestre.
 - **Dados lacrados** (mensagem 20, depois da 1.1): o modo da mesa, a rolagem pedida, os lacres (SHA-256 da rolagem com um segredo de 128 bits) e a abertura conferida pelo Mestre. Na rolagem, `requestId` e `sealed` são opcionais. Versões anteriores ignoram a mensagem: um jogador na 1.1 rola às claras e não vê o pedido. Por isso a mesa toda deve estar na mesma versão para usar os lacres.
 - **Documentos, mural e navio do bando** (mensagens 21 a 24, depois da 1.2): versões anteriores ignoram as mensagens, então quem estiver numa delas não recebe nada disso, e o resto da sessão funciona.
+- **Fichas na mesa** (mensagem 25, depois da 1.3): o Mestre oferece cópias de fichas para jogadores sem personagem. Versões anteriores ignoram a mensagem; o resto da sessão funciona normalmente.
 - **Rolagens com dados do sistema** (`custom` no termo) são recusadas pelas versões anteriores à v0.4.2; a mesa deve estar toda numa versão que as conheça.
 - **Dados de passo e ataque por expressão** (depois da 1.2): `display: "dado"` e `rollsDice` em campos `select`, `rollDiceFrom` em `computed` e `attack.roll` em `list` são opcionais. Versões anteriores ignoram as três primeiras e mostram os campos como seleção/número comuns, mas **recusam o sistema** em dois casos: uma lista com `attack.roll` e sem `attack.bonus` (antes obrigatório) e `initiative` apontando para um `select`. Um sistema assim precisa declarar em `minAppVersion` a primeira versão com dados de passo.
 - **Retrato grande** (depois da 1.2): o retrato pode ter até 768 px de lado maior. Versões anteriores recusam acima de 384 px e ficam sem ele. Por isso o app só grava o tamanho maior nas fichas de sistemas que já pedem uma versão nova (Mysterium e One Piece); nas outras continua em 384 px.

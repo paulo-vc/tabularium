@@ -252,3 +252,14 @@ Mesmo roteiro da 1.2 (PR da versão, tag `v1.3.0`, conferir o rascunho, publicar
 - [ ] Publicada a versão, juntar no `tabula-templates` os PRs do Ordem Paranormal 1.6.1, do Mysterium e do One Piece, um por vez, e instalar os dois sistemas novos pelo catálogo. Eles pedem o app 1.3.0: quem está na 1.2 vê "Precisa do Tabularium RPG 1.3.0".
 - [ ] Numa campanha de One Piece, o Mestre cria o navio e um jogador muda o casco e o cofre.
 - [ ] Notas da release: o trecho da v1.3.0 do CHANGELOG, com o aviso de que a mesa toda precisa atualizar.
+
+## v1.4.0
+
+Mesmo roteiro da 1.3 (PR da versão, tag `v1.4.0`, conferir o rascunho, publicar como versão normal). Sem mudança na versão do banco local (continua v16). O protocolo ganhou a mensagem 25 (fichas na mesa) e a carta de envio de ficha entre amigos, que a 1.3 ignora.
+
+- [ ] Na v1.3.0 instalada no Windows, a atualização chega sozinha e fichas e campanhas continuam lá.
+- [ ] No Android, o APK novo instala por cima da 1.3, com os dados no lugar.
+- [ ] Sessão de verdade com Ordem Paranormal 2 - Mysterium e One Piece: o Mestre abre a ficha do jogador na folha própria do sistema e altera um valor.
+- [ ] Fichas na mesa: o Mestre oferece uma ficha na campanha e um jogador sem personagem a pega com a sessão aberta.
+- [ ] Enviar ficha a um amigo: uma pessoa manda uma cópia pelo menu da ficha e a outra guarda pelo Início.
+- [ ] Notas da release: o trecho da v1.4.0 do CHANGELOG.
