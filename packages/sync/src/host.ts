@@ -33,6 +33,9 @@ import {
   type RollSeal,
   type StoredDocument,
   type SystemTemplate,
+  offerIsFor,
+  type SheetOffer,
+  type CharacterSheet,
 } from '@tabula/domain';
 import * as encoding from 'lib0/encoding';
 import * as syncProtocol from 'y-protocols/sync';
@@ -62,11 +65,13 @@ import {
   encodeShip,
   encodeCutscene,
   encodeImagePart,
+  encodeOffer,
   encodeSeal,
   PROTOCOL_VERSION,
   SEAL_LIMIT,
   syncEncoder,
   type Hello,
+  type OfferMessage,
   type Reject,
   type SealMessage,
 } from './protocol';
@@ -113,6 +118,19 @@ export interface HostPlayer {
   sheet: SheetSnapshot | null;
 }
 
+/** Uma ficha que o Mestre colocou na mesa (já sem o que é só dele). */
+export interface HostOffer extends SheetOffer {
+  sheet: CharacterSheet;
+}
+
+/** Alguém com a campanha aberta que ainda não tem ficha. */
+interface Waiting {
+  userId: string;
+  displayName: string;
+  /** O que esta pessoa já recebeu, para mandar só a diferença. */
+  sent: Map<string, string>;
+}
+
 /** Estado salvo de uma ficha, para continuar de onde parou numa próxima sessão. */
 export interface SavedSheetState {
   userId: string;
@@ -142,6 +160,16 @@ export class SessionHost {
   private readonly pinning = new RateLimiter(MURAL_LIMIT.max, MURAL_LIMIT.windowMs);
   private readonly sailing = new RateLimiter(MURAL_LIMIT.max, MURAL_LIMIT.windowMs);
   private readonly sheetOfPeer = new Map<string, string>();
+  /** Fichas na mesa e quem ainda não tem ficha, por participante. */
+  private offers: HostOffer[] = [];
+  private storedOffers: readonly HostOffer[] = [];
+  private readonly waitingPeers = new Map<string, Waiting>();
+  /** Pegas nesta sessão, até a campanha guardada dizer o mesmo. */
+  private readonly justTaken = new Map<string, NonNullable<SheetOffer['takenBy']>>();
+  private readonly takeListeners = new Set<
+    (sheetId: string, player: { userId: string; displayName: string }) => void
+  >();
+  private readonly taking = new RateLimiter(TALK_LIMIT.max, TALK_LIMIT.windowMs);
   /** Quem já recebeu o sistema nesta conexão (evita reenviar sem parar a quem insiste). */
   private readonly templateSent = new Set<string>();
   private readonly listeners = new Set<() => void>();
@@ -224,7 +252,9 @@ export class SessionHost {
   async stop(): Promise<void> {
     // Avisa a saída: a conexão pode continuar aberta (o app mantém a sala por um tempo).
     const bye = encodeBye();
-    for (const peerId of this.sheetOfPeer.keys()) this.transport.send(peerId, bye);
+    for (const peerId of [...this.sheetOfPeer.keys(), ...this.waitingPeers.keys()]) {
+      this.transport.send(peerId, bye);
+    }
     this.stopped = true;
     await this.transport.leave();
     for (const entry of this.entries.values()) entry.peerId = null;
@@ -250,6 +280,81 @@ export class SessionHost {
         sheet: entry.snapshot,
       };
     });
+  }
+
+  /** Quem está com a campanha aberta e ainda não tem ficha. */
+  waiting(): { userId: string; displayName: string }[] {
+    const people = new Map([...this.waitingPeers.values()].map((p) => [p.userId, p]));
+    return [...people.values()].map(({ userId, displayName }) => ({ userId, displayName }));
+  }
+
+  /** As fichas na mesa. Quem ainda não tem ficha recebe na hora o que mudou. */
+  setOffers(offers: readonly HostOffer[]): void {
+    if (this.stopped) return;
+    for (const sheetId of this.justTaken.keys()) {
+      const offer = offers.find((o) => o.sheetId === sheetId);
+      if (!offer || offer.takenBy) this.justTaken.delete(sheetId);
+    }
+    this.storedOffers = offers;
+    this.applyOffers();
+  }
+
+  private applyOffers(): void {
+    this.offers = this.storedOffers.map((offer) => {
+      const takenBy = this.justTaken.get(offer.sheetId);
+      return takenBy ? { ...offer, takenBy } : offer;
+    });
+    for (const peerId of this.waitingPeers.keys()) this.showOffers(peerId);
+  }
+
+  /** Avisa quando alguém pega uma ficha, para guardar na campanha. */
+  onTake(listener: (sheetId: string, player: { userId: string; displayName: string }) => void) {
+    this.takeListeners.add(listener);
+    return () => this.takeListeners.delete(listener);
+  }
+
+  private showOffers(peerId: string): void {
+    const person = this.waitingPeers.get(peerId);
+    if (!person) return;
+    const visible = this.offers.filter((offer) => offerIsFor(offer, person.userId));
+    const ids = new Set(visible.map((offer) => offer.sheetId));
+    if ([...person.sent.keys()].some((id) => !ids.has(id))) {
+      this.send(peerId, encodeOffer({ kind: 'valem', ids: [...ids] }));
+      for (const id of person.sent.keys()) if (!ids.has(id)) person.sent.delete(id);
+    }
+    for (const offer of visible) {
+      const mine = (offer.takenBy ?? offer.to) !== undefined;
+      const version = `${offer.sheet.updatedAt}:${mine}`;
+      if (person.sent.get(offer.sheetId) === version) continue;
+      person.sent.set(offer.sheetId, version);
+      this.send(peerId, encodeOffer({ kind: 'ficha', sheet: offer.sheet, mine }));
+    }
+  }
+
+  private receiveOffer(peerId: string, message: OfferMessage): void {
+    if (!this.taking.allow(peerId)) return;
+    if (message.kind === 'pedir') {
+      const { userId, displayName, challenge, campaignId } = message;
+      if (campaignId !== this.campaign.id || userId === this.campaign.gmId) return;
+      if (this.sheetOfPeer.has(peerId)) return;
+      if (!this.waitingPeers.has(peerId) && this.waitingPeers.size >= this.maxPlayers) return;
+      this.send(peerId, encodeHello(this.hello(challenge)));
+      this.waitingPeers.set(peerId, { userId, displayName, sent: new Map() });
+      this.showOffers(peerId);
+      this.notify();
+    } else if (message.kind === 'pegar') {
+      const person = this.waitingPeers.get(peerId);
+      const offer = this.offers.find((o) => o.sheetId === message.sheetId);
+      if (!person || !offer || !offerIsFor(offer, person.userId)) return;
+      const player = { userId: person.userId, displayName: person.displayName };
+      // Quem chegou primeiro fica com ela: marca antes de avisar os outros.
+      if (!offer.takenBy) {
+        this.justTaken.set(offer.sheetId, player);
+        this.applyOffers();
+        for (const listener of this.takeListeners) listener(offer.sheetId, player);
+      }
+      this.send(peerId, encodeOffer({ kind: 'entregue', sheetId: offer.sheetId }));
+    }
   }
 
   /** Caminho e latência da conexão com o dono de uma ficha (`null` se offline ou sem medida). */
@@ -756,6 +861,8 @@ export class SessionHost {
       if (request.campaignId !== this.campaign.id || request.templateId !== template.id) return;
       this.templateSent.add(peerId);
       this.send(peerId, encodeTemplate(template));
+    } else if (message.type === 'offer') {
+      this.receiveOffer(peerId, message.offer);
     } else if (message.type === 'image-request') {
       if (this.cutscene?.info.hash === message.hash) this.sendImage(peerId, message.hash);
       else if (this.sheetOfPeer.has(peerId)) void this.muralImages?.asked(peerId, message.hash);
@@ -834,6 +941,7 @@ export class SessionHost {
     entry.displayName = hello.displayName;
     entry.whisperKey = hello.whisperKey;
     this.sheetOfPeer.set(peerId, hello.sheetId);
+    this.waitingPeers.delete(peerId);
     if (peersChanged) this.shareWhisperPeers();
 
     const step1 = syncEncoder(hello.sheetId);
@@ -937,6 +1045,8 @@ export class SessionHost {
     this.rolling.forget(peerId);
     this.pinning.forget(peerId);
     this.sailing.forget(peerId);
+    this.taking.forget(peerId);
+    if (this.waitingPeers.delete(peerId)) this.notify();
     this.muralImages?.forget(peerId);
     const sheetId = this.sheetOfPeer.get(peerId);
     if (sheetId === undefined) return;

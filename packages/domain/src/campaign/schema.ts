@@ -47,6 +47,16 @@ export const CampaignMemberSchema = z.object({
 });
 export type CampaignMember = z.infer<typeof CampaignMemberSchema>;
 
+const OfferPlayerSchema = z.object({ userId: IdSchema, displayName: LabelSchema });
+
+/** Ficha do Mestre colocada na mesa: para alguém (`to`), para quem quiser ou já pega. */
+export const SheetOfferSchema = z.object({
+  sheetId: IdSchema,
+  to: OfferPlayerSchema.optional(),
+  takenBy: OfferPlayerSchema.optional(),
+});
+export type SheetOffer = z.infer<typeof SheetOfferSchema>;
+
 /**
  * Campanha (mesa). Cada dispositivo guarda a sua cópia: o Mestre a cria; o jogador a recebe
  * pelo convite. O papel de cada um é derivado de `gmId` (ver `roleOf`).
@@ -68,6 +78,8 @@ export const CampaignSchema = z.object({
   members: z.array(CampaignMemberSchema).max(LIMITS.members),
   /** Bestiário da campanha (só no Mestre): criaturas dele, criadas ou copiadas do sistema. */
   bestiary: BestiarySchema.optional(),
+  /** Fichas colocadas na mesa (só no Mestre). */
+  offers: z.array(SheetOfferSchema).max(LIMITS.members).optional(),
   createdAt: TimestampSchema,
   updatedAt: TimestampSchema,
 });

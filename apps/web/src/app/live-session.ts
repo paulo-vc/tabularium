@@ -31,6 +31,7 @@ import {
   valueProblem,
   withCover,
   withGmKey,
+  takeOffer,
   type Cover,
   type DieRoller,
   type RollEntry,
@@ -58,6 +59,9 @@ import {
   type SheetRepository,
 } from '@tabula/domain';
 import {
+  watchOffers,
+  type OffersState,
+  type OfferWatch,
   fetchTemplate,
   SessionClient,
   SessionHost,
@@ -107,6 +111,8 @@ export type LiveSession =
       kind: 'mestre';
       campaignId: string;
       players: HostPlayer[];
+      /** Quem está com a campanha aberta e ainda não tem ficha. */
+      waiting: { userId: string; displayName: string }[];
       connectionFailures: number;
       /** Ordem de turno completa (com os ocultos), ou `null` fora de combate. */
       initiative: Tracker | null;
@@ -347,6 +353,33 @@ export class LiveSessionManager {
       () => this.ships.get(campaignId),
       (ship) => host.setShip(ship),
     );
+    // Fichas na mesa: seguem sem os campos do Mestre nem as anotações dele.
+    const compiled = await this.compiledFor(campaign);
+    const readOffers = async () => {
+      const offers = (await this.campaigns.get(campaignId))?.offers ?? [];
+      const found = await Promise.all(
+        offers.map(async (offer) => {
+          const stored = await this.sheets.get(offer.sheetId);
+          if (!stored) return [];
+          const { notes: _notes, orphaned: _orphaned, ...sheet } = stored;
+          return [{ ...offer, sheet: withoutSecrets(sheet, compiled) }];
+        }),
+      );
+      return found.flat();
+    };
+    host.setOffers(await readOffers());
+    const unwatchOffers = this.watch(readOffers, (offers) => host.setOffers(offers));
+    // Uma de cada vez: duas pessoas podem pegar fichas quase ao mesmo tempo.
+    let keeping: Promise<unknown> = Promise.resolve();
+    const stopTakes = host.onTake((sheetId, taker) => {
+      keeping = keeping
+        .then(async () => {
+          const current = await this.campaigns.get(campaignId);
+          if (!current) return;
+          await this.campaigns.save(takeOffer(current, sheetId, taker, this.clock.now()));
+        })
+        .catch((error: unknown) => console.error('Falha ao guardar quem pegou a ficha', error));
+    });
     host.seedRolls(await this.rollLog.list(campaignId));
     host.seedChat(await this.chatLog.list(campaignId));
     const stopChat = host.onChat((message) => this.recordChat(campaignId, [message]));
@@ -386,6 +419,7 @@ export class LiveSessionManager {
         kind: 'mestre',
         campaignId,
         players: host.players(),
+        waiting: host.waiting(),
         connectionFailures: host.connectionFailures(),
         initiative,
         connections,
@@ -465,6 +499,8 @@ export class LiveSessionManager {
         stopMural();
         unwatchShip();
         stopShip();
+        unwatchOffers();
+        stopTakes();
         stopRolls();
         stopChat();
         unsubscribe();
@@ -1249,6 +1285,23 @@ export class LiveSessionManager {
     });
     if (!result.ok) return result;
     return this.files.installTemplate(result.template);
+  }
+
+  /** As fichas que o Mestre colocou na mesa, para quem ainda não tem personagem. */
+  async watchOffers(
+    campaignId: string,
+    onChange: (state: OffersState) => void,
+  ): Promise<OfferWatch | null> {
+    const campaign = await this.campaigns.get(campaignId);
+    if (!campaign) return null;
+    const userId = await this.device.getDeviceId();
+    const member = campaign.members.find((m) => m.userId === userId);
+    return watchOffers(
+      this.transportFor(campaign),
+      { id: campaign.id, gmId: campaign.gmId, ...(campaign.gmKey && { gmKey: campaign.gmKey }) },
+      { userId, displayName: member?.displayName ?? 'Jogador' },
+      onChange,
+    );
   }
 
   /**

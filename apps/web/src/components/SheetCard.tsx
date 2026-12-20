@@ -9,7 +9,7 @@ import {
 } from '@tabula/domain';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Trash2Icon } from 'lucide-react';
-import { useMemo, useState, type CSSProperties } from 'react';
+import { useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'wouter';
 import { useServices } from '@/app/services-context';
 import { DeleteSheetDialog } from '@/components/sheet/DeleteSheet';
@@ -150,6 +150,47 @@ function cardLook(sheet: CharacterSheet) {
   };
 }
 
+/** O personagem na cena do sistema, com o nome; embaixo, os recursos e o que vier em `children`. */
+export function SheetPoster({
+  sheet,
+  template,
+  position = 0,
+  overline,
+  subtitle,
+  children,
+}: {
+  sheet: CharacterSheet;
+  template: SystemTemplate | undefined;
+  /** Posição na lista: os cartões entram um depois do outro. */
+  position?: number;
+  overline?: string;
+  subtitle?: string | undefined;
+  children: ReactNode;
+}) {
+  const look = cardLook(sheet);
+  return (
+    <article
+      {...systemTheme(template)}
+      className={cn('cartao-ficha', look.className)}
+      data-tema={look.theme}
+      style={{ ...look.style, '--i': position } as CSSProperties}
+    >
+      <div aria-hidden className="cartao-figura">
+        {look.figure}
+      </div>
+      <div className="cartao-legenda">
+        <div>
+          {overline && <p>{overline}</p>}
+          <h3>{sheet.name}</h3>
+          {subtitle && <p className="text-muted-foreground truncate">{subtitle}</p>}
+        </div>
+        <SheetCardVitals sheet={sheet} template={template} />
+        {children}
+      </div>
+    </article>
+  );
+}
+
 /**
  * Cartão de ficha (Início e lista de fichas): o personagem na cena do sistema, o nome, a
  * campanha, os recursos e a última mudança (ou "Na mesa"). O botão direito, ou segurar o dedo,
@@ -169,7 +210,6 @@ export function SheetCard({
   /** Posição na lista: os cartões entram um depois do outro. */
   position?: number;
 }) {
-  const look = cardLook(sheet);
   const [confirmDelete, setConfirmDelete] = useState(false);
   return (
     <>
@@ -181,37 +221,28 @@ export function SheetCard({
             data-ficha={sheet.id}
             className="block h-full focus-visible:outline-2 focus-visible:outline-offset-2"
           >
-            <article
-              className={cn('cartao-ficha', look.className)}
-              data-tema={look.theme}
-              style={{ ...look.style, '--i': position } as CSSProperties}
+            <SheetPoster
+              sheet={sheet}
+              template={template}
+              position={position}
+              subtitle={campaign?.name}
             >
-              <div aria-hidden className="cartao-figura">
-                {look.figure}
-              </div>
-              <div className="cartao-legenda">
-                <div>
-                  <h3>{sheet.name}</h3>
-                  {campaign && <p className="text-muted-foreground truncate">{campaign.name}</p>}
-                </div>
-                <SheetCardVitals sheet={sheet} template={template} />
-                <div className="flex items-center justify-between gap-3 text-sm">
-                  <span className="text-muted-foreground truncate">
-                    {template?.name ?? sheet.templateRef.id}
+              <div className="flex items-center justify-between gap-3 text-sm">
+                <span className="text-muted-foreground truncate">
+                  {template?.name ?? sheet.templateRef.id}
+                </span>
+                {atTable ? (
+                  <span className="flex shrink-0 items-center gap-1.5 font-semibold text-(--sucesso,#2f7a4e)">
+                    <span aria-hidden className="size-1.5 rounded-full bg-current" />
+                    Na mesa
                   </span>
-                  {atTable ? (
-                    <span className="flex shrink-0 items-center gap-1.5 font-semibold text-(--sucesso,#2f7a4e)">
-                      <span aria-hidden className="size-1.5 rounded-full bg-current" />
-                      Na mesa
-                    </span>
-                  ) : (
-                    <span className="text-muted-foreground shrink-0">
-                      {sinceText(sheet.updatedAt)}
-                    </span>
-                  )}
-                </div>
+                ) : (
+                  <span className="text-muted-foreground shrink-0">
+                    {sinceText(sheet.updatedAt)}
+                  </span>
+                )}
               </div>
-            </article>
+            </SheetPoster>
           </Link>
         </ContextMenuTrigger>
         <ContextMenuContent>

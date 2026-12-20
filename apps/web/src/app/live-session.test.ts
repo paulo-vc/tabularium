@@ -8,7 +8,13 @@ import {
   type Campaign,
 } from '@tabula/domain';
 import { TabulaDatabase } from '@tabula/storage';
-import { generateGmKeyPair, hashImage, MemoryNetwork, SessionHost } from '@tabula/sync';
+import {
+  generateGmKeyPair,
+  hashImage,
+  MemoryNetwork,
+  SessionHost,
+  type OffersState,
+} from '@tabula/sync';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createServices, type Services } from './services';
 import { fakePng, fakeProcessImage } from '@/testing/fake-images';
@@ -866,5 +872,59 @@ describe('cutscene', () => {
     });
     await gm.campaigns.delete(campaign.id);
     expect(await gm.gallery.list(campaign.id)).toEqual([]);
+  });
+});
+
+describe('o Mestre dá a ficha', () => {
+  it('a jogadora pega uma cópia sem as anotações do Mestre e entra com ela', async () => {
+    const campaign = await gm.campaigns.create({
+      name: 'A Mina Perdida',
+      templateId: 'dnd5e-srd',
+      gmName: 'Paulo',
+    });
+    await player.campaigns.join(inviteFor(campaign), 'Ana');
+    const ready = await gm.sheets.create({ name: 'Nico', templateId: 'dnd5e-srd' });
+    await gm.sheets.setValue(ready.id, 'for', 17);
+    await gmDb.sheets.update(ready.id, {
+      notes: [{ id: 'n1', title: 'Traidor', body: 'segredo', shared: false, updatedAt: 1 }],
+    } as never);
+    expect(await player.campaigns.offerSheet(campaign.id, ready.id)).toMatchObject({ ok: false });
+
+    await gm.session.startAsGameMaster(campaign.id);
+    let seen: OffersState | undefined;
+    const watch = await player.session.watchOffers(campaign.id, (state) => (seen = state));
+    const joined = await player.campaignRepository.get(campaign.id);
+    const me = { userId: joined?.members[0]?.userId ?? '', displayName: 'Ana' };
+    await eventually(() =>
+      expect(gm.session.getSnapshot()).toMatchObject({ kind: 'mestre', waiting: [me] }),
+    );
+    expect(await gm.campaigns.offerSheet(campaign.id, ready.id, me)).toMatchObject({ ok: true });
+    await eventually(() => expect(seen?.offers).toHaveLength(1));
+    expect(seen?.offers[0]).toMatchObject({ mine: true, sheet: { name: 'Nico' } });
+    expect(JSON.stringify(seen)).not.toContain('segredo');
+
+    const taking = watch?.take(ready.id);
+    await network.settle();
+    const sheet = await taking;
+    if (!sheet) throw new Error('não entregue');
+    expect(await player.campaigns.adoptSheet(campaign.id, sheet)).toMatchObject({ ok: true });
+    watch?.stop();
+    await eventually(async () =>
+      expect((await gm.campaignRepository.get(campaign.id))?.offers).toEqual([
+        { sheetId: ready.id, takenBy: me },
+      ]),
+    );
+
+    await player.session.joinAsPlayer(campaign.id);
+    await eventually(() => {
+      expect(gm.session.getSnapshot()).toMatchObject({ waiting: [] });
+      expect(gmPlayers()[0]).toMatchObject({
+        online: true,
+        sheet: { name: 'Nico', ownerId: me.userId, values: { for: 17 } },
+      });
+    });
+    // A original continua com o Mestre, e a cópia é outra ficha.
+    expect(gmPlayers()[0]?.sheetId).not.toBe(ready.id);
+    expect(await gmDb.sheets.get(ready.id)).toBeDefined();
   });
 });
