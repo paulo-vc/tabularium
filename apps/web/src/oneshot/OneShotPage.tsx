@@ -1,5 +1,6 @@
 import type { FieldValue, SheetValues } from '@tabula/domain';
 import { ArrowLeftIcon } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { Link } from 'wouter';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -18,6 +19,7 @@ export function OneShotPage({
   back,
   backLabel,
   subtitle,
+  actions,
   onPick,
 }: {
   pack: OneShotPack;
@@ -26,6 +28,8 @@ export function OneShotPage({
   back: string;
   backLabel: string;
   subtitle?: string | undefined;
+  /** Botões à direita do cabeçalho. */
+  actions?: ReactNode;
   onPick?: ((character: OneShotCharacter) => void | Promise<void>) | undefined;
 }) {
   const character = chosenCharacter(pack, values);
@@ -39,6 +43,7 @@ export function OneShotPage({
         </Button>
         <span className="text-muted-foreground text-sm tracking-widest uppercase">{pack.nome}</span>
         {subtitle && <Badge variant="secondary">{subtitle}</Badge>}
+        {actions && <div className="ml-auto">{actions}</div>}
       </div>
       {character ? (
         <OneShotSheet character={character} values={values} onChange={onChange} />
