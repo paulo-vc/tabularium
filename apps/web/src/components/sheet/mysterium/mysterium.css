@@ -1102,3 +1102,51 @@ i.m-hbx {
     flex: 1 0 40%;
   }
 }
+
+/* Cargas e munição do equipamento */
+.m-cargas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.7rem 0.7rem 0.2rem;
+}
+.m-cargas > div,
+.m-cargas-botoes {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+.m-cargas > div {
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+.m-cargas strong {
+  min-width: 1.6rem;
+  font-size: 1.4rem;
+  text-align: center;
+}
+.m-cargas small {
+  color: #b9b2a8;
+  font-size: 1.1rem;
+}
+.m-cargas .m-bt:not(.m-bt-q) {
+  min-height: 2.5rem;
+}
+.m-marcas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+}
+.m-marcas i {
+  width: 0.45rem;
+  height: 1.35rem;
+  background: #3a3532;
+  transform: skewX(-12deg);
+  transition: background 0.2s;
+}
+.m-marcas i[data-cheia] {
+  background: var(--m-acc);
+}

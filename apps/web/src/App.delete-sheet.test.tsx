@@ -71,3 +71,32 @@ describe('excluir uma ficha que não abre no editor', () => {
     await deleteSheet(await openSheet('oneshot-teste'));
   });
 });
+
+describe('excluir pelo cartão da ficha', () => {
+  it.each(['#/fichas', '#/'])('o botão direito abre o menu, e %s continua aberta', async (hash) => {
+    const sheet = await services.sheets.create({ name: 'Presa', templateId: 'dnd5e-srd' });
+    await services.sheets.create({ name: 'Outra', templateId: 'dnd5e-srd' });
+    window.location.hash = hash;
+    render(<App services={services} />);
+    const user = userEvent.setup();
+    const menu = async () => {
+      await user.pointer({
+        keys: '[MouseRight]',
+        target: await screen.findByRole('link', { name: /Presa/ }),
+      });
+      await user.click(await screen.findByRole('menuitem', { name: 'Excluir ficha' }));
+    };
+    await menu();
+    await user.click(await screen.findByRole('button', { name: 'Cancelar' }));
+    expect(await db.sheets.get(sheet.id)).toBeDefined();
+
+    await menu();
+    await user.click(await screen.findByRole('button', { name: 'Excluir' }));
+    await waitFor(() =>
+      expect(screen.queryByRole('link', { name: /Presa/ })).not.toBeInTheDocument(),
+    );
+    expect(await db.sheets.get(sheet.id)).toBeUndefined();
+    expect(screen.getByRole('link', { name: /Outra/ })).toBeInTheDocument();
+    expect(window.location.hash).toBe(hash);
+  });
+});

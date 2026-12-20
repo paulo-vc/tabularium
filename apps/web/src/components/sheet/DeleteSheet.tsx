@@ -19,7 +19,7 @@ interface SheetToDelete {
   name: string;
 }
 
-/** Confirma, apaga a ficha deste aparelho e volta à lista. */
+/** Confirma e apaga a ficha deste aparelho. De dentro dela, volta à lista. */
 export function DeleteSheetDialog({
   sheet,
   open,
@@ -30,7 +30,7 @@ export function DeleteSheetDialog({
   onOpenChange: (open: boolean) => void;
 }) {
   const { sheets } = useServices();
-  const [, navigate] = useLocation();
+  const [path, navigate] = useLocation();
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent>
@@ -46,7 +46,7 @@ export function DeleteSheetDialog({
             variant="destructive"
             onClick={async () => {
               await sheets.delete(sheet.id);
-              navigate('/fichas');
+              if (path.startsWith(`/fichas/${sheet.id}`)) navigate('/fichas');
             }}
           >
             Excluir

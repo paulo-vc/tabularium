@@ -8,15 +8,23 @@ import {
   type SystemTemplate,
 } from '@tabula/domain';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useMemo, type CSSProperties } from 'react';
+import { Trash2Icon } from 'lucide-react';
+import { useMemo, useState, type CSSProperties } from 'react';
 import { Link } from 'wouter';
 import { useServices } from '@/app/services-context';
+import { DeleteSheetDialog } from '@/components/sheet/DeleteSheet';
 import { MysteriumEmblem, MysteriumScene } from '@/components/sheet/mysterium/MysteriumGlyphs';
 import { resolveAccent, themeById, themeVars } from '@/components/sheet/mysterium/themes';
 import { Engraving, SeaScene } from '@/components/sheet/one-piece/OnePieceArt';
 import { ONE_PIECE_TEMPLATE_ID, textOf } from '@/components/sheet/one-piece/rules';
 import { ResourceSummary } from '@/components/live/PlayerCard';
 import { useLiveSession } from '@/components/live/use-live-session';
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuItem,
+  ContextMenuTrigger,
+} from '@/components/ui/context-menu';
 import { useDeviceId } from '@/components/use-device';
 import { systemTheme } from '@/components/use-system-accent';
 import { cn } from '@/lib/utils';
@@ -144,7 +152,8 @@ function cardLook(sheet: CharacterSheet) {
 
 /**
  * Cartão de ficha (Início e lista de fichas): o personagem na cena do sistema, o nome, a
- * campanha, os recursos e a última mudança (ou "Na mesa").
+ * campanha, os recursos e a última mudança (ou "Na mesa"). O botão direito, ou segurar o dedo,
+ * abre o menu com a exclusão.
  */
 export function SheetCard({
   sheet,
@@ -161,42 +170,57 @@ export function SheetCard({
   position?: number;
 }) {
   const look = cardLook(sheet);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   return (
-    <Link
-      href={`/fichas/${sheet.id}`}
-      {...systemTheme(template)}
-      data-ficha={sheet.id}
-      className="block h-full focus-visible:outline-2 focus-visible:outline-offset-2"
-    >
-      <article
-        className={cn('cartao-ficha', look.className)}
-        data-tema={look.theme}
-        style={{ ...look.style, '--i': position } as CSSProperties}
-      >
-        <div aria-hidden className="cartao-figura">
-          {look.figure}
-        </div>
-        <div className="cartao-legenda">
-          <div>
-            <h3>{sheet.name}</h3>
-            {campaign && <p className="text-muted-foreground truncate">{campaign.name}</p>}
-          </div>
-          <SheetCardVitals sheet={sheet} template={template} />
-          <div className="flex items-center justify-between gap-3 text-sm">
-            <span className="text-muted-foreground truncate">
-              {template?.name ?? sheet.templateRef.id}
-            </span>
-            {atTable ? (
-              <span className="flex shrink-0 items-center gap-1.5 font-semibold text-(--sucesso,#2f7a4e)">
-                <span aria-hidden className="size-1.5 rounded-full bg-current" />
-                Na mesa
-              </span>
-            ) : (
-              <span className="text-muted-foreground shrink-0">{sinceText(sheet.updatedAt)}</span>
-            )}
-          </div>
-        </div>
-      </article>
-    </Link>
+    <>
+      <ContextMenu>
+        <ContextMenuTrigger asChild>
+          <Link
+            href={`/fichas/${sheet.id}`}
+            {...systemTheme(template)}
+            data-ficha={sheet.id}
+            className="block h-full focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            <article
+              className={cn('cartao-ficha', look.className)}
+              data-tema={look.theme}
+              style={{ ...look.style, '--i': position } as CSSProperties}
+            >
+              <div aria-hidden className="cartao-figura">
+                {look.figure}
+              </div>
+              <div className="cartao-legenda">
+                <div>
+                  <h3>{sheet.name}</h3>
+                  {campaign && <p className="text-muted-foreground truncate">{campaign.name}</p>}
+                </div>
+                <SheetCardVitals sheet={sheet} template={template} />
+                <div className="flex items-center justify-between gap-3 text-sm">
+                  <span className="text-muted-foreground truncate">
+                    {template?.name ?? sheet.templateRef.id}
+                  </span>
+                  {atTable ? (
+                    <span className="flex shrink-0 items-center gap-1.5 font-semibold text-(--sucesso,#2f7a4e)">
+                      <span aria-hidden className="size-1.5 rounded-full bg-current" />
+                      Na mesa
+                    </span>
+                  ) : (
+                    <span className="text-muted-foreground shrink-0">
+                      {sinceText(sheet.updatedAt)}
+                    </span>
+                  )}
+                </div>
+              </div>
+            </article>
+          </Link>
+        </ContextMenuTrigger>
+        <ContextMenuContent>
+          <ContextMenuItem variant="destructive" onSelect={() => setConfirmDelete(true)}>
+            <Trash2Icon /> Excluir ficha
+          </ContextMenuItem>
+        </ContextMenuContent>
+      </ContextMenu>
+      <DeleteSheetDialog sheet={sheet} open={confirmDelete} onOpenChange={setConfirmDelete} />
+    </>
   );
 }
