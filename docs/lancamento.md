@@ -278,3 +278,10 @@ Versão de correção, mesmo roteiro (PR da versão, tag `v1.4.2`, só Windows e
 - [ ] Na 1.4.1 instalada no Windows, a atualização chega sozinha.
 - [ ] Sessão ao vivo entre Windows e Android: conecta rápido, recupera ao bloquear/desbloquear o celular e o botão **Reconectar** aparece se demorar.
 - [ ] Fichas no celular (D&D 5e, Ordem Paranormal, Mysterium e One Piece), tablet (`768 px`) e notebook (`1280 px`): sem cartões cortados nem textos encavalados.
+
+## v1.4.3
+
+Versão de correção de conectividade (PR da versão, tag `v1.4.3`, só Windows e Android). Sem mudança no banco nem no protocolo da sessão; adiciona fallback automático por relay cifrado na porta 443 quando o WebRTC direto falha (4G/5G CGNAT).
+
+- [ ] Na 1.4.2 instalada no Windows, a atualização chega sozinha.
+- [ ] Sessão ao vivo com jogador no 4G/5G (ou rede restritiva): entra automaticamente em ~5s mostrando `Retransmitida` e sincroniza alterações de ficha em tempo real.
