@@ -2,6 +2,15 @@
 
 As mudanças de cada versão, para quem usa o Tabularium RPG. Detalhes técnicos ficam nos PRs e em [`docs/`](docs/).
 
+## v1.4.3
+
+Fallback automático por **relay cifrado na porta 443** para a sessão ao vivo conectar mesmo em 4G/5G com CGNAT, NAT simétrico ou Wi-Fi que bloqueia WebRTC direto.
+
+> **Ao atualizar:** no computador, a atualização chega sozinha; no Android, baixe o APK novo na página da versão. Nada muda nos seus dados. Para usar o fallback pela porta 443, tanto o Mestre quanto o jogador precisam estar na 1.4.3 (quem ficar em versões anteriores continua conectando normalmente quando o WebRTC direto funciona).
+
+- **Conexão garantida em redes restritivas:** o app continua tentando WebRTC direto primeiro (sem passar pelo relay quando a rede permite). Se a conexão direta não fechar em 4,5 segundos ou falhar por CGNAT/firewall, o app ativa automaticamente um canal **cifrado ponta a ponta (AES-256-GCM com o segredo da campanha)** pela porta 443 (`wss://`), com fragmentação automática para fichas grandes e retrato.
+- **Conexão mais estável:** impede alternância entre caminhos quando o Mestre já está verificado em uma camada ativa.
+
 ## v1.4.2
 
 Conexão mais rápida e estável na sessão ao vivo com o Mestre, além de ajustes de proporção nas fichas em celulares, tablets e notebooks.
