@@ -640,9 +640,11 @@ i.m-hbx {
   background: #2b2725;
   font-size: 0.9rem;
   font-weight: 600;
-  white-space: nowrap;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .m-lapis {
+  flex: none;
   display: grid;
   place-items: center;
   width: 2.5rem;
@@ -924,7 +926,7 @@ i.m-hbx {
   color: #fff;
   padding: 0.12rem 0.42rem;
   border-radius: 2px;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .m-p5b {
   padding: 0.5rem 0.7rem 0.58rem;
@@ -1064,4 +1066,33 @@ i.m-hbx {
   letter-spacing: 0.06em;
   font-size: 0.68rem;
   margin-right: 0.4rem;
+}
+
+/* Nome e etiqueta longos quebram a linha: o lápis de editar fica sempre no cartão. */
+.m-p5c,
+.m-p5h > * {
+  min-width: 0;
+}
+.m-p5h > * {
+  overflow-wrap: anywhere;
+}
+.m-p5h button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+}
+.m-p5h svg {
+  width: 1rem;
+  height: 1rem;
+}
+.m-custo,
+.m-p5cst {
+  max-width: 11rem;
+}
+@container folha (max-width: 600px) {
+  .m-item-topo .m-editavel {
+    flex: 1 0 40%;
+  }
 }
