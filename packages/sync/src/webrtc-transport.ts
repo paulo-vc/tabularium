@@ -8,6 +8,7 @@ import {
   type SyncTransport,
   type TransportHandlers,
 } from './transport';
+import { createWsRelayTransport, normalizeRelayUrl } from './ws-relay-transport';
 
 /**
  * Identifica o app nos relays de sinalização (separa as nossas salas das de outros apps).
@@ -26,10 +27,12 @@ export const SESSION_RELAYS = [
   'wss://relay.degmods.com',
   'wss://relay.grigic.org',
   'wss://nostr.rblb.it',
-  'wss://relay.damus.io',
   'wss://relay.primal.net',
   'wss://nostr.mom',
 ] as const;
+
+/** URL padrão do relay WebSocket próprio (Deno Deploy), se configurada no build. */
+export const DEFAULT_RELAY_URL = '';
 
 let activeRooms = 0;
 let stopWakeListeners: (() => void) | null = null;
@@ -69,6 +72,8 @@ export interface WebRtcRoom {
   roomId: string;
   /** Segredo da campanha: cifra os dados de conexão trocados pelos relays públicos. */
   secret: string;
+  /** URL opcional do relay WebSocket próprio (ex.: `wss://tabularium-relay.deno.dev`). */
+  relayUrl?: string | undefined;
 }
 
 type TrysteroRoom = ReturnType<typeof joinNostrRoom>;
@@ -132,7 +137,7 @@ function wrapTrysteroRoom(room: TrysteroRoom, onLeave?: () => void): SyncTranspo
  *
  * Só funciona no navegador; os testes usam `MemoryNetwork`.
  */
-export function createWebRtcTransport({ roomId, secret }: WebRtcRoom): SyncTransport {
+export function createWebRtcTransport({ roomId, secret, relayUrl }: WebRtcRoom): SyncTransport {
   const releaseWake = retainWakeListeners();
 
   let nostrFailure: ((peerId: string) => void) | undefined;
@@ -155,11 +160,16 @@ export function createWebRtcTransport({ roomId, secret }: WebRtcRoom): SyncTrans
     nostrSetHandlers(next);
   };
 
-  const relayFallback = createNostrRelayTransport({ roomId, secret });
+  const dedicatedUrl = normalizeRelayUrl(relayUrl ?? DEFAULT_RELAY_URL);
+  const relayFallback = dedicatedUrl
+    ? createWsRelayTransport({ roomId, secret, relayUrl: dedicatedUrl })
+    : createNostrRelayTransport({ roomId, secret });
 
   return createMultiTransport({
     primaries: [{ prefix: 'n', transport: nostrLayer }],
     fallback: relayFallback,
+    // Com relay próprio dedicado, cai em 3 s se o WebRTC direto não fechar.
+    fallbackDelayMs: dedicatedUrl ? 3_000 : 4_500,
   });
 }
 

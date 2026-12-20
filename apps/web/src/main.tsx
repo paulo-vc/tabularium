@@ -5,6 +5,7 @@ import { NostrPostOffice } from '@tabula/sync';
 import { createWebRtcTransport } from '@tabula/sync/webrtc';
 import { createServices } from './app/services';
 import { keepSessionAcrossReloads } from './lib/session-resume';
+import { activeRelayUrl } from './lib/relay-setting';
 import { applyMotion } from './lib/motion';
 import { startTheme } from './lib/theme';
 import { createRelayTransport } from './testing/relay-transport';
@@ -18,7 +19,9 @@ applyMotion();
 // build normal a condição é constante e o transporte de teste nem entra no pacote.
 const e2eRelay = import.meta.env.VITE_E2E_RELAY as string | undefined;
 const services = createServices(undefined, {
-  createTransport: e2eRelay ? createRelayTransport(e2eRelay) : createWebRtcTransport,
+  createTransport: e2eRelay
+    ? createRelayTransport(e2eRelay)
+    : (room) => createWebRtcTransport({ ...room, relayUrl: activeRelayUrl() }),
   createPostOffice: () => new NostrPostOffice(e2eRelay ? [`${e2eRelay}/amigos`] : undefined),
 });
 keepSessionAcrossReloads(services.session);

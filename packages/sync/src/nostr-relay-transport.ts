@@ -1,4 +1,4 @@
-import { createEvent, subscribe } from 'trystero/nostr';
+import { createEvent } from 'trystero/nostr';
 import {
   createRelayCrypto,
   RelayFrameAssembler,
@@ -13,14 +13,32 @@ import {
   type TransportHandlers,
 } from './transport';
 
-/** Relays públicos Nostr na porta 443 usados pelo transporte cifrado de último recurso. */
+/**
+ * Relays públicos Nostr na porta 443 usados como último recurso quando não há relay próprio.
+ * Sem `nos.lol` nem `relay.damus.io` (que aplicam rate-limit/ban agressivo em eventos efêmeros).
+ */
 export const ENCRYPTED_RELAY_URLS = [
-  'wss://nos.lol',
   'wss://relay.primal.net',
-  'wss://relay.damus.io',
   'wss://nostr.mom',
   'wss://relay.degmods.com',
+  'wss://relay.grigic.org',
 ] as const;
+
+/** Mesmo cálculo de kind efêmero (20000–29999) usado por `trystero/nostr`. */
+function topicKind(topic: string): number {
+  let sum = 0;
+  for (let i = 0; i < topic.length; i++) sum += topic.charCodeAt(i);
+  return (sum % 10_000) + 20_000;
+}
+
+/**
+ * REQ com folga de 3 minutos em `since` para suportar diferença de relógio (clock skew)
+ * entre PC e celular — `subscribe()` do Trystero usa `since: now()` exato e perdia eventos.
+ */
+function buildReq(subId: string, topic: string): string {
+  const since = Math.floor(Date.now() / 1000) - 180;
+  return JSON.stringify(['REQ', subId, { kinds: [topicKind(topic)], since, '#x': [topic] }]);
+}
 
 const HEARTBEAT_MS = 12_000;
 const PEER_TIMEOUT_MS = 42_000;
@@ -190,7 +208,7 @@ export function createNostrRelayTransport({
           return;
         }
         try {
-          ws.send(subscribe(subId, topic));
+          ws.send(buildReq(subId, topic));
         } catch {
           return;
         }
