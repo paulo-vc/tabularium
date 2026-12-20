@@ -587,13 +587,13 @@ export function ShipPanel({
         >
           <button
             type="button"
-            className="op-vital op-casco"
+            className="op-casco"
             style={{ '--op-barra': '#a8703f' } as CSSProperties}
             aria-label={`Pontos de vida do navio: ${hull} de ${build.hull}. Alterar`}
             onClick={() => setDialog({ kind: 'casco' })}
           >
             <span className="op-sub">Pontos de vida</span>
-            <span className="op-vital-valor">
+            <span className="op-casco-valor">
               <b>{formatNumber(hull)}</b>
               <span>/ {formatNumber(build.hull)}</span>
               <i>Alterar</i>

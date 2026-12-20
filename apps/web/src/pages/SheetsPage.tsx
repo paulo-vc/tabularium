@@ -178,14 +178,15 @@ export function SheetsPage() {
             </p>
           )}
 
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {shown.map((sheet) => (
+          <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,17rem),1fr))] gap-5">
+            {shown.map((sheet, index) => (
               <li key={sheet.id}>
                 <SheetCard
                   sheet={sheet}
                   template={templateOf(sheet.templateRef.id)}
                   campaign={campaignOf(sheet.id)}
                   atTable={atTable === sheet.id}
+                  position={index}
                 />
               </li>
             ))}
@@ -194,7 +195,7 @@ export function SheetsPage() {
                 trigger={
                   <button
                     type="button"
-                    className="text-muted-foreground hover:text-foreground hover:border-foreground/40 flex h-full min-h-36 w-full flex-col items-center justify-center gap-3 rounded-xl border border-dashed transition-colors"
+                    className="text-muted-foreground hover:text-foreground hover:border-foreground/40 flex h-full min-h-36 w-full flex-col items-center justify-center gap-3 border border-dashed transition-colors"
                   >
                     <span className="selo-hex bg-border grid size-11 place-items-center">
                       <span className="selo-hex bg-background grid size-10 place-items-center">

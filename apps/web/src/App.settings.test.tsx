@@ -50,6 +50,17 @@ describe('configurações', () => {
     expect(screen.getByRole('link', { name: /política de privacidade/ })).toBeInTheDocument();
   });
 
+  it('as animações desligam na hora e continuam desligadas', async () => {
+    const user = renderSettings();
+    const toggle = await screen.findByRole('checkbox', { name: /Animações/ });
+    expect(toggle).toBeChecked();
+    await user.click(toggle);
+    expect(document.documentElement).toHaveClass('sem-animacao');
+    expect(localStorage.getItem('tabula:animacoes')).toBe('desligadas');
+    await user.click(toggle);
+    expect(document.documentElement).not.toHaveClass('sem-animacao');
+  });
+
   it('o escuro é o padrão; claro e "do sistema" valem na hora e ficam guardados', async () => {
     const user = renderSettings();
     const themes = await screen.findByRole('radiogroup', { name: 'Tema' });

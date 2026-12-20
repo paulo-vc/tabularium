@@ -362,6 +362,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const largo = useMediaQuery('(min-width: 768px)');
   const [naFicha] = useRoute('/fichas/*');
   const [naFichaDeJogador] = useRoute('/campanhas/:id/jogadores/:sheetId');
+  const [nasFichas] = useRoute('/fichas');
+  const larguraToda = nasFichas || naFicha || naFichaDeJogador;
   const comBarra = !largo && !naFicha && !naFichaDeJogador;
   const [element, setElement] = useState<HTMLElement | null>(null);
   const [claims, setClaims] = useState(0);
@@ -406,7 +408,12 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
           </header>
         )}
-        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 print:max-w-none print:p-0 md:px-6">
+        <main
+          className={cn(
+            'mx-auto w-full flex-1 px-4 py-6 print:max-w-none print:p-0 md:px-6',
+            !larguraToda && 'max-w-7xl',
+          )}
+        >
           <SectionSlotContext value={sectionSlot}>{children}</SectionSlotContext>
         </main>
         {/* Na ficha, o rodapé sai: a folha ocupa a tela toda, sem rolar no PC. */}

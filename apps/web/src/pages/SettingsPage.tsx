@@ -14,6 +14,7 @@ import {
   type NotificationState,
 } from '@/lib/attention';
 import { openExternal } from '@/lib/open-external';
+import { motionEnabled, setMotion } from '@/lib/motion';
 import { setTheme, storedTheme, type ThemeChoice } from '@/lib/theme';
 import { paintFinish } from '@/lib/dice3d/finish';
 import { privacyUrl } from '@/app/updates';
@@ -197,6 +198,7 @@ function ProfileSection() {
 
 function ThemeSection() {
   const [theme, setChoice] = useState<ThemeChoice>(storedTheme);
+  const [motion, setMotionOn] = useState(motionEnabled);
   return (
     <Section title="Aparência">
       <div role="radiogroup" aria-label="Tema" className="grid grid-cols-3 gap-2">
@@ -220,6 +222,17 @@ function ThemeSection() {
           </button>
         ))}
       </div>
+      <Toggle
+        id="animacoes"
+        checked={motion}
+        onChange={(checked) => {
+          setMotionOn(checked);
+          setMotion(checked);
+        }}
+      >
+        Animações
+        <Hint>Trocas de tela, o fundo das fichas e a resposta dos botões.</Hint>
+      </Toggle>
     </Section>
   );
 }

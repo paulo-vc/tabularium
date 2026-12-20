@@ -8,14 +8,21 @@ import {
   type SystemTemplate,
 } from '@tabula/domain';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useMemo } from 'react';
+import { useMemo, type CSSProperties } from 'react';
 import { Link } from 'wouter';
 import { useServices } from '@/app/services-context';
-import { CharacterPortrait } from '@/components/sheet/Portrait';
+import { MysteriumEmblem, MysteriumScene } from '@/components/sheet/mysterium/MysteriumGlyphs';
+import { resolveAccent, themeById, themeVars } from '@/components/sheet/mysterium/themes';
+import { Engraving, SeaScene } from '@/components/sheet/one-piece/OnePieceArt';
+import { ONE_PIECE_TEMPLATE_ID, textOf } from '@/components/sheet/one-piece/rules';
 import { ResourceSummary } from '@/components/live/PlayerCard';
 import { useLiveSession } from '@/components/live/use-live-session';
 import { useDeviceId } from '@/components/use-device';
 import { systemTheme } from '@/components/use-system-accent';
+import { cn } from '@/lib/utils';
+import './sheet/mysterium/mysterium.css';
+import './sheet/one-piece/one-piece.css';
+import './sheet-card.css';
 
 /** Os dois primeiros recursos da ficha (PV, PE…) em barras finas, na cor de cada um. */
 function SheetCardVitals({
@@ -45,13 +52,13 @@ function SheetCardVitals({
   ).slice(0, 2);
   if (resources.length === 0) return null;
   return (
-    <div className="grid grid-cols-2 gap-x-4 gap-y-2">
+    <div className="grid gap-2">
       {resources.map((field) => {
         const value = sheet.values[field.id] as ResourceValue | undefined;
         const max = derived.resourceMax[field.id];
         if (!value || typeof value !== 'object' || !('current' in value)) return null;
         return (
-          <div key={field.id} className={resources.length === 1 ? 'col-span-2' : 'grid'}>
+          <div key={field.id}>
             <ResourceSummary field={field} value={value} max={max?.ok ? max.value : value.max} />
           </div>
         );
@@ -87,52 +94,107 @@ export function useSheetAtTable(): string | undefined {
   return campaign?.members.find((member) => member.userId === deviceId)?.sheetId;
 }
 
+/** A aparência do cartão é a da ficha que ele abre, com o tema escolhido nela. */
+function cardLook(sheet: CharacterSheet) {
+  const { src } = sheet.portrait ?? {};
+  const image = src && <img src={src} alt="" loading="lazy" />;
+  if (sheet.templateRef.id === ONE_PIECE_TEMPLATE_ID) {
+    return {
+      className: 'dark op-cores',
+      theme: textOf(sheet.values, 'tema') || 'mar',
+      figure: (
+        <>
+          <SeaScene />
+          <span data-retrato className="op-cartaz">
+            <span className="op-prensa op-wanted">Wanted</span>
+            <span className="op-foto">{image || <Engraving />}</span>
+          </span>
+        </>
+      ),
+    };
+  }
+  if (sheet.templateRef.id === 'ordem-paranormal-2-mysterium') {
+    const theme = themeById(textOf(sheet.values, 'tema'));
+    const accent = resolveAccent(theme, textOf(sheet.values, 'cor_tema'));
+    return {
+      className: 'dark cartao-ordem',
+      style: themeVars(accent, theme.font),
+      figure: (
+        <>
+          <MysteriumScene />
+          <span data-retrato className="cartao-retrato">
+            {image || <MysteriumEmblem />}
+          </span>
+        </>
+      ),
+    };
+  }
+  return {
+    figure: (
+      <span data-retrato className="cartao-retrato">
+        {image || (
+          <span className="cartao-inicial selo-hex">
+            {(sheet.name.trim()[0] ?? '?').toLocaleUpperCase('pt-BR')}
+          </span>
+        )}
+      </span>
+    ),
+  };
+}
+
 /**
- * Card de ficha (Início e lista de fichas): retrato, nome, a campanha, os recursos, o sistema
- * e a última mudança (ou "Na mesa"). O sigilo do sistema fica como marca d'água.
+ * Cartão de ficha (Início e lista de fichas): o personagem na cena do sistema, o nome, a
+ * campanha, os recursos e a última mudança (ou "Na mesa").
  */
 export function SheetCard({
   sheet,
   template,
   campaign,
   atTable,
+  position = 0,
 }: {
   sheet: CharacterSheet;
   template: SystemTemplate | undefined;
   campaign: Campaign | undefined;
   atTable: boolean;
+  /** Posição na lista: os cartões entram um depois do outro. */
+  position?: number;
 }) {
-  const systemName = template?.name ?? sheet.templateRef.id;
+  const look = cardLook(sheet);
   return (
     <Link
       href={`/fichas/${sheet.id}`}
       {...systemTheme(template)}
-      className="group block h-full rounded-xl focus-visible:outline-2"
+      data-ficha={sheet.id}
+      className="block h-full focus-visible:outline-2 focus-visible:outline-offset-2"
     >
-      <article className="painel-ficha bg-card group-hover:border-foreground/30 flex h-full flex-col gap-4 rounded-xl border p-4 transition-colors">
-        <div className="flex min-w-0 items-center gap-3">
-          <CharacterPortrait portrait={sheet.portrait} name={sheet.name} className="size-11" />
-          <div className="min-w-0">
-            <h3 className="font-heading truncate text-lg leading-tight font-semibold tracking-wide uppercase">
-              {sheet.name}
-            </h3>
-            {campaign && <p className="text-muted-foreground truncate text-sm">{campaign.name}</p>}
-          </div>
+      <article
+        className={cn('cartao-ficha', look.className)}
+        data-tema={look.theme}
+        style={{ ...look.style, '--i': position } as CSSProperties}
+      >
+        <div aria-hidden className="cartao-figura">
+          {look.figure}
         </div>
-        <SheetCardVitals sheet={sheet} template={template} />
-        <div className="mt-auto flex items-center justify-between gap-2 text-xs">
-          <span className="text-muted-foreground flex min-w-0 items-center gap-1.5">
-            <span aria-hidden className="selo-hex size-3 shrink-0 bg-(--sistema,var(--traco))" />
-            <span className="truncate">{systemName}</span>
-          </span>
-          {atTable ? (
-            <span className="flex shrink-0 items-center gap-1.5 font-semibold tracking-wide text-(--sucesso,#2f7a4e) uppercase">
-              <span aria-hidden className="size-1.5 rounded-full bg-current" />
-              Na mesa
+        <div className="cartao-legenda">
+          <div>
+            <h3>{sheet.name}</h3>
+            {campaign && <p className="text-muted-foreground truncate">{campaign.name}</p>}
+          </div>
+          <SheetCardVitals sheet={sheet} template={template} />
+          <div className="flex items-center justify-between gap-3 text-sm">
+            <span className="text-muted-foreground truncate">
+              {template?.name ?? sheet.templateRef.id}
             </span>
-          ) : (
-            <span className="text-muted-foreground shrink-0">{sinceText(sheet.updatedAt)}</span>
-          )}
+            {atTable ? (
+              <span className="flex shrink-0 items-center gap-1.5 font-semibold text-(--sucesso,#2f7a4e)">
+                <span aria-hidden className="size-1.5 rounded-full bg-current" />
+                Na mesa
+              </span>
+            ) : (
+              <span className="text-muted-foreground shrink-0">{sinceText(sheet.updatedAt)}</span>
+            )}
+          </div>
         </div>
       </article>
     </Link>

@@ -5,12 +5,14 @@ import { NostrPostOffice } from '@tabula/sync';
 import { createWebRtcTransport } from '@tabula/sync/webrtc';
 import { createServices } from './app/services';
 import { keepSessionAcrossReloads } from './lib/session-resume';
+import { applyMotion } from './lib/motion';
 import { startTheme } from './lib/theme';
 import { createRelayTransport } from './testing/relay-transport';
 import './index.css';
 
 // Tema claro/escuro: o escolhido em Configurações, ou o do sistema operacional.
 startTheme();
+applyMotion();
 
 // Só os testes de ponta a ponta definem `VITE_E2E_RELAY` (relay local em vez de WebRTC). No
 // build normal a condição é constante e o transporte de teste nem entra no pacote.

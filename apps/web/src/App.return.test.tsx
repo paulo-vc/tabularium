@@ -62,7 +62,7 @@ describe('voltar à mesa na semana seguinte', () => {
     render(<App services={player} />);
     expect(await screen.findByRole('link', { name: 'Voltar às fichas' })).toHaveAttribute(
       'href',
-      '#/',
+      '#/fichas',
     );
   });
 });

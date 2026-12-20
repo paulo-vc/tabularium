@@ -141,13 +141,14 @@ export function HomePage() {
                 }
               >
                 <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                  {recent.map((sheet) => (
+                  {recent.map((sheet, index) => (
                     <li key={sheet.id}>
                       <SheetCard
                         sheet={sheet}
                         template={templateOf(sheet.templateRef.id)}
                         campaign={campaignOf(sheet.id)}
                         atTable={atTable === sheet.id}
+                        position={index}
                       />
                     </li>
                   ))}

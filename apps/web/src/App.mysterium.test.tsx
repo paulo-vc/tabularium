@@ -112,6 +112,24 @@ const sword = (id: string) =>
   ]);
 
 describe('ficha Mysterium', () => {
+  it('a barra troca de lado pelo teclado', async () => {
+    const { user } = await openSheet();
+    screen.getByRole('tab', { name: 'Frente' }).focus();
+    await user.keyboard('{ArrowRight}');
+    expect(screen.getByRole('tab', { name: 'Verso' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('tab', { name: 'Verso' })).toHaveFocus();
+  });
+
+  it('os passos das perícias só aparecem ao treinar', async () => {
+    const { user, value } = await openSheet();
+    expect(screen.queryByRole('button', { name: 'Aumentar Luta' })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /^Treinar/ }));
+    await user.click(screen.getByRole('button', { name: 'Aumentar Luta' }));
+    await waitFor(async () => expect(await value('luta_dado')).toBe('d6'));
+    await user.click(screen.getByRole('button', { name: /^Pronto/ }));
+    expect(screen.queryByRole('button', { name: 'Aumentar Luta' })).not.toBeInTheDocument();
+  });
+
   it('digitar o máximo de PV não derruba o PV atual', async () => {
     const { user, value } = await openSheet();
     await user.click(screen.getByRole('button', { name: 'Ajustar máximo de PV' }));

@@ -12,17 +12,11 @@ import {
   type ListItemFieldDef,
   type Portrait,
   type PrimitiveValue,
+  type RollMode,
   type SheetValues,
 } from '@tabula/domain';
-import {
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-  type CSSProperties,
-  type KeyboardEvent,
-  type ReactNode,
-} from 'react';
+import { PaletteIcon } from 'lucide-react';
+import { useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { toast } from 'sonner';
 import { useServices } from '@/app/services-context';
 import {
@@ -37,9 +31,10 @@ import { BonusesButton, type BonusEditor } from '../Bonuses';
 import { formatNumber } from '../format';
 import { RollContext } from '../roll-context';
 import { useDraft } from '../use-draft';
-import { BellySign, DevilFruit, Engraving } from './OnePieceArt';
+import { SheetBar } from '../SheetBar';
+import { BellySign, DevilFruit, Engraving, SeaScene } from './OnePieceArt';
 import { FieldsDialog, ItemDialog, RestDialog, ThemeDialog, VitalDialog } from './OnePieceDialogs';
-import { Folio, Mark, Section } from './parts';
+import { Mark, Section } from './parts';
 import {
   ABILITIES,
   computedOf,
@@ -61,6 +56,7 @@ import {
   type VitalId,
 } from './rules';
 import { ShipPanel } from './ShipPanel';
+import { Vital } from './Vital';
 
 type Side = 'ficha' | 'poderes' | 'pirata' | 'navio' | 'anotacoes';
 
@@ -77,13 +73,12 @@ type OpenDialog =
       preset?: ListItem['values'];
     };
 
-const VITAL_COLORS: Record<VitalId, string> = { pv: '#c8412d', pe: '#c79a3b', pu: '#8f78bf' };
-const VITAL_LABELS: Record<VitalId, string> = {
-  pv: 'Pontos de vida',
-  pe: 'Pontos de energia',
-  pu: 'Pontos de usuário',
-};
-const MODE_LABELS = { normal: 'Normal', vantagem: 'Vantagem', desvantagem: 'Desvantagem' } as const;
+const MODES = [
+  ['normal', 'Normal'],
+  ['vantagem', 'Vantagem'],
+  ['desvantagem', 'Desvantagem'],
+] as const;
+const MODE_LABELS = Object.fromEntries(MODES) as Record<RollMode, string>;
 const ACCEPT = 'image/png,image/jpeg,image/webp';
 
 function Pair({ label, children }: { label: string; children: ReactNode }) {
@@ -108,6 +103,9 @@ export function OnePieceSheet({
   bonusEditor,
   notes,
   table,
+  back,
+  tools,
+  menu,
 }: {
   sheetId: string;
   sheetName: string;
@@ -122,12 +120,16 @@ export function OnePieceSheet({
   notes: ReactNode;
   /** A campanha em que o personagem joga: com ela, a ficha mostra o navio do bando. */
   table?: { campaignId: string; gmId: string; userId: string } | undefined;
+  /** Da página: o botão de voltar, os dados e o menu da ficha entram na barra. */
+  back: ReactNode;
+  tools: ReactNode;
+  menu: ReactNode;
 }) {
   const roller = useContext(RollContext);
   const { session, ship } = useServices();
   const [side, setSide] = useState<Side>('ficha');
   const [dialog, setDialog] = useState<OpenDialog | null>(null);
-  const tabs = useRef<HTMLDivElement>(null);
+  const [direction, setDirection] = useState<1 | -1>(1);
 
   const theme = textOf(values, 'tema') || 'mar';
   const level = numberOf(values, 'nivel', 1);
@@ -212,32 +214,14 @@ export function OnePieceSheet({
 
   // ---------- Partes ----------
 
-  const vital = (id: VitalId) => {
-    const { value, max } = vitals[id];
-    const percent = max > 0 ? Math.max(0, Math.min(100, (value.current / max) * 100)) : 0;
-    return (
-      <button
-        type="button"
-        className="op-vital"
-        style={{ '--op-barra': VITAL_COLORS[id] } as CSSProperties}
-        aria-label={`${VITAL_LABELS[id]}: ${value.current} de ${max}. Alterar`}
-        onClick={() => setDialog({ kind: 'recurso', id })}
-      >
-        <span className="op-sub">{VITAL_LABELS[id]}</span>
-        <span className="op-vital-valor">
-          <b>{formatNumber(value.current)}</b>
-          <span>
-            / {formatNumber(max)}
-            {value.temp ? ` e ${formatNumber(value.temp)} temp.` : ''}
-          </span>
-          <i>Alterar</i>
-        </span>
-        <span className="op-trilho">
-          <span style={{ width: `${percent}%` }} />
-        </span>
-      </button>
-    );
-  };
+  const vital = (id: VitalId) => (
+    <Vital
+      id={id}
+      {...vitals[id]}
+      onChange={(value) => onChange(id, value)}
+      onOpen={() => setDialog({ kind: 'recurso', id })}
+    />
+  );
 
   const techniques = (source: 'estilo' | 'fruta') => {
     const id: VitalId = source === 'estilo' ? 'pe' : 'pu';
@@ -344,52 +328,55 @@ export function OnePieceSheet({
 
   // ---------- Lados ----------
 
-  const front = (
-    <div className="op-frente">
-      <div className="op-esquerda">
-        <Poster
-          sheetId={sheetId}
-          name={sheetName}
-          portrait={portrait}
-          epithet={textOf(values, 'epiteto')}
-          bounty={numberOf(values, 'recompensa')}
-          role={textOf(values, 'funcao')}
-          crew={textOf(values, 'bando')}
-          onRename={onRename}
-        />
-        <div className="op-identidade">
-          <dl className="op-pares">
-            <Pair label="Estilo de combate">
-              {[optionLabel('estilo'), `nível ${level}`].filter(Boolean).join(', ')}
-            </Pair>
-            <Pair label="Raça">{optionLabel('raca')}</Pair>
-            <Pair label="Profissão">{optionLabel('profissao')}</Pair>
-            <Pair label="Experiência">
-              {formatNumber(numberOf(values, 'xp'))} de {formatNumber(calc('xp_proximo'))}
-            </Pair>
-          </dl>
-          <button
-            type="button"
-            className="op-link"
-            onClick={() =>
-              editFields('Personagem', [
-                'epiteto',
-                'recompensa',
-                'bando',
-                'funcao',
-                'estilo',
-                'nivel',
-                'xp',
-                'raca',
-                'profissao',
-              ])
-            }
-          >
-            Editar personagem
-          </button>
-        </div>
+  const left = (
+    <div className="op-esquerda">
+      <Poster
+        sheetId={sheetId}
+        name={sheetName}
+        portrait={portrait}
+        epithet={textOf(values, 'epiteto')}
+        bounty={numberOf(values, 'recompensa')}
+        role={textOf(values, 'funcao')}
+        crew={textOf(values, 'bando')}
+        onRename={onRename}
+      />
+      <div className="op-identidade">
+        <dl className="op-pares">
+          <Pair label="Estilo de combate">
+            {[optionLabel('estilo'), `nível ${level}`].filter(Boolean).join(', ')}
+          </Pair>
+          <Pair label="Raça">{optionLabel('raca')}</Pair>
+          <Pair label="Profissão">{optionLabel('profissao')}</Pair>
+          <Pair label="Experiência">
+            {formatNumber(numberOf(values, 'xp'))} de {formatNumber(calc('xp_proximo'))}
+          </Pair>
+        </dl>
+        <button
+          type="button"
+          className="op-link"
+          onClick={() =>
+            editFields('Personagem', [
+              'epiteto',
+              'recompensa',
+              'bando',
+              'funcao',
+              'estilo',
+              'nivel',
+              'xp',
+              'raca',
+              'profissao',
+            ])
+          }
+        >
+          Editar personagem
+        </button>
       </div>
-      <div className="op-direita">
+    </div>
+  );
+
+  const front = (
+    <>
+      <div className="op-direita fb-entra">
         <div className={cn('op-recursos', !hasFruit && 'op-sem-fruta')}>
           {vital('pv')}
           {vital('pe')}
@@ -436,7 +423,11 @@ export function OnePieceSheet({
             <small>{EXHAUSTION[exhaustion]}</small>
           </div>
           <div className="op-estado-acoes">
-            <button type="button" className="op-bt" onClick={() => setDialog({ kind: 'descanso' })}>
+            <button
+              type="button"
+              className="op-bt op-forte"
+              onClick={() => setDialog({ kind: 'descanso' })}
+            >
               Descansar
             </button>
             <button
@@ -537,39 +528,50 @@ export function OnePieceSheet({
             </ul>
           </Section>
           <Section
-            title="Perícias"
-            className="op-pericias-secao"
-            aside={`Percepção passiva ${calc('percepcao_passiva')}`}
-            action="Editar perícias"
-            onAction={() =>
-              editFields(
-                'Perícias treinadas',
-                SKILLS.map(([id]) => `prof_${id}`),
-              )
-            }
+            title="Técnicas"
+            className="op-tecnicas"
+            action="Adicionar técnica"
+            onAction={() => editItem('Técnica', 'tecnicas', null, { fonte: 'estilo' })}
           >
-            <div className="op-pericias">
-              {SKILLS.map(([id, label]) => {
-                const trained = values[`prof_${id}`] === true;
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    className={cn(trained && 'op-treinada')}
-                    aria-label={`Rolar ${label}`}
-                    onClick={() => check(label, calc(id))}
-                  >
-                    <Mark on={trained} />
-                    {label}
-                    <span className="op-n">{formatNumber(calc(id), true)}</span>
-                  </button>
-                );
-              })}
-            </div>
+            {techniques('estilo')}
+            {hasFruit &&
+              listOf(values, 'tecnicas').some((item) => itemText(item, 'fonte') === 'fruta') &&
+              techniques('fruta')}
           </Section>
         </div>
       </div>
-    </div>
+      <Section
+        title="Perícias"
+        className="op-pericias-secao fb-entra"
+        aside={`Percepção passiva ${calc('percepcao_passiva')}`}
+        action="Editar perícias"
+        onAction={() =>
+          editFields(
+            'Perícias treinadas',
+            SKILLS.map(([id]) => `prof_${id}`),
+          )
+        }
+      >
+        <div className="op-pericias">
+          {SKILLS.map(([id, label]) => {
+            const trained = values[`prof_${id}`] === true;
+            return (
+              <button
+                key={id}
+                type="button"
+                className={cn(trained && 'op-treinada')}
+                aria-label={`Rolar ${label}`}
+                onClick={() => check(label, calc(id))}
+              >
+                <Mark on={trained} />
+                {label}
+                <span className="op-n">{formatNumber(calc(id), true)}</span>
+              </button>
+            );
+          })}
+        </div>
+      </Section>
+    </>
   );
 
   const powers = (
@@ -935,80 +937,68 @@ export function OnePieceSheet({
     ...(table ? ([['navio', 'Navio']] as const) : []),
     ['anotacoes', 'Anotações'],
   ];
-  const onTabKey = (event: KeyboardEvent) => {
-    const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-    if (!step) return;
-    event.preventDefault();
-    const at = sidesList.findIndex(([id]) => id === side);
-    const next = (at + step + sidesList.length) % sidesList.length;
-    setSide(sidesList[next]?.[0] ?? 'ficha');
-    tabs.current?.querySelectorAll<HTMLElement>('[role=tab]')[next]?.focus();
-  };
 
+  // O cartaz acompanha as partes do personagem; navio e anotações usam a largura toda.
+  const withPoster = side === 'ficha' || side === 'poderes' || side === 'pirata';
   return (
     <div className="op-ficha">
-      <div className="op-barra">
-        <div
-          ref={tabs}
-          role="tablist"
-          aria-label="Lados da ficha"
-          className="op-seg"
-          onKeyDown={onTabKey}
-        >
-          {sidesList.map(([id, label]) => (
+      <div className="op-palco">
+        <div className="dark op-cores op-folha op-aberta" data-tema={theme}>
+          <SeaScene />
+          <SheetBar
+            back={back}
+            sides={sidesList}
+            side={side}
+            onSide={(next, towards) => {
+              setDirection(towards);
+              setSide(next);
+            }}
+            modes={MODES}
+            mode={roller?.mode}
+            onMode={(mode) => roller?.setMode(mode)}
+          >
+            {tools}
+            <BonusesButton editor={bonusEditor} />
             <button
-              key={id}
               type="button"
-              role="tab"
-              aria-selected={side === id}
-              tabIndex={side === id ? 0 : -1}
-              onClick={() => setSide(id)}
+              className="fb-bt fb-so-icone"
+              onClick={() => setDialog({ kind: 'tema' })}
             >
-              {label}
+              <PaletteIcon aria-hidden /> <span>Tema</span>
             </button>
-          ))}
-        </div>
-        {roller && (
-          <div role="group" aria-label="Próximo teste ou ataque" className="op-seg op-modo">
-            {(['normal', 'vantagem', 'desvantagem'] as const).map((mode) => (
-              <button
-                key={mode}
-                type="button"
-                aria-pressed={roller.mode === mode}
-                onClick={() => roller.setMode(mode)}
-              >
-                {MODE_LABELS[mode]}
-              </button>
-            ))}
+            {menu}
+          </SheetBar>
+          <div
+            role="tabpanel"
+            className={cn('op-corpo', withPoster ? 'op-com-cartaz' : 'op-inteiro')}
+            data-lado={side}
+            style={{ '--fb-lado': direction } as CSSProperties}
+          >
+            {withPoster && left}
+            {side === 'ficha' ? (
+              front
+            ) : (
+              <div key={side} className="op-lado fb-entra">
+                {side === 'poderes' && powers}
+                {side === 'pirata' && pirate}
+                {side === 'anotacoes' && <div className="op-notas">{notes}</div>}
+                {side === 'navio' && table && (
+                  <ShipPanel
+                    {...table}
+                    theme={theme}
+                    roller={roller}
+                    character={{
+                      dexterity: calc('des_mod'),
+                      money: numberOf(values, 'dinheiro'),
+                      onMoney: (money) => onChange('dinheiro', money),
+                    }}
+                  />
+                )}
+              </div>
+            )}
           </div>
-        )}
-        <BonusesButton editor={bonusEditor} />
-        <button type="button" className="op-tema" onClick={() => setDialog({ kind: 'tema' })}>
-          Tema
-        </button>
+        </div>
       </div>
-
-      {side === 'anotacoes' ? (
-        <div className="bg-card rounded border p-4">{notes}</div>
-      ) : (
-        <Folio theme={theme} role="tabpanel">
-          {side === 'ficha' && front}
-          {side === 'poderes' && powers}
-          {side === 'pirata' && pirate}
-          {side === 'navio' && table && (
-            <ShipPanel
-              {...table}
-              theme={theme}
-              roller={roller}
-              character={{
-                dexterity: calc('des_mod'),
-                money: numberOf(values, 'dinheiro'),
-                onMoney: (money) => onChange('dinheiro', money),
-              }}
-            />
-          )}
-        </Folio>
-      )}
 
       {/* Barra do polegar no celular: os recursos e o modo da próxima rolagem. */}
       <div role="toolbar" aria-label="Ações rápidas" className="op-polegar">
@@ -1100,7 +1090,7 @@ function Poster({
   };
 
   return (
-    <article className="op-cartaz">
+    <article className="op-cartaz retrato-da-folha">
       <input
         ref={input}
         type="file"
