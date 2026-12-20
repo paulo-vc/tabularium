@@ -13,6 +13,9 @@ import { CharacterPortrait } from '@/components/sheet/Portrait';
 import { replacedByNotes } from '@/components/sheet/hidden-fields';
 import { SheetLayout } from '@/components/sheet/SheetLayout';
 import { SharedSheetNotes } from '@/components/sheet/SheetNotes';
+import { MysteriumSheet } from '@/components/sheet/mysterium/MysteriumSheet';
+import { OnePieceSheet } from '@/components/sheet/one-piece/OnePieceSheet';
+import { ONE_PIECE_TEMPLATE_ID } from '@/components/sheet/one-piece/rules';
 import {
   BonusContext,
   BonusEditorContext,
@@ -31,6 +34,8 @@ import { systemTheme } from '@/components/use-system-accent';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 
+/** Sistema com ficha própria (a mesma folha da página da ficha do jogador). */
+const MYSTERIUM_TEMPLATE_ID = 'ordem-paranormal-2-mysterium';
 /**
  * O Mestre vê e altera a ficha de um jogador durante a sessão. Campos comuns seguem para
  * o jogador; campos secretos ficam só neste aparelho.
@@ -172,6 +177,85 @@ function PlayerSheet({
     );
   }
 
+  const status = (
+    <p className="text-muted-foreground text-sm" role="status">
+      {player.online
+        ? 'Suas alterações aparecem para o jogador na hora.'
+        : 'O jogador está offline: suas alterações chegam quando ele voltar à sessão.'}
+      {secretIds.size > 0 && (
+        <>
+          {' '}
+          Campos marcados com <EyeOffIcon className="inline size-3.5" /> ficam só neste aparelho.
+        </>
+      )}
+    </p>
+  );
+
+  // Fichas próprias (Mysterium, One Piece): o Mestre vê a mesma folha do jogador. O nome e o
+  // retrato são do jogador e ficam só para ver; o resto chega a ele pela sessão.
+  const isMysterium = compiled.template.id === MYSTERIUM_TEMPLATE_ID;
+  const isOnePiece = compiled.template.id === ONE_PIECE_TEMPLATE_ID;
+  if (isMysterium || isOnePiece) {
+    const backLink = (
+      <Button variant="ghost" size="icon" asChild>
+        <Link href={back} aria-label="Voltar à campanha">
+          <ArrowLeftIcon />
+        </Link>
+      </Button>
+    );
+    const tools = (
+      <>
+        <DiceButton className="max-md:hidden" />
+        {!compiled.template.bonusTab && <BonusesButton editor={bonusEditor} />}
+      </>
+    );
+    const rest = (
+      <RestButton compiled={compiled} values={values} derived={derived} onChange={onChange} />
+    );
+    const notes =
+      player.sheet.notes.length > 0 ? <SharedSheetNotes notes={player.sheet.notes} /> : undefined;
+    const common = {
+      back: backLink,
+      tools,
+      menu: null,
+      sheetId,
+      sheetName: player.sheet.name,
+      portrait: player.sheet.portrait,
+      compiled,
+      values,
+      derived,
+      onChange,
+      newItemId: () => crypto.randomUUID(),
+    };
+    return (
+      <div
+        className="folha-cheia"
+        data-entrada={isOnePiece ? 'mare' : 'corte'}
+        {...systemTheme(compiled.template)}
+      >
+        {/* Fora do esticamento da folha (`.folha-cheia > *`): quem joga e o aviso da sessão. */}
+        <div className="flex flex-wrap items-center gap-2 px-4 pt-3 pb-1" style={{ flex: 'none' }}>
+          <Badge variant="secondary">{player.displayName}</Badge>
+          <Badge variant={player.online ? 'default' : 'outline'}>
+            {player.online ? 'Online' : 'Offline'}
+          </Badge>
+          {status}
+        </div>
+        <RollContext value={playerRoller}>
+          <BonusContext value={bonusEffects}>
+            <BonusEditorContext value={bonusEditor}>
+              {isMysterium ? (
+                <MysteriumSheet {...common} rest={rest} notes={notes} />
+              ) : (
+                <OnePieceSheet {...common} bonusEditor={bonusEditor} notes={notes} />
+              )}
+            </BonusEditorContext>
+          </BonusContext>
+        </RollContext>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-4" {...systemTheme(compiled.template)}>
       <div className="flex flex-wrap items-center gap-2">
@@ -196,17 +280,7 @@ function PlayerSheet({
           {!compiled.template.bonusTab && <BonusesButton editor={bonusEditor} />}
         </div>
       </div>
-      <p className="text-muted-foreground text-sm" role="status">
-        {player.online
-          ? 'Suas alterações aparecem para o jogador na hora.'
-          : 'O jogador está offline: suas alterações chegam quando ele voltar à sessão.'}
-        {secretIds.size > 0 && (
-          <>
-            {' '}
-            Campos marcados com <EyeOffIcon className="inline size-3.5" /> ficam só neste aparelho.
-          </>
-        )}
-      </p>
+      {status}
       <RollContext value={playerRoller}>
         <BonusContext value={bonusEffects}>
           <BonusEditorContext value={bonusEditor}>
