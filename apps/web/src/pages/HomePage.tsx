@@ -8,6 +8,7 @@ import { ExampleButton } from './SheetsPage';
 import { NewCampaignDialog } from './CampaignsPage';
 import { useServices } from '@/app/services-context';
 import { FriendInvites } from '@/components/friends/FriendInvites';
+import { FriendSheets } from '@/components/friends/FriendSheets';
 import { BackupReminder } from '@/components/BackupSection';
 import { NewSystemDialog } from '@/components/editor/NewSystemDialog';
 import { NewSheetDialog } from '@/components/NewSheetDialog';
@@ -92,6 +93,7 @@ export function HomePage() {
     return (
       <div className="space-y-6">
         <FriendInvites />
+        <FriendSheets />
         <Welcome onSkip={() => setSkipped(true)} />
       </div>
     );
@@ -114,6 +116,7 @@ export function HomePage() {
       </div>
 
       <FriendInvites />
+      <FriendSheets />
       <BackupReminder />
 
       {empty && (

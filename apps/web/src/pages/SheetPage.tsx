@@ -8,6 +8,7 @@ import {
   DownloadIcon,
   EllipsisVerticalIcon,
   PrinterIcon,
+  SendIcon,
   Trash2Icon,
   TriangleAlertIcon,
 } from 'lucide-react';
@@ -16,6 +17,7 @@ import { toast } from 'sonner';
 import { Link, useLocation } from 'wouter';
 import type { OpenedSheet } from '@/app/sheets';
 import { useServices } from '@/app/services-context';
+import { SendSheetDialog } from '@/components/friends/SendSheetDialog';
 import { DeleteSheetButton, DeleteSheetDialog } from '@/components/sheet/DeleteSheet';
 import { RestButton } from '@/components/sheet/RestButton';
 import { replacedByNotes } from '@/components/sheet/hidden-fields';
@@ -178,6 +180,7 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
   );
 
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [sending, setSending] = useState(false);
 
   if (!sheet) return null;
   // One-shot com personagens prontos: a ficha é a imagem do personagem.
@@ -246,6 +249,9 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
           onSelect={() => downloadFile(services.files.exportSheet({ ...sheet, values }, template))}
         >
           <DownloadIcon /> Exportar
+        </DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => setSending(true)}>
+          <SendIcon /> Enviar a um amigo
         </DropdownMenuItem>
         <DropdownMenuItem
           onSelect={async () => {
@@ -405,6 +411,7 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
         </BonusContext>
       </RollContext>
 
+      <SendSheetDialog sheet={{ ...sheet, values }} open={sending} onOpenChange={setSending} />
       <DeleteSheetDialog sheet={sheet} open={confirmDelete} onOpenChange={setConfirmDelete} />
     </div>
   );

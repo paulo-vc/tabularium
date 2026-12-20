@@ -1516,7 +1516,7 @@ const isSecret = (compiled: CompiledTemplate | undefined, fieldId: string) =>
   compiled?.fieldsById.get(fieldId)?.visibility === 'gm';
 
 /** A ficha como o Mestre deve recebê-la: sem os campos secretos (que só ele preenche). */
-function withoutSecrets(sheet: CharacterSheet, compiled: CompiledTemplate | undefined) {
+export function withoutSecrets(sheet: CharacterSheet, compiled: CompiledTemplate | undefined) {
   if (!compiled?.template.fields.some((f) => f.visibility === 'gm')) return sheet;
   const values = Object.fromEntries(
     Object.entries(sheet.values).filter(([fieldId]) => !isSecret(compiled, fieldId)),

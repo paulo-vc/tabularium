@@ -8,10 +8,11 @@ import {
   type SystemTemplate,
 } from '@tabula/domain';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Trash2Icon } from 'lucide-react';
+import { SendIcon, Trash2Icon } from 'lucide-react';
 import { useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'wouter';
 import { useServices } from '@/app/services-context';
+import { SendSheetDialog } from '@/components/friends/SendSheetDialog';
 import { DeleteSheetDialog } from '@/components/sheet/DeleteSheet';
 import { MysteriumEmblem, MysteriumScene } from '@/components/sheet/mysterium/MysteriumGlyphs';
 import { resolveAccent, themeById, themeVars } from '@/components/sheet/mysterium/themes';
@@ -194,7 +195,7 @@ export function SheetPoster({
 /**
  * Cartão de ficha (Início e lista de fichas): o personagem na cena do sistema, o nome, a
  * campanha, os recursos e a última mudança (ou "Na mesa"). O botão direito, ou segurar o dedo,
- * abre o menu com a exclusão.
+ * abre o menu para enviar a um amigo ou excluir.
  */
 export function SheetCard({
   sheet,
@@ -211,6 +212,7 @@ export function SheetCard({
   position?: number;
 }) {
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [sending, setSending] = useState(false);
   return (
     <>
       <ContextMenu>
@@ -246,11 +248,15 @@ export function SheetCard({
           </Link>
         </ContextMenuTrigger>
         <ContextMenuContent>
+          <ContextMenuItem onSelect={() => setSending(true)}>
+            <SendIcon /> Enviar a um amigo
+          </ContextMenuItem>
           <ContextMenuItem variant="destructive" onSelect={() => setConfirmDelete(true)}>
             <Trash2Icon /> Excluir ficha
           </ContextMenuItem>
         </ContextMenuContent>
       </ContextMenu>
+      <SendSheetDialog sheet={sheet} open={sending} onOpenChange={setSending} />
       <DeleteSheetDialog sheet={sheet} open={confirmDelete} onOpenChange={setConfirmDelete} />
     </>
   );
