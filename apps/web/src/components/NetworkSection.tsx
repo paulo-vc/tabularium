@@ -140,7 +140,7 @@ export function NetworkSection() {
             <Input
               id={relayInputId}
               value={relayDraft}
-              placeholder={BUILTIN_RELAY_URL || 'wss://seu-relay.deno.dev'}
+              placeholder={BUILTIN_RELAY_URL || 'wss://tabularium-relay.seu-subdominio.workers.dev'}
               className="min-w-52 flex-1 font-mono text-xs"
               onChange={(event) => setRelayDraft(event.target.value)}
             />

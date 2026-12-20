@@ -1,40 +1,58 @@
 /**
  * Relay WebSocket cego (zero-knowledge) para o Tabularium RPG.
  *
- * Roda gratuitamente no Deno Deploy (porta 443 wss://, sem cartão) e usa `BroadcastChannel`
- * nativo para propagar mensagens entre datacenters/isolates automaticamente.
+ * Roda gratuitamente no Cloudflare Workers + Durable Objects (plano Free, porta 443 wss://,
+ * sem cartão) com WebSocket Hibernation — a sala hiberna sem derrubar a conexão e sem
+ * consumir cota enquanto espera a próxima mensagem.
  *
  * O servidor NUNCA vê o ID real da campanha, o segredo nem o conteúdo das fichas: recebe apenas
  * um tópico opaco (hash SHA-256) e payloads já cifrados em AES-256-GCM pelo cliente.
  */
+
+import { DurableObject } from 'cloudflare:workers';
 
 const MAX_PEERS_PER_ROOM = 20;
 const MAX_PAYLOAD_CHARS = 750_000; // ~550 KB em base64 (cobre MAX_MESSAGE_BYTES = 512 KB)
 const ROOM_PATTERN = /^[a-z0-9_-]{8,64}$/i;
 const PEER_PATTERN = /^[a-z0-9_-]{4,32}$/i;
 
-interface PeerConn {
-  id: string;
-  socket: WebSocket;
+const CORS_HEADERS = {
+  'access-control-allow-origin': '*',
+  'cache-control': 'no-store',
+};
+
+interface PeerAttachment {
+  peerId: string;
 }
 
-interface RoomState {
-  peers: Map<string, PeerConn>;
-  channel: BroadcastChannel;
+interface Env {
+  RELAY_ROOM: DurableObjectNamespace;
 }
 
-type ChannelEvent =
-  | { kind: 'join'; origin: string; peerId: string }
-  | { kind: 'who'; origin: string; requesterId: string }
-  | { kind: 'here'; origin: string; peerId: string; to: string }
-  | { kind: 'leave'; origin: string; peerId: string }
-  | { kind: 'send'; origin: string; from: string; to: string; d: string };
+interface CloudflareWebSocket extends WebSocket {
+  serializeAttachment(value: unknown): void;
+  deserializeAttachment(): unknown;
+}
 
-const instanceId = crypto.randomUUID().slice(0, 8);
-const rooms = new Map<string, RoomState>();
+interface DurableObjectStateLike {
+  acceptWebSocket(ws: WebSocket, tags?: string[]): void;
+  getWebSockets(tag?: string): CloudflareWebSocket[];
+}
+
+interface DurableObjectStubLike {
+  fetch(request: Request): Promise<Response>;
+}
+
+interface DurableObjectNamespace {
+  idFromName(name: string): unknown;
+  get(id: unknown): DurableObjectStubLike;
+}
+
+declare const WebSocketPair: {
+  new (): { 0: CloudflareWebSocket; 1: CloudflareWebSocket };
+};
 
 function sendJson(socket: WebSocket, payload: unknown): void {
-  if (socket.readyState !== WebSocket.OPEN) return;
   try {
     socket.send(JSON.stringify(payload));
   } catch {
@@ -42,180 +60,146 @@ function sendJson(socket: WebSocket, payload: unknown): void {
   }
 }
 
-function getOrCreateRoom(roomId: string): RoomState {
-  const existing = rooms.get(roomId);
-  if (existing) return existing;
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const url = new URL(request.url);
 
-  const peers = new Map<string, PeerConn>();
-  const channel = new BroadcastChannel(`tabula-room:${roomId}`);
-
-  channel.onmessage = (event: MessageEvent<ChannelEvent>) => {
-    const msg = event.data;
-    if (!msg || msg.origin === instanceId) return;
-
-    if (msg.kind === 'join') {
-      for (const peer of peers.values()) {
-        if (peer.id !== msg.peerId) sendJson(peer.socket, { t: 'join', id: msg.peerId });
-      }
-      return;
+    if (url.pathname === '/' || url.pathname === '/health') {
+      return new Response('Tabularium Relay OK', { status: 200, headers: CORS_HEADERS });
     }
 
-    if (msg.kind === 'who') {
-      for (const peer of peers.values()) {
-        if (peer.id !== msg.requesterId) {
-          channel.postMessage({
-            kind: 'here',
-            origin: instanceId,
-            peerId: peer.id,
-            to: msg.requesterId,
-          } satisfies ChannelEvent);
-        }
-      }
-      return;
+    if (url.pathname !== '/ws' || request.headers.get('upgrade')?.toLowerCase() !== 'websocket') {
+      return new Response('Use WebSocket em /ws?room=<hash>&peer=<id>', {
+        status: 400,
+        headers: CORS_HEADERS,
+      });
     }
 
-    if (msg.kind === 'here') {
-      const target = peers.get(msg.to);
-      if (target) sendJson(target.socket, { t: 'join', id: msg.peerId });
-      return;
+    const roomId = url.searchParams.get('room') ?? '';
+    const peerId = url.searchParams.get('peer') ?? '';
+    if (!ROOM_PATTERN.test(roomId) || !PEER_PATTERN.test(peerId)) {
+      return new Response('Parâmetros inválidos', { status: 400, headers: CORS_HEADERS });
     }
 
-    if (msg.kind === 'leave') {
-      for (const peer of peers.values()) {
-        sendJson(peer.socket, { t: 'leave', id: msg.peerId });
-      }
-      return;
-    }
-
-    if (msg.kind === 'send') {
-      const target = peers.get(msg.to);
-      if (target) sendJson(target.socket, { t: 'msg', from: msg.from, d: msg.d });
-    }
-  };
-
-  const state: RoomState = { peers, channel };
-  rooms.set(roomId, state);
-  return state;
-}
-
-function cleanupRoom(roomId: string, state: RoomState): void {
-  if (state.peers.size > 0) return;
-  state.channel.close();
-  if (rooms.get(roomId) === state) rooms.delete(roomId);
-}
-
-const CORS_HEADERS = {
-  'access-control-allow-origin': '*',
-  'cache-control': 'no-store',
+    const id = env.RELAY_ROOM.idFromName(roomId);
+    const stub = env.RELAY_ROOM.get(id);
+    return stub.fetch(request);
+  },
 };
 
-// @ts-expect-error -- Runtime global do Deno Deploy
-Deno.serve((req: Request): Response => {
-  const url = new URL(req.url);
+export class RelayRoom extends DurableObject {
+  declare ctx: DurableObjectStateLike;
 
-  if (url.pathname === '/' || url.pathname === '/health') {
-    return new Response('Tabularium Relay OK', { status: 200, headers: CORS_HEADERS });
-  }
+  async fetch(request: Request): Promise<Response> {
+    const url = new URL(request.url);
+    const peerId = url.searchParams.get('peer') ?? '';
+    if (!PEER_PATTERN.test(peerId)) {
+      return new Response('Peer inválido', { status: 400, headers: CORS_HEADERS });
+    }
 
-  if (url.pathname !== '/ws' || req.headers.get('upgrade')?.toLowerCase() !== 'websocket') {
-    return new Response('Use WebSocket em /ws?room=<hash>&peer=<id>', {
-      status: 400,
-      headers: CORS_HEADERS,
-    });
-  }
+    const existingSockets = this.ctx.getWebSockets();
+    const otherPeerIds = new Set<string>();
+    const samePeerSockets: CloudflareWebSocket[] = [];
 
-  const roomId = url.searchParams.get('room') ?? '';
-  const peerId = url.searchParams.get('peer') ?? '';
-  if (!ROOM_PATTERN.test(roomId) || !PEER_PATTERN.test(peerId)) {
-    return new Response('Parâmetros inválidos', { status: 400, headers: CORS_HEADERS });
-  }
+    for (const ws of existingSockets) {
+      const att = ws.deserializeAttachment() as PeerAttachment | null;
+      if (!att?.peerId) continue;
+      if (att.peerId === peerId) {
+        samePeerSockets.push(ws);
+      } else {
+        otherPeerIds.add(att.peerId);
+      }
+    }
 
-  const room = getOrCreateRoom(roomId);
-  if (room.peers.size >= MAX_PEERS_PER_ROOM && !room.peers.has(peerId)) {
-    return new Response('Sala cheia', { status: 429, headers: CORS_HEADERS });
-  }
+    if (otherPeerIds.size >= MAX_PEERS_PER_ROOM && samePeerSockets.length === 0) {
+      return new Response('Sala cheia', { status: 429, headers: CORS_HEADERS });
+    }
 
-  // @ts-expect-error -- API nativa do Deno para upgrade WebSocket
-  const { socket, response } = Deno.upgradeWebSocket(req) as {
-    socket: WebSocket;
-    response: Response;
-  };
-
-  let joined = false;
-
-  socket.onopen = () => {
-    joined = true;
-    const prev = room.peers.get(peerId);
-    if (prev && prev.socket !== socket) {
+    for (const old of samePeerSockets) {
       try {
-        prev.socket.close();
+        old.close(1000, 'replaced');
       } catch {
         // Ignora erro ao fechar conexão duplicada.
       }
     }
-    const existingIds = [...room.peers.keys()].filter((id) => id !== peerId);
-    room.peers.set(peerId, { id: peerId, socket });
 
-    // Informa quem já está neste isolate e pergunta aos outros isolates da mesma sala.
-    sendJson(socket, { t: 'peers', ids: existingIds });
-    for (const peer of room.peers.values()) {
-      if (peer.id !== peerId) sendJson(peer.socket, { t: 'join', id: peerId });
+    const pair = new WebSocketPair();
+    const client = pair[0];
+    const server = pair[1];
+
+    this.ctx.acceptWebSocket(server, [peerId]);
+    server.serializeAttachment({ peerId } satisfies PeerAttachment);
+
+    sendJson(server, { t: 'peers', ids: [...otherPeerIds] });
+    for (const ws of existingSockets) {
+      const att = ws.deserializeAttachment() as PeerAttachment | null;
+      if (att?.peerId && att.peerId !== peerId) {
+        sendJson(ws, { t: 'join', id: peerId });
+      }
     }
-    room.channel.postMessage({ kind: 'join', origin: instanceId, peerId } satisfies ChannelEvent);
-    room.channel.postMessage({
-      kind: 'who',
-      origin: instanceId,
-      requesterId: peerId,
-    } satisfies ChannelEvent);
-  };
 
-  socket.onmessage = (event: MessageEvent) => {
-    if (typeof event.data !== 'string' || event.data.length > MAX_PAYLOAD_CHARS) return;
+    return new Response(null, { status: 101, webSocket: client } as ResponseInit);
+  }
+
+  webSocketMessage(ws: CloudflareWebSocket, message: string | ArrayBuffer): void {
+    if (typeof message !== 'string' || message.length > MAX_PAYLOAD_CHARS) return;
+
+    const att = ws.deserializeAttachment() as PeerAttachment | null;
+    const fromId = att?.peerId;
+    if (!fromId) return;
+
     let msg: { t?: string; to?: string; d?: string; ts?: number };
     try {
-      msg = JSON.parse(event.data) as { t?: string; to?: string; d?: string; ts?: number };
+      msg = JSON.parse(message) as { t?: string; to?: string; d?: string; ts?: number };
     } catch {
       return;
     }
+
     if (msg.t === 'ping' && typeof msg.ts === 'number') {
-      sendJson(socket, { t: 'pong', ts: msg.ts });
+      sendJson(ws, { t: 'pong', ts: msg.ts });
       return;
     }
+
     if (msg.t === 'send' && typeof msg.to === 'string' && typeof msg.d === 'string') {
-      const localTarget = room.peers.get(msg.to);
-      if (localTarget) {
-        sendJson(localTarget.socket, { t: 'msg', from: peerId, d: msg.d });
-      } else {
-        room.channel.postMessage({
-          kind: 'send',
-          origin: instanceId,
-          from: peerId,
-          to: msg.to,
-          d: msg.d,
-        } satisfies ChannelEvent);
+      const targets = this.ctx.getWebSockets(msg.to);
+      for (const target of targets) {
+        sendJson(target, { t: 'msg', from: fromId, d: msg.d });
       }
     }
-  };
+  }
 
-  const leave = () => {
-    if (!joined) return;
-    joined = false;
-    if (room.peers.get(peerId)?.socket === socket) {
-      room.peers.delete(peerId);
-      for (const peer of room.peers.values()) {
-        sendJson(peer.socket, { t: 'leave', id: peerId });
-      }
-      room.channel.postMessage({
-        kind: 'leave',
-        origin: instanceId,
-        peerId,
-      } satisfies ChannelEvent);
-      cleanupRoom(roomId, room);
+  webSocketClose(ws: CloudflareWebSocket, code: number, reason: string): void {
+    try {
+      ws.close(code, reason);
+    } catch {
+      // Já fechado.
     }
-  };
+    this.notifyLeave(ws);
+  }
 
-  socket.onclose = leave;
-  socket.onerror = leave;
+  webSocketError(ws: CloudflareWebSocket): void {
+    try {
+      ws.close(1011, 'error');
+    } catch {
+      // Já fechado.
+    }
+    this.notifyLeave(ws);
+  }
 
-  return response;
-});
+  private notifyLeave(closingWs: CloudflareWebSocket): void {
+    const att = closingWs.deserializeAttachment() as PeerAttachment | null;
+    const peerId = att?.peerId;
+    if (!peerId) return;
+
+    const remainingSamePeer = this.ctx.getWebSockets(peerId).some((ws) => ws !== closingWs);
+    if (remainingSamePeer) return;
+
+    for (const ws of this.ctx.getWebSockets()) {
+      if (ws === closingWs) continue;
+      const other = ws.deserializeAttachment() as PeerAttachment | null;
+      if (other?.peerId && other.peerId !== peerId) {
+        sendJson(ws, { t: 'leave', id: peerId });
+      }
+    }
+  }
+}
