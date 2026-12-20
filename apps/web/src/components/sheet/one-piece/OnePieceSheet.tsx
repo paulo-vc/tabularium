@@ -15,7 +15,7 @@ import {
   type RollMode,
   type SheetValues,
 } from '@tabula/domain';
-import { PaletteIcon } from 'lucide-react';
+import { ChevronDownIcon, PaletteIcon, PencilIcon } from 'lucide-react';
 import { useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { toast } from 'sonner';
 import { useServices } from '@/app/services-context';
@@ -131,6 +131,14 @@ export function OnePieceSheet({
   const [side, setSide] = useState<Side>('ficha');
   const [dialog, setDialog] = useState<OpenDialog | null>(null);
   const [direction, setDirection] = useState<1 | -1>(1);
+  const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set());
+  const toggleExpanded = (id: string) =>
+    setExpanded((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
 
   const theme = textOf(values, 'tema') || 'mar';
   const level = numberOf(values, 'nivel', 1);
@@ -198,17 +206,47 @@ export function OnePieceSheet({
   /** Lista de nome e descrição: cada linha abre a edição. */
   const textList = (list: string, title: string) => {
     const items = listOf(values, list);
+    if (items.length === 0) return <p className="op-mudo op-vazio">Nada ainda</p>;
     return (
-      <ul className="op-lista">
-        {items.map((item) => (
-          <li key={item.id}>
-            <button type="button" className="op-item" onClick={() => editItem(title, list, item)}>
-              <b>{itemText(item, 'nome')}</b>
-              {itemText(item, 'descricao') && <span>{itemText(item, 'descricao')}</span>}
-            </button>
-          </li>
-        ))}
-        {items.length === 0 && <li className="op-mudo">Nada ainda</li>}
+      <ul className="op-cartoes">
+        {items.map((item) => {
+          const name = itemText(item, 'nome');
+          const desc = itemText(item, 'descricao');
+          const open = expanded.has(item.id);
+          return (
+            <li key={item.id} className={cn('op-cartao', open && 'op-cartao-aberto')}>
+              <div className="op-cartao-topo">
+                <button
+                  type="button"
+                  className="op-cartao-titulo"
+                  aria-expanded={desc ? open : undefined}
+                  onClick={() => (desc ? toggleExpanded(item.id) : editItem(title, list, item))}
+                >
+                  <b>{name}</b>
+                  {desc && <ChevronDownIcon aria-hidden className="op-seta" />}
+                </button>
+                <button
+                  type="button"
+                  className="op-editar-icone"
+                  aria-label={`Editar ${name}`}
+                  title={`Editar ${name}`}
+                  onClick={() => editItem(title, list, item)}
+                >
+                  <PencilIcon aria-hidden />
+                </button>
+              </div>
+              {desc && (
+                <button
+                  type="button"
+                  className={cn('op-cartao-desc', !open && 'op-resumo')}
+                  onClick={() => toggleExpanded(item.id)}
+                >
+                  {desc}
+                </button>
+              )}
+            </li>
+          );
+        })}
       </ul>
     );
   };
@@ -244,22 +282,50 @@ export function OnePieceSheet({
       <ul className="op-lista">
         {items.map((item) => {
           const name = itemText(item, 'nome');
+          const desc = itemText(item, 'descricao');
+          const usage = itemText(item, 'uso');
           const cost = itemNumber(item, 'custo');
           const grade = gradeOf(item);
+          const open = expanded.has(item.id);
           return (
-            <li key={item.id} className="op-tecnica">
+            <li key={item.id} className={cn('op-tecnica', open && 'op-tecnica-aberta')}>
               <span className={cn('op-n op-grau', grade === 0 && 'op-grau-aux')}>
                 {grade === 0 ? 'Aux.' : `${grade}º`}
               </span>
-              <button
-                type="button"
-                className="op-item"
-                onClick={() => editItem('Técnica', 'tecnicas', item)}
-              >
-                <b>{name}</b>
-                {itemText(item, 'descricao') && <span>{itemText(item, 'descricao')}</span>}
-                {itemText(item, 'uso') && <small>{itemText(item, 'uso')}</small>}
-              </button>
+              <div className="op-tecnica-corpo">
+                <div className="op-tecnica-topo">
+                  <button
+                    type="button"
+                    className="op-cartao-titulo"
+                    aria-expanded={desc ? open : undefined}
+                    onClick={() =>
+                      desc ? toggleExpanded(item.id) : editItem('Técnica', 'tecnicas', item)
+                    }
+                  >
+                    <b>{name}</b>
+                    {desc && <ChevronDownIcon aria-hidden className="op-seta" />}
+                  </button>
+                  <button
+                    type="button"
+                    className="op-editar-icone"
+                    aria-label={`Editar ${name}`}
+                    title={`Editar ${name}`}
+                    onClick={() => editItem('Técnica', 'tecnicas', item)}
+                  >
+                    <PencilIcon aria-hidden />
+                  </button>
+                </div>
+                {desc && (
+                  <button
+                    type="button"
+                    className={cn('op-cartao-desc', !open && 'op-resumo')}
+                    onClick={() => toggleExpanded(item.id)}
+                  >
+                    {desc}
+                  </button>
+                )}
+                {usage && <small className="op-uso">{usage}</small>}
+              </div>
               <div className="op-acoes">
                 <button
                   type="button"

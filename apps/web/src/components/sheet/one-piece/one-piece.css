@@ -1025,8 +1025,129 @@
 .op-tecnica {
   display: grid;
   grid-template-columns: 2rem minmax(0, 1fr) auto;
-  align-items: center;
+  align-items: start;
   gap: 0.625rem;
+}
+.op-tecnica-corpo {
+  min-width: 0;
+}
+.op-tecnica-topo {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.op-uso {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--op-mudo);
+}
+/* Cartões compactos de características (2 colunas em telas largas, recolhíveis) */
+.op-cartoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 0.75rem 1.25rem;
+  padding-top: 0.75rem;
+}
+.op-cartao {
+  min-width: 0;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--op-linha);
+  border-left: 3px solid color-mix(in srgb, var(--op-destaque) 55%, transparent);
+  background: color-mix(in srgb, var(--op-tinta) 4%, transparent);
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+.op-cartao:hover,
+.op-cartao-aberto {
+  border-color: color-mix(in srgb, var(--op-destaque) 45%, var(--op-linha));
+  border-left-color: var(--op-destaque);
+}
+.op-cartao-topo {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.op-cartao-titulo {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  text-align: left;
+}
+.op-cartao-titulo b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+.op-cartao-titulo:hover b {
+  color: var(--op-destaque);
+}
+.op-seta {
+  flex: none;
+  width: 0.95rem;
+  height: 0.95rem;
+  color: var(--op-mudo);
+  transition: transform 0.18s;
+}
+.op-cartao-aberto .op-seta,
+.op-tecnica-aberta .op-seta {
+  transform: rotate(180deg);
+  color: var(--op-destaque);
+}
+.op-editar-icone {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.25rem;
+  color: var(--op-mudo);
+  opacity: 0.65;
+  transition:
+    opacity 0.15s,
+    color 0.15s;
+}
+.op-editar-icone:hover {
+  opacity: 1;
+  color: var(--op-destaque);
+}
+.op-editar-icone svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+.op-cartao-desc {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  color: var(--op-mudo);
+  font-size: 0.92rem;
+  line-height: 1.45;
+  text-align: left;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.op-resumo {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+@container palco (max-width: 720px) {
+  .op-cartoes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+}
+@media (pointer: coarse) {
+  .op-editar-icone {
+    width: 2.25rem;
+    height: 2.25rem;
+    opacity: 0.85;
+  }
 }
 .op-grau {
   color: var(--op-destaque);
