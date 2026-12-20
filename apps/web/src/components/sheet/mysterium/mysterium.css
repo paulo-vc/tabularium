@@ -927,6 +927,7 @@ i.m-hbx {
   padding: 0.12rem 0.42rem;
   border-radius: 2px;
   overflow-wrap: anywhere;
+  min-width: 0;
 }
 .m-p5b {
   padding: 0.5rem 0.7rem 0.58rem;
@@ -1069,12 +1070,17 @@ i.m-hbx {
 }
 
 /* Nome e etiqueta longos quebram a linha: o lápis de editar fica sempre no cartão. */
-.m-p5c,
-.m-p5h > * {
+.m-p5c {
   min-width: 0;
 }
-.m-p5h > * {
+.m-p5h > .m-p5t {
+  flex: 1 1 0;
+  min-width: 0;
   overflow-wrap: anywhere;
+}
+.m-p5h > :last-child {
+  flex: 0 1 auto;
+  max-width: 60%;
 }
 .m-p5h button {
   display: grid;
