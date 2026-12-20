@@ -503,6 +503,9 @@ export class SessionClient {
         }
         return;
       }
+      // Já conectado ao Mestre por uma camada ativa: ignora o segundo caminho paralelo
+      // (evita alternar o peer no meio da sessão; só troca se o atual cair).
+      if (this.gmPeer !== null && this.gmPeer !== peerId) return;
       const isNew = this.gmPeer !== peerId;
       this.gmPeer = peerId;
       this.gmIdentity = identity;
