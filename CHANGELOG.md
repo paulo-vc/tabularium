@@ -5,6 +5,7 @@ As mudanças de cada versão, para quem usa o Tabularium RPG. Detalhes técnicos
 ## Próxima versão
 
 - **Avisos rápidos no tema do app:** com o app no escuro e o sistema operacional no claro, avisos como "Link copiado" apareciam brancos.
+- **Excluir qualquer ficha:** dá para excluir também a ficha cujo sistema não está instalado, a que espera a atualização do sistema e a de personagem pronto. Antes, elas abriam sem o botão.
 
 ## v1.3.0
 

@@ -16,6 +16,7 @@ import { toast } from 'sonner';
 import { Link, useLocation } from 'wouter';
 import type { OpenedSheet } from '@/app/sheets';
 import { useServices } from '@/app/services-context';
+import { DeleteSheetButton, DeleteSheetDialog } from '@/components/sheet/DeleteSheet';
 import { RestButton } from '@/components/sheet/RestButton';
 import { replacedByNotes } from '@/components/sheet/hidden-fields';
 import { SheetLayout } from '@/components/sheet/SheetLayout';
@@ -36,16 +37,6 @@ import { useRoller } from '@/components/live/use-roller';
 import { useMediaQuery } from '@/components/use-media-query';
 import { systemTheme } from '@/components/use-system-accent';
 import { useDeviceId } from '@/components/use-device';
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from '@/components/ui/alert-dialog';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -84,7 +75,9 @@ export function SheetPage({ id }: { id: string }) {
         <Message
           title="Sistema não instalado"
           text={`Esta ficha usa o sistema "${opened.sheet.templateRef.id}", que não está instalado. Importe o sistema para abri-la.`}
-        />
+        >
+          <DeleteSheetButton sheet={opened.sheet} />
+        </Message>
       );
     case 'atualizacao-pendente':
       return (
@@ -92,6 +85,7 @@ export function SheetPage({ id }: { id: string }) {
           title="Atualização do sistema"
           text={`O sistema "${opened.compiled.template.name}" mudou para a versão ${opened.compiled.template.version}, com mudanças grandes. Campos removidos ficam guardados na ficha e voltam se o campo voltar a existir.`}
         >
+          <DeleteSheetButton sheet={opened.sheet} />
           <Button
             onClick={async () => {
               await services.sheets.migrate(opened.sheet, opened.compiled);
@@ -121,7 +115,7 @@ function Message({
       <TriangleAlertIcon className="text-muted-foreground mx-auto size-10" />
       <h1 className="text-xl font-semibold">{title}</h1>
       <p className="text-muted-foreground">{text}</p>
-      <div className="flex justify-center gap-2">
+      <div className="flex flex-wrap justify-center gap-2">
         <Button variant="outline" asChild>
           <Link href="/fichas">Voltar às fichas</Link>
         </Button>
@@ -196,6 +190,7 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
         onChange={onChange}
         back={playerCampaign ? `/campanhas/${playerCampaign.id}` : '/'}
         backLabel={playerCampaign ? 'Voltar à campanha' : 'Voltar às fichas'}
+        actions={<DeleteSheetButton sheet={sheet} iconOnly />}
         onPick={async (character) => {
           // Em sequência: cada gravação lê a ficha inteira, e em paralelo uma apagaria a outra.
           await services.sheets.rename(id, character.nome);
@@ -391,28 +386,7 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
         </BonusContext>
       </RollContext>
 
-      <AlertDialog open={confirmDelete} onOpenChange={setConfirmDelete}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Excluir "{sheet.name}"?</AlertDialogTitle>
-            <AlertDialogDescription>
-              A ficha será apagada deste dispositivo. Exporte antes se quiser guardar uma cópia.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction
-              variant="destructive"
-              onClick={async () => {
-                await services.sheets.delete(id);
-                navigate('/fichas');
-              }}
-            >
-              Excluir
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      <DeleteSheetDialog sheet={sheet} open={confirmDelete} onOpenChange={setConfirmDelete} />
     </div>
   );
 }
