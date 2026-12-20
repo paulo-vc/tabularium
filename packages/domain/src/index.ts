@@ -36,6 +36,7 @@ export {
 } from './sheet/migrate';
 
 export * from './campaign/schema';
+export * from './campaign/offers';
 export * from './friends/schema';
 export {
   createCampaign,

@@ -30,6 +30,7 @@ import { useServices } from '@/app/services-context';
 import { useDiceAccent } from '@/components/live/use-dice-table';
 import { systemTheme } from '@/components/use-system-accent';
 import { CampaignBestiary } from '@/components/bestiary/CampaignBestiary';
+import { CampaignCharacters } from '@/components/campaign/CampaignCharacters';
 import { CampaignShip } from '@/components/campaign/CampaignShip';
 import { CampaignMenu, type CampaignSection } from '@/components/campaign/CampaignMenu';
 import { CampaignCoverEditor } from '@/components/campaign/CampaignCover';
@@ -47,6 +48,7 @@ import { GameMasterPlayers, GameMasterSessionBar } from '@/components/live/Sessi
 import { useLiveSession } from '@/components/live/use-live-session';
 import { ONE_PIECE_TEMPLATE_ID } from '@/components/sheet/one-piece/rules';
 import { CampaignStory } from '@/components/story/CampaignStory';
+import { oneShotPack } from '@/oneshot/pacote';
 import { TabBar, type TabItem } from '@/components/TabBar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
@@ -65,7 +67,7 @@ const SIDE: readonly CampaignSectionId[] = ['combate', 'rolagens'];
  * vem do endereço: voltar e recarregar funcionam.
  */
 export function GameMasterView({ campaign, place }: { campaign: Campaign; place: CampaignPlace }) {
-  const { catalog } = useServices();
+  const { catalog, oneShots } = useServices();
   const live = useLiveSession();
   // Dado dos testes do sistema: o Mestre rola a iniciativa das criaturas com ele ("+3").
   // E os dados do sistema (`4dF`), que também valem ali.
@@ -206,6 +208,9 @@ export function GameMasterView({ campaign, place }: { campaign: Campaign; place:
                 campaign={campaign}
                 onRequestRoll={(userId) => setRequesting({ to: [userId] })}
               />
+              {!oneShotPack(campaign.templateRef.id, oneShots) && (
+                <CampaignCharacters campaign={campaign} />
+              )}
             </>
           )}
           {main === 'historia' && (

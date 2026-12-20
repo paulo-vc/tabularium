@@ -9,6 +9,9 @@ import {
   joinCampaign,
   linkedSheetId,
   linkSheet,
+  offerSheet,
+  withdrawOffer,
+  LIMITS,
   ok,
   roleOf,
   COVER_MAX_CHARS,
@@ -36,7 +39,7 @@ import {
   type SheetRepository,
   type StoryRepository,
 } from '@tabula/domain';
-import type { GmKeyPair } from '@tabula/sync';
+import { sheetFitsOffer, type GmKeyPair } from '@tabula/sync';
 import { embedImage, type ImageProcessor } from '@/lib/image-processing';
 import type { TemplateCatalog } from './catalog';
 import { inviteUrl } from './invite-link';
@@ -170,6 +173,63 @@ export class CampaignService {
     const sheet = await this.sheets.create({ name, templateId: campaign.templateRef.id });
     const linked = await this.linkSheet(campaignId, sheet.id);
     return linked.ok ? ok(sheet) : linked;
+  }
+
+  /**
+   * O Mestre coloca uma ficha dele na mesa, para alguém ou para quem quiser (ou troca para quem
+   * ela vai). Quem a pegar leva uma cópia.
+   */
+  async offerSheet(
+    campaignId: string,
+    sheetId: string,
+    to?: { userId: string; displayName: string },
+  ): Promise<Result<void, Issue>> {
+    const campaign = await this.campaigns.get(campaignId);
+    const sheet = await this.sheetRepository.get(sheetId);
+    if (!campaign || !sheet) return failure('ficha-ausente', 'Ficha não encontrada.');
+    if (roleOf(campaign, await this.device.getDeviceId()) !== 'mestre') {
+      return failure('nao-e-mestre', 'Só o Mestre coloca fichas na mesa.');
+    }
+    if (sheet.templateRef.id !== campaign.templateRef.id) {
+      return failure('sistema-diferente', `Esta campanha usa "${campaign.templateName}".`);
+    }
+    if (!sheetFitsOffer(sheet)) {
+      return failure('ficha-grande', 'As imagens desta ficha são grandes demais para enviar.');
+    }
+    const next = offerSheet(campaign, sheetId, to, this.clock.now());
+    if ((next.offers?.length ?? 0) > LIMITS.members) {
+      return failure('mesa-cheia', `A mesa tem o limite de ${LIMITS.members} fichas.`);
+    }
+    await this.campaigns.save(next);
+    return ok(undefined);
+  }
+
+  /** Tira a ficha da mesa. Quem já a pegou continua com a cópia. */
+  async withdrawOffer(campaignId: string, sheetId: string): Promise<void> {
+    const campaign = await this.campaigns.get(campaignId);
+    if (campaign) {
+      await this.campaigns.save(withdrawOffer(campaign, sheetId, this.clock.now()));
+    }
+  }
+
+  /** O jogador guarda a ficha que pegou do Mestre, como dele, e já a vincula à campanha. */
+  async adoptSheet(campaignId: string, offered: CharacterSheet): Promise<Result<Campaign, Issue>> {
+    const campaign = await this.campaigns.get(campaignId);
+    if (!campaign) return failure('campanha-ausente', 'Campanha não encontrada.');
+    if (offered.templateRef.id !== campaign.templateRef.id) {
+      return failure('sistema-diferente', `Esta campanha usa "${campaign.templateName}".`);
+    }
+    const now = this.clock.now();
+    const { notes: _notes, ...sheet } = offered;
+    const mine: CharacterSheet = {
+      ...sheet,
+      id: this.ids.newId(),
+      ownerId: await this.device.getDeviceId(),
+      createdAt: now,
+      updatedAt: now,
+    };
+    await this.sheetRepository.save(mine);
+    return this.linkSheet(campaignId, mine.id);
   }
 
   /** Fichas deste dispositivo que podem ser vinculadas (mesmo sistema da campanha). */

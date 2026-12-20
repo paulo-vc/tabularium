@@ -40,6 +40,7 @@ import { CampaignMural } from '@/components/mural/CampaignMural';
 import { DangerZone } from '@/components/campaign/DangerZone';
 import { CharacterSummary } from '@/components/campaign/CharacterSummary';
 import { GameMasterView } from '@/components/campaign/GameMasterView';
+import { OfferedSheets } from '@/components/campaign/OfferedSheets';
 import { useImport } from '@/components/use-import';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -279,6 +280,10 @@ function PlayerView({
                       navigate(`/fichas/${id}`);
                     }}
                   />
+                )}
+                {/* Na sessão, a sala já está em uso pela ficha atual. */}
+                {showChooser && !pack && hasTemplate && !playing && (
+                  <OfferedSheets campaign={campaign} onDone={() => setChoosing(false)} />
                 )}
                 {showChooser && !pack && (
                   <SheetChooser

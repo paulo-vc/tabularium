@@ -37,6 +37,9 @@ import {
   type RollSeal,
   SystemTemplateSchema,
   type SystemTemplate,
+  CharacterSheetSchema,
+  type CharacterSheet,
+  LIMITS,
 } from '@tabula/domain';
 import * as decoding from 'lib0/decoding';
 import * as encoding from 'lib0/encoding';
@@ -74,6 +77,8 @@ import { SealedWhisperSchema, WhisperKeySchema, type SealedWhisper } from './whi
  *   MURAL            [23][json]       o que mudou no mural, nos dois sentidos (ver `encodeMural`). As
  *                                     imagens dele vão por IMAGE_REQUEST e IMAGE_PART, também nos dois
  *   SHIP             [24][json]       o que mudou no navio do bando, nos dois sentidos
+ *   OFFER            [25][json]       fichas que o Mestre coloca na mesa para quem ainda não tem
+ *                                     personagem (ver `OfferMessageSchema`)
  *
  * Topologia em estrela: jogadores só conversam com o Mestre; cada ficha é um documento
  * separado, sincronizado apenas entre o dono e o Mestre (jogadores não recebem as fichas
@@ -110,6 +115,7 @@ const MessageType = {
   DocumentKeep: 22,
   Mural: 23,
   Ship: 24,
+  Offer: 25,
 } as const;
 
 const base = {
@@ -185,7 +191,8 @@ export type IncomingMessage =
   | { type: 'document-put'; document: SharedDocument; present: boolean }
   | { type: 'document-keep'; ids: string[] }
   | { type: 'mural'; changes: Mural; done: boolean }
-  | { type: 'ship'; changes: Ship; done: boolean };
+  | { type: 'ship'; changes: Ship; done: boolean }
+  | { type: 'offer'; offer: OfferMessage };
 
 /** Quantos lacres abertos a mesa guarda (os mais antigos saem). */
 export const SEAL_LIMIT = 100;
@@ -367,6 +374,27 @@ const ShipMessageSchema = z.object({ changes: ShipSchema, done: z.boolean().opti
 /** O que mudou no navio do bando: cabe inteiro numa mensagem. `done` como em `encodeMural`. */
 export const encodeShip = (changes: Ship, done = false): Uint8Array =>
   encodeJson(MessageType.Ship, { changes, ...(done && { done }) });
+
+/**
+ * Fichas na mesa (mensagem 25). De quem ainda não tem ficha: `pedir` (apresenta-se, com o
+ * desafio que o Mestre responde num HELLO) e `pegar`. Do Mestre: `ficha` (uma que a pessoa pode
+ * pegar), `valem` (as que continuam) e `entregue`. Versões antigas ignoram a mensagem.
+ */
+export const OfferMessageSchema = z.discriminatedUnion('kind', [
+  z.object({ ...base, kind: z.literal('pedir'), challenge: ChallengeSchema }),
+  z.object({ kind: z.literal('pegar'), sheetId: IdSchema }),
+  z.object({ kind: z.literal('ficha'), sheet: CharacterSheetSchema, mine: z.boolean() }),
+  z.object({ kind: z.literal('valem'), ids: z.array(IdSchema).max(LIMITS.members) }),
+  z.object({ kind: z.literal('entregue'), sheetId: IdSchema }),
+]);
+export type OfferMessage = z.infer<typeof OfferMessageSchema>;
+
+export const encodeOffer = (message: OfferMessage): Uint8Array =>
+  encodeJson(MessageType.Offer, message);
+
+/** A ficha cabe numa mensagem da sessão? (Retrato e imagens grandes podem passar do limite.) */
+export const sheetFitsOffer = (sheet: CharacterSheet): boolean =>
+  encodeOffer({ kind: 'ficha', sheet, mine: true }).byteLength <= MAX_MESSAGE_BYTES;
 
 const CutsceneMessageSchema = z.object({ cutscene: CutsceneSchema.nullable() });
 const ImageRequestSchema = z.object({ hash: ImageHashSchema });
@@ -564,6 +592,10 @@ export function decodeMessage(data: Uint8Array): IncomingMessage | null {
         return ship.success
           ? { type: 'ship', changes: ship.data.changes, done: ship.data.done ?? false }
           : null;
+      }
+      case MessageType.Offer: {
+        const offer = OfferMessageSchema.safeParse(parseJson(decoding.readVarString(decoder)));
+        return offer.success ? { type: 'offer', offer: offer.data } : null;
       }
       case MessageType.Turn: {
         const turn = TurnSchema.safeParse(parseJson(decoding.readVarString(decoder)));
