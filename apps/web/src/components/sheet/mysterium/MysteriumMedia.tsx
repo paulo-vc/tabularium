@@ -253,7 +253,8 @@ export function MysteriumPortraitStage({
             </PopoverTrigger>
             <PopoverContent
               align="end"
-              className="bg-popover border-border w-64 space-y-3 border p-3.5 shadow-2xl"
+              collisionPadding={12}
+              className="bg-popover border-border max-h-[calc(100dvh-8rem)] w-64 space-y-3 overflow-y-auto border p-3.5 shadow-2xl"
             >
               <div className="flex items-center justify-between">
                 <span className="font-heading text-xs font-semibold tracking-wider uppercase">

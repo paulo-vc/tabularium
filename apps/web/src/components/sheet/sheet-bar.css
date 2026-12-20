@@ -137,8 +137,21 @@
   .fb-modo + .fb-ferramentas {
     margin-left: auto;
   }
+  .fb-lados {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .fb-lados::-webkit-scrollbar {
+    display: none;
+  }
   .fb-lados button {
     font-size: 0.9375rem;
+  }
+}
+@media (max-width: 420px) {
+  .fb-lados button {
+    padding: 0 0.45rem;
+    font-size: 0.875rem;
   }
 }
 
