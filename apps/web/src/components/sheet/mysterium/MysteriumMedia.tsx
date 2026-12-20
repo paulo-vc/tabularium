@@ -49,6 +49,7 @@ function approxKb(dataUrl: string): string {
 export function MysteriumPortraitStage({
   sheetId,
   sheetName,
+  editable = true,
   portrait,
   portraitStyle,
   zoom,
@@ -60,6 +61,8 @@ export function MysteriumPortraitStage({
 }: {
   sheetId: string;
   sheetName: string;
+  /** Falso quando o Mestre vê a ficha de um jogador: o retrato é do jogador, só o enquadramento muda. */
+  editable?: boolean | undefined;
   portrait: Portrait | undefined;
   portraitStyle: MysteriumPortraitStyle;
   zoom: number;
@@ -103,6 +106,7 @@ export function MysteriumPortraitStage({
   const onDropFile = (event: DragEvent) => {
     event.preventDefault();
     setDraggingFile(false);
+    if (!editable) return;
     const file = event.dataTransfer.files[0];
     if (file && file.type.startsWith('image/')) void uploadFile(file);
   };
@@ -170,6 +174,7 @@ export function MysteriumPortraitStage({
     <div
       ref={frameRef}
       onDragOver={(event) => {
+        if (!editable) return;
         event.preventDefault();
         setDraggingFile(true);
       }}
@@ -186,14 +191,16 @@ export function MysteriumPortraitStage({
         draggingFile && 'ring-2 ring-(--m-acc)',
       )}
     >
-      <input
-        ref={input}
-        type="file"
-        accept={ACCEPT}
-        aria-label="Subir retrato do agente"
-        className="sr-only"
-        onChange={(event) => void uploadFile(event.target.files?.[0])}
-      />
+      {editable && (
+        <input
+          ref={input}
+          type="file"
+          accept={ACCEPT}
+          aria-label="Subir retrato do agente"
+          className="sr-only"
+          onChange={(event) => void uploadFile(event.target.files?.[0])}
+        />
+      )}
 
       {portrait ? (
         <img
@@ -213,9 +220,11 @@ export function MysteriumPortraitStage({
       ) : (
         <div className="flex flex-col items-center justify-center gap-2 p-6 text-center">
           <MysteriumEmblem />
-          <span className="text-muted-foreground text-xs">
-            Arraste uma foto ou PNG recortado aqui
-          </span>
+          {editable && (
+            <span className="text-muted-foreground text-xs">
+              Arraste uma foto ou PNG recortado aqui
+            </span>
+          )}
         </div>
       )}
 
@@ -362,23 +371,25 @@ export function MysteriumPortraitStage({
           </Popover>
         )}
 
-        <Button
-          type="button"
-          size="sm"
-          variant="secondary"
-          disabled={busy}
-          className="h-7 gap-1 px-2 text-xs shadow"
-          onClick={() => input.current?.click()}
-        >
-          {busy ? (
-            <LoaderCircleIcon className="size-3.5 animate-spin" />
-          ) : (
-            <ImageIcon className="size-3.5" />
-          )}
-          {portrait ? 'Trocar' : 'Retrato'}
-        </Button>
+        {editable && (
+          <Button
+            type="button"
+            size="sm"
+            variant="secondary"
+            disabled={busy}
+            className="h-7 gap-1 px-2 text-xs shadow"
+            onClick={() => input.current?.click()}
+          >
+            {busy ? (
+              <LoaderCircleIcon className="size-3.5 animate-spin" />
+            ) : (
+              <ImageIcon className="size-3.5" />
+            )}
+            {portrait ? 'Trocar' : 'Retrato'}
+          </Button>
+        )}
 
-        {portrait && (
+        {editable && portrait && (
           <Button
             type="button"
             size="icon"

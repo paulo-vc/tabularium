@@ -150,7 +150,8 @@ export function MysteriumSheet({
 }: {
   sheetId: string;
   sheetName: string;
-  onRename: (next: string) => void;
+  /** Sem ele (o Mestre vendo a ficha de um jogador), o nome e o retrato ficam só para ver. */
+  onRename?: ((next: string) => void) | undefined;
   portrait: Portrait | undefined;
   compiled: CompiledTemplate;
   values: SheetValues;
@@ -750,7 +751,7 @@ export function MysteriumSheet({
           onBlur={() => {
             setEditingName(false);
             if (nameDraft.trim() && nameDraft.trim() !== sheetName) {
-              onRename(nameDraft.trim());
+              onRename?.(nameDraft.trim());
             } else {
               setNameDraft(sheetName);
             }
@@ -764,6 +765,8 @@ export function MysteriumSheet({
           }}
           className="m-name-input"
         />
+      ) : !onRename ? (
+        <h1 className="m-name">{sheetName || 'Sem nome'}</h1>
       ) : (
         <h1 className="m-name">
           <button
@@ -923,6 +926,7 @@ export function MysteriumSheet({
             <MysteriumPortraitStage
               sheetId={sheetId}
               sheetName={sheetName}
+              editable={onRename !== undefined}
               portrait={portrait}
               portraitStyle={portraitStyle}
               zoom={retratoZoom}

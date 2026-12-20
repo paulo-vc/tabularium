@@ -109,7 +109,8 @@ export function OnePieceSheet({
 }: {
   sheetId: string;
   sheetName: string;
-  onRename: (next: string) => void;
+  /** Sem ele (o Mestre vendo a ficha de um jogador), o nome e o retrato ficam só para ver. */
+  onRename?: ((next: string) => void) | undefined;
   portrait: Portrait | undefined;
   compiled: CompiledTemplate;
   values: SheetValues;
@@ -117,7 +118,7 @@ export function OnePieceSheet({
   onChange: (fieldId: string, value: FieldValue) => void;
   newItemId: () => string;
   bonusEditor: BonusEditor;
-  notes: ReactNode;
+  notes?: ReactNode | undefined;
   /** A campanha em que o personagem joga: com ela, a ficha mostra o navio do bando. */
   table?: { campaignId: string; gmId: string; userId: string } | undefined;
   /** Da página: o botão de voltar, os dados e o menu da ficha entram na barra. */
@@ -935,7 +936,7 @@ export function OnePieceSheet({
     ['poderes', 'Poderes'],
     ['pirata', 'Pirata'],
     ...(table ? ([['navio', 'Navio']] as const) : []),
-    ['anotacoes', 'Anotações'],
+    ...(notes ? ([['anotacoes', 'Anotações']] as const) : []),
   ];
 
   // O cartaz acompanha as partes do personagem; navio e anotações usam a largura toda.
@@ -1074,12 +1075,12 @@ function Poster({
   bounty: number;
   role: string;
   crew: string;
-  onRename: (next: string) => void;
+  onRename: ((next: string) => void) | undefined;
 }) {
   const { sheets } = useServices();
   const input = useRef<HTMLInputElement>(null);
   const [editing, setEditing] = useState(false);
-  const draft = useDraft(name, (next: string) => next.trim() && onRename(next.trim()), null);
+  const draft = useDraft(name, (next: string) => next.trim() && onRename?.(next.trim()), null);
 
   const choose = async (file: File | undefined) => {
     if (!file) return;
@@ -1103,7 +1104,11 @@ function Poster({
       <span className="op-prensa op-wanted" lang="en">
         Wanted
       </span>
-      {portrait ? (
+      {!onRename ? (
+        <div className="op-foto">
+          {portrait ? <img src={portrait.src} alt={`Retrato de ${name}`} /> : <Engraving />}
+        </div>
+      ) : portrait ? (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <button type="button" className="op-foto" aria-label="Retrato do personagem">
@@ -1150,6 +1155,8 @@ function Poster({
           }}
           onKeyDown={(event) => event.key === 'Enter' && event.currentTarget.blur()}
         />
+      ) : !onRename ? (
+        <h1 className="op-prensa">{name}</h1>
       ) : (
         <h1 className="op-prensa">
           <button
