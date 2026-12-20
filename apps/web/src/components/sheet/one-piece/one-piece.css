@@ -718,6 +718,8 @@
 }
 .op-vital-abrir > span {
   display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .op-vital-valor {
   font:
@@ -874,6 +876,8 @@
   justify-self: start;
 }
 .op-habilidades h3 {
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 .op-habilidades h3 span {
@@ -1458,7 +1462,7 @@ form > .op-largo {
   }
 }
 /* Janela menor e tablet deitado: as perícias descem, em três colunas */
-@container palco (max-width: 1200px) {
+@container palco (max-width: 1360px) {
   .op-com-cartaz {
     grid-template-columns: 17rem minmax(0, 1fr);
     gap: 0 2rem;

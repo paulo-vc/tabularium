@@ -263,3 +263,10 @@ Mesmo roteiro da 1.3 (PR da versão, tag `v1.4.0`, conferir o rascunho, publicar
 - [ ] Fichas na mesa: o Mestre oferece uma ficha na campanha e um jogador sem personagem a pega com a sessão aberta.
 - [ ] Enviar ficha a um amigo: uma pessoa manda uma cópia pelo menu da ficha e a outra guarda pelo Início.
 - [ ] Notas da release: o trecho da v1.4.0 do CHANGELOG.
+
+## v1.4.1
+
+Versão de correção, mesmo roteiro (PR da versão, tag `v1.4.1`, só Windows e Android). Sem mudança no banco nem no protocolo.
+
+- [ ] Na 1.4.0 instalada no Windows, a atualização chega sozinha.
+- [ ] Ficha de One Piece numa janela de 1280 px: nada encavalado.
