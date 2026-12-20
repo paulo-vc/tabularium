@@ -37,6 +37,8 @@ Entregue na v1.2.0: a cara nova Grafite em todo o app (menu lateral, Início, Fi
 
 Entregue na v1.3.0: a história do Mestre (notas ligadas, capítulos, grafo, canvas e colunas), os documentos, o mural da mesa, as anotações da ficha, os amigos com convite direto, a mesa de dados em 3D, os dados de passo, a leitura do códice e do bestiário em Sistemas e as fichas próprias de Ordem Paranormal 2 - Mysterium e One Piece, com o navio do bando.
 
+Entregue na v1.4.0: fichas próprias em tela cheia com animações, visualização das fichas próprias pelo Mestre na sessão, fichas colocadas na mesa pelo Mestre, envio de ficha a um amigo, munição com máximo no Ordem Paranormal 2, exclusão de qualquer ficha pelo cartão e correção do tema dos avisos.
+
 ### Decisões tomadas
 
 - Desktop e Android; o site deixa de ser distribuído (desligado em 2026-10-28, [ADR 0010](adr/0010-distribuicao-desktop-e-android.md)); sem iOS.

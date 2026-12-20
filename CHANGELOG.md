@@ -2,10 +2,22 @@
 
 As mudanças de cada versão, para quem usa o Tabularium RPG. Detalhes técnicos ficam nos PRs e em [`docs/`](docs/).
 
-## Próxima versão
+## v1.4.0
 
+As fichas próprias de **Ordem Paranormal 2 - Mysterium** e **One Piece** ganham tela cheia com animações e passam a abrir no mesmo visual quando o Mestre acompanha a ficha de um jogador. O Mestre também pode **colocar fichas na mesa** para quem ainda não tem personagem pegar, e qualquer pessoa pode **enviar uma cópia da ficha a um amigo**.
+
+> **Ao atualizar:** no computador, a atualização chega sozinha; no Android, baixe o APK novo na página da versão. Fichas, campanhas e sistemas continuam como estavam. Para usar as fichas na mesa e o envio de ficha a amigos, quem envia e quem recebe precisam estar na 1.4.
+
+### Fichas e campanha
+
+- **Fichas próprias em tela cheia, com animações:** Ordem Paranormal 2 - Mysterium e One Piece ocupam a tela toda, com cena própria ao fundo, barra única e cartões no visual de cada sistema na lista e no Início. A troca de tela anima o retrato do cartão para a ficha, com opção em **Configurações › Aparência** e respeito à preferência de reduzir movimento do sistema.
+- **Mestre vê a mesma ficha do jogador:** ao abrir a ficha de um jogador durante a sessão em Ordem Paranormal 2 - Mysterium ou One Piece, o Mestre vê e altera a folha própria do sistema (com nome e retrato só para visualização), em vez da tela genérica.
+- **Colocar fichas na mesa:** na campanha, o Mestre separa fichas prontas para um jogador específico ou para quem quiser. Quem ainda não tem personagem pega uma cópia com a sessão aberta, e a original continua com o Mestre.
+- **Enviar ficha a um amigo:** pelo menu do cartão ou da ficha, vai uma cópia (sem as anotações) direto de um aparelho ao outro com o app aberto. Quem recebe guarda ou dispensa pelo Início.
+- **Munição com máximo no Ordem Paranormal 2:** equipamentos ganham limite máximo de cargas, marcações visuais e botão **Recarregar**; sem máximo, os botões continuam visíveis ao zerar para desfazer um toque acidental.
+- **Excluir ficha pelo cartão e em qualquer estado:** botão direito (ou segurar o dedo no celular) no cartão da ficha abre **Excluir ficha**, na lista e no Início — inclusive para fichas de sistema não instalado, aguardando atualização ou de personagem pronto.
 - **Avisos rápidos no tema do app:** com o app no escuro e o sistema operacional no claro, avisos como "Link copiado" apareciam brancos.
-- **Excluir qualquer ficha:** dá para excluir também a ficha cujo sistema não está instalado, a que espera a atualização do sistema e a de personagem pronto. Antes, elas abriam sem o botão.
+- **Voltar às fichas** leva à lista de fichas, e não mais ao Início.
 
 ## v1.3.0
 
