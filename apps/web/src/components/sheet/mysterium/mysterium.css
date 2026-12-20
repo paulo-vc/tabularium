@@ -1,0 +1,1067 @@
+/*
+ * Ficha de Ordem Paranormal 2 - Mysterium: um corte diagonal na cor do tema, o círculo ritual
+ * ao fundo e o retrato no meio. O layout responde à largura da folha (`folha`), não à da tela.
+ */
+.mysterium-folio {
+  --fb-fundo: #1b1918;
+  --fb-mudo: #b9b2a8;
+  --fb-acao: var(--m-acc);
+  --fb-tinta: var(--m-ink);
+  --m-fio: #2a2624;
+  container: folha / inline-size;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #0d0c0c;
+  color: #ece8e1;
+}
+.mysterium-folio :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.m-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums lining-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
+.m-mudo {
+  color: #b9b2a8;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+/* Fundo */
+.m-cena {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.m-talho {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--m-acc) 15%, #0d0c0c);
+  clip-path: polygon(52% 0, 78% 0, 58% 100%, 32% 100%);
+  animation: m-talho 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes m-talho {
+  from {
+    clip-path: polygon(78% 0, 78% 0, 58% 100%, 58% 100%);
+  }
+}
+.m-rito {
+  position: absolute;
+  top: min(50%, 50vh);
+  left: 54%;
+  width: 78rem;
+  height: 78rem;
+  margin: -39rem 0 0 -39rem;
+  fill: none;
+  stroke: var(--m-acc);
+  stroke-width: 1.2;
+  opacity: 0.3;
+  animation: m-gira 180s linear infinite;
+}
+.m-rito-dentro {
+  animation-duration: 260s;
+  animation-direction: reverse;
+}
+@keyframes m-gira {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.m-cinza {
+  position: absolute;
+  top: calc(min(100%, 100vh) + 1rem);
+  width: 3px;
+  height: 3px;
+  background: var(--m-acc);
+  opacity: 0;
+  animation: m-cinza var(--t) linear infinite;
+  animation-delay: var(--d);
+}
+@keyframes m-cinza {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  70% {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--x), -100vh) rotate(400deg);
+  }
+}
+
+/* Botões: corte reto, preenchido da esquerda para a direita ao passar o mouse */
+.m-bt,
+.m-meta > [data-slot='button'] {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  height: auto;
+  min-height: 2.6rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 0 1.1rem;
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    color 0.2s,
+    transform 0.1s;
+}
+.m-bt::before,
+.m-meta > [data-slot='button']::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 1.5px solid var(--m-res, var(--m-acc));
+  background: linear-gradient(var(--m-res, var(--m-acc)) 0 0) 0 0 / var(--cheio, 0%) 100% no-repeat
+    #151313;
+  transform: skewX(-12deg);
+  transition: background-size 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.m-bt:hover,
+.m-meta > [data-slot='button']:hover {
+  --cheio: 101%;
+  background: none;
+  color: var(--m-res-tinta, var(--m-ink));
+}
+.m-bt:active,
+.m-meta > [data-slot='button']:active {
+  transform: translateY(2px);
+}
+.m-bt-forte {
+  --cheio: 101%;
+  color: var(--m-res-tinta, var(--m-ink));
+}
+.m-bt-forte:hover::before {
+  filter: brightness(1.15);
+}
+.m-bt.m-num {
+  font-size: 1.2rem;
+}
+.m-bt-q {
+  width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.m-bt:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* Cabeçalho */
+.m-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.25rem;
+  padding: 0.9rem 1.75rem 0;
+}
+.m-name {
+  min-width: 0;
+  margin-right: auto;
+  color: var(--m-acc);
+  font-family: var(--m-title-font, var(--font-heading));
+  font-size: clamp(1.8rem, 8.4cqw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.m-name button {
+  font: inherit;
+  text-align: left;
+  text-transform: inherit;
+}
+.m-name button:hover {
+  color: color-mix(in srgb, var(--m-acc) 75%, #fff);
+}
+.m-name-input {
+  width: min(100%, 32rem);
+  height: 3.2rem;
+  margin-right: auto;
+  border-radius: 0;
+  color: var(--m-acc);
+  font-family: var(--m-title-font, var(--font-heading));
+  font-size: 2rem;
+  font-weight: 700;
+}
+.m-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.m-fato {
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  color: #b9b2a8;
+  transition: color 0.2s;
+}
+.m-fato:hover {
+  color: #fff;
+}
+.m-fato b {
+  color: #fff;
+  font-size: 1.5rem;
+  vertical-align: -0.1rem;
+}
+
+/* O verso nasceu com letra miúda: aqui ela acompanha o resto da folha. */
+.m-verso .m-p5t,
+.m-verso .m-vnome {
+  font-size: 1.05rem;
+}
+.m-verso :is(.m-p5b, .m-armorrule, .m-vtier, .text-xs),
+.m-verso :is(.text-\[11px\], .text-\[10px\], .m-p5cst) {
+  font-size: 0.9rem;
+}
+
+/* Três colunas: perícias, retrato e combate */
+.m-corpo {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1.75fr) minmax(15rem, 0.82fr) minmax(19rem, 1fr);
+  gap: 1.75rem;
+  padding: 1.1rem 1.75rem 1.75rem;
+}
+.m-corpo > * {
+  min-width: 0;
+}
+.m-verso {
+  flex: 1;
+  padding: 1.5rem 1.75rem 1.75rem;
+}
+.m-notas {
+  border: 1px solid var(--m-fio);
+  background: #121110;
+  padding: 1.25rem;
+}
+.m-h {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.6rem;
+}
+.m-h > i {
+  flex: 1;
+  height: 1.5px;
+  background: var(--m-frame);
+}
+.m-h .m-tag {
+  flex: none;
+  margin: 0;
+}
+.m-h .m-bt {
+  min-height: 2.4rem;
+  font-size: 0.98rem;
+}
+.m-estourou {
+  text-decoration: underline wavy;
+  text-underline-offset: 3px;
+}
+.m-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 0.6rem;
+}
+.m-atb {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  border-bottom: 3px solid var(--m-acc);
+  background: #171514;
+}
+.m-atb .m-rol {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.65rem 0.7rem;
+}
+.m-atb strong {
+  font:
+    700 1.3rem/1 'Barlow Condensed',
+    sans-serif;
+  text-transform: uppercase;
+}
+.m-dg {
+  width: 3.3rem;
+  height: 3.3rem;
+}
+.m-dp {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+.mysterium-folio svg text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+}
+.m-dp text {
+  font-size: 17px;
+}
+.m-rol:hover .m-dg,
+.m-rol:hover .m-dp {
+  animation: m-dado 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes m-dado {
+  from {
+    transform: rotate(-160deg) scale(0.7);
+  }
+}
+.m-passos {
+  display: grid;
+}
+.m-passos button {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.2rem;
+  background: #221f1d;
+  color: #cfc8bd;
+  font-size: 1.15rem;
+  line-height: 1;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.m-atb .m-passos button + button {
+  margin-top: 1px;
+}
+.m-passos button:hover:not(:disabled) {
+  background: var(--m-acc);
+  color: var(--m-ink);
+}
+.m-passos button:disabled {
+  opacity: 0.35;
+}
+.m-li {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--m-fio);
+  transition: background 0.15s;
+}
+.m-li:hover {
+  background: color-mix(in srgb, var(--m-acc) 22%, #0d0c0c);
+}
+.m-li .m-rol {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  min-height: max(2.5rem, 4.7vh);
+  padding: 0 0.4rem 0 0.6rem;
+  text-align: left;
+}
+.m-li .m-rol-curto {
+  flex: none;
+}
+.m-nm {
+  flex: 1;
+  min-width: 0;
+  margin-right: auto;
+  color: #d9d2c6;
+  font-weight: 500;
+  text-align: left;
+}
+.m-li > .m-nm {
+  min-height: 2.75rem;
+  padding-left: 0.6rem;
+  overflow-wrap: anywhere;
+}
+.m-li .m-num {
+  color: #fff;
+  font-size: 1.1rem;
+}
+.m-li-treinada .m-nm {
+  color: #fff;
+  font-weight: 700;
+}
+.m-li-treinada .m-dp:first-of-type polygon {
+  stroke: var(--m-acc);
+}
+.m-li .m-passos {
+  grid-template-columns: auto auto;
+  gap: 1px;
+}
+.m-li .m-passos button {
+  width: 2rem;
+}
+.m-treina .m-do-atributo {
+  display: none;
+}
+.m-baixo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 1rem 1.5rem;
+  margin-top: 1.2rem;
+}
+.m-cond {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.4rem;
+}
+.m-cond button {
+  min-height: 2.4rem;
+  padding: 0 0.8rem;
+  background: #1d1a19;
+  color: #b9b2a8;
+  font-weight: 500;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.m-cond button:hover {
+  color: #fff;
+}
+.m-cond [aria-pressed='true'] {
+  background: var(--m-acc);
+  color: var(--m-ink);
+  font-weight: 700;
+}
+
+/* Retrato, por cima do corte */
+.m-portrait {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 26rem;
+  overflow: hidden;
+  border: 1.5px solid var(--m-frame);
+  view-transition-name: retrato;
+}
+.m-portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0.4rem;
+  border: 1px solid var(--m-frame);
+  pointer-events: none;
+}
+.m-frame-simples .m-portrait::after,
+.m-portrait.m-portrait-livre::after {
+  content: none;
+}
+.m-frame-nenhuma .m-portrait,
+.m-portrait.m-portrait-livre {
+  border: 0;
+}
+.m-frame-nenhuma .m-portrait::after {
+  content: none;
+}
+.m-portrait > img {
+  position: absolute;
+  inset: 0;
+}
+.m-emblema {
+  width: 11rem;
+  height: auto;
+  animation: m-respira 7s ease-in-out infinite alternate;
+}
+@keyframes m-respira {
+  to {
+    transform: scale(1.06) rotate(8deg);
+  }
+}
+
+/* PV e PD em caixas */
+.m-dir > section {
+  margin-top: 0.7rem;
+}
+.m-rec {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  padding-bottom: 0.9rem;
+}
+.m-rec > strong {
+  font:
+    700 1.35rem/1 'Barlow Condensed',
+    sans-serif;
+}
+.m-rec > .m-num {
+  min-height: 2.5rem;
+  font-size: 2.3rem;
+  text-align: left;
+}
+.m-rec > .m-num:hover {
+  color: color-mix(in srgb, var(--m-res) 60%, #fff);
+}
+.m-rec small {
+  color: #b9b2a8;
+  font-size: 1.2rem;
+}
+.m-mais {
+  display: flex;
+  gap: 0.6rem;
+}
+.m-boxes {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 0.25rem;
+}
+.m-boxes-muitas {
+  grid-template-columns: repeat(20, 1fr);
+}
+.m-box {
+  height: 1.35rem;
+  background: #2b2725;
+  transform: skewX(-12deg);
+  transition:
+    background 0.25s,
+    scale 0.15s;
+}
+.m-box:hover {
+  scale: 1 1.2;
+}
+.m-box[aria-pressed='true'] {
+  background: var(--m-res);
+}
+.m-linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.8rem;
+  min-height: 3rem;
+}
+.m-linha > .m-num {
+  font-size: 1.9rem;
+}
+.m-recurso {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.m-recurso > span {
+  margin-right: 0.15rem;
+}
+.m-linha .m-recurso {
+  margin-left: auto;
+}
+.m-hbx {
+  width: 1.7rem;
+  height: 1.7rem;
+  border: 1.5px solid #6f675e;
+  transform: skewX(-12deg);
+  transition: background 0.2s;
+}
+.m-hbx[aria-pressed='true'],
+i.m-hbx {
+  border-color: var(--m-acc);
+  background: var(--m-acc);
+}
+i.m-hbx {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Ataques e habilidades */
+.m-itens > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.8rem;
+  padding: 0.6rem 0;
+}
+.m-itens > li + li {
+  border-top: 1px solid var(--m-fio);
+}
+.m-itens > .m-com-elemento {
+  padding-left: 0.8rem;
+  border-left: 3px solid var(--m-ec);
+}
+.m-com-elemento .m-editavel svg:first-child {
+  color: var(--m-ec);
+}
+.m-item-texto {
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+.m-editavel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2rem;
+  font-size: 1.08rem;
+  font-weight: 600;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.m-editavel:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.m-item-topo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.m-item-topo .m-editavel {
+  margin-right: auto;
+}
+.m-seta {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: #b9b2a8;
+  transition: transform 0.2s;
+}
+[aria-expanded='false'] > .m-seta {
+  transform: rotate(-90deg);
+}
+.m-custo {
+  padding: 0.1rem 0.5rem;
+  background: #2b2725;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.m-lapis {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: #b9b2a8;
+}
+.m-lapis:hover {
+  color: #fff;
+}
+.m-lapis svg {
+  width: 1rem;
+  height: 1rem;
+}
+.m-rolagens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* Notebook: as mesmas três colunas, mais juntas */
+@container folha (max-width: 1640px) {
+  .m-trio {
+    gap: 0.9rem;
+  }
+  .m-treina .m-li .m-rol {
+    padding: 0 0.15rem 0 0.3rem;
+  }
+  .m-treina .m-li .m-passos button {
+    width: 1.65rem;
+  }
+  .m-treina .m-dp {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+/* Janela menor e tablet deitado: as perícias descem */
+@container folha (max-width: 1200px) {
+  .m-corpo {
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 1.1fr);
+  }
+  .m-tri {
+    order: 3;
+    grid-column: 1 / -1;
+  }
+  .m-portrait {
+    min-height: 22rem;
+  }
+  .m-li .m-rol {
+    min-height: 2.75rem;
+  }
+}
+@container folha (max-width: 800px) {
+  .m-corpo {
+    gap: 1.25rem;
+  }
+  .m-nm {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem;
+  }
+  .m-treina .m-li .m-passos button {
+    width: 1.5rem;
+  }
+}
+/* Celular: retrato, vida e ataques antes das perícias */
+@container folha (max-width: 600px) {
+  .m-top {
+    padding-inline: 1rem;
+  }
+  .m-meta {
+    gap: 0.4rem;
+  }
+  .m-meta > .m-bt,
+  .m-meta > [data-slot='button'] {
+    padding: 0 0.75rem;
+  }
+  .m-meta > .m-fato {
+    padding: 0 0.25rem;
+  }
+  .m-corpo,
+  .m-verso {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1rem 1rem calc(5.5rem + env(safe-area-inset-bottom));
+  }
+  .m-portrait {
+    order: -2;
+    min-height: 17rem;
+  }
+  .m-emblema {
+    width: 8rem;
+  }
+  .m-dir {
+    order: -1;
+  }
+  .m-trio,
+  .m-baixo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .m-nm {
+    font-family: inherit;
+    font-size: 1rem;
+  }
+  .m-treina .m-li .m-passos button {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .m-atb .m-passos {
+    grid-template-columns: auto auto;
+    gap: 1px;
+  }
+  .m-atb .m-passos button {
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: 0;
+  }
+  .m-atb .m-passos button:first-child {
+    order: 2;
+  }
+  .m-li .m-rol {
+    min-height: 2.85rem;
+  }
+  .m-cinza:nth-of-type(2n) {
+    display: none;
+  }
+}
+
+/* Faixas de seção e seus 7 estilos (iguais ao site) */
+.m-tag {
+  position: relative;
+  display: inline-block;
+  background: var(--m-acc);
+  color: var(--m-ink, #fff);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.85rem 0.22rem 0.65rem;
+  transform: skewX(-8deg);
+  margin-bottom: 0.5rem;
+}
+/* Sem faixa escolhida: só o nome, grande. */
+[data-band='auto'] .m-tag {
+  background: none;
+  padding: 0;
+  color: inherit;
+  font-size: 1.35rem;
+  letter-spacing: 0.02em;
+  transform: none;
+}
+[data-band='auto'] .m-tag > span {
+  transform: none;
+}
+.m-tag > span {
+  display: inline-block;
+  transform: skewX(8deg);
+}
+.mysterium-folio[data-band='reta'] .m-tag {
+  transform: none;
+  padding: 0.22rem 0.75rem;
+}
+.mysterium-folio[data-band='reta'] .m-tag > span {
+  transform: none;
+}
+.mysterium-folio[data-band='etiqueta'] .m-tag {
+  transform: none;
+  background: transparent;
+  color: var(--m-acc);
+  border: 1.5px solid var(--m-acc);
+  padding: 0.18rem 0.65rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.1em;
+}
+.mysterium-folio[data-band='etiqueta'] .m-tag > span {
+  transform: none;
+}
+.mysterium-folio[data-band='etiqueta'] .m-tag > span::before {
+  content: '[ ';
+}
+.mysterium-folio[data-band='etiqueta'] .m-tag > span::after {
+  content: ' ]';
+}
+.mysterium-folio[data-band='ornada'] .m-tag {
+  transform: none;
+  background: var(--m-frame2);
+  color: #ece8e1;
+  border-top: 1.5px solid var(--m-acc);
+  border-bottom: 1.5px solid var(--m-acc);
+  padding: 0.22rem 1.05rem;
+  letter-spacing: 0.18em;
+}
+.mysterium-folio[data-band='ornada'] .m-tag > span {
+  transform: none;
+}
+.mysterium-folio[data-band='ornada'] .m-tag::before,
+.mysterium-folio[data-band='ornada'] .m-tag::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  background: var(--m-acc);
+  transform: translateY(-50%) rotate(45deg);
+}
+.mysterium-folio[data-band='ornada'] .m-tag::before {
+  left: -3px;
+}
+.mysterium-folio[data-band='ornada'] .m-tag::after {
+  right: -3px;
+}
+.mysterium-folio[data-band='pincel'] .m-tag {
+  transform: none;
+  padding: 0.28rem 1rem;
+  clip-path: polygon(3% 0%, 98% 7%, 100% 84%, 96% 100%, 2% 93%, 0% 17%);
+}
+.mysterium-folio[data-band='pincel'] .m-tag > span {
+  transform: none;
+}
+.mysterium-folio[data-band='tech'] .m-tag {
+  transform: none;
+  padding: 0.22rem 1rem;
+  letter-spacing: 0.18em;
+  clip-path: polygon(0 0, 100% 0, 100% 60%, calc(100% - 10px) 100%, 0 100%);
+  box-shadow: 2px 2px 0 var(--m-frame2);
+}
+.mysterium-folio[data-band='tech'] .m-tag > span {
+  transform: none;
+}
+.mysterium-folio[data-band='glitch'] .m-tag {
+  transform: none;
+  padding: 0.22rem 0.85rem;
+  letter-spacing: 0.16em;
+  clip-path: polygon(0 0, 100% 0, 100% 72%, 95% 100%, 0 100%);
+}
+.mysterium-folio[data-band='glitch'] .m-tag > span {
+  transform: none;
+  text-shadow:
+    1.5px 0 rgb(255 0 84 / 0.75),
+    -1.5px 0 rgb(0 210 255 / 0.7);
+}
+
+/* Cards estilo Persona/OP2 em Grafite (Ataques, Habilidades, Equipamentos, Rituais) */
+.m-p5 {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.m-p5c {
+  position: relative;
+  background: #121110;
+  border: 1.5px solid var(--m-frame);
+  box-shadow: 4px 4px 0 rgb(0 0 0 / 0.55);
+}
+.m-p5h {
+  background: var(--m-acc);
+  color: var(--m-ink, #fff);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.28rem 0.65rem 0.36rem;
+  clip-path: polygon(0 0, 100% 0, 99% 100%, 1% 92%);
+}
+.m-p5t {
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.m-p5cst {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgb(0 0 0 / 0.3);
+  color: #fff;
+  padding: 0.12rem 0.42rem;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.m-p5b {
+  padding: 0.5rem 0.7rem 0.58rem;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: #dcd5c6;
+}
+.m-p5c-elem {
+  border-color: var(--m-ec);
+  box-shadow:
+    4px 4px 0 rgb(0 0 0 / 0.55),
+    inset 0 22px 34px -26px var(--m-ec);
+}
+.m-p5c-elem .m-p5h {
+  background: var(--m-ec);
+  color: #ffffff;
+}
+
+/* Verso: cartões de relação e história */
+.m-vcard {
+  position: relative;
+  border: 1px solid var(--m-frame);
+  background: #171514;
+  border-radius: 4px;
+  padding: 0.55rem 0.65rem 0.55rem 0.85rem;
+  display: flex;
+  gap: 0.5rem;
+  overflow: hidden;
+}
+.m-vcard::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--m-acc);
+}
+.m-vcard-pos::before {
+  background: #56c06a;
+}
+.m-vcard-neg::before {
+  background: #d4554f;
+}
+.m-vcard-neu::before {
+  background: #8d8578;
+}
+.m-vfoto {
+  width: 54px;
+  height: 54px;
+  border-radius: 5px;
+  background: #0e0d0c;
+  border: 1px solid var(--m-frame);
+  box-shadow: 0 2px 7px rgb(0 0 0 / 0.45);
+  cursor: pointer;
+}
+.m-vfoto-ph {
+  width: 54px;
+  height: 54px;
+  border-radius: 5px;
+  flex: 0 0 auto;
+  background: #141211;
+  border: 1px dashed var(--m-frame);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--m-acc);
+  font-size: 1.15rem;
+  opacity: 0.75;
+}
+.m-itemfoto {
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.03);
+  border: 1px solid var(--m-frame2);
+  cursor: pointer;
+}
+.m-vnome {
+  font-family: var(--m-title-font, var(--font-heading));
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #ece8e1;
+}
+.m-vdots {
+  display: flex;
+  gap: 3px;
+}
+.m-vdots > i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid var(--m-frame);
+}
+.m-vdots > i.on {
+  background: #56c06a;
+  border-color: #56c06a;
+}
+.m-vdots > i.neg.on {
+  background: #d4554f;
+  border-color: #d4554f;
+}
+.m-vtier {
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  color: #c9c0b2;
+  text-transform: uppercase;
+}
+.m-vtier > strong {
+  color: #6cc47a;
+}
+.m-vtier.neg > strong {
+  color: #d4554f;
+}
+.m-vhist {
+  background: #171514;
+  border-left: 3px solid var(--m-acc);
+  border-radius: 0 4px 4px 0;
+  padding: 0.65rem 0.85rem;
+}
+.m-armorrule {
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: #c7bfb2;
+  background: var(--m-frame2);
+  border-left: 2px solid var(--m-acc);
+  padding: 0.5rem 0.7rem;
+  border-radius: 0 4px 4px 0;
+}
+.m-armorrule .m-arh {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--m-acc);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.68rem;
+  margin-right: 0.4rem;
+}

@@ -1,0 +1,85 @@
+/*
+ * Tudo cresce junto com a tela, pela largura e pela altura: 16 px no celular e no notebook,
+ * perto de 19 em 1920 × 1080 e 24 em 2560 × 1440.
+ */
+html {
+  font-size: clamp(16px, min(0.72vw + 5.6px, 1.95vh), 26px);
+}
+
+/* Trocas de tela (ver lib/page-transition.ts). `data-troca` diz como a tela nova entra. */
+::view-transition-group(*) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+::view-transition-old(root) {
+  animation: troca-apaga 0.2s both;
+}
+::view-transition-new(root) {
+  animation: troca-entra 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+/* Na ficha, a tela nova cobre a antiga: a maré sobe, ou o corte abre. */
+:is([data-troca='mare'], [data-troca='corte'])::view-transition-old(root) {
+  animation: troca-fica 0.75s both;
+}
+[data-troca='mare']::view-transition-new(root) {
+  animation: troca-mare 0.75s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+}
+[data-troca='corte']::view-transition-new(root) {
+  animation: troca-corte 0.65s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+}
+@keyframes troca-apaga {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes troca-fica {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes troca-entra {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+@keyframes troca-mare {
+  from {
+    clip-path: polygon(0 105%, 25% 112%, 50% 104%, 75% 112%, 100% 105%, 100% 120%, 0 120%);
+  }
+  to {
+    clip-path: polygon(0 -10%, 25% -3%, 50% -11%, 75% -3%, 100% -10%, 100% 120%, 0 120%);
+  }
+}
+@keyframes troca-corte {
+  from {
+    clip-path: polygon(60% 0, 60% 0, 40% 100%, 40% 100%);
+  }
+  to {
+    clip-path: polygon(-25% 0, 125% 0, 125% 100%, -25% 100%);
+  }
+}
+
+/* Cartões da lista entram um depois do outro (`--i` é a posição). */
+@keyframes cartao-sobe {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+/* Animações desligadas em Configurações, ou no sistema operacional. */
+.sem-animacao *,
+.sem-animacao *::before,
+.sem-animacao *::after {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

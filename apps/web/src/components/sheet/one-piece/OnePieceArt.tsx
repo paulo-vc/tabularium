@@ -1,4 +1,5 @@
 /** Desenhos da ficha de One Piece: traço gerado aqui mesmo, sem arte oficial nem imagens. */
+import { useId } from 'react';
 
 const times = <T,>(count: number, draw: (index: number) => T): T[] =>
   Array.from({ length: count }, (_, index) => draw(index));
@@ -41,22 +42,59 @@ export function SeaChart() {
   );
 }
 
+const CLOUDS = [
+  [60, 30, 260],
+  [90, 38, 180],
+  [130, 46, 90],
+  [520, 66, 320],
+  [560, 74, 200],
+  [900, 26, 200],
+  [880, 34, 290],
+  [960, 42, 120],
+  [1060, 84, 130],
+] as const;
+
+/** O mar atrás da folha: faixas chapadas de céu, sol riscado, um navio e ondas em camadas. */
+export function SeaScene() {
+  return (
+    <div aria-hidden className="op-cena">
+      <svg className="op-nuvens" viewBox="0 0 2400 160" preserveAspectRatio="none">
+        {[0, 1200].flatMap((shift) =>
+          CLOUDS.map(([x, y, length]) => (
+            <path key={`${shift}-${x}`} d={`M${x + shift} ${y}h${length}`} />
+          )),
+        )}
+      </svg>
+      <i className="op-astro" />
+      <svg className="op-barco" viewBox="0 0 160 110">
+        <path d="M8 78c20 6 40 7 62 7c30 0 55-3 76-12l6 2c-4 15-13 26-24 35H30C18 102 11 92 8 78zM118 73l34-17 2 3-28 16zM37 12h3v72h-3zM76 2h3.4v84H76zM112 18h3v62h-3z" />
+        <path d="M24 22q15 5 30 0q5 13 1 25q-17 6-33 0q4-13 2-25zM20 51q18 6 37 0q4 11 1 20q-19 6-39 0q4-11 1-20zM60 12q18 6 36 0q6 15 1 29q-19 7-38 0q5-15 1-29zM56 45q21 7 44 0q5 13 1 25q-23 7-46 0q5-13 1-25zM101 28q13 4 26 0q4 10 1 19q-14 5-28 0q3-9 1-19zM98 50q16 5 32 0q3 10 0 18q-17 5-33 0q3-9 1-18z" />
+        <path d="M79 2l17 4-17 5zM40 12l12 3-12 4z" />
+      </svg>
+      {times(5, (i) => (
+        <i key={i} className="op-onda" />
+      ))}
+    </div>
+  );
+}
+
 const INK = '#22170e';
 const PAPER = '#cbb688';
 
 /** Gravura do cartaz sem retrato: uma figura de costas contra o sol. */
 export function Engraving() {
+  const sun = useId();
   return (
     <svg viewBox="0 0 300 264" preserveAspectRatio="xMidYMid slice" aria-hidden>
       <rect width="300" height="264" fill={PAPER} />
       <defs>
-        <mask id="op-sol">
+        <mask id={sun}>
           <rect width="300" height="264" fill="#fff" />
           <circle cx="186" cy="112" r="60" fill="#000" />
         </mask>
       </defs>
       <g stroke={INK} fill="none">
-        <g mask="url(#op-sol)">
+        <g mask={`url(#${sun})`}>
           {times(36, (i) => (
             <path key={i} d={`M0 ${i * 5 + 2}H300`} strokeWidth={r(2.7 - i * 0.06)} />
           ))}

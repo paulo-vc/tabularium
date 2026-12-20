@@ -1,0 +1,127 @@
+/* Cartão de ficha: em cima, o personagem na cena do sistema dele; embaixo, nome e recursos. */
+.cartao-ficha {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: var(--card);
+  color: var(--card-foreground);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: cartao-sobe 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(min(var(--i, 0), 10) * 60ms);
+}
+a:hover > .cartao-ficha {
+  transform: translateY(-0.35rem);
+}
+a:active > .cartao-ficha {
+  transform: scale(0.985);
+}
+.cartao-figura {
+  position: relative;
+  isolation: isolate;
+  flex: 1 0 auto;
+  height: var(--figura, 17rem);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--sistema, var(--traco)) 26%, var(--card));
+}
+.cartao-retrato {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+a:hover .cartao-retrato {
+  transform: scale(1.04);
+}
+.cartao-retrato > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 15%;
+}
+.cartao-inicial {
+  display: grid;
+  place-items: center;
+  width: 8rem;
+  height: 8rem;
+  background: var(--sistema, var(--traco));
+  color: var(--card);
+  font: 700 4rem/1 var(--font-heading);
+}
+.cartao-legenda {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1rem 1.15rem 1.1rem;
+}
+.cartao-legenda h3 {
+  font-size: 1.5rem;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+/* O movimento de fundo só corre no cartão apontado: uma lista longa não pesa. */
+.cartao-figura :is(.op-cena, .m-cena) * {
+  animation-play-state: paused;
+}
+a:hover .cartao-figura :is(.op-cena, .m-cena) * {
+  animation-play-state: running;
+}
+.cartao-figura .op-astro {
+  animation: none;
+}
+
+/* One Piece: o cartaz pregado sobre o mar */
+.cartao-ficha.op-cores {
+  background: var(--mar4);
+}
+.cartao-ficha.op-cores h3 {
+  font-family: 'IM Fell English', serif;
+  font-size: 1.85rem;
+  font-weight: 400;
+  text-transform: none;
+}
+.cartao-ficha .op-cartaz {
+  inset: 1.1rem auto auto 50%;
+  width: 14rem;
+  margin-left: -7rem;
+  position: absolute;
+  display: block;
+}
+
+/* Ordem Paranormal 2: o corte e o círculo ritual */
+.cartao-ordem,
+.cartao-ordem .cartao-figura {
+  background: #0d0c0c;
+}
+.cartao-ordem h3 {
+  color: var(--m-acc);
+  font-family: var(--m-title-font, var(--font-heading));
+  text-transform: uppercase;
+}
+.cartao-ordem .m-rito {
+  top: 50%;
+  left: 50%;
+  width: 30rem;
+  height: 30rem;
+  margin: -15rem 0 0 -15rem;
+}
+.cartao-ordem .m-cinza {
+  display: none;
+}
+.cartao-ordem .m-emblema {
+  width: 8rem;
+  animation: none;
+}
+
+/* No celular, mais baixo: cabem mais fichas na tela. */
+@media (max-width: 40rem) {
+  .cartao-figura {
+    height: 12.5rem;
+  }
+  .cartao-ficha .op-cartaz {
+    width: 10.2rem;
+    margin-left: -5.1rem;
+    padding: 0.75rem 0.8rem;
+  }
+}

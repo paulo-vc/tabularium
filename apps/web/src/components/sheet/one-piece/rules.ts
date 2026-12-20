@@ -100,10 +100,10 @@ export const HAKI: Record<HakiId, { name: string; traits: readonly string[] }> =
 };
 
 export const THEMES = [
-  ['mar', 'Mar aberto', '#0d1a1e'],
-  ['carmesim', 'Carmesim', '#4a1614'],
-  ['marinha', 'Marinha', '#23406b'],
-  ['nanquim', 'Nanquim', '#131312'],
+  ['mar', 'Mar aberto', '#1f7386'],
+  ['carmesim', 'Pôr do sol', '#cf5535'],
+  ['marinha', 'Noite', '#1e335e'],
+  ['nanquim', 'Tempestade', '#71818a'],
 ] as const;
 
 // ---------- Leitura da ficha ----------

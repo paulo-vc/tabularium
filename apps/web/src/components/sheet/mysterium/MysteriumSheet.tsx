@@ -13,20 +13,14 @@ import {
 } from '@tabula/domain';
 import {
   ChevronDownIcon,
-  ChevronRightIcon,
   DicesIcon,
   MinusIcon,
   PencilIcon,
   PlusIcon,
-  ShieldIcon,
-  SwordIcon,
-  SwordsIcon,
-  TagIcon,
   Trash2Icon,
 } from 'lucide-react';
 import { useContext, useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
 import {
   Dialog,
   DialogContent,
@@ -47,17 +41,19 @@ import {
 import { Textarea } from '@/components/ui/textarea';
 import { sheetImagesChars } from '@/lib/image-processing';
 import { cn } from '@/lib/utils';
-import { attackExpression, RollContext, RollModeBar } from '../roll-context';
+import { attackExpression, RollContext } from '../roll-context';
+import { SheetBar } from '../SheetBar';
 import { ResourceVital } from '../SheetVitals';
 import { useDraft } from '../use-draft';
 import { MysteriumCustomizer } from './MysteriumCustomizer';
-import { BandTag, MysteriumDie, UmbralSigil } from './MysteriumGlyphs';
+import { BandTag, MysteriumDie, MysteriumScene, UmbralSigil } from './MysteriumGlyphs';
 import {
   MysteriumImagePicker,
   MysteriumLightbox,
   MysteriumPortraitStage,
   MysteriumThumb,
 } from './MysteriumMedia';
+import './mysterium.css';
 import { MysteriumVerso } from './MysteriumVerso';
 import {
   isUmbralElement,
@@ -123,6 +119,19 @@ type FrontDialog =
   | { kind: 'habilidade'; item: ListItem | null }
   | { kind: 'pericia_extra'; item: ListItem | null };
 
+type Side = 'frente' | 'verso' | 'anotacoes';
+const SIDES: readonly (readonly [Side, string])[] = [
+  ['frente', 'Frente'],
+  ['verso', 'Verso'],
+  ['anotacoes', 'Anotações'],
+];
+/** Nos dados de passo, vantagem e desvantagem sobem e descem um dado. */
+const STEP_LABELS = [
+  ['desvantagem', '−1 passo'],
+  ['normal', 'Normal'],
+  ['vantagem', '+1 passo'],
+] as const;
+
 export function MysteriumSheet({
   sheetId,
   sheetName,
@@ -134,6 +143,10 @@ export function MysteriumSheet({
   onChange,
   newItemId,
   notes,
+  back,
+  tools,
+  menu,
+  rest,
 }: {
   sheetId: string;
   sheetName: string;
@@ -145,10 +158,16 @@ export function MysteriumSheet({
   onChange: (fieldId: string, value: FieldValue) => void;
   newItemId: () => string;
   notes?: ReactNode | undefined;
+  /** Da página: voltar, dados e bônus, o menu e o descanso, que aqui ficam na ficha. */
+  back: ReactNode;
+  tools: ReactNode;
+  menu: ReactNode;
+  rest: ReactNode;
 }) {
   const roller = useContext(RollContext);
-  const [view, setView] = useState<'frente' | 'verso' | 'anotacoes'>('frente');
-  const [trainedOnly, setTrainedOnly] = useState(false);
+  const [view, setView] = useState<Side>('frente');
+  const [direction, setDirection] = useState<1 | -1>(1);
+  const [training, setTraining] = useState(false);
   const [collapsedHabs, setCollapsedHabs] = useState<Set<string>>(() => new Set());
   const [dialog, setDialog] = useState<FrontDialog | null>(null);
   const [lightbox, setLightbox] = useState<{ src: string; title: string } | null>(null);
@@ -182,7 +201,6 @@ export function MysteriumSheet({
 
   const theme = themeById(themeId);
   const effectiveAccent = resolveAccent(theme, customColor);
-  const resolvedBand = bandStyle === 'auto' ? theme.band : bandStyle;
   const resolvedFinish = dieFinishSetting === 'auto' ? theme.finish : dieFinishSetting;
 
   // Dados principais do agente
@@ -312,818 +330,616 @@ export function MysteriumSheet({
     onChange('perfil', next);
   };
 
-  return (
-    <div className="space-y-3 pb-16 md:pb-4">
-      {/* Barra de navegação Frente / Verso / Anotações + Passo + Personalizar */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div
-          role="tablist"
-          aria-label="Lados da ficha"
-          className="bg-card inline-flex items-center gap-0.5 rounded border p-0.5"
+  const boxes = (
+    <>
+      <BoxResource
+        label="PV"
+        current={pv.current}
+        max={pvMax}
+        color="var(--m-acc)"
+        ink="var(--m-ink)"
+        budgetInfo={`Orçamento PV + PD: ${budgetPvPd} (falta ${saldoPvPd})`}
+        onCurrent={(next) => setResourceCur('pv', next, pvMax)}
+        onMax={(next) => setResourceMax('pv', next)}
+      />
+      <BoxResource
+        label="PD"
+        current={pd.current}
+        max={pdMax}
+        color="#2f7fd6"
+        ink="#fff"
+        budgetInfo={`Orçamento PV + PD: ${budgetPvPd} (falta ${saldoPvPd})`}
+        onCurrent={(next) => setResourceCur('pd', next, pdMax)}
+        onMax={(next) => setResourceMax('pd', next)}
+      />
+      <div className="m-linha">
+        <strong className="m-num">RD {armadura}</strong>
+        <button
+          type="button"
+          aria-label="Diminuir Armadura RD"
+          disabled={armadura <= 0}
+          onClick={() => onChange('armadura', Math.max(0, armadura - 1))}
+          className="m-bt m-bt-q"
         >
-          {(
-            [
-              ['frente', 'Frente'],
-              ['verso', 'Verso'],
-              ...(notes ? [['anotacoes', 'Anotações'] as const] : []),
-            ] as const
-          ).map(([id, label]) => (
-            <button
-              key={id}
-              type="button"
-              role="tab"
-              aria-selected={view === id}
-              onClick={() => setView(id)}
-              className={cn(
-                'font-heading rounded px-3 py-1 text-xs font-semibold tracking-wider uppercase transition-colors',
-                view === id
-                  ? 'bg-secondary text-foreground'
-                  : 'text-muted-foreground hover:text-foreground',
-              )}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-
-        <div className="flex items-center gap-2">
-          <RollModeBar />
-          <MysteriumCustomizer
-            themeId={themeId}
-            customColor={customColor}
-            effectiveAccent={effectiveAccent}
-            bandStyle={bandStyle}
-            frameStyle={frameStyle}
-            portraitStyle={portraitStyle}
-            dieFinish={dieFinishSetting}
-            onChange={onChange}
-          />
+          −
+        </button>
+        <button
+          type="button"
+          aria-label="Aumentar Armadura RD"
+          disabled={armadura >= 30}
+          onClick={() => onChange('armadura', Math.min(30, armadura + 1))}
+          className="m-bt m-bt-q"
+        >
+          +
+        </button>
+        <div className="m-recurso" title={profile.summary}>
+          <span>{profile.resource}</span>
+          {Array.from({ length: profile.maxBoxes }, (_, i) => {
+            const filled = i < recursoPerfil;
+            return (
+              <button
+                key={i}
+                type="button"
+                aria-label={`${profile.resource} ${i + 1}`}
+                aria-pressed={filled}
+                onClick={() =>
+                  onChange('recurso_perfil', filled && i + 1 === recursoPerfil ? i : i + 1)
+                }
+                className="m-hbx"
+              />
+            );
+          })}
         </div>
       </div>
+    </>
+  );
 
-      {/* Folha personalizada Mysterium em Grafite */}
-      {view === 'anotacoes' && notes ? (
-        <div className="bg-card rounded border p-4">{notes}</div>
-      ) : (
-        <div
-          // A folha é sempre escura: dentro dela valem as cores do tema escuro.
-          className={cn('dark mysterium-folio', `m-frame-${frameStyle}`)}
-          data-band={resolvedBand}
-          data-theme={theme.id}
-          style={themeVars(effectiveAccent, theme.font)}
-        >
-          <div aria-hidden className="m-fr" />
-          <div aria-hidden className="m-tex" />
-          <div className="m-pad">
-            {/* Cabeçalho editorial da ficha */}
-            <header className="m-top">
-              <div className="min-w-0 flex-1">
-                {editingName ? (
-                  <Input
-                    aria-label="Editar nome do agente"
-                    value={nameDraft}
-                    maxLength={100}
-                    autoFocus
-                    onChange={(event) => setNameDraft(event.target.value)}
-                    onBlur={() => {
-                      setEditingName(false);
-                      if (nameDraft.trim() && nameDraft.trim() !== sheetName) {
-                        onRename(nameDraft.trim());
-                      } else {
-                        setNameDraft(sheetName);
-                      }
-                    }}
-                    onKeyDown={(event) => {
-                      if (event.key === 'Enter') (event.target as HTMLInputElement).blur();
-                      if (event.key === 'Escape') {
-                        setNameDraft(sheetName);
-                        setEditingName(false);
-                      }
-                    }}
-                    className="m-name-input h-12 max-w-lg text-3xl font-extrabold uppercase"
-                  />
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setNameDraft(sheetName);
-                      setEditingName(true);
-                    }}
-                    title="Clique para editar o nome"
-                    className="m-name text-left hover:opacity-90"
-                  >
-                    {sheetName || 'Sem nome'}
-                  </button>
-                )}
-              </div>
-
-              <div className="m-meta">
+  const skillsSection = (
+    <section className={cn('m-tri', training && 'm-treina')}>
+      <Titulo
+        action={
+          <button
+            type="button"
+            aria-pressed={training}
+            title={`Teto do nível ${nivel}: d${passoTeto}`}
+            onClick={() => setTraining((on) => !on)}
+            className={cn('m-bt', training && 'm-bt-forte')}
+          >
+            {training ? 'Pronto' : 'Treinar'}{' '}
+            <span className={cn(passosUsados > passosLimite && 'm-estourou')}>
+              {passosUsados}/{passosLimite}
+            </span>
+          </button>
+        }
+      >
+        Atributos e perícias
+      </Titulo>
+      <div className="m-trio">
+        {MYSTERIUM_ATTRS.map((attr) => {
+          const raw = typeof values[attr.id] === 'string' ? (values[attr.id] as string) : 'd6';
+          const sides = attrSides[attr.id];
+          const step = stepIndexOf(raw);
+          return (
+            <div key={attr.id}>
+              <div className="m-atb">
                 <button
                   type="button"
-                  onClick={cycleProfile}
-                  title="Clique para alternar o Perfil (Executor · Analista · Vigilante)"
-                  className="m-tagb"
+                  aria-label={`Rolar ${attr.label}`}
+                  title={`Rolar ${attr.label} (d${sides})`}
+                  onClick={() => rollStep(attr.label, [sides])}
+                  className="m-rol"
                 >
-                  <span>{profile.name}</span>
+                  <MysteriumDie sides={sides} accent finish={resolvedFinish} className="m-dg" />
+                  <strong>{attr.label}</strong>
                 </button>
-
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <button type="button" className="m-voc" title="Editar vocação">
-                      {vocacao || 'Vocação…'}
-                    </button>
-                  </PopoverTrigger>
-                  <PopoverContent className="w-64 space-y-2 p-3">
-                    <Label htmlFor="m-voc-edit" className="text-xs uppercase">
-                      Vocação (profissão)
-                    </Label>
-                    <Input
-                      id="m-voc-edit"
-                      value={vocacao}
-                      placeholder="Ex.: Investigadora, Médico…"
-                      onChange={(event) => onChange('vocacao', event.target.value)}
-                    />
-                  </PopoverContent>
-                </Popover>
-
-                <div className="inline-flex items-center gap-1.5">
-                  <span className="m-metadot">Nível</span>
-                  <Popover>
-                    <PopoverTrigger asChild>
-                      <button type="button" className="m-lvl" aria-label={`Nível ${nivel}`}>
-                        <span>{nivel}</span>
-                      </button>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-52 space-y-2 p-3">
-                      <Label className="text-xs uppercase">Nível do agente (1–10)</Label>
-                      <div className="flex items-center gap-2">
-                        <Button
-                          type="button"
-                          size="icon"
-                          variant="outline"
-                          className="size-8"
-                          disabled={nivel <= 1}
-                          onClick={() => onChange('nivel', Math.max(1, nivel - 1))}
-                        >
-                          <MinusIcon className="size-3.5" />
-                        </Button>
-                        <span className="flex-1 text-center font-mono text-lg font-bold">
-                          {nivel}
-                        </span>
-                        <Button
-                          type="button"
-                          size="icon"
-                          variant="outline"
-                          className="size-8"
-                          disabled={nivel >= 10}
-                          onClick={() => onChange('nivel', Math.min(10, nivel + 1))}
-                        >
-                          <PlusIcon className="size-3.5" />
-                        </Button>
-                      </div>
-                      <p className="text-muted-foreground text-[11px]">
-                        Teto das perícias: <strong>d{passoTeto}</strong>
-                      </p>
-                    </PopoverContent>
-                  </Popover>
-                </div>
-
-                <div className="inline-flex items-center gap-1.5">
-                  <span className="m-metadot">AC</span>
-                  <Popover>
-                    <PopoverTrigger asChild>
-                      <button type="button" className="m-ac" aria-label={`AC ${ac}%`}>
-                        <span>{ac}%</span>
-                      </button>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-52 space-y-2 p-3">
-                      <Label htmlFor="m-ac-edit" className="text-xs uppercase">
-                        Ascensão Cósmica (%)
-                      </Label>
-                      <Input
-                        id="m-ac-edit"
-                        type="number"
-                        min={0}
-                        max={100}
-                        value={ac}
-                        onChange={(event) =>
-                          onChange(
-                            'ac',
-                            Math.max(
-                              0,
-                              Math.min(100, Number.parseInt(event.target.value, 10) || 0),
-                            ),
-                          )
-                        }
-                      />
-                    </PopoverContent>
-                  </Popover>
+                <div className="m-passos">
+                  <button
+                    type="button"
+                    aria-label={`Aumentar ${attr.label}`}
+                    disabled={step >= DICE_STEPS.length - 1}
+                    onClick={() => stepField(attr.id, raw, 1)}
+                  >
+                    +
+                  </button>
+                  <button
+                    type="button"
+                    aria-label={`Diminuir ${attr.label}`}
+                    disabled={step <= 0}
+                    onClick={() => stepField(attr.id, raw, -1)}
+                  >
+                    −
+                  </button>
                 </div>
               </div>
-            </header>
-
-            {view === 'verso' ? (
-              <MysteriumVerso values={values} onChange={onChange} newItemId={newItemId} />
-            ) : (
-              /* FRENTE — 3 colunas estilo Estúdio OP2 em Grafite */
-              <div className="m-body">
-                {/* COLUNA ESQUERDA: Atributos + Perícias */}
-                <div className="m-col-l space-y-3.5">
-                  <div>
-                    <BandTag>Atributos</BandTag>
-                    <div className="m-attrtiles">
-                      {MYSTERIUM_ATTRS.map((attr) => {
-                        const rawVal =
-                          typeof values[attr.id] === 'string' ? (values[attr.id] as string) : 'd6';
-                        const sides = attrSides[attr.id];
-                        const idx = stepIndexOf(rawVal);
-                        return (
-                          <div key={attr.id} className="m-att5">
-                            <div className="m-a5h">
-                              <span>{attr.label}</span>
-                            </div>
-                            <div className="flex flex-col items-center gap-1.5 px-1 pt-2 pb-1">
-                              <button
-                                type="button"
-                                aria-label={`Rolar ${attr.label}`}
-                                title={`Rolar ${attr.label} (d${sides})`}
-                                onClick={() => rollStep(attr.label, [sides])}
-                                className="group inline-flex items-center justify-center rounded transition-transform hover:scale-105 active:scale-95"
-                              >
-                                <MysteriumDie
-                                  sides={sides}
-                                  accent
-                                  finish={resolvedFinish}
-                                  size={40}
-                                />
-                              </button>
-                              <div className="flex items-center gap-1">
-                                <button
-                                  type="button"
-                                  aria-label={`Diminuir ${attr.label}`}
-                                  disabled={idx <= 0}
-                                  onClick={() => stepField(attr.id, rawVal, -1)}
-                                  className="m-stepbtn"
-                                >
-                                  −
-                                </button>
-                                <span className="text-muted-foreground min-w-6 text-center font-mono text-[11px] font-semibold">
-                                  d{sides}
-                                </span>
-                                <button
-                                  type="button"
-                                  aria-label={`Aumentar ${attr.label}`}
-                                  disabled={idx >= DICE_STEPS.length - 1}
-                                  onClick={() => stepField(attr.id, rawVal, 1)}
-                                  className="m-stepbtn"
-                                >
-                                  +
-                                </button>
-                              </div>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  <div>
-                    <div className="mb-2 flex flex-wrap items-center justify-between gap-1.5">
-                      <BandTag className="mb-0">Perícias</BandTag>
-                      <div className="flex items-center gap-1.5 text-[11px]">
-                        <span
-                          className={cn(
-                            'rounded border px-1.5 py-0.5 font-mono text-[10px]',
-                            passosUsados > passosLimite
-                              ? 'border-destructive text-destructive'
-                              : 'border-border text-muted-foreground',
-                          )}
-                          title={`Teto do nível ${nivel}: d${passoTeto}`}
-                        >
-                          {passosUsados}/{passosLimite} · máx d{passoTeto}
-                        </span>
-                        <button
-                          type="button"
-                          aria-pressed={trainedOnly}
-                          onClick={() => setTrainedOnly((v) => !v)}
-                          className={cn(
-                            'rounded border px-1.5 py-0.5 text-[10px] transition-colors',
-                            trainedOnly
-                              ? 'border-foreground bg-secondary text-foreground font-semibold'
-                              : 'border-border text-muted-foreground hover:text-foreground',
-                          )}
-                        >
-                          Treinadas
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className="space-y-2.5">
-                      {MYSTERIUM_ATTRS.map((attr) => {
-                        const aSides = attrSides[attr.id];
-                        const skills = MYSTERIUM_SKILLS[attr.id].filter((skill) => {
-                          if (!trainedOnly) return true;
-                          return sidesOf(values[`${skill.id}_dado`], 4) > 4;
-                        });
-                        if (skills.length === 0) return null;
-                        return (
-                          <div key={attr.id} className="m-skgroup">
-                            <div className="m-skgh">
-                              <span>{attr.label}</span>
-                              <MysteriumDie
-                                sides={aSides}
-                                accent
-                                finish={resolvedFinish}
-                                size={18}
-                              />
-                            </div>
-                            <div className="m-skrows">
-                              {skills.map((skill) => {
-                                const fieldId = `${skill.id}_dado`;
-                                const rawVal =
-                                  typeof values[fieldId] === 'string'
-                                    ? (values[fieldId] as string)
-                                    : 'd4';
-                                const sSides = sidesOf(rawVal, 4);
-                                const trained = sSides > 4;
-                                const idx = stepIndexOf(rawVal);
-                                // O calculado da perícia já traz os bônus ativos da ficha.
-                                const bonus = Math.trunc(derivedNum(derived, skill.id));
-                                return (
-                                  <div key={skill.id} className="m-sk group">
-                                    <span
-                                      className={cn(
-                                        'm-skn',
-                                        trained && 'text-foreground font-bold',
-                                      )}
-                                      title={skill.label}
-                                    >
-                                      {skill.label}
-                                    </span>
-                                    <div className="flex shrink-0 items-center gap-0.5">
-                                      <button
-                                        type="button"
-                                        aria-label={`Diminuir ${skill.label}`}
-                                        disabled={idx <= 0}
-                                        onClick={() => stepField(fieldId, rawVal, -1)}
-                                        className="m-skadj"
-                                      >
-                                        −
-                                      </button>
-                                      <button
-                                        type="button"
-                                        aria-label={`Rolar ${skill.label}`}
-                                        title={`Rolar ${skill.label}: d${aSides} + d${sSides}${withModifier(bonus)}`}
-                                        onClick={() =>
-                                          rollStep(skill.label, [aSides, sSides], bonus)
-                                        }
-                                        className="m-skcombo"
-                                      >
-                                        <MysteriumDie
-                                          sides={sSides}
-                                          accent={trained}
-                                          finish={resolvedFinish}
-                                          size={20}
-                                        />
-                                        <i>+</i>
-                                        <MysteriumDie
-                                          sides={aSides}
-                                          accent
-                                          finish={resolvedFinish}
-                                          size={20}
-                                        />
-                                        {bonus !== 0 && <b>{withModifier(bonus)}</b>}
-                                      </button>
-                                      <button
-                                        type="button"
-                                        aria-label={`Aumentar ${skill.label}`}
-                                        disabled={idx >= DICE_STEPS.length - 1}
-                                        onClick={() => stepField(fieldId, rawVal, 1)}
-                                        className="m-skadj"
-                                      >
-                                        +
-                                      </button>
-                                    </div>
-                                  </div>
-                                );
-                              })}
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-
-                    {/* Aptidões e perícias extras */}
-                    <div className="mt-2.5 border-t border-white/10 pt-2">
-                      <div className="mb-1 flex items-center justify-between">
-                        <span className="text-muted-foreground text-[10px] font-semibold tracking-wider uppercase">
-                          Aptidões &amp; extras
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => setDialog({ kind: 'pericia_extra', item: null })}
-                          className="text-muted-foreground hover:text-foreground inline-flex items-center gap-0.5 text-[10px] font-medium"
-                        >
-                          <PlusIcon className="size-3" /> Adicionar
-                        </button>
-                      </div>
-                      {periciasExtras.length > 0 && (
-                        <div className="m-skrows">
-                          {periciasExtras.map((item) => {
-                            const nome = strItem(item, 'nome') || 'Aptidão';
-                            const base = (strItem(item, 'base', 'mente') ||
-                              'mente') as MysteriumAttrId;
-                            const sSides = sidesOf(strItem(item, 'dado', 'd4'), 4);
-                            const aSides = attrSides[base] ?? 6;
-                            return (
-                              <div key={item.id} className="m-sk">
-                                <button
-                                  type="button"
-                                  onClick={() => setDialog({ kind: 'pericia_extra', item })}
-                                  className="m-skn text-left hover:underline"
-                                >
-                                  {nome}
-                                </button>
-                                <button
-                                  type="button"
-                                  aria-label={`Rolar ${nome}`}
-                                  onClick={() => rollStep(nome, [aSides, sSides])}
-                                  className="m-skcombo"
-                                >
-                                  <MysteriumDie
-                                    sides={sSides}
-                                    accent={sSides > 4}
-                                    finish={resolvedFinish}
-                                    size={20}
-                                  />
-                                  <i>+</i>
-                                  <MysteriumDie
-                                    sides={aSides}
-                                    accent
-                                    finish={resolvedFinish}
-                                    size={20}
-                                  />
-                                </button>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-
-                {/* COLUNA CENTRAL: Retrato imponente + Condições */}
-                <div className="m-col-c flex flex-col gap-2.5">
-                  <MysteriumPortraitStage
-                    sheetId={sheetId}
-                    sheetName={sheetName}
-                    portrait={portrait}
-                    portraitStyle={portraitStyle}
-                    zoom={retratoZoom}
-                    posX={retratoX}
-                    posY={retratoY}
-                    flipH={retratoFlipH}
-                    flipV={retratoFlipV}
-                    onChange={onChange}
-                  />
-
-                  {/* Condições ativas na base do retrato */}
-                  <div className="bg-background/50 flex flex-wrap items-center gap-1.5 rounded border border-white/10 px-2.5 py-2">
-                    <Popover>
-                      <PopoverTrigger asChild>
-                        <button
-                          type="button"
-                          className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-xs font-medium"
-                        >
-                          <TagIcon className="size-3.5" /> Condições
-                        </button>
-                      </PopoverTrigger>
-                      <PopoverContent className="w-64 space-y-2 p-3">
-                        <p className="text-xs font-semibold tracking-wide uppercase">Condições</p>
-                        <div className="grid grid-cols-2 gap-1.5">
-                          {(conditionsField?.options ?? []).map((opt) => (
-                            <label
-                              key={opt.value}
-                              className="flex cursor-pointer items-center gap-1.5 text-xs"
-                            >
-                              <Checkbox
-                                checked={activeConditions.includes(opt.value)}
-                                onCheckedChange={() => toggleCondition(opt.value)}
-                              />
-                              <span>{opt.label}</span>
-                            </label>
-                          ))}
-                        </div>
-                      </PopoverContent>
-                    </Popover>
-                    {activeConditions.length === 0 ? (
-                      <span className="text-muted-foreground/60 text-[11px]">Nenhuma ativa</span>
-                    ) : (
-                      activeConditions.map((cid) => {
-                        const lbl =
-                          conditionsField?.options.find((o) => o.value === cid)?.label ?? cid;
-                        return (
+              <ul>
+                {MYSTERIUM_SKILLS[attr.id].map((skill) => {
+                  const fieldId = `${skill.id}_dado`;
+                  const rawSkill =
+                    typeof values[fieldId] === 'string' ? (values[fieldId] as string) : 'd4';
+                  const skillSides = sidesOf(rawSkill, 4);
+                  const skillStep = stepIndexOf(rawSkill);
+                  // O calculado da perícia já traz os bônus ativos da ficha.
+                  const bonus = Math.trunc(derivedNum(derived, skill.id));
+                  return (
+                    <li key={skill.id} className={cn('m-li', skillSides > 4 && 'm-li-treinada')}>
+                      <button
+                        type="button"
+                        aria-label={`Rolar ${skill.label}`}
+                        title={`Rolar ${skill.label}: d${sides} + d${skillSides}${withModifier(bonus)}`}
+                        onClick={() => rollStep(skill.label, [sides, skillSides], bonus)}
+                        className="m-rol"
+                      >
+                        <span className="m-nm">{skill.label}</span>
+                        {bonus !== 0 && <b className="m-num">{withModifier(bonus)}</b>}
+                        <MysteriumDie sides={skillSides} accent={false} className="m-dp" />
+                        <MysteriumDie
+                          sides={sides}
+                          accent
+                          finish={resolvedFinish}
+                          className="m-dp m-do-atributo"
+                        />
+                      </button>
+                      {training && (
+                        <span className="m-passos">
                           <button
-                            key={cid}
                             type="button"
-                            onClick={() => toggleCondition(cid)}
-                            title="Clique para remover"
-                            className="bg-destructive/20 text-destructive border-destructive/40 rounded border px-1.5 py-0.5 text-[11px] font-medium"
+                            aria-label={`Diminuir ${skill.label}`}
+                            disabled={skillStep <= 0}
+                            onClick={() => stepField(fieldId, rawSkill, -1)}
                           >
-                            {lbl} ×
+                            −
                           </button>
-                        );
-                      })
-                    )}
-                  </div>
-                </div>
-
-                {/* COLUNA DIREITA: PV, PD, Armadura, Recurso, Ataques e Habilidades */}
-                <div className="m-col-r space-y-3.5">
-                  {/* Vitais em caixas clicáveis estilo OP2 */}
-                  <div className="space-y-2.5">
-                    <BoxResource
-                      label="PV"
-                      current={pv.current}
-                      max={pvMax}
-                      color="var(--m-acc)"
-                      budgetInfo={`Orçamento PV + PD: ${budgetPvPd} (falta ${saldoPvPd})`}
-                      onCurrent={(next) => setResourceCur('pv', next, pvMax)}
-                      onMax={(next) => setResourceMax('pv', next)}
-                    />
-                    <BoxResource
-                      label="PD"
-                      current={pd.current}
-                      max={pdMax}
-                      color="#2f7fd6"
-                      budgetInfo={`Orçamento PV + PD: ${budgetPvPd} (falta ${saldoPvPd})`}
-                      onCurrent={(next) => setResourceCur('pd', next, pdMax)}
-                      onMax={(next) => setResourceMax('pd', next)}
-                    />
-
-                    {/* Armadura RD + Recurso do Perfil numa linha compacta */}
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-dashed border-white/15 pt-2">
-                      <div className="flex items-center gap-1.5">
-                        <span className="m-rt m-rt-arm">
-                          <ShieldIcon className="size-3" />
-                          <span>RD</span>
+                          <button
+                            type="button"
+                            aria-label={`Aumentar ${skill.label}`}
+                            disabled={skillStep >= DICE_STEPS.length - 1}
+                            onClick={() => stepField(fieldId, rawSkill, 1)}
+                          >
+                            +
+                          </button>
                         </span>
-                        <button
-                          type="button"
-                          aria-label="Diminuir Armadura RD"
-                          onClick={() => onChange('armadura', Math.max(0, armadura - 1))}
-                          className="m-hpbtn"
-                        >
-                          −
-                        </button>
-                        <span className="min-w-5 text-center font-mono text-sm font-bold">
-                          {armadura}
-                        </span>
-                        <button
-                          type="button"
-                          aria-label="Aumentar Armadura RD"
-                          onClick={() => onChange('armadura', Math.min(30, armadura + 1))}
-                          className="m-hpbtn"
-                        >
-                          +
-                        </button>
-                      </div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          );
+        })}
+      </div>
 
-                      <div className="flex items-center gap-1.5" title={profile.summary}>
-                        <span className="text-muted-foreground text-[10px] font-semibold tracking-wider uppercase">
-                          {profile.resource}
-                        </span>
-                        <div className="m-hbxtrack">
-                          {Array.from({ length: profile.maxBoxes }, (_, i) => {
-                            const filled = i < recursoPerfil;
-                            return (
-                              <button
-                                key={i}
-                                type="button"
-                                aria-label={`${profile.resource} ${i + 1}`}
-                                aria-pressed={filled}
-                                onClick={() =>
-                                  onChange(
-                                    'recurso_perfil',
-                                    filled && i + 1 === recursoPerfil ? i : i + 1,
-                                  )
-                                }
-                                className={cn('m-hbx', filled && 'on')}
-                              />
-                            );
-                          })}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Ataques e armas */}
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <BandTag className="mb-0">Ataques</BandTag>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        className="h-6 gap-1 px-2 text-[11px]"
-                        onClick={() => setDialog({ kind: 'ataque', item: null })}
-                      >
-                        <PlusIcon className="size-3" /> Arma
-                      </Button>
-                    </div>
-                    {ataques.length === 0 ? (
-                      <p className="text-muted-foreground text-[11px] italic">
-                        Nenhum ataque cadastrado.
-                      </p>
-                    ) : (
-                      <div className="m-p5">
-                        {ataques.map((item) => {
-                          const nome = strItem(item, 'nome') || 'Ataque';
-                          const teste = strItem(item, 'teste', '1d6+1d4').trim();
-                          const dano = strItem(item, 'dano', '1d6').trim();
-                          const critico = strItem(item, 'critico');
-                          const foto = strItem(item, 'foto');
-                          const desc = strItem(item, 'descricao');
-                          const validRoll =
-                            roller && teste !== '' && parseDice(teste, roller.dice).ok;
-                          const ataque = roller ? attackExpression(roller, teste) : teste;
-                          const validDmg = roller && dano !== '' && parseDice(dano, roller.dice).ok;
-                          return (
-                            <article key={item.id} className="m-p5c">
-                              <div className="m-p5h">
-                                <span className="m-p5t truncate">{nome}</span>
-                                <span className="flex shrink-0 items-center gap-1">
-                                  {critico && <span className="m-p5cst">Crít {critico}</span>}
-                                  <button
-                                    type="button"
-                                    aria-label={`Editar ${nome}`}
-                                    onClick={() => setDialog({ kind: 'ataque', item })}
-                                    className="rounded p-0.5 opacity-80 hover:opacity-100"
-                                  >
-                                    <PencilIcon className="size-3" />
-                                  </button>
-                                </span>
-                              </div>
-                              <div className="m-p5b flex items-start gap-2.5">
-                                <MysteriumThumb
-                                  src={foto}
-                                  alt={nome}
-                                  variant="item"
-                                  onZoom={(src, title) => setLightbox({ src, title })}
-                                />
-                                <div className="min-w-0 flex-1 space-y-1.5">
-                                  <div className="flex flex-wrap items-center gap-1.5">
-                                    {validRoll && (
-                                      <Button
-                                        type="button"
-                                        size="sm"
-                                        variant="outline"
-                                        className="h-7 gap-1 px-2 font-mono text-[11px]"
-                                        onClick={() => {
-                                          roller.rollAll(nome, [
-                                            { name: 'ataque', expression: ataque },
-                                          ]);
-                                          roller.setMode('normal');
-                                        }}
-                                      >
-                                        <SwordIcon className="size-3" /> {ataque}
-                                      </Button>
-                                    )}
-                                    {validRoll && validDmg && (
-                                      <Button
-                                        type="button"
-                                        size="sm"
-                                        variant="outline"
-                                        className="h-7 gap-1 px-2 font-mono text-[11px]"
-                                        onClick={() => {
-                                          roller.rollAll(nome, [
-                                            { name: 'ataque', expression: ataque },
-                                            { name: 'dano', expression: dano },
-                                          ]);
-                                          roller.setMode('normal');
-                                        }}
-                                      >
-                                        <SwordsIcon className="size-3" /> +{dano}
-                                      </Button>
-                                    )}
-                                  </div>
-                                  {desc && (
-                                    <p className="text-muted-foreground text-[11px] whitespace-pre-line">
-                                      {desc}
-                                    </p>
-                                  )}
-                                </div>
-                              </div>
-                            </article>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Habilidades em cards estilo Persona/OP2 */}
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <BandTag className="mb-0">Habilidades</BandTag>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        className="h-6 gap-1 px-2 text-[11px]"
-                        onClick={() => setDialog({ kind: 'habilidade', item: null })}
-                      >
-                        <PlusIcon className="size-3" /> Habilidade
-                      </Button>
-                    </div>
-                    {habilidades.length === 0 ? (
-                      <p className="text-muted-foreground text-[11px] italic">
-                        Adicione habilidades do perfil ({profile.name}) e da vocação.
-                      </p>
-                    ) : (
-                      <div className="m-p5">
-                        {habilidades.map((item) => {
-                          const nome = strItem(item, 'nome') || 'Habilidade';
-                          const custo = strItem(item, 'custo');
-                          const desc = strItem(item, 'descricao');
-                          const caixas = numItem(item, 'caixas', 0);
-                          const elemRaw = strItem(item, 'elemento', 'nenhum');
-                          const elem = isUmbralElement(elemRaw) ? elemRaw : null;
-                          const elemMeta = elem ? UMBRAL_ELEMENTS[elem] : null;
-                          const collapsed = collapsedHabs.has(item.id);
-                          return (
-                            <article
-                              key={item.id}
-                              className={cn('m-p5c', elemMeta && 'm-p5c-elem')}
-                              style={
-                                elemMeta
-                                  ? ({ '--m-ec': elemMeta.color } as CSSProperties)
-                                  : undefined
-                              }
-                            >
-                              <div className="m-p5h">
-                                <button
-                                  type="button"
-                                  onClick={() => toggleCollapseHab(item.id)}
-                                  className="m-p5t inline-flex min-w-0 items-center gap-1 text-left"
-                                >
-                                  {collapsed ? (
-                                    <ChevronRightIcon className="size-3 shrink-0 opacity-75" />
-                                  ) : (
-                                    <ChevronDownIcon className="size-3 shrink-0 opacity-75" />
-                                  )}
-                                  {elem && <UmbralSigil element={elem} size={12} />}
-                                  <span className="truncate">{nome}</span>
-                                </button>
-                                <span className="flex shrink-0 items-center gap-1">
-                                  {custo && <span className="m-p5cst">{custo}</span>}
-                                  <button
-                                    type="button"
-                                    aria-label={`Editar ${nome}`}
-                                    onClick={() => setDialog({ kind: 'habilidade', item })}
-                                    className="rounded p-0.5 opacity-80 hover:opacity-100"
-                                  >
-                                    <PencilIcon className="size-3" />
-                                  </button>
-                                </span>
-                              </div>
-                              {!collapsed && (
-                                <div className="m-p5b space-y-1.5">
-                                  {caixas > 0 && (
-                                    <div className="flex items-center gap-1.5">
-                                      <span className="text-muted-foreground text-[10px] uppercase">
-                                        Usos:
-                                      </span>
-                                      <div className="m-hbxtrack">
-                                        {Array.from({ length: Math.min(10, caixas) }, (_, i) => (
-                                          <span key={i} className="m-hbx on" />
-                                        ))}
-                                      </div>
-                                    </div>
-                                  )}
-                                  {desc ? (
-                                    <p className="whitespace-pre-line">{desc}</p>
-                                  ) : (
-                                    <span className="opacity-45">— sem descrição —</span>
-                                  )}
-                                </div>
-                              )}
-                            </article>
-                          );
-                        })}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            <footer className="m-foot">
-              Ordem Paranormal 2 · Mysterium · {profile.name} · {theme.name}
-            </footer>
+      <div className="m-baixo">
+        <div>
+          <Titulo>Condições</Titulo>
+          <div className="m-cond" role="group" aria-label="Condições">
+            {(conditionsField?.options ?? []).map((option) => (
+              <button
+                key={option.value}
+                type="button"
+                aria-pressed={activeConditions.includes(option.value)}
+                onClick={() => toggleCondition(option.value)}
+              >
+                {option.label}
+              </button>
+            ))}
           </div>
         </div>
+        <div>
+          <Titulo
+            action={
+              <button
+                type="button"
+                className="m-bt"
+                onClick={() => setDialog({ kind: 'pericia_extra', item: null })}
+              >
+                Nova
+              </button>
+            }
+          >
+            Aptidões e extras
+          </Titulo>
+          {periciasExtras.length === 0 && <p className="m-mudo">Nenhuma ainda.</p>}
+          <ul>
+            {periciasExtras.map((item) => {
+              const nome = strItem(item, 'nome') || 'Aptidão';
+              const base = (strItem(item, 'base', 'mente') || 'mente') as MysteriumAttrId;
+              const skillSides = sidesOf(strItem(item, 'dado', 'd4'), 4);
+              const sides = attrSides[base] ?? 6;
+              return (
+                <li key={item.id} className={cn('m-li', skillSides > 4 && 'm-li-treinada')}>
+                  <button
+                    type="button"
+                    onClick={() => setDialog({ kind: 'pericia_extra', item })}
+                    className="m-nm m-editavel"
+                  >
+                    {nome}
+                  </button>
+                  <button
+                    type="button"
+                    aria-label={`Rolar ${nome}`}
+                    onClick={() => rollStep(nome, [sides, skillSides])}
+                    className="m-rol m-rol-curto"
+                  >
+                    <MysteriumDie sides={skillSides} accent={false} className="m-dp" />
+                    <MysteriumDie sides={sides} accent finish={resolvedFinish} className="m-dp" />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+
+  const attacksSection = (
+    <section>
+      <Titulo
+        action={
+          <button
+            type="button"
+            className="m-bt"
+            onClick={() => setDialog({ kind: 'ataque', item: null })}
+          >
+            Nova arma
+          </button>
+        }
+      >
+        Ataques
+      </Titulo>
+      {ataques.length === 0 && <p className="m-mudo">Nenhum ataque ainda.</p>}
+      <ul className="m-itens">
+        {ataques.map((item) => {
+          const nome = strItem(item, 'nome') || 'Ataque';
+          const teste = strItem(item, 'teste', '1d6+1d4').trim();
+          const dano = strItem(item, 'dano', '1d6').trim();
+          const critico = strItem(item, 'critico');
+          const foto = strItem(item, 'foto');
+          const desc = strItem(item, 'descricao');
+          const validRoll = roller && teste !== '' && parseDice(teste, roller.dice).ok;
+          const ataque = roller ? attackExpression(roller, teste) : teste;
+          const validDmg = roller && dano !== '' && parseDice(dano, roller.dice).ok;
+          return (
+            <li key={item.id}>
+              {foto && (
+                <MysteriumThumb
+                  src={foto}
+                  alt={nome}
+                  variant="item"
+                  onZoom={(src, title) => setLightbox({ src, title })}
+                />
+              )}
+              <div className="m-item-texto">
+                <button
+                  type="button"
+                  aria-label={`Editar ${nome}`}
+                  className="m-editavel"
+                  onClick={() => setDialog({ kind: 'ataque', item })}
+                >
+                  {nome}
+                </button>
+                {(critico || desc) && (
+                  <p className="m-mudo whitespace-pre-line">
+                    {[critico && `Crítico ${critico}`, desc].filter(Boolean).join('\n')}
+                  </p>
+                )}
+              </div>
+              {validRoll && (
+                <div className="m-rolagens">
+                  <button
+                    type="button"
+                    title="Rolar o ataque"
+                    className="m-bt m-bt-forte m-num"
+                    onClick={() => {
+                      roller.rollAll(nome, [{ name: 'ataque', expression: ataque }]);
+                      roller.setMode('normal');
+                    }}
+                  >
+                    {ataque}
+                  </button>
+                  {validDmg && (
+                    <button
+                      type="button"
+                      title="Rolar o ataque e o dano"
+                      className="m-bt m-num"
+                      onClick={() => {
+                        roller.rollAll(nome, [
+                          { name: 'ataque', expression: ataque },
+                          { name: 'dano', expression: dano },
+                        ]);
+                        roller.setMode('normal');
+                      }}
+                    >
+                      e dano {dano}
+                    </button>
+                  )}
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+
+  const abilitiesSection = (
+    <section>
+      <Titulo
+        action={
+          <button
+            type="button"
+            className="m-bt"
+            onClick={() => setDialog({ kind: 'habilidade', item: null })}
+          >
+            Nova habilidade
+          </button>
+        }
+      >
+        Habilidades
+      </Titulo>
+      {habilidades.length === 0 && <p className="m-mudo">Nenhuma habilidade ainda.</p>}
+      <ul className="m-itens">
+        {habilidades.map((item) => {
+          const nome = strItem(item, 'nome') || 'Habilidade';
+          const custo = strItem(item, 'custo');
+          const desc = strItem(item, 'descricao');
+          const caixas = numItem(item, 'caixas', 0);
+          const elemRaw = strItem(item, 'elemento', 'nenhum');
+          const elem = isUmbralElement(elemRaw) ? elemRaw : null;
+          const collapsed = collapsedHabs.has(item.id);
+          return (
+            <li
+              key={item.id}
+              className={cn(elem && 'm-com-elemento')}
+              style={
+                elem ? ({ '--m-ec': UMBRAL_ELEMENTS[elem].color } as CSSProperties) : undefined
+              }
+            >
+              <div className="m-item-texto">
+                <div className="m-item-topo">
+                  <button
+                    type="button"
+                    aria-expanded={!collapsed}
+                    onClick={() => toggleCollapseHab(item.id)}
+                    className="m-editavel"
+                  >
+                    {elem && <UmbralSigil element={elem} size={15} />}
+                    {nome}
+                    <ChevronDownIcon aria-hidden className="m-seta" />
+                  </button>
+                  {custo && <span className="m-custo">{custo}</span>}
+                  <button
+                    type="button"
+                    aria-label={`Editar ${nome}`}
+                    onClick={() => setDialog({ kind: 'habilidade', item })}
+                    className="m-lapis"
+                  >
+                    <PencilIcon />
+                  </button>
+                </div>
+                {!collapsed && (
+                  <>
+                    {caixas > 0 && (
+                      <div className="m-recurso">
+                        <span>Usos</span>
+                        {Array.from({ length: Math.min(10, caixas) }, (_, i) => (
+                          <i key={i} className="m-hbx" />
+                        ))}
+                      </div>
+                    )}
+                    {desc && <p className="m-mudo whitespace-pre-line">{desc}</p>}
+                  </>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+
+  const header = (
+    <header className="m-top">
+      {editingName ? (
+        <Input
+          aria-label="Editar nome do agente"
+          value={nameDraft}
+          maxLength={100}
+          autoFocus
+          onChange={(event) => setNameDraft(event.target.value)}
+          onBlur={() => {
+            setEditingName(false);
+            if (nameDraft.trim() && nameDraft.trim() !== sheetName) {
+              onRename(nameDraft.trim());
+            } else {
+              setNameDraft(sheetName);
+            }
+          }}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter') (event.target as HTMLInputElement).blur();
+            if (event.key === 'Escape') {
+              setNameDraft(sheetName);
+              setEditingName(false);
+            }
+          }}
+          className="m-name-input"
+        />
+      ) : (
+        <h1 className="m-name">
+          <button
+            type="button"
+            onClick={() => {
+              setNameDraft(sheetName);
+              setEditingName(true);
+            }}
+            title="Editar o nome"
+          >
+            {sheetName || 'Sem nome'}
+          </button>
+        </h1>
       )}
+
+      <div className="m-meta">
+        <button
+          type="button"
+          onClick={cycleProfile}
+          title="Trocar o perfil: Executor, Analista ou Vigilante"
+          className="m-bt m-bt-forte"
+        >
+          {profile.name}
+        </button>
+
+        <Popover>
+          <PopoverTrigger asChild>
+            <button type="button" className="m-bt" title="Editar vocação">
+              {vocacao || 'Vocação'}
+            </button>
+          </PopoverTrigger>
+          <PopoverContent className="w-64 space-y-2 p-3">
+            <Label htmlFor="m-voc-edit">Vocação (profissão)</Label>
+            <Input
+              id="m-voc-edit"
+              value={vocacao}
+              placeholder="Ex.: Investigadora, Médico…"
+              onChange={(event) => onChange('vocacao', event.target.value)}
+            />
+          </PopoverContent>
+        </Popover>
+
+        <Popover>
+          <PopoverTrigger asChild>
+            <button type="button" className="m-fato" aria-label={`Nível ${nivel}`}>
+              Nível <b className="m-num">{nivel}</b>
+            </button>
+          </PopoverTrigger>
+          <PopoverContent className="w-52 space-y-2 p-3">
+            <Label>Nível do agente (1 a 10)</Label>
+            <div className="flex items-center gap-2">
+              <Button
+                type="button"
+                size="icon"
+                variant="outline"
+                aria-label="Diminuir nível"
+                disabled={nivel <= 1}
+                onClick={() => onChange('nivel', Math.max(1, nivel - 1))}
+              >
+                <MinusIcon />
+              </Button>
+              <span className="flex-1 text-center text-lg font-bold">{nivel}</span>
+              <Button
+                type="button"
+                size="icon"
+                variant="outline"
+                aria-label="Aumentar nível"
+                disabled={nivel >= 10}
+                onClick={() => onChange('nivel', Math.min(10, nivel + 1))}
+              >
+                <PlusIcon />
+              </Button>
+            </div>
+            <p className="text-muted-foreground text-sm">
+              Teto das perícias: <strong>d{passoTeto}</strong>
+            </p>
+          </PopoverContent>
+        </Popover>
+
+        <Popover>
+          <PopoverTrigger asChild>
+            <button type="button" className="m-fato" aria-label={`AC ${ac}%`}>
+              AC <b className="m-num">{ac}%</b>
+            </button>
+          </PopoverTrigger>
+          <PopoverContent className="w-52 space-y-2 p-3">
+            <Label htmlFor="m-ac-edit">Ascensão Cósmica (%)</Label>
+            <Input
+              id="m-ac-edit"
+              type="number"
+              min={0}
+              max={100}
+              value={ac}
+              onChange={(event) =>
+                onChange(
+                  'ac',
+                  Math.max(0, Math.min(100, Number.parseInt(event.target.value, 10) || 0)),
+                )
+              }
+            />
+          </PopoverContent>
+        </Popover>
+        {rest}
+      </div>
+    </header>
+  );
+
+  return (
+    // A folha é sempre escura: dentro dela valem as cores do tema escuro.
+    <div
+      className={cn('dark mysterium-folio', `m-frame-${frameStyle}`)}
+      data-band={bandStyle}
+      data-theme={theme.id}
+      style={themeVars(effectiveAccent, theme.font)}
+    >
+      <MysteriumScene />
+      <SheetBar
+        back={back}
+        sides={notes ? SIDES : SIDES.slice(0, 2)}
+        side={view}
+        onSide={(next, towards) => {
+          setDirection(towards);
+          setView(next);
+        }}
+        modes={STEP_LABELS}
+        mode={roller?.mode}
+        onMode={(mode) => roller?.setMode(mode)}
+      >
+        {tools}
+        <MysteriumCustomizer
+          themeId={themeId}
+          customColor={customColor}
+          effectiveAccent={effectiveAccent}
+          bandStyle={bandStyle}
+          frameStyle={frameStyle}
+          portraitStyle={portraitStyle}
+          dieFinish={dieFinishSetting}
+          onChange={onChange}
+        />
+        {menu}
+      </SheetBar>
+      {header}
+
+      <div
+        key={view}
+        role="tabpanel"
+        className={cn('fb-entra', view === 'frente' ? 'm-corpo' : 'm-verso')}
+        style={{ '--fb-lado': direction } as CSSProperties}
+      >
+        {view === 'anotacoes' && <div className="m-notas">{notes}</div>}
+        {view === 'verso' && (
+          <MysteriumVerso values={values} onChange={onChange} newItemId={newItemId} />
+        )}
+        {view === 'frente' && (
+          <>
+            {skillsSection}
+            <MysteriumPortraitStage
+              sheetId={sheetId}
+              sheetName={sheetName}
+              portrait={portrait}
+              portraitStyle={portraitStyle}
+              zoom={retratoZoom}
+              posX={retratoX}
+              posY={retratoY}
+              flipH={retratoFlipH}
+              flipV={retratoFlipV}
+              onChange={onChange}
+            />
+            <div className="m-dir">
+              {boxes}
+              {attacksSection}
+              {abilitiesSection}
+            </div>
+          </>
+        )}
+      </div>
 
       {/* Barra rápida no celular */}
       <div
@@ -1161,16 +977,6 @@ export function MysteriumSheet({
             </Popover>
           );
         })}
-        <button
-          type="button"
-          onClick={() => setView(view === 'frente' ? 'verso' : 'frente')}
-          className="hover:bg-muted flex h-12 min-w-0 flex-1 flex-col items-center justify-center rounded-md px-1 text-[11px]"
-        >
-          <span className="text-muted-foreground">Lado</span>
-          <span className="text-xs font-semibold capitalize">
-            {view === 'frente' ? 'Verso' : 'Frente'}
-          </span>
-        </button>
         {roller && (
           <button
             type="button"
@@ -1224,6 +1030,7 @@ function BoxResource({
   current,
   max,
   color,
+  ink,
   budgetInfo,
   onCurrent,
   onMax,
@@ -1232,6 +1039,8 @@ function BoxResource({
   current: number;
   max: number;
   color: string;
+  /** A cor do texto sobre `color`. */
+  ink: string;
   budgetInfo: string;
   onCurrent: (next: number) => void;
   onMax: (next: number) => void;
@@ -1247,64 +1056,64 @@ function BoxResource({
     null,
   );
   return (
-    <div className="space-y-1.5" style={{ '--m-res': color } as CSSProperties}>
-      <div className="flex items-center gap-2">
-        <span className="m-rt">
-          <span>{label}</span>
-        </span>
-        {/* Fechar por qualquer caminho (Esc, toque fora) vale como sair do campo. */}
-        <Popover onOpenChange={(open) => !open && maxDraft.blur()}>
-          <PopoverTrigger asChild>
-            <button
-              type="button"
-              aria-label={`Ajustar máximo de ${label}`}
-              title="Clique para ajustar o máximo"
-              className="font-mono text-base font-bold tabular-nums hover:underline"
-            >
-              {safeCur}
-              <span className="text-muted-foreground text-xs font-normal">/{safeMax}</span>
-            </button>
-          </PopoverTrigger>
-          <PopoverContent className="w-60 space-y-2 p-3">
-            <Label htmlFor={`m-max-${label}`} className="text-xs uppercase">
-              Máximo de {label}
-            </Label>
-            <Input
-              id={`m-max-${label}`}
-              type="number"
-              min={0}
-              max={60}
-              value={maxDraft.draft}
-              onChange={(event) => maxDraft.change(event.target.value)}
-              onBlur={() => {
-                maxDraft.blur();
-                if (!/^\d+$/.test(maxDraft.draft.trim())) maxDraft.setDraft(String(safeMax));
-              }}
-              onKeyDown={(event) => event.key === 'Enter' && event.currentTarget.blur()}
-            />
-            <p className="text-muted-foreground text-[11px]">{budgetInfo}</p>
-          </PopoverContent>
-        </Popover>
-        <div className="ml-auto flex items-center gap-1">
+    <div className="m-rec" style={{ '--m-res': color, '--m-res-tinta': ink } as CSSProperties}>
+      <strong>{label}</strong>
+      {/* Fechar por qualquer caminho (Esc, toque fora) vale como sair do campo. */}
+      <Popover onOpenChange={(open) => !open && maxDraft.blur()}>
+        <PopoverTrigger asChild>
           <button
             type="button"
-            aria-label={`Tirar 1 de ${label}`}
-            onClick={() => onCurrent(safeCur - 1)}
-            className="m-hpbtn"
+            aria-label={`Ajustar máximo de ${label}`}
+            title="Ajustar o máximo"
+            className="m-num"
           >
-            −
+            {safeCur}
+            <small> / {safeMax}</small>
           </button>
-          <button
-            type="button"
-            aria-label={`Somar 1 em ${label}`}
-            onClick={() => onCurrent(safeCur + 1)}
-            className="m-hpbtn"
-          >
-            +
-          </button>
-        </div>
+        </PopoverTrigger>
+        <PopoverContent className="w-60 space-y-2 p-3">
+          <Label htmlFor={`m-max-${label}`}>Máximo de {label}</Label>
+          <Input
+            id={`m-max-${label}`}
+            type="number"
+            min={0}
+            max={60}
+            value={maxDraft.draft}
+            onChange={(event) => maxDraft.change(event.target.value)}
+            onBlur={() => {
+              maxDraft.blur();
+              if (!/^\d+$/.test(maxDraft.draft.trim())) maxDraft.setDraft(String(safeMax));
+            }}
+            onKeyDown={(event) => event.key === 'Enter' && event.currentTarget.blur()}
+          />
+          <p className="text-muted-foreground text-sm">{budgetInfo}</p>
+        </PopoverContent>
+      </Popover>
+      <div className="m-mais">
+        <button
+          type="button"
+          aria-label={`Tirar 1 de ${label}`}
+          disabled={safeCur <= 0}
+          onClick={() => onCurrent(safeCur - 1)}
+          className="m-bt m-bt-q"
+        >
+          −
+        </button>
+        <button
+          type="button"
+          aria-label={`Somar 1 em ${label}`}
+          disabled={safeCur >= safeMax}
+          onClick={() => onCurrent(safeCur + 1)}
+          className="m-bt m-bt-q"
+        >
+          +
+        </button>
       </div>
-      <div className="m-boxes" role="group" aria-label={`Caixas de ${label}`}>
+      <div
+        className={cn('m-boxes', safeMax > 36 && 'm-boxes-muitas')}
+        role="group"
+        aria-label={`Caixas de ${label}`}
+      >
         {Array.from({ length: safeMax }, (_, i) => {
           const filled = i < safeCur;
           return (
@@ -1314,11 +1123,22 @@ function BoxResource({
               aria-label={`${label} ${i + 1}`}
               aria-pressed={filled}
               onClick={() => onCurrent(filled && i + 1 === safeCur ? i : i + 1)}
-              className={cn('m-box', filled && 'on')}
+              className="m-box"
             />
           );
         })}
       </div>
+    </div>
+  );
+}
+
+/** Título de seção, no estilo de faixa escolhido, com a linha até a ação. */
+function Titulo({ children, action }: { children: ReactNode; action?: ReactNode }) {
+  return (
+    <div className="m-h">
+      <BandTag>{children}</BandTag>
+      <i aria-hidden />
+      {action}
     </div>
   );
 }

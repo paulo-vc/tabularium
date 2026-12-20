@@ -1,0 +1,176 @@
+/*
+ * Barra das fichas próprias. Cada ficha dá as cores (`--fb-*`) e o recorte da marca
+ * (`--fb-corte`); a marca desliza até o item escolhido.
+ */
+.fb {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.75rem 0;
+}
+.fb-seg {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  background: var(--fb-fundo);
+}
+.fb-seg::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 0;
+  width: var(--w, 0);
+  transform: translateX(var(--x, 0));
+  background: var(--fb-acao);
+  clip-path: var(--fb-corte);
+  transition:
+    transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1),
+    width 0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fb-seg button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  color: var(--fb-mudo);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.fb-seg button:hover {
+  color: #fff;
+}
+.fb-seg [aria-selected='true'],
+.fb-seg [aria-pressed='true'] {
+  color: var(--fb-tinta);
+}
+.fb-modo,
+.fb-ferramentas {
+  margin-left: auto;
+}
+.fb-modo + .fb-ferramentas {
+  margin-left: 0;
+}
+.fb-ferramentas {
+  display: flex;
+  gap: 0.5rem;
+}
+/* Vale sobre os botões do app, que chegam prontos (voltar, Dados, Bônus, menu). */
+.fb :is([data-slot='button'], [data-slot$='-trigger'], .fb-bt) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: auto;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--fb-fundo);
+  color: var(--fb-mudo);
+  font-size: 1rem;
+  font-weight: 600;
+  transition:
+    color 0.2s,
+    transform 0.1s;
+}
+.fb :is([data-slot='button'], [data-slot$='-trigger'], .fb-bt):hover,
+.fb [aria-expanded='true'] {
+  color: #fff;
+}
+.fb :is([data-slot='button'], [data-slot$='-trigger'], .fb-bt):active {
+  transform: translateY(2px);
+}
+.fb [data-size='icon'] {
+  padding: 0;
+}
+.fb svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+@media (max-width: 1399px) {
+  .fb .fb-so-icone {
+    padding: 0;
+  }
+  .fb .fb-so-icone > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .fb-seg button {
+    padding: 0 0.8rem;
+  }
+}
+@media (max-width: 1099px) {
+  .fb-lados {
+    order: 5;
+    flex: 1 0 100%;
+  }
+  .fb-lados button {
+    flex: 1;
+    padding: 0 0.25rem;
+  }
+}
+@media (max-width: 1023px) {
+  /* Só o ícone: o nome continua no rótulo do botão. */
+  .fb .fb-ferramentas [data-slot] {
+    padding: 0;
+  }
+  .fb .fb-ferramentas > [data-slot]:not([data-size='icon']) {
+    gap: 0;
+    font-size: 0;
+  }
+}
+/* No celular, o modo da rolagem fica na barra do polegar. */
+@media (max-width: 767px) {
+  .fb {
+    padding: 0.6rem 1rem 0;
+  }
+  .fb-modo {
+    display: none;
+  }
+  .fb-modo + .fb-ferramentas {
+    margin-left: auto;
+  }
+  .fb-lados button {
+    font-size: 0.9375rem;
+  }
+}
+
+/* O lado novo entra de onde ele fica na barra. */
+.fb-entra {
+  animation: fb-entra 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes fb-entra {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--fb-lado, 1) * 4rem));
+  }
+}
+
+/* A folha ocupa a área toda, de borda a borda. */
+main:has(> .folha-cheia) {
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+  padding: 0;
+}
+.folha-cheia {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.folha-cheia > * {
+  flex: 1;
+}
+
+/* Retrato: o mesmo elemento no cartão da lista e na folha. */
+.retrato-da-folha {
+  view-transition-name: retrato;
+}

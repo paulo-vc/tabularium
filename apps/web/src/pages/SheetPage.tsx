@@ -188,7 +188,7 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
         pack={pack}
         values={values}
         onChange={onChange}
-        back={playerCampaign ? `/campanhas/${playerCampaign.id}` : '/'}
+        back={playerCampaign ? `/campanhas/${playerCampaign.id}` : '/fichas'}
         backLabel={playerCampaign ? 'Voltar à campanha' : 'Voltar às fichas'}
         actions={<DeleteSheetButton sheet={sheet} iconOnly />}
         onPick={async (character) => {
@@ -213,82 +213,98 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
     newId: () => crypto.randomUUID(),
   };
 
-  return (
-    <div className="space-y-4" {...systemTheme(compiled.template)}>
-      <div className="flex flex-wrap items-center gap-2">
-        <Button variant="ghost" size="icon" asChild>
-          {/* Ficha de jogador: volta à campanha, de onde o jogador costuma vir. */}
-          <Link
-            href={playerCampaign ? `/campanhas/${playerCampaign.id}` : '/'}
-            aria-label={playerCampaign ? 'Voltar à campanha' : 'Voltar às fichas'}
-          >
-            <ArrowLeftIcon />
-          </Link>
+  const back = (
+    <Button variant="ghost" size="icon" asChild>
+      {/* Ficha de jogador: volta à campanha, de onde o jogador costuma vir. */}
+      <Link
+        href={playerCampaign ? `/campanhas/${playerCampaign.id}` : '/fichas'}
+        aria-label={playerCampaign ? 'Voltar à campanha' : 'Voltar às fichas'}
+      >
+        <ArrowLeftIcon />
+      </Link>
+    </Button>
+  );
+  const rest = (
+    <RestButton compiled={compiled} values={values} derived={derived} onChange={onChange} />
+  );
+  const tools = (
+    <>
+      <DiceButton className="max-md:hidden" />
+      {/* Sem aba própria no sistema, os bônus ficam neste botão. */}
+      {!template.bonusTab && <BonusesButton editor={bonusEditor} />}
+    </>
+  );
+  const menu = (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" size="icon" aria-label="Ações da ficha">
+          <EllipsisVerticalIcon />
         </Button>
-        {!ownSheet && (
-          <>
-            <PortraitPicker sheetId={id} name={sheet.name} portrait={sheet.portrait} />
-            <Input
-              aria-label="Nome da ficha"
-              value={name.draft}
-              maxLength={100}
-              onChange={(event) => name.change(event.target.value)}
-              onBlur={() => {
-                name.blur();
-                if (!name.draft.trim()) name.setDraft(sheet.name);
-              }}
-              className="h-10 max-w-md min-w-40 flex-1 border-transparent text-xl font-bold shadow-none hover:border-input"
-            />
-          </>
-        )}
-        <Badge variant="secondary">{template.name}</Badge>
-        <div className="ml-auto flex items-center gap-1">
-          <DiceButton className="max-md:hidden" />
-          {/* A de One Piece descansa na própria folha, com os dados de vida. */}
-          {!isOnePiece && (
-            <RestButton compiled={compiled} values={values} derived={derived} onChange={onChange} />
-          )}
-          {/* Sem aba própria no sistema, os bônus ficam neste botão. */}
-          {!template.bonusTab && <BonusesButton editor={bonusEditor} />}
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" aria-label="Ações da ficha">
-                <EllipsisVerticalIcon />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem
-                onSelect={() =>
-                  downloadFile(services.files.exportSheet({ ...sheet, values }, template))
-                }
-              >
-                <DownloadIcon /> Exportar
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onSelect={async () => {
-                  const copy = await services.sheets.duplicate(id);
-                  if (copy) navigate(`/fichas/${copy.id}`);
-                }}
-              >
-                <CopyIcon /> Duplicar
-              </DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => navigate(`/fichas/${id}/imprimir`)}>
-                <PrinterIcon /> Imprimir ou PDF
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem variant="destructive" onSelect={() => setConfirmDelete(true)}>
-                <Trash2Icon /> Excluir
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem
+          onSelect={() => downloadFile(services.files.exportSheet({ ...sheet, values }, template))}
+        >
+          <DownloadIcon /> Exportar
+        </DropdownMenuItem>
+        <DropdownMenuItem
+          onSelect={async () => {
+            const copy = await services.sheets.duplicate(id);
+            if (copy) navigate(`/fichas/${copy.id}`);
+          }}
+        >
+          <CopyIcon /> Duplicar
+        </DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => navigate(`/fichas/${id}/imprimir`)}>
+          <PrinterIcon /> Imprimir ou PDF
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem variant="destructive" onSelect={() => setConfirmDelete(true)}>
+          <Trash2Icon /> Excluir
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+
+  return (
+    <div
+      className={ownSheet ? 'folha-cheia' : 'space-y-4'}
+      data-entrada={isOnePiece ? 'mare' : isMysterium ? 'corte' : undefined}
+      {...systemTheme(compiled.template)}
+    >
+      {!ownSheet && (
+        <div className="flex flex-wrap items-center gap-2">
+          {back}
+          <PortraitPicker sheetId={id} name={sheet.name} portrait={sheet.portrait} />
+          <Input
+            aria-label="Nome da ficha"
+            value={name.draft}
+            maxLength={100}
+            onChange={(event) => name.change(event.target.value)}
+            onBlur={() => {
+              name.blur();
+              if (!name.draft.trim()) name.setDraft(sheet.name);
+            }}
+            className="h-10 max-w-md min-w-40 flex-1 border-transparent text-xl font-bold shadow-none hover:border-input"
+          />
+          <Badge variant="secondary">{template.name}</Badge>
+          <div className="ml-auto flex items-center gap-1">
+            {tools}
+            {rest}
+            {menu}
+          </div>
         </div>
-      </div>
+      )}
 
       <RollContext value={roller}>
         <BonusContext value={bonusEffects}>
           <BonusEditorContext value={bonusEditor}>
             {isMysterium ? (
               <MysteriumSheet
+                back={back}
+                tools={tools}
+                menu={menu}
+                rest={rest}
                 sheetId={id}
                 sheetName={sheet.name}
                 onRename={(next) => void services.sheets.rename(id, next)}
@@ -309,6 +325,9 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
               />
             ) : isOnePiece ? (
               <OnePieceSheet
+                back={back}
+                tools={tools}
+                menu={menu}
                 sheetId={id}
                 sheetName={sheet.name}
                 onRename={(next) => void services.sheets.rename(id, next)}

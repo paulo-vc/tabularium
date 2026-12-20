@@ -4,6 +4,7 @@ import type { Services } from '@/app/services';
 import { ServicesProvider } from '@/app/services-context';
 import { AppShell } from '@/components/AppShell';
 import { Toaster } from '@/components/ui/sonner';
+import { animateNavigation } from '@/lib/page-transition';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import type { CampaignPlace } from '@/lib/campaign-path';
 import { CampaignPage } from '@/pages/CampaignPage';
@@ -29,7 +30,7 @@ export function App({ services }: { services: Services }) {
   return (
     <ServicesProvider services={services}>
       <TooltipProvider>
-        <Router hook={useHashLocation}>
+        <Router hook={useHashLocation} aroundNav={animateNavigation}>
           <AppShell>
             <Switch>
               <Route path="/" component={HomePage} />

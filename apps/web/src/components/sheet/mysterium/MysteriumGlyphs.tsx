@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, type CSSProperties } from 'react';
 import { cn } from '@/lib/utils';
 import type { MysteriumDieFinish, UmbralElementId } from './themes';
 
@@ -64,10 +64,9 @@ export function MysteriumDie({
             <stop offset="100%" stopColor="#121110" />
           </radialGradient>
         ) : (
-          <linearGradient id={`mg-${uid}`} x1="0" y1="0" x2="0.8" y2="1">
-            <stop offset="0%" stopColor="color-mix(in srgb, var(--m-acc) 88%, #ffffff)" />
-            <stop offset="55%" stopColor="var(--m-acc)" />
-            <stop offset="100%" stopColor="color-mix(in srgb, var(--m-acc) 50%, #090807)" />
+          // Gema: cor chapada, com uma faceta clara por cima.
+          <linearGradient id={`mg-${uid}`}>
+            <stop stopColor="var(--m-acc)" />
           </linearGradient>
         )}
       </defs>
@@ -170,7 +169,7 @@ export function UmbralSigil({
 /** Emblema de seis pétalas usado como marca d'água no retrato vazio (assinatura Mysterium). */
 export function MysteriumEmblem({ className }: { className?: string | undefined }) {
   return (
-    <svg aria-hidden viewBox="-65 -78 130 156" className={cn('size-28 opacity-45', className)}>
+    <svg aria-hidden viewBox="-65 -78 130 156" className={cn('m-emblema', className)}>
       <g fill="var(--m-acc)">
         {[0, 60, 120, 180, 240, 300].map((angle) => (
           <path
@@ -194,8 +193,68 @@ export function BandTag({
   className?: string | undefined;
 }) {
   return (
-    <div className={cn('m-tag', className)}>
+    <h2 className={cn('m-tag', className)}>
       <span>{children}</span>
+    </h2>
+  );
+}
+
+/** Vértices de um triângulo do círculo ritual. */
+const triangle = (turn: number) =>
+  [0, 120, 240]
+    .map((angle) => {
+      const radians = ((angle + turn - 90) * Math.PI) / 180;
+      return `${(500 + 372 * Math.cos(radians)).toFixed(1)},${(500 + 372 * Math.sin(radians)).toFixed(1)}`;
+    })
+    .join(' ');
+
+/**
+ * Atrás da folha: um corte na cor do tema, o círculo ritual girando devagar e cinzas subindo.
+ * Cada anel é um SVG próprio, para girar como uma camada pronta, sem redesenhar.
+ */
+export function MysteriumScene() {
+  return (
+    <div aria-hidden className="m-cena">
+      <span className="m-talho" />
+      <svg className="m-rito" viewBox="0 0 1000 1000">
+        <circle cx="500" cy="500" r="490" />
+        <circle cx="500" cy="500" r="470" />
+        <circle cx="500" cy="500" r="372" />
+        {Array.from({ length: 72 }, (_, i) => (
+          <path
+            key={i}
+            transform={`rotate(${i * 5} 500 500)`}
+            d={
+              i % 6
+                ? 'M500 30v9'
+                : `M500 34l9 18-9 18-9-18zM491 80h18M500 80v22M${488 + (i % 4) * 3} 92l12 14 12-14`
+            }
+          />
+        ))}
+      </svg>
+      <svg className="m-rito m-rito-dentro" viewBox="0 0 1000 1000">
+        <circle cx="500" cy="500" r="300" />
+        <circle cx="500" cy="500" r="292" />
+        <polygon points={triangle(0)} />
+        <polygon points={triangle(60)} />
+        {Array.from({ length: 6 }, (_, i) => (
+          <circle key={i} cx="500" cy="128" r="26" transform={`rotate(${i * 60} 500 500)`} />
+        ))}
+      </svg>
+      {Array.from({ length: 16 }, (_, i) => (
+        <i
+          key={i}
+          className="m-cinza"
+          style={
+            {
+              left: `${(i * 37) % 100}%`,
+              '--t': `${11 + ((i * 7) % 9)}s`,
+              '--d': `${i * -1.7}s`,
+              '--x': `${(i % 2 ? -1 : 1) * (3 + (i % 5))}rem`,
+            } as CSSProperties
+          }
+        />
+      ))}
     </div>
   );
 }
