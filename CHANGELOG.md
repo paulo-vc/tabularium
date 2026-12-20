@@ -2,6 +2,18 @@
 
 As mudanças de cada versão, para quem usa o Tabularium RPG. Detalhes técnicos ficam nos PRs e em [`docs/`](docs/).
 
+## v1.4.2
+
+Conexão mais rápida e estável na sessão ao vivo com o Mestre, além de ajustes de proporção nas fichas em celulares, tablets e notebooks.
+
+> **Ao atualizar:** no computador, a atualização chega sozinha; no Android, baixe o APK novo na página da versão. Nada muda nos seus dados, e a sessão continua compatível com quem ainda está na 1.4.0 ou 1.4.1.
+
+- **Sessão ao vivo mais rápida e estável:** trocamos um servidor de sinalização fora do ar por três servidores estáveis (mantendo compatibilidade com versões anteriores), aceleramos a preparação da conexão direta, acordamos a conexão assim que o celular volta da suspensão ou troca de rede e evitamos reaproveitar salas travadas.
+- **Botão Reconectar:** aparece para o jogador quando a busca pelo Mestre demora ou encontra falha de conexão direta, além da reconexão automática em segundo plano.
+- **Painel vital e barra inferior no celular (D&D 5e, Ordem Paranormal, Dualidade e demais sistemas):** os blocos de CA, Iniciativa, Proficiência e Deslocamento ficam em uma grade de 2 colunas sem cortar o último cartão na borda, e a barra inferior mostra abreviações claras (**PV**, **PE**, **PM**, **SAN**, **PD**, **Armadura**) em vez de `Pontos de…` repetido.
+- **Ordem Paranormal 2 - Mysterium em notebooks (1280 px):** as perícias descem mais cedo para que `EMOÇÃO`, `Sobrevivência` e `Ímpeto` não sejam cortados nem encostem nos dados.
+- **One Piece em tablets (768 px):** as cinco habilidades passam a usar grade `3 + 2`, deixando espaço confortável para a linha de Resistência.
+
 ## v1.4.1
 
 Correções nas fichas próprias de **One Piece** e **Ordem Paranormal 2 - Mysterium**.

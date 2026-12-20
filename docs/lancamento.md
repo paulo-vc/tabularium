@@ -270,3 +270,11 @@ Versão de correção, mesmo roteiro (PR da versão, tag `v1.4.1`, só Windows e
 
 - [ ] Na 1.4.0 instalada no Windows, a atualização chega sozinha.
 - [ ] Ficha de One Piece numa janela de 1280 px: nada encavalado.
+
+## v1.4.2
+
+Versão de correção, mesmo roteiro (PR da versão, tag `v1.4.2`, só Windows e Android). Sem mudança no banco nem no protocolo; mantém os 4 relays ativos da 1.4.0/1.4.1 para compatibilidade com quem ainda não atualizou.
+
+- [ ] Na 1.4.1 instalada no Windows, a atualização chega sozinha.
+- [ ] Sessão ao vivo entre Windows e Android: conecta rápido, recupera ao bloquear/desbloquear o celular e o botão **Reconectar** aparece se demorar.
+- [ ] Fichas no celular (D&D 5e, Ordem Paranormal, Mysterium e One Piece), tablet (`768 px`) e notebook (`1280 px`): sem cartões cortados nem textos encavalados.
