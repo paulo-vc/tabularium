@@ -2,6 +2,15 @@
 
 As mudanças de cada versão, para quem usa o Tabularium RPG. Detalhes técnicos ficam nos PRs e em [`docs/`](docs/).
 
+## v1.4.4
+
+Relay WebSocket dedicado (Cloudflare Workers) ativado por padrão para sessões ao vivo estáveis em qualquer rede, e cartões compactos e recolhíveis nas habilidades da ficha de **One Piece**.
+
+> **Ao atualizar:** no computador, a atualização chega sozinha; no Android, baixe o APK novo na página da versão. Nada muda nos seus dados. Para aproveitar o relay próprio da 1.4.4, tanto o Mestre quanto o jogador precisam estar nesta versão.
+
+- **Relay WebSocket próprio na Cloudflare (padrão):** quando a conexão direta WebRTC falha (4G/5G com CGNAT, NAT simétrico ou Wi-Fi restrito), o app conecta automaticamente em ~3 segundos pelo relay dedicado na porta 443 (`wss://`), com servidores no Brasil e tráfego **cifrado ponta a ponta (AES-256-GCM)** com o segredo da campanha. Em **Configurações › Conexão** também é possível informar um servidor relay próprio.
+- **One Piece — habilidades e técnicas compactas:** **Características de combate** (grade de 2 colunas no computador, 1 no celular) e **Técnicas** passam a mostrar prévia compacta de 2 linhas com expansão sob demanda e botão separado para editar, eliminando rolagem excessiva quando há descrições longas.
+
 ## v1.4.3
 
 Fallback automático por **relay cifrado na porta 443** para a sessão ao vivo conectar mesmo em 4G/5G com CGNAT, NAT simétrico ou Wi-Fi que bloqueia WebRTC direto.
