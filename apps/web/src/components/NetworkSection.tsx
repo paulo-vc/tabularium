@@ -1,9 +1,13 @@
 import { diagnoseNetwork, type NatType } from '@tabula/sync/network';
 import { CircleCheckIcon, LoaderCircleIcon, TriangleAlertIcon, WifiIcon } from 'lucide-react';
-import { useState } from 'react';
+import { useId, useState } from 'react';
+import { toast } from 'sonner';
+import { BUILTIN_RELAY_URL, saveRelayUrl, storedRelayUrl } from '@/lib/relay-setting';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
 type Tone = 'ok' | 'aviso' | 'erro';
 
@@ -46,7 +50,32 @@ type State =
 
 /** Testa, sem conectar a ninguém, se a rede deste aparelho deixa a conexão direta abrir. */
 export function NetworkSection() {
+  const relayInputId = useId();
   const [state, setState] = useState<State>({ kind: 'parado' });
+  const [relayDraft, setRelayDraft] = useState(() => storedRelayUrl());
+  const [relaySaved, setRelaySaved] = useState(() => storedRelayUrl());
+  const saveRelay = () => {
+    const trimmed = relayDraft.trim();
+    if (trimmed) {
+      try {
+        const withScheme = /^[a-z]+:\/\//i.test(trimmed) ? trimmed : `wss://${trimmed}`;
+        const parsed = new URL(withScheme);
+        if (!['wss:', 'ws:', 'https:', 'http:'].includes(parsed.protocol)) {
+          toast.error('Endereço inválido', { description: 'Use um endereço wss:// ou https://.' });
+          return;
+        }
+      } catch {
+        toast.error('Endereço inválido', { description: 'Use um endereço wss:// ou https://.' });
+        return;
+      }
+    }
+    const next = saveRelayUrl(trimmed);
+    setRelayDraft(next);
+    setRelaySaved(next);
+    toast.success(next ? 'Servidor relay salvo' : 'Relay personalizado removido', {
+      description: 'Vale na próxima vez que você entrar ou reiniciar a sessão.',
+    });
+  };
   const test = async () => {
     setState({ kind: 'testando' });
     try {
@@ -105,6 +134,30 @@ export function NetworkSection() {
           O teste pergunta a dois servidores públicos (Google e Cloudflare) qual é o seu endereço na
           internet. Leva alguns segundos.
         </p>
+        <div className="space-y-2 border-t pt-4">
+          <Label htmlFor={relayInputId}>Servidor relay próprio (opcional)</Label>
+          <div className="flex flex-wrap gap-2">
+            <Input
+              id={relayInputId}
+              value={relayDraft}
+              placeholder={BUILTIN_RELAY_URL || 'wss://tabularium-relay.seu-subdominio.workers.dev'}
+              className="min-w-52 flex-1 font-mono text-xs"
+              onChange={(event) => setRelayDraft(event.target.value)}
+            />
+            <Button
+              type="button"
+              variant="outline"
+              disabled={relayDraft.trim() === relaySaved}
+              onClick={saveRelay}
+            >
+              Salvar relay
+            </Button>
+          </div>
+          <p className="text-muted-foreground text-xs">
+            Usado automaticamente quando a conexão direta falha (4G/5G com CGNAT ou Wi-Fi restrito).
+            O tráfego vai cifrado ponta a ponta com o segredo da campanha.
+          </p>
+        </div>
       </CardContent>
     </Card>
   );
