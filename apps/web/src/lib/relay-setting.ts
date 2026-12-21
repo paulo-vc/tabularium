@@ -1,8 +1,10 @@
+import { DEFAULT_RELAY_URL } from '@tabula/sync/webrtc';
+
 const STORAGE_KEY = 'tabula:relay-url';
 
-/** URL do relay WebSocket definida no build (se houver). */
+/** URL do relay WebSocket definida no build ou padrão do Tabularium. */
 export const BUILTIN_RELAY_URL = (
-  (import.meta.env.VITE_RELAY_URL as string | undefined) ?? ''
+  (import.meta.env.VITE_RELAY_URL as string | undefined) || DEFAULT_RELAY_URL
 ).trim();
 
 /** URL do relay configurada pelo usuário neste aparelho (ou string vazia). */

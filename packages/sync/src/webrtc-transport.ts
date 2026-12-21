@@ -31,8 +31,8 @@ export const SESSION_RELAYS = [
   'wss://nostr.mom',
 ] as const;
 
-/** URL padrão do relay WebSocket próprio (Deno Deploy), se configurada no build. */
-export const DEFAULT_RELAY_URL = '';
+/** URL padrão do relay WebSocket próprio (Cloudflare Workers), usada como fallback automático. */
+export const DEFAULT_RELAY_URL = 'wss://tabularium-relay.paulovin70.workers.dev';
 
 let activeRooms = 0;
 let stopWakeListeners: (() => void) | null = null;
@@ -72,7 +72,7 @@ export interface WebRtcRoom {
   roomId: string;
   /** Segredo da campanha: cifra os dados de conexão trocados pelos relays públicos. */
   secret: string;
-  /** URL opcional do relay WebSocket próprio (ex.: `wss://tabularium-relay.deno.dev`). */
+  /** URL opcional do relay WebSocket próprio (ex.: `wss://tabularium-relay.paulovin70.workers.dev`). */
   relayUrl?: string | undefined;
 }
 
