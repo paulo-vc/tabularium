@@ -285,3 +285,11 @@ Versão de correção de conectividade (PR da versão, tag `v1.4.3`, só Windows
 
 - [ ] Na 1.4.2 instalada no Windows, a atualização chega sozinha.
 - [ ] Sessão ao vivo com jogador no 4G/5G (ou rede restritiva): entra automaticamente em ~5s mostrando `Retransmitida` e sincroniza alterações de ficha em tempo real.
+
+## v1.4.4
+
+Versão com relay WebSocket dedicado na Cloudflare Workers como padrão e cartões compactos na ficha de One Piece (PR da versão, tag `v1.4.4`, só Windows e Android). Sem mudança no banco nem no protocolo da sessão.
+
+- [ ] Na 1.4.3 instalada no Windows, a atualização chega sozinha.
+- [ ] Sessão ao vivo em 4G/5G ou rede restritiva: conecta em ~3s via relay dedicado mostrando `Retransmitida · X ms` e sincroniza fichas e rolagens sem queda.
+- [ ] Ficha de One Piece com características e técnicas longas: cartões compactos expandem/recolhem no clique e abrem edição pelo botão de lápis.
