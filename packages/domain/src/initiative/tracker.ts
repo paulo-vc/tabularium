@@ -145,6 +145,31 @@ export function startCombat(
   };
 }
 
+/**
+ * Quem trocou de ficha no meio do combate segue no mesmo lugar, com a ficha nova: o jogador
+ * ocupa uma só posição. Devolve o mesmo combate se nada mudou.
+ */
+export function followSheets(
+  tracker: Tracker,
+  players: readonly { id: string; name: string; userId: string }[],
+): Tracker {
+  let { combatants, activeId } = tracker;
+  for (const { id, name, userId } of players) {
+    const old = combatants.filter(
+      (c) => c.kind === 'jogador' && c.userId === userId && c.id !== id,
+    );
+    const first = old[0];
+    if (!first) continue;
+    const known = combatants.some((c) => c.id === id);
+    if (old.some((c) => c.id === activeId)) activeId = id;
+    combatants = combatants.flatMap((c) => {
+      if (!old.includes(c)) return [c];
+      return !known && c === first ? [{ ...c, id, name }] : [];
+    });
+  }
+  return combatants === tracker.combatants ? tracker : { ...tracker, combatants, activeId };
+}
+
 /** Ordem de ação: maior iniciativa primeiro; empate mantém a ordem em que entraram. */
 export function turnOrder<T extends { initiative: number }>(combatants: readonly T[]): T[] {
   return combatants

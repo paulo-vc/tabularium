@@ -77,8 +77,8 @@ import { SealedWhisperSchema, WhisperKeySchema, type SealedWhisper } from './whi
  *   MURAL            [23][json]       o que mudou no mural, nos dois sentidos (ver `encodeMural`). As
  *                                     imagens dele vão por IMAGE_REQUEST e IMAGE_PART, também nos dois
  *   SHIP             [24][json]       o que mudou no navio do bando, nos dois sentidos
- *   OFFER            [25][json]       fichas que o Mestre coloca na mesa para quem ainda não tem
- *                                     personagem (ver `OfferMessageSchema`)
+ *   OFFER            [25][json]       fichas que o Mestre coloca na mesa para os jogadores
+ *                                     (ver `OfferMessageSchema`)
  *
  * Topologia em estrela: jogadores só conversam com o Mestre; cada ficha é um documento
  * separado, sincronizado apenas entre o dono e o Mestre (jogadores não recebem as fichas
@@ -382,7 +382,7 @@ export const encodeShip = (changes: Ship, done = false): Uint8Array =>
  */
 export const OfferMessageSchema = z.discriminatedUnion('kind', [
   z.object({ ...base, kind: z.literal('pedir'), challenge: ChallengeSchema }),
-  z.object({ kind: z.literal('pegar'), sheetId: IdSchema }),
+  z.object({ kind: z.literal('pegar'), sheetId: IdSchema, copyId: IdSchema.optional() }),
   z.object({ kind: z.literal('ficha'), sheet: CharacterSheetSchema, mine: z.boolean() }),
   z.object({ kind: z.literal('valem'), ids: z.array(IdSchema).max(LIMITS.members) }),
   z.object({ kind: z.literal('entregue'), sheetId: IdSchema }),

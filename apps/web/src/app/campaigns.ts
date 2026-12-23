@@ -282,7 +282,11 @@ export class CampaignService {
   }
 
   /** O jogador guarda a ficha que pegou do Mestre, como dele, e já a vincula à campanha. */
-  async adoptSheet(campaignId: string, offered: CharacterSheet): Promise<Result<Campaign, Issue>> {
+  async adoptSheet(
+    campaignId: string,
+    offered: CharacterSheet,
+    copyId: string = this.ids.newId(),
+  ): Promise<Result<Campaign, Issue>> {
     const campaign = await this.campaigns.get(campaignId);
     if (!campaign) return failure('campanha-ausente', 'Campanha não encontrada.');
     if (offered.templateRef.id !== campaign.templateRef.id) {
@@ -292,7 +296,7 @@ export class CampaignService {
     const { notes: _notes, ...sheet } = offered;
     const mine: CharacterSheet = {
       ...sheet,
-      id: this.ids.newId(),
+      id: copyId,
       ownerId: await this.device.getDeviceId(),
       createdAt: now,
       updatedAt: now,

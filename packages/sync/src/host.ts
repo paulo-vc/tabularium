@@ -123,7 +123,7 @@ export interface HostOffer extends SheetOffer {
   sheet: CharacterSheet;
 }
 
-/** Alguém com a campanha aberta que ainda não tem ficha. */
+/** Alguém a quem mostrar as fichas da mesa. */
 interface Waiting {
   userId: string;
   displayName: string;
@@ -171,10 +171,12 @@ export class SessionHost {
   private offers: HostOffer[] = [];
   private storedOffers: readonly HostOffer[] = [];
   private readonly waitingPeers = new Map<string, Waiting>();
+  /** Quem já joga com uma ficha: vê só as que o Mestre separou para ele. */
+  private readonly seatedPeers = new Map<string, Waiting>();
   /** Pegas nesta sessão, até a campanha guardada dizer o mesmo. */
   private readonly justTaken = new Map<string, NonNullable<SheetOffer['takenBy']>>();
   private readonly takeListeners = new Set<
-    (sheetId: string, player: { userId: string; displayName: string }) => void
+    (sheetId: string, player: NonNullable<SheetOffer['takenBy']>) => void
   >();
   private readonly taking = new RateLimiter(TALK_LIMIT.max, TALK_LIMIT.windowMs);
   /** Quem já recebeu o sistema nesta conexão (evita reenviar sem parar a quem insiste). */
@@ -317,19 +319,26 @@ export class SessionHost {
       const takenBy = this.justTaken.get(offer.sheetId);
       return takenBy ? { ...offer, takenBy } : offer;
     });
-    for (const peerId of this.waitingPeers.keys()) this.showOffers(peerId);
+    for (const peerId of [...this.waitingPeers.keys(), ...this.seatedPeers.keys()]) {
+      this.showOffers(peerId);
+    }
   }
 
   /** Avisa quando alguém pega uma ficha, para guardar na campanha. */
-  onTake(listener: (sheetId: string, player: { userId: string; displayName: string }) => void) {
+  onTake(listener: (sheetId: string, player: NonNullable<SheetOffer['takenBy']>) => void) {
     this.takeListeners.add(listener);
     return () => this.takeListeners.delete(listener);
   }
 
   private showOffers(peerId: string): void {
-    const person = this.waitingPeers.get(peerId);
+    const seated = this.seatedPeers.get(peerId);
+    const person = seated ?? this.waitingPeers.get(peerId);
     if (!person) return;
-    const visible = this.offers.filter((offer) => offerIsFor(offer, person.userId));
+    const visible = this.offers.filter((offer) =>
+      seated
+        ? !offer.takenBy && offer.to?.userId === person.userId
+        : offerIsFor(offer, person.userId),
+    );
     const ids = new Set(visible.map((offer) => offer.sheetId));
     if ([...person.sent.keys()].some((id) => !ids.has(id))) {
       this.send(peerId, encodeOffer({ kind: 'valem', ids: [...ids] }));
@@ -356,17 +365,23 @@ export class SessionHost {
       this.showOffers(peerId);
       this.notify();
     } else if (message.kind === 'pegar') {
-      const person = this.waitingPeers.get(peerId);
+      const person = this.waitingPeers.get(peerId) ?? this.seatedPeers.get(peerId);
       const offer = this.offers.find((o) => o.sheetId === message.sheetId);
       if (!person || !offer || !offerIsFor(offer, person.userId)) return;
-      const player = { userId: person.userId, displayName: person.displayName };
-      // Quem chegou primeiro fica com ela: marca antes de avisar os outros.
-      if (!offer.takenBy) {
+      const { copyId } = message;
+      const player = {
+        userId: person.userId,
+        displayName: person.displayName,
+        ...(copyId !== undefined && { sheetId: copyId }),
+      };
+      // A entrega vai antes: para quem já joga, a ficha pega sai da lista das oferecidas.
+      this.send(peerId, encodeOffer({ kind: 'entregue', sheetId: offer.sheetId }));
+      // Pegar de novo (a cópia não chegou a ser guardada) só troca qual é a cópia.
+      if (!offer.takenBy || (copyId !== undefined && offer.takenBy.sheetId !== copyId)) {
         this.justTaken.set(offer.sheetId, player);
         this.applyOffers();
         for (const listener of this.takeListeners) listener(offer.sheetId, player);
       }
-      this.send(peerId, encodeOffer({ kind: 'entregue', sheetId: offer.sheetId }));
     }
   }
 
@@ -964,6 +979,10 @@ export class SessionHost {
     entry.whisperKey = hello.whisperKey;
     this.sheetOfPeer.set(peerId, hello.sheetId);
     this.waitingPeers.delete(peerId);
+    if (firstHello) {
+      const { userId, displayName } = hello;
+      this.seatedPeers.set(peerId, { userId, displayName, sent: new Map() });
+    }
     if (peersChanged) this.shareWhisperPeers();
 
     const step1 = syncEncoder(hello.sheetId);
@@ -1010,6 +1029,7 @@ export class SessionHost {
       for (const message of encodeMural(this.mural, true)) this.send(peerId, message);
       this.send(peerId, encodeShip(this.ship, true));
       void this.muralImages?.want(peerId);
+      this.showOffers(peerId);
     }
     this.notify();
   }
@@ -1068,6 +1088,7 @@ export class SessionHost {
     this.pinning.forget(peerId);
     this.sailing.forget(peerId);
     this.taking.forget(peerId);
+    this.seatedPeers.delete(peerId);
     if (this.waitingPeers.delete(peerId)) this.notify();
     this.muralImages?.forget(peerId);
     const sheetId = this.sheetOfPeer.get(peerId);

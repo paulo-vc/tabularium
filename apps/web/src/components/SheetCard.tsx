@@ -32,12 +32,18 @@ import './sheet/mysterium/mysterium.css';
 import './sheet/one-piece/one-piece.css';
 import './sheet-card.css';
 
+/** O que o cartão mostra: vale para a ficha guardada e para a que veio da sessão. */
+export type PosterSheet = Pick<
+  CharacterSheet,
+  'name' | 'portrait' | 'templateRef' | 'values' | 'bonuses'
+>;
+
 /** Os dois primeiros recursos da ficha (PV, PE…) em barras finas, na cor de cada um. */
 function SheetCardVitals({
   sheet,
   template,
 }: {
-  sheet: CharacterSheet;
+  sheet: PosterSheet;
   template: SystemTemplate | undefined;
 }) {
   const compiled = useMemo(() => {
@@ -90,7 +96,7 @@ export function useSheetAtTable(): string | undefined {
 }
 
 /** A aparência do cartão é a da ficha que ele abre, com o tema escolhido nela. */
-function cardLook(sheet: CharacterSheet) {
+function cardLook(sheet: PosterSheet) {
   const { src } = sheet.portrait ?? {};
   const image = src && <img src={src} alt="" loading="lazy" />;
   if (sheet.templateRef.id === ONE_PIECE_TEMPLATE_ID) {
@@ -147,7 +153,7 @@ export function SheetPoster({
   href,
   children,
 }: {
-  sheet: CharacterSheet;
+  sheet: PosterSheet;
   template: SystemTemplate | undefined;
   /** Posição na lista: os cartões entram um depois do outro. */
   position?: number;

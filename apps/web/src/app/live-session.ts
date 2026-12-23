@@ -17,6 +17,7 @@ import {
   parseChatInput,
   inviteFor,
   err,
+  followSheets,
   linkedSheetId,
   ok,
   INITIATIVE_RANGE,
@@ -173,6 +174,8 @@ export type LiveSession =
         /** A trilha não foi baixada: este aparelho desligou "Baixar músicas". */
         skipped?: boolean;
       } | null;
+      /** Fichas que o Mestre separou para este jogador, que já está com outra. */
+      offers: CharacterSheet[];
       /** Última alteração feita pelo Mestre na ficha (IDs dos campos), para avisar o jogador. */
       gmChange?: { fieldIds: string[]; count: number };
       /** Dados lacrados: o modo, o pedido do Mestre e os lacres da mesa. */
@@ -236,6 +239,8 @@ export class LiveSessionManager {
     setCutscene?: (cutscene: { info: Cutscene; data: Uint8Array } | null) => void;
     /** Só na sessão do Mestre: manda um documento agora para abrir na tela de quem recebe. */
     presentDocument?: (doc: StoredDocument, target: 'todos' | string) => void;
+    /** Só na sessão do jogador: pega uma ficha que o Mestre separou para ele. */
+    takeOffer?: (sheetId: string, copyId: string) => Promise<CharacterSheet | null>;
     /** Só na sessão do jogador: baixa já a trilha que toca (ex.: "Baixar músicas" foi ligado). */
     fetchMusic?: () => void;
     /** Só na sessão do Mestre: toca, pausa ou para a música da mesa. */
@@ -461,6 +466,21 @@ export class LiveSessionManager {
       next: (current) => host.setCover(current?.cover ?? null),
     });
     const unsubscribe = host.subscribe(() => {
+      // Quem trocou de ficha segue no combate com a nova, assim que ela chega.
+      const next =
+        initiative &&
+        followSheets(
+          initiative,
+          host
+            .players()
+            .flatMap(({ sheetId, userId, sheet }) =>
+              sheet ? [{ id: sheetId, name: sheet.name, userId }] : [],
+            ),
+        );
+      if (next !== initiative) {
+        initiative = next;
+        host.setTurnOrder(next && publicView(next));
+      }
       publish();
       this.scheduleSave();
     });
@@ -642,6 +662,7 @@ export class LiveSessionManager {
     type PlayerMusic = Extract<LiveSession, { kind: 'jogador' }>['music'];
     let music: PlayerMusic = null;
     let peers: { userId: string; displayName: string }[] = [];
+    let offers: CharacterSheet[] = [];
     // Dados lacrados: as rolagens lacradas deste jogador (com o que abre cada lacre) ficam
     // guardadas, para revelar mesmo depois de fechar o app.
     const sealsKey = playerSealsKey(sheetId);
@@ -725,6 +746,10 @@ export class LiveSessionManager {
         // O Mestre revelou: manda o que abre os lacres pedidos (o Mestre confere e mostra).
         onRevealAsked: (ids) => {
           client.openSeals(mine.filter((m) => ids.includes(m.entry.id)).map((m) => m.opening));
+        },
+        onOffers: (sheets) => {
+          offers = sheets;
+          publish();
         },
         onChat: (messages) => this.recordChat(campaignId, messages),
         onWhisperPeers: (list) => {
@@ -898,6 +923,7 @@ export class LiveSessionManager {
         presentedDocument,
         muralLive: client.muralIsLive(),
         music,
+        offers,
         ...(gmChange && { gmChange }),
         seals,
       });
@@ -1030,6 +1056,7 @@ export class LiveSessionManager {
       shareRoll: (entry) => {
         client.roll(entry);
       },
+      takeOffer: (offered, copyId) => client.takeOffer(offered, copyId),
       // Sussurro a outro jogador vai cifrado; o resto, como sempre, pelo Mestre.
       shareChat: (message) =>
         message.to !== undefined && message.toName !== undefined && message.to !== campaign.gmId
@@ -1380,6 +1407,11 @@ export class LiveSessionManager {
     });
     if (!result.ok) return result;
     return this.files.installTemplate(result.template);
+  }
+
+  /** O jogador pega, sem sair da sessão, uma ficha que o Mestre separou para ele. */
+  async takeOffer(sheetId: string, copyId: string): Promise<CharacterSheet | null> {
+    return (await this.active?.takeOffer?.(sheetId, copyId)) ?? null;
   }
 
   /** As fichas que o Mestre colocou na mesa, para quem ainda não tem personagem. */

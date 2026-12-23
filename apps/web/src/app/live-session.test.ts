@@ -948,3 +948,41 @@ describe('o Mestre dá a ficha', () => {
     expect(await gmDb.sheets.get(ready.id)).toBeDefined();
   });
 });
+
+describe('trocar de ficha na sessão', () => {
+  it('quem já joga pega a ficha separada para ele e segue no combate com ela', async () => {
+    const { campaign, sheet: lia } = await setUpTable();
+    const nico = await gm.sheets.create({ name: 'Nico', templateId: 'dnd5e-srd' });
+    await gm.session.startAsGameMaster(campaign.id);
+    await player.session.joinAsPlayer(campaign.id);
+    await eventually(() => expect(gmPlayers()[0]?.sheet?.name).toBe('Lia'));
+    const { userId, displayName } = gmPlayers()[0] ?? { userId: '', displayName: '' };
+    gm.session.updateInitiative(campaign.id, () =>
+      updateCombatant(startCombat([{ id: lia.id, name: 'Lia', userId }]), lia.id, {
+        initiative: 14,
+      }),
+    );
+
+    await gm.campaigns.offerSheet(campaign.id, nico.id, { userId, displayName });
+    await eventually(() =>
+      expect(player.session.getSnapshot()).toMatchObject({ offers: [{ name: 'Nico' }] }),
+    );
+    const taking = player.session.takeOffer(nico.id, 'copia-do-nico');
+    await network.settle();
+    const offered = await taking;
+    if (!offered) throw new Error('não entregue');
+    await player.campaigns.adoptSheet(campaign.id, offered, 'copia-do-nico');
+
+    await eventually(async () => {
+      expect(gmPlayers()).toMatchObject([
+        { sheetId: 'copia-do-nico', online: true, sheet: { name: 'Nico' } },
+      ]);
+      expect(gm.session.getSnapshot()).toMatchObject({
+        initiative: { combatants: [{ id: 'copia-do-nico', name: 'Nico', initiative: 14 }] },
+      });
+      expect((await gm.campaignRepository.get(campaign.id))?.offers).toEqual([
+        { sheetId: nico.id, takenBy: { userId, displayName, sheetId: 'copia-do-nico' } },
+      ]);
+    });
+  });
+});

@@ -7,6 +7,7 @@ import { useServices } from '@/app/services-context';
 import { CharacterSummary } from '@/components/campaign/CharacterSummary';
 import { SheetPoster } from '@/components/SheetCard';
 import { CharacterPortrait } from '@/components/sheet/Portrait';
+import { useLiveSession } from '@/components/live/use-live-session';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -17,17 +18,94 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 
-/** As fichas que o Mestre colocou na mesa, para quem está escolhendo o personagem. */
-export function OfferedSheets({ campaign, onDone }: { campaign: Campaign; onDone: () => void }) {
-  const { campaigns, catalog, session } = useServices();
-  const watch = useRef<OfferWatch | null>(null);
-  const [state, setState] = useState<OffersState>({ connected: false, failures: 0, offers: [] });
-  const [viewing, setViewing] = useState<CharacterSheet | null>(null);
-  const [busy, setBusy] = useState(false);
+/** Fichas que o Mestre separou para este jogador. */
+function ReservedSheets({
+  campaign,
+  sheets,
+  busy,
+  onTake,
+}: {
+  campaign: Campaign;
+  sheets: readonly CharacterSheet[];
+  busy: boolean;
+  onTake: (sheetId: string) => void;
+}) {
+  const { catalog } = useServices();
   const template = useLiveQuery(
     () => catalog.get(campaign.templateRef.id),
     [catalog, campaign.templateRef.id],
   );
+  return sheets.map((sheet) => (
+    <div key={sheet.id} className="max-w-sm">
+      <SheetPoster
+        sheet={sheet}
+        template={template}
+        overline={`${campaign.gmName} separou para você`}
+      >
+        <Button
+          size="lg"
+          className="h-auto min-h-11 whitespace-normal"
+          disabled={busy}
+          onClick={() => onTake(sheet.id)}
+        >
+          Jogar com {sheet.name}
+        </Button>
+      </SheetPoster>
+    </div>
+  ));
+}
+
+/** Pega a ficha do Mestre e a guarda como deste jogador, já vinculada à campanha. */
+function useTakeSheet(
+  campaignId: string,
+  ask: (sheetId: string, copyId: string) => Promise<CharacterSheet | null | undefined>,
+  onDone?: () => void,
+) {
+  const { campaigns } = useServices();
+  const [busy, setBusy] = useState(false);
+  const take = async (sheetId: string) => {
+    setBusy(true);
+    try {
+      const copyId = crypto.randomUUID();
+      const sheet = await ask(sheetId, copyId);
+      if (!sheet) {
+        toast.error('Não deu para pegar esta ficha', {
+          description: 'Alguém pode ter pego antes, ou a sessão do Mestre fechou.',
+        });
+        return;
+      }
+      const adopted = await campaigns.adoptSheet(campaignId, sheet, copyId);
+      if (adopted.ok) onDone?.();
+      else toast.error('Não foi possível guardar a ficha', { description: adopted.error.message });
+    } finally {
+      setBusy(false);
+    }
+  };
+  return { busy, take };
+}
+
+/** Na sessão, com uma ficha: as que o Mestre separou para este jogador. */
+export function SessionOffers({ campaign }: { campaign: Campaign }) {
+  const { session } = useServices();
+  const live = useLiveSession();
+  const { busy, take } = useTakeSheet(campaign.id, (id, copyId) => session.takeOffer(id, copyId));
+  if (live.kind !== 'jogador' || live.campaignId !== campaign.id) return null;
+  return (
+    <ReservedSheets
+      campaign={campaign}
+      sheets={live.offers}
+      busy={busy}
+      onTake={(id) => void take(id)}
+    />
+  );
+}
+
+/** As fichas que o Mestre colocou na mesa, para quem está escolhendo o personagem. */
+export function OfferedSheets({ campaign, onDone }: { campaign: Campaign; onDone: () => void }) {
+  const { session } = useServices();
+  const watch = useRef<OfferWatch | null>(null);
+  const [state, setState] = useState<OffersState>({ connected: false, failures: 0, offers: [] });
+  const [viewing, setViewing] = useState<CharacterSheet | null>(null);
   const campaignId = campaign.id;
   useEffect(() => {
     let left = false;
@@ -45,24 +123,11 @@ export function OfferedSheets({ campaign, onDone }: { campaign: Campaign; onDone
     };
   }, [session, campaignId]);
 
-  const take = async (sheetId: string) => {
-    setBusy(true);
-    try {
-      const sheet = await watch.current?.take(sheetId);
-      if (!sheet) {
-        toast.error('Não deu para pegar esta ficha', {
-          description: 'Alguém pode ter pego antes, ou a sessão do Mestre fechou.',
-        });
-        return;
-      }
-      const adopted = await campaigns.adoptSheet(campaignId, sheet);
-      if (adopted.ok) onDone();
-      else toast.error('Não foi possível guardar a ficha', { description: adopted.error.message });
-    } finally {
-      setBusy(false);
-      setViewing(null);
-    }
-  };
+  const { busy, take } = useTakeSheet(
+    campaignId,
+    (sheetId, copyId) => watch.current?.take(sheetId, copyId) ?? Promise.resolve(null),
+    onDone,
+  );
 
   if (!state.connected) {
     return (
@@ -77,24 +142,12 @@ export function OfferedSheets({ campaign, onDone }: { campaign: Campaign; onDone
   const open = state.offers.filter((offer) => !offer.mine);
   return (
     <>
-      {mine.map(({ sheet }) => (
-        <div key={sheet.id} className="max-w-sm">
-          <SheetPoster
-            sheet={sheet}
-            template={template}
-            overline={`${campaign.gmName} separou para você`}
-          >
-            <Button
-              size="lg"
-              className="h-auto min-h-11 whitespace-normal"
-              disabled={busy}
-              onClick={() => void take(sheet.id)}
-            >
-              Jogar com {sheet.name}
-            </Button>
-          </SheetPoster>
-        </div>
-      ))}
+      <ReservedSheets
+        campaign={campaign}
+        sheets={mine.map(({ sheet }) => sheet)}
+        busy={busy}
+        onTake={(id) => void take(id)}
+      />
       {open.length > 0 && (
         <section className="space-y-2">
           <h3 className="text-lg font-semibold">
@@ -136,7 +189,11 @@ export function OfferedSheets({ campaign, onDone }: { campaign: Campaign; onDone
                 <Button variant="outline" size="lg" onClick={() => setViewing(null)}>
                   Voltar
                 </Button>
-                <Button size="lg" disabled={busy} onClick={() => void take(viewing.id)}>
+                <Button
+                  size="lg"
+                  disabled={busy}
+                  onClick={() => void take(viewing.id).finally(() => setViewing(null))}
+                >
                   Jogar
                 </Button>
               </DialogFooter>

@@ -1,3 +1,4 @@
+import { OfferBox } from './offer-box';
 import {
   canSee,
   EMPTY_MURAL,
@@ -138,6 +139,8 @@ export interface ClientCallbacks {
   onSeals?: (seals: RollSeal[]) => void;
   /** O Mestre mandou revelar lacres deste jogador: responda com `openSeals`. */
   onRevealAsked?: (ids: string[]) => void;
+  /** As fichas que o Mestre separou para este jogador (lista inteira, a cada mudança). */
+  onOffers?: (sheets: CharacterSheet[]) => void;
   /** Campanha sem chave do Mestre: a primeira provada foi fixada e deve ser gravada. */
   onGmKeyLearned?: (gmKey: string) => void;
 }
@@ -186,6 +189,10 @@ export class SessionClient {
   private readonly whisperKeys = generateWhisperKeys();
   /** Chave pública de cada jogador online, pelo ID (vinda do Mestre). */
   private whisperPeers = new Map<string, WhisperPeer>();
+  /** Fichas que o Mestre separou para quem já está na mesa com outra. */
+  private readonly offers = new OfferBox(() =>
+    this.callbacks.onOffers?.(this.offers.list().map((offer) => offer.sheet)),
+  );
   private current: ClientStatus = { state: 'procurando-mestre' };
   private readonly listeners = new Set<() => void>();
   private stopped = false;
@@ -362,7 +369,15 @@ export class SessionClient {
     for (const listener of this.listeners) listener();
   }
 
+  /** Pega uma ficha separada para este jogador (`copyId`: o ID da cópia neste aparelho). */
+  takeOffer(sheetId: string, copyId?: string): Promise<CharacterSheet | null> {
+    const peer = this.gmPeer;
+    if (peer === null || this.stopped) return Promise.resolve(null);
+    return this.offers.take(sheetId, copyId, (data) => this.transport.send(peer, data));
+  }
+
   private leaveTable(peerId: string): void {
+    this.offers.clear();
     this.muralLive = false;
     this.muralAtGm = EMPTY_MURAL;
     this.muralImages?.forget(peerId);
@@ -655,6 +670,11 @@ export class SessionClient {
 
     if (message.type === 'document-keep') {
       this.callbacks.onDocumentKeep?.(message.ids);
+      return;
+    }
+
+    if (message.type === 'offer') {
+      this.offers.receive(message.offer);
       return;
     }
 
