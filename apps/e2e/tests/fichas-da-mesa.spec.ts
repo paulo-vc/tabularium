@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { createCampaign, inviteLink, newDevice } from './helpers';
+import { createCampaign, inviteLink, joinWithInvite, newDevice, startTable } from './helpers';
 
 const captureDir = process.env.CAPTURE_DIR;
 const capture = async (page: Page, name: string) => {
@@ -94,4 +94,24 @@ test('o Mestre coloca fichas na mesa, e cada jogador pega a sua', async ({ brows
   await table.scrollIntoViewIfNeeded();
   await fits(gm);
   await capture(gm, 'celular-mestre');
+});
+
+test('trocar de ficha na sessão troca a da mesa, sem criar outro jogador', async ({ browser }) => {
+  const gm = await newDevice(browser);
+  await gm.setViewportSize({ width: 390, height: 844 }); // no celular, um card por jogador
+  await createCampaign(gm);
+  const link = await inviteLink(gm);
+  const ana = await newDevice(browser);
+  await joinWithInvite(ana, link, 'Ana', 'Lia');
+  await startTable(gm, ana, 'Ana');
+  const cards = gm.getByRole('article', { name: 'Jogador Ana' });
+  await expect(cards).toContainText('Lia');
+
+  await ana.getByRole('button', { name: 'Trocar' }).click();
+  await ana.getByLabel('Ou crie uma ficha nova').fill('Higana');
+  await ana.getByRole('button', { name: 'Criar', exact: true }).click();
+
+  await expect(cards).toContainText('Higana');
+  await expect(cards).toContainText('Online');
+  await expect(cards).toHaveCount(1);
 });

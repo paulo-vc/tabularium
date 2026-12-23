@@ -113,6 +113,26 @@ describe('sessão ao vivo', () => {
     );
   });
 
+  it('trocar de ficha com a sessão aberta leva a mesa para a nova, sem repetir a jogadora', async () => {
+    const { campaign } = await setUpTable();
+    await gm.session.startAsGameMaster(campaign.id);
+    await player.session.joinAsPlayer(campaign.id);
+    await eventually(() => expect(gmPlayers()[0]?.online).toBe(true));
+
+    const other = await player.campaigns.createLinkedSheet(campaign.id, 'Higana');
+    if (!other.ok) throw new Error(other.error.message);
+    const seat = { sheetId: other.value.id, online: true, sheet: { name: 'Higana' } };
+    await eventually(() => expect(gmPlayers()).toMatchObject([seat]));
+    await player.sheets.setValue(other.value.id, 'for', 18);
+    await eventually(() => expect(gmPlayers()).toMatchObject([{ sheet: { values: { for: 18 } } }]));
+
+    // Reabrir a mesa não traz a ficha anterior de volta como outra jogadora.
+    await player.session.stop();
+    await gm.session.stop();
+    await gm.session.startAsGameMaster(campaign.id);
+    expect(gmPlayers()).toMatchObject([{ sheetId: other.value.id, online: false }]);
+  });
+
   it('ao encerrar, o estado é salvo e o Mestre reabre vendo a última ficha', async () => {
     const { campaign, sheet } = await setUpTable();
     await gm.session.startAsGameMaster(campaign.id);
