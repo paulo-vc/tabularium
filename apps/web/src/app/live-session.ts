@@ -313,6 +313,7 @@ export class LiveSessionManager {
         userId: record.userId,
         displayName: record.displayName ?? 'Jogador',
         state: record.state,
+        ...(record.seated && { seated: true }),
       });
     }
 
@@ -471,6 +472,7 @@ export class LiveSessionManager {
           key: `mestre:${sheetId}`,
           userId: entry.userId,
           displayName: entry.displayName,
+          ...(entry.seated && { seated: true }),
           state: entry.state,
           updatedAt: this.clock.now(),
         })),
@@ -988,6 +990,21 @@ export class LiveSessionManager {
         { campaignId, key: sealsKey, state: writeMine(mine), updatedAt: this.clock.now() },
       ]);
 
+    // Trocou de ficha na campanha com a sessão aberta: volta à mesa com a nova. Sem isso, o
+    // Mestre continuaria vendo a anterior, parada.
+    const unwatchLink = this.watch(
+      async () => {
+        const current = await this.campaigns.get(campaignId);
+        return current && linkedSheetId(current, userId);
+      },
+      (linked) => {
+        if (linked === sheetId || this.active?.save !== save) return;
+        this.joinAsPlayerInternal(campaignId, 0).catch((error: unknown) =>
+          console.error('Falha ao entrar com a ficha nova', error),
+        );
+      },
+    );
+
     this.active = {
       save,
       stop: async () => {
@@ -1000,6 +1017,7 @@ export class LiveSessionManager {
         const wasConnected = client.status().state === 'conectado';
         clearInterval(measuring);
         watch.unsubscribe();
+        unwatchLink();
         unwatchMural();
         unwatchShip();
         unsubscribe();

@@ -200,7 +200,7 @@ export class SessionClient {
     savedState?: Uint8Array,
     private readonly callbacks: ClientCallbacks = {},
   ) {
-    this.latest = sheet;
+    this.latest = this.asMine(sheet);
     this.ready = false;
     this.gmKey = campaign.gmKey;
     this.muralImages = callbacks.muralStore
@@ -214,7 +214,7 @@ export class SessionClient {
       try {
         Y.applyUpdate(this.doc, savedState, LOCAL);
         this.ready = true;
-        reconcile(this.doc, sheet, LOCAL);
+        reconcile(this.doc, this.latest, LOCAL);
       } catch {
         // Estado salvo corrompido: começa do zero e espera o Mestre.
       }
@@ -400,8 +400,16 @@ export class SessionClient {
 
   /** A ficha local mudou: envia a diferença (ou guarda até a primeira sincronização). */
   update(sheet: CharacterSheet): void {
-    this.latest = sheet;
-    if (this.ready) reconcile(this.doc, sheet, LOCAL);
+    this.latest = this.asMine(sheet);
+    if (this.ready) reconcile(this.doc, this.latest, LOCAL);
+  }
+
+  /**
+   * Na mesa, a ficha é de quem joga com ela. A que veio de um arquivo guarda o dono de quem a
+   * exportou, e o Mestre recusa fichas de outra pessoa (nunca a mostraria).
+   */
+  private asMine(sheet: CharacterSheet): CharacterSheet {
+    return sheet.ownerId === this.me.userId ? sheet : { ...sheet, ownerId: this.me.userId };
   }
 
   /**
