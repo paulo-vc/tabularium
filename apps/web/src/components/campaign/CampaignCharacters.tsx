@@ -45,6 +45,15 @@ export function CampaignCharacters({ campaign }: { campaign: Campaign }) {
   if (!offers || !own) return null;
 
   const waiting = live.kind === 'mestre' && live.campaignId === campaign.id ? live.waiting : [];
+  // A ficha de quem já pegou é a do jogador, não a original que ficou aqui.
+  const players = live.kind === 'mestre' && live.campaignId === campaign.id ? live.players : [];
+  const pageOf = (offer: SheetOffer) => {
+    const theirs = players.filter((p) => p.userId === offer.takenBy?.userId && p.sheet);
+    const player = theirs.find((p) => p.online) ?? theirs[0];
+    return player
+      ? `/campanhas/${campaign.id}/jogadores/${player.sheetId}`
+      : `/fichas/${offer.sheetId}`;
+  };
   const served = new Set(offers.map((offer) => (offer.takenBy ?? offer.to)?.userId));
   const without = waiting.filter((person) => !served.has(person.userId));
   const free = own.filter((sheet) => !offers.some((offer) => offer.sheetId === sheet.id));
@@ -63,9 +72,14 @@ export function CampaignCharacters({ campaign }: { campaign: Campaign }) {
       </div>
       {offers.length > 0 && (
         <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))] gap-4">
-          {offers.map(({ sheet, to, takenBy }, index) => (
+          {offers.map(({ sheet, sheetId, to, takenBy }, index) => (
             <li key={sheet.id}>
-              <SheetPoster sheet={sheet} template={template} position={index}>
+              <SheetPoster
+                sheet={sheet}
+                template={template}
+                position={index}
+                href={pageOf({ sheetId, takenBy })}
+              >
                 <p className="flex items-center gap-2">
                   <span
                     aria-hidden

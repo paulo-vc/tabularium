@@ -1,10 +1,9 @@
 import {
   compileTemplate,
   computeDerived,
-  conditionallyHidden,
+  summaryResources,
   type Campaign,
   type CharacterSheet,
-  type ResourceValue,
   type SystemTemplate,
 } from '@tabula/domain';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -50,28 +49,15 @@ function SheetCardVitals({
     [compiled, sheet.values, sheet.bonuses],
   );
   if (!compiled || !derived) return null;
-  const hidden = conditionallyHidden(compiled, sheet.values);
-  // Os recursos que o sistema põe no resumo do Mestre (PV, PE…); sem resumo, o primeiro.
-  const summary = compiled.template.layouts.gmSummary;
-  const all = compiled.template.fields.filter(
-    (field) => field.type === 'resource' && !hidden.has(field.id),
-  );
-  const resources = (
-    summary?.length ? all.filter((field) => summary.includes(field.id)) : all.slice(0, 1)
-  ).slice(0, 2);
+  const resources = summaryResources(compiled, sheet.values, derived).slice(0, 2);
   if (resources.length === 0) return null;
   return (
     <div className="grid gap-2">
-      {resources.map((field) => {
-        const value = sheet.values[field.id] as ResourceValue | undefined;
-        const max = derived.resourceMax[field.id];
-        if (!value || typeof value !== 'object' || !('current' in value)) return null;
-        return (
-          <div key={field.id}>
-            <ResourceSummary field={field} value={value} max={max?.ok ? max.value : value.max} />
-          </div>
-        );
-      })}
+      {resources.map(({ field, value, max }) => (
+        <div key={field.id}>
+          <ResourceSummary field={field} value={value} max={max} />
+        </div>
+      ))}
     </div>
   );
 }
@@ -158,6 +144,7 @@ export function SheetPoster({
   position = 0,
   overline,
   subtitle,
+  href,
   children,
 }: {
   sheet: CharacterSheet;
@@ -166,13 +153,15 @@ export function SheetPoster({
   position?: number;
   overline?: string;
   subtitle?: string | undefined;
+  /** O cartão todo abre este endereço; os botões de `children` continuam valendo. */
+  href?: string | undefined;
   children: ReactNode;
 }) {
   const look = cardLook(sheet);
   return (
     <article
       {...systemTheme(template)}
-      className={cn('cartao-ficha', look.className)}
+      className={cn('cartao-ficha', look.className, href && 'cartao-abre')}
       data-tema={look.theme}
       style={{ ...look.style, '--i': position } as CSSProperties}
     >
@@ -182,7 +171,15 @@ export function SheetPoster({
       <div className="cartao-legenda">
         <div>
           {overline && <p>{overline}</p>}
-          <h3>{sheet.name}</h3>
+          <h3>
+            {href ? (
+              <Link href={href} className="cartao-link">
+                {sheet.name}
+              </Link>
+            ) : (
+              sheet.name
+            )}
+          </h3>
           {subtitle && <p className="text-muted-foreground truncate">{subtitle}</p>}
         </div>
         <SheetCardVitals sheet={sheet} template={template} />

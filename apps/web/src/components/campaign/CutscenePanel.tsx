@@ -1,10 +1,18 @@
-import type { StoredImage } from '@tabula/domain';
+import { IMAGE_GROUPS, type ImageGroup, type StoredImage } from '@tabula/domain';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { EyeIcon, EyeOffIcon, ImageIcon, ImagePlusIcon, Trash2Icon } from 'lucide-react';
+import {
+  EyeIcon,
+  EyeOffIcon,
+  ImageIcon,
+  ImagePlusIcon,
+  PencilIcon,
+  Trash2Icon,
+} from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from 'react';
 import { toast } from 'sonner';
 import { useServices } from '@/app/services-context';
-import { useImageUrl } from '@/components/live/CutsceneOverlay';
+import type { ImageDetails } from '@/app/gallery';
+import { ImageGallery } from '@/components/campaign/ImageGallery';
 import { useLiveSession } from '@/components/live/use-live-session';
 import {
   AlertDialog,
@@ -18,6 +26,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Choice } from '@/components/ui/choice';
 import {
   Dialog,
   DialogContent,
@@ -32,31 +41,41 @@ import { Textarea } from '@/components/ui/textarea';
 
 const ACCEPT = 'image/png,image/jpeg,image/webp';
 
+const IMAGE_KINDS: { value: ImageGroup | ''; label: string }[] = [
+  { value: 'npc', label: 'NPC' },
+  { value: 'lugar', label: 'Lugar' },
+  { value: 'mapa', label: 'Mapa' },
+  { value: '', label: 'Outra' },
+];
+
 /** Nome do arquivo sem a extensão, como sugestão de título. */
 const baseName = (name: string) => name.replace(/\.[^.]+$/, '').slice(0, 100);
 
-/** Dados da imagem escolhida: título, legenda e prévia, antes de guardar. */
-function AddImageDialog({
+/** Nome, legenda e tipo da imagem: ao adicionar um arquivo ou mudar uma da galeria. */
+function ImageDialog({
   file,
+  image,
   onClose,
-  onAdd,
+  onSave,
 }: {
-  file: File;
+  file?: File;
+  image?: StoredImage;
   onClose: () => void;
-  onAdd: (input: { title: string; caption: string }) => Promise<boolean>;
+  onSave: (input: ImageDetails) => Promise<boolean>;
 }) {
   const base = useId();
-  const [title, setTitle] = useState(baseName(file.name));
-  const [caption, setCaption] = useState('');
+  const [title, setTitle] = useState(image?.title ?? baseName(file?.name ?? ''));
+  const [caption, setCaption] = useState(image?.caption ?? '');
+  const [group, setGroup] = useState<ImageGroup | undefined>(image?.group);
   const [busy, setBusy] = useState(false);
-  const preview = useMemo(() => URL.createObjectURL(file), [file]);
-  useEffect(() => () => URL.revokeObjectURL(preview), [preview]);
+  const preview = useMemo(() => (file ? URL.createObjectURL(file) : undefined), [file]);
+  useEffect(() => () => (preview ? URL.revokeObjectURL(preview) : undefined), [preview]);
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     setBusy(true);
     try {
-      if (await onAdd({ title, caption })) onClose();
+      if (await onSave({ title, caption, group })) onClose();
     } finally {
       setBusy(false);
     }
@@ -67,13 +86,16 @@ function AddImageDialog({
       <DialogContent>
         <form onSubmit={(event) => void submit(event)} className="space-y-4">
           <DialogHeader>
-            <DialogTitle>Adicionar imagem</DialogTitle>
+            <DialogTitle>{image ? 'Editar imagem' : 'Adicionar imagem'}</DialogTitle>
             <DialogDescription>
-              A imagem é reduzida neste aparelho e fica na galeria da campanha. Os jogadores só a
-              recebem quando você a mostra.
+              {image
+                ? 'Quem já a recebeu vê a mudança quando você a mostrar de novo.'
+                : 'Os jogadores só a recebem quando você a mostra, e podem rever depois.'}
             </DialogDescription>
           </DialogHeader>
-          <img src={preview} alt="" className="max-h-56 w-full rounded-md object-contain" />
+          {preview && (
+            <img src={preview} alt="" className="max-h-56 w-full rounded-md object-contain" />
+          )}
           <div className="space-y-1.5">
             <Label htmlFor={`${base}-titulo`}>Nome</Label>
             <Input
@@ -84,12 +106,28 @@ function AddImageDialog({
               onChange={(event) => setTitle(event.target.value)}
             />
           </div>
+          <fieldset>
+            <legend className="mb-1.5 text-sm font-medium">Tipo</legend>
+            <div className="grid grid-cols-2 gap-2">
+              {IMAGE_KINDS.map(({ value, label }) => (
+                <Choice
+                  key={value}
+                  name={`${base}-tipo`}
+                  value={value}
+                  checked={(group ?? '') === value}
+                  onChoose={() => setGroup(IMAGE_GROUPS.find((id) => id === value))}
+                >
+                  {label}
+                </Choice>
+              ))}
+            </div>
+          </fieldset>
           <div className="space-y-1.5">
             <Label htmlFor={`${base}-legenda`}>Legenda (opcional)</Label>
             <Textarea
               id={`${base}-legenda`}
               value={caption}
-              rows={2}
+              rows={3}
               maxLength={500}
               onChange={(event) => setCaption(event.target.value)}
             />
@@ -99,24 +137,12 @@ function AddImageDialog({
               Cancelar
             </Button>
             <Button type="submit" disabled={!title.trim() || busy}>
-              Adicionar
+              {image ? 'Salvar' : 'Adicionar'}
             </Button>
           </DialogFooter>
         </form>
       </DialogContent>
     </Dialog>
-  );
-}
-
-function Thumbnail({ campaignId, image }: { campaignId: string; image: StoredImage }) {
-  const { gallery } = useServices();
-  const url = useImageUrl(() => gallery.get(campaignId, image.id), [gallery, campaignId, image.id]);
-  return url ? (
-    <img src={url} alt="" className="aspect-video w-full rounded-md bg-black object-contain" />
-  ) : (
-    <div className="bg-muted flex aspect-video w-full items-center justify-center rounded-md">
-      <ImageIcon className="text-muted-foreground size-6" />
-    </div>
   );
 }
 
@@ -130,11 +156,17 @@ export function CutscenePanel({ campaignId }: { campaignId: string }) {
   const images = useLiveQuery(() => gallery.list(campaignId), [gallery, campaignId]);
   const fileInput = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
+  const [editing, setEditing] = useState<StoredImage | null>(null);
   const [removing, setRemoving] = useState<StoredImage | null>(null);
   const inSession = live.kind === 'mestre' && live.campaignId === campaignId;
   const showing = inSession ? live.cutscene : null;
 
-  const add = async (input: { title: string; caption: string }) => {
+  const edit = async (image: StoredImage, input: ImageDetails) => {
+    const result = await gallery.edit(campaignId, image.id, input);
+    if (!result.ok) toast.error('Não foi possível salvar', { description: result.error.message });
+    return result.ok;
+  };
+  const add = async (input: ImageDetails) => {
     if (!file) return false;
     const result = await gallery.add(campaignId, file, input);
     if (!result.ok)
@@ -151,7 +183,7 @@ export function CutscenePanel({ campaignId }: { campaignId: string }) {
       <CardHeader>
         <CardTitle className="flex flex-wrap items-center gap-2">
           <ImageIcon className="size-4" />
-          <h2>Cutscene</h2>
+          <h2>Imagens</h2>
           <Button size="sm" className="ml-auto" onClick={() => fileInput.current?.click()}>
             <ImagePlusIcon /> Adicionar imagem
           </Button>
@@ -168,8 +200,8 @@ export function CutscenePanel({ campaignId }: { campaignId: string }) {
           />
         </CardTitle>
         <CardDescription>
-          Prepare imagens de NPCs, criaturas e cenários e mostre-as em tela cheia para a mesa
-          {inSession ? '.' : ' (com a sessão aberta).'}
+          Mostre em tela cheia para a mesa{inSession ? '' : ', com a sessão aberta'}. Os jogadores
+          guardam as que viram.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">
@@ -193,40 +225,52 @@ export function CutscenePanel({ campaignId }: { campaignId: string }) {
         {images?.length === 0 && (
           <p className="text-muted-foreground text-sm">Nenhuma imagem na galeria ainda.</p>
         )}
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" aria-label="Galeria">
-          {images?.map((image) => (
-            <li key={image.id} className="space-y-1.5">
-              <Thumbnail campaignId={campaignId} image={image} />
-              <p className="truncate text-sm font-medium" title={image.title}>
-                {image.title}
-              </p>
-              <div className="flex gap-1">
-                <Button
-                  size="sm"
-                  variant={showing?.hash === image.hash ? 'default' : 'outline'}
-                  className="flex-1"
-                  disabled={!inSession}
-                  title={inSession ? undefined : 'Abra a sessão para mostrar à mesa'}
-                  aria-label={`Mostrar ${image.title} à mesa`}
-                  onClick={() => void show(image)}
-                >
-                  <EyeIcon /> Mostrar
-                </Button>
-                <Button
-                  size="icon"
-                  variant="ghost"
-                  aria-label={`Apagar ${image.title}`}
-                  onClick={() => setRemoving(image)}
-                >
-                  <Trash2Icon />
-                </Button>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <ImageGallery
+          campaignId={campaignId}
+          images={images ?? []}
+          actions={(image) => (
+            <div className="flex flex-wrap gap-1">
+              <Button
+                size="sm"
+                variant={showing?.hash === image.hash ? 'default' : 'outline'}
+                className="flex-1 max-sm:basis-full"
+                disabled={!inSession}
+                title={inSession ? undefined : 'Abra a sessão para mostrar à mesa'}
+                aria-label={`Mostrar ${image.title} à mesa`}
+                onClick={() => void show(image)}
+              >
+                <EyeIcon /> Mostrar
+              </Button>
+              <Button
+                size="icon"
+                variant="ghost"
+                aria-label={`Editar ${image.title}`}
+                onClick={() => setEditing(image)}
+              >
+                <PencilIcon />
+              </Button>
+              <Button
+                size="icon"
+                variant="ghost"
+                aria-label={`Apagar ${image.title}`}
+                onClick={() => setRemoving(image)}
+              >
+                <Trash2Icon />
+              </Button>
+            </div>
+          )}
+        />
       </CardContent>
 
-      {file && <AddImageDialog file={file} onClose={() => setFile(null)} onAdd={add} />}
+      {file && <ImageDialog file={file} onClose={() => setFile(null)} onSave={add} />}
+      {editing && (
+        <ImageDialog
+          key={editing.id}
+          image={editing}
+          onClose={() => setEditing(null)}
+          onSave={(input) => edit(editing, input)}
+        />
+      )}
       <AlertDialog open={removing !== null} onOpenChange={(open) => !open && setRemoving(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>

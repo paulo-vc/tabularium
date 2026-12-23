@@ -17,6 +17,7 @@ export * from './template/starters';
 export { compileTemplate, type CompiledFormula, type CompiledTemplate } from './template/compile';
 export { validateTemplate } from './template/validate';
 
+export * from './sheet/summary';
 export * from './sheet/schema';
 export * from './sheet/portrait';
 export * from './sheet/bonuses';
