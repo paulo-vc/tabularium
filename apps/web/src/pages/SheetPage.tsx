@@ -49,6 +49,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
+import { campaignPath } from '@/lib/campaign-path';
 import { downloadFile } from '@/lib/browser-files';
 import { PortraitPicker } from '@/components/sheet/Portrait';
 import { MysteriumSheet } from '@/components/sheet/mysterium/MysteriumSheet';
@@ -155,6 +156,18 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
       deviceId ? ((await services.campaigns.playerCampaignOf(id, deviceId)) ?? null) : undefined,
     [services, id, deviceId],
   );
+  // Ficha do Mestre guardada numa campanha dele (NPC ou personagem da mesa).
+  const gmPlace = useLiveQuery(
+    async () => (deviceId ? services.campaigns.gmPlaceOf(id, deviceId) : undefined),
+    [services, id, deviceId],
+  );
+  const home = playerCampaign
+    ? `/campanhas/${playerCampaign.id}`
+    : gmPlace
+      ? gmPlace.npc
+        ? campaignPath(gmPlace.campaignId, 'consulta', 'npcs')
+        : campaignPath(gmPlace.campaignId)
+      : undefined;
   const isPlayerSheet = playerCampaign === undefined ? undefined : playerCampaign !== null;
   const hidden = useMemo(
     () =>
@@ -191,8 +204,8 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
         pack={pack}
         values={values}
         onChange={onChange}
-        back={playerCampaign ? `/campanhas/${playerCampaign.id}` : '/fichas'}
-        backLabel={playerCampaign ? 'Voltar à campanha' : 'Voltar às fichas'}
+        back={home ?? '/fichas'}
+        backLabel={home ? 'Voltar à campanha' : 'Voltar às fichas'}
         actions={<DeleteSheetButton sheet={sheet} iconOnly />}
         onPick={async (character) => {
           // Em sequência: cada gravação lê a ficha inteira, e em paralelo uma apagaria a outra.
@@ -218,11 +231,8 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
 
   const back = (
     <Button variant="ghost" size="icon" asChild>
-      {/* Ficha de jogador: volta à campanha, de onde o jogador costuma vir. */}
-      <Link
-        href={playerCampaign ? `/campanhas/${playerCampaign.id}` : '/fichas'}
-        aria-label={playerCampaign ? 'Voltar à campanha' : 'Voltar às fichas'}
-      >
+      {/* Ficha de uma campanha: volta a ela, de onde se costuma vir. */}
+      <Link href={home ?? '/fichas'} aria-label={home ? 'Voltar à campanha' : 'Voltar às fichas'}>
         <ArrowLeftIcon />
       </Link>
     </Button>

@@ -20,6 +20,10 @@ export const MAX_IMAGE_SIDE = 1600;
 /** SHA-256 em hexadecimal: identifica a imagem pelo conteúdo. */
 export const ImageHashSchema = z.string().regex(/^[0-9a-f]{64}$/);
 
+/** O que a imagem mostra: separa a galeria do Mestre e a dos jogadores. */
+export const IMAGE_GROUPS = ['npc', 'lugar', 'mapa'] as const;
+export type ImageGroup = (typeof IMAGE_GROUPS)[number];
+
 /** O que a mesa recebe ao ver uma imagem: o conteúdo vem à parte, conferido pelo hash. */
 export const CutsceneSchema = z.object({
   hash: ImageHashSchema,
@@ -29,6 +33,8 @@ export const CutsceneSchema = z.object({
   height: z.number().int().min(1).max(10_000),
   title: z.string().trim().max(100),
   caption: z.string().max(500),
+  /** Ausente: outra coisa (ou de antes da 1.5). */
+  group: z.enum(IMAGE_GROUPS).optional().catch(undefined),
 });
 export type Cutscene = z.infer<typeof CutsceneSchema>;
 

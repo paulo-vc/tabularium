@@ -632,6 +632,12 @@ export class LiveSessionManager {
     let connectedInMs: number | null = null;
     let connection: ConnectionInfo | null = null;
     let cutscene: { info: Cutscene; ready: boolean; since: number } | null = null;
+    /** Guarda a imagem que o Mestre mostrou, para o jogador rever em Imagens. */
+    const keepShown = (info: Cutscene, data: Uint8Array) =>
+      this.images.save(campaignId, {
+        meta: { ...info, id: info.hash, origin: 'recebida', createdAt: this.clock.now() },
+        data,
+      });
     let presentedDocument: { doc: SharedDocument; since: number } | null = null;
     type PlayerMusic = Extract<LiveSession, { kind: 'jogador' }>['music'];
     let music: PlayerMusic = null;
@@ -743,6 +749,18 @@ export class LiveSessionManager {
             if (stored && cutscene) {
               cutscene = { ...cutscene, ready: true };
               publish();
+              // Já estava aqui, do mural ou com outro nome: em Imagens, fica como mostrada agora.
+              const { origin, title, caption, group } = stored.meta;
+              if (
+                origin !== 'recebida' ||
+                title !== info.title ||
+                caption !== info.caption ||
+                group !== info.group
+              ) {
+                keepShown(info, stored.data).catch((error: unknown) =>
+                  console.error('Falha ao guardar a imagem', error),
+                );
+              }
             } else {
               client.requestImage(info.hash);
             }
@@ -751,14 +769,7 @@ export class LiveSessionManager {
         onImage: (hash, data) => {
           const info = cutscene?.info;
           if (!info || info.hash !== hash) return;
-          const meta = {
-            ...info,
-            id: hash,
-            origin: 'recebida' as const,
-            createdAt: this.clock.now(),
-          };
-          this.images
-            .save(campaignId, { meta, data })
+          keepShown(info, data)
             .then(() => {
               if (cutscene?.info.hash !== hash) return;
               cutscene = { ...cutscene, ready: true };

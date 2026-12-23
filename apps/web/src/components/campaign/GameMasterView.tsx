@@ -1,9 +1,11 @@
 import type { Campaign } from '@tabula/domain';
+import { CampaignNpcs, useCampaignNpcs } from '@/components/campaign/CampaignNpcs';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   ArchiveIcon,
   BookOpenIcon,
   DicesIcon,
+  DramaIcon,
   FileTextIcon,
   ImageIcon,
   LibraryBigIcon,
@@ -54,7 +56,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 const COLLECTIONS = ['documentos', 'imagens', 'musica'] as const;
 type Collection = (typeof COLLECTIONS)[number];
-const REFERENCES = ['bestiario', 'codice'] as const;
+const REFERENCES = ['bestiario', 'npcs', 'codice'] as const;
 type Reference = (typeof REFERENCES)[number];
 
 /** Seções que no computador ficam na coluna ao lado (em telas estreitas, entram no menu). */
@@ -96,6 +98,7 @@ export function GameMasterView({ campaign, place }: { campaign: Campaign; place:
     () => (template ? catalog.compile(template) : undefined),
     [catalog, template],
   );
+  const npcs = useCampaignNpcs(campaign);
   const active = live.kind === 'mestre' && live.campaignId === campaign.id;
   const online = active ? live.players.filter((p) => p.online).length : 0;
   const inCombat = active && live.initiative !== null;
@@ -155,6 +158,14 @@ export function GameMasterView({ campaign, place }: { campaign: Campaign; place:
       label: (
         <>
           <SkullIcon className="size-4" /> Bestiário
+        </>
+      ),
+    },
+    {
+      id: 'npcs',
+      label: (
+        <>
+          <DramaIcon className="size-4" /> NPCs
         </>
       ),
     },
@@ -249,6 +260,9 @@ export function GameMasterView({ campaign, place }: { campaign: Campaign; place:
               {reference === 'bestiario' && (
                 <CampaignBestiary campaign={campaign} template={template} />
               )}
+              {reference === 'npcs' && (
+                <CampaignNpcs campaign={campaign} npcs={npcs} template={template} />
+              )}
               {reference === 'codice' && <CodexReader pages={template?.codex ?? []} />}
             </>
           )}
@@ -299,6 +313,8 @@ export function GameMasterView({ campaign, place }: { campaign: Campaign; place:
                 checkDice={template?.checkDice}
                 dice={template?.dice}
                 bestiary={{ campaign: campaign.bestiary ?? [], system: template?.bestiary ?? [] }}
+                npcs={npcs}
+                compiled={compiled}
                 codex={template?.codex}
               />
             ) : null}

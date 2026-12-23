@@ -36,7 +36,7 @@ Na sessão, o Mestre também tem: o **combate** (ordem de turno, com criaturas o
 
 ![Combate com uma criatura](imagens/combate.png)
 
-**As partes da campanha.** **Mesa** (os jogadores e o convite), **História** (capítulos, canvas, grafo, colunas e diário), **Mural** (o quadro de investigação da mesa), **Acervo** (documentos, imagens e música), **Consulta** (bestiário e códice) e **Ajustes** (capa, convite e excluir). No computador, elas ficam numa coluna ao lado do menu do app, e o combate e as rolagens aparecem ao lado da mesa. No celular, ficam na barra de baixo, junto com o combate e as rolagens, e o resto está em **Mais**.
+**As partes da campanha.** **Mesa** (os jogadores e o convite), **História** (capítulos, canvas, grafo, colunas e diário), **Mural** (o quadro de investigação da mesa), **Acervo** (documentos, imagens e música), **Consulta** (bestiário, NPCs e códice) e **Ajustes** (capa, convite e excluir). No computador, elas ficam numa coluna ao lado do menu do app, e o combate e as rolagens aparecem ao lado da mesa. No celular, ficam na barra de baixo, junto com o combate e as rolagens, e o resto está em **Mais**.
 
 **História.** É onde você prepara a campanha. São as mesmas notas, vistas de quatro jeitos:
 
@@ -59,6 +59,10 @@ O texto aparece formatado enquanto você escreve, pelos botões ou pelas marcas 
 Um toque na ligação abre a página, ou cria a nota que falta; com o cursor em cima dela, use **Ctrl** e clique. Ao lado do texto (embaixo, no celular) ficam o **Sumário**, **Citada em** e **Mencionada sem ligação**, que mostra quem escreveu o nome desta nota sem ligar. **Ctrl+O** vai direto a uma nota pelo nome. O texto salva sozinho. Tudo isso é só seu, mesmo com a sessão aberta; para contar algo à mesa, use o **Diário** e deixe a entrada compartilhada.
 
 **Bestiário.** Em **Consulta → Bestiário**, na campanha, ficam as criaturas: as que vêm com o sistema (o D&D 5e traz algumas do SRD) e as suas, criadas ali ou copiadas do sistema para ajustar. Cada uma tem PV, iniciativa, características, ataques e habilidades. No combate, escolha a criatura em **Do bestiário**: nome, iniciativa e PV já vêm preenchidos. Na ordem de turno, toque no PV para dar dano ou curar, e na ficha da criatura para rolar os ataques dela (se quiser, em segredo). Os jogadores veem só se ela está ilesa, ferida, muito ferida ou caída.
+
+**NPCs.** Em **Consulta → NPCs** ficam aliados, vilões e chefes com a ficha inteira do sistema: crie um em **Novo NPC** ou traga uma ficha que você já tem. Tocar no cartão abre a ficha, e **Tirar** só a tira dali (ela continua em **Fichas**). No combate, escolha o NPC na mesma lista do bestiário: a iniciativa e o PV vêm da ficha. O PV do combate é separado: dano e cura ali não mudam a ficha. Os jogadores não veem nada disso.
+
+**Imagens.** Em **Acervo → Imagens**, guarde imagens de NPCs, lugares e mapas, com nome e legenda, e use **Mostrar** para abri-las em tela cheia para a mesa. Quem viu pode rever quando quiser em **Imagens**, na campanha; quem não estava na sessão não a recebe até você mostrar de novo.
 
 **Documentos.** Em **Acervo → Documentos**, escolha o modelo (pergaminho, carta, jornal, ficha policial, e-mail ou celular) e escreva: o papel aparece ao lado ou, no celular, na aba **Ver**. O texto salva sozinho. No modelo de celular, cada mensagem tem uma seta que troca o lado dela, e **Enter** começa a próxima. **Mandar** escolhe entre todos ou um jogador: quem está na mesa vê o papel abrir em tela cheia, e quem está fora recebe ao entrar na sessão. Se você mudar o texto depois, os jogadores continuam com a versão mandada até você mandar de novo. **Tirar dos jogadores**, no mesmo menu, recolhe o documento.
 

@@ -111,4 +111,64 @@ describe('cutscene', () => {
     await user.click(screen.getByRole('tab', { name: /Imagens/ }));
     expect(await screen.findByRole('button', { name: 'Mostrar Mapa à mesa' })).toBeDisabled();
   });
+
+  it('a jogadora revê depois as imagens que o Mestre mostrou, por tipo e com a legenda', async () => {
+    const { campaign } = await setUpTable();
+    await gm.session.startAsGameMaster(campaign.id);
+    await player.session.joinAsPlayer(campaign.id);
+    const add = async (title: string, seed: number, group?: 'npc' | 'mapa') => {
+      const added = await gm.gallery.add(campaign.id, new Blob([fakePng(1000, seed)]), {
+        title,
+        caption: `Sobre ${title}`,
+        group,
+      });
+      if (!added.ok) throw new Error(added.error.message);
+      return added.value.id;
+    };
+    const seen = async (count: number) =>
+      until(async () => {
+        expect(await player.gallery.received(campaign.id)).toHaveLength(count);
+      });
+    const marta = await add('Marta', 1, 'npc');
+    await add('Cofre secreto', 3);
+    await until(() =>
+      expect(gm.session.getSnapshot()).toMatchObject({ players: [{ online: true }] }),
+    );
+    await gm.session.showCutscene(campaign.id, marta);
+    await seen(1);
+    await gm.session.showCutscene(campaign.id, await add('A mina', 2, 'mapa'));
+    await seen(2);
+    // Mostrada de novo com outro nome, a dela acompanha, sem repetir.
+    await gm.gallery.edit(campaign.id, marta, { title: 'Dona Marta', caption: '', group: 'npc' });
+    await gm.session.showCutscene(campaign.id, marta);
+    await until(async () => {
+      const titles = (await player.gallery.received(campaign.id)).map((image) => image.title);
+      expect(titles.sort()).toEqual(['A mina', 'Dona Marta']);
+    });
+    await gm.session.stop();
+    await player.session.stop();
+
+    const user = renderApp(player, `#/campanhas/${campaign.id}/imagens`);
+    expect(await screen.findByRole('button', { name: 'Ver Dona Marta' })).toBeInTheDocument();
+    expect(screen.queryByText('Cofre secreto')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('tab', { name: 'Mapas' }));
+    expect(screen.queryByRole('button', { name: 'Ver Dona Marta' })).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Ver A mina' }));
+    expect(
+      within(await screen.findByRole('dialog', { name: 'A mina' })).getByText('Sobre A mina'),
+    ).toBeInTheDocument();
+  });
+
+  it('o Mestre muda o nome e o tipo de uma imagem da galeria', async () => {
+    const { campaign } = await setUpTable();
+    await gm.gallery.add(campaign.id, new Blob([fakePng(1000)]), { title: 'Mapa', caption: '' });
+    const user = renderApp(gm, `#/campanhas/${campaign.id}/acervo/imagens`);
+    await user.click(await screen.findByRole('button', { name: 'Editar Mapa' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Editar imagem' });
+    await user.type(within(dialog).getByLabelText('Nome'), ' da mina');
+    await user.click(within(dialog).getByRole('radio', { name: 'Mapa' }));
+    await user.click(within(dialog).getByRole('button', { name: 'Salvar' }));
+    expect(await screen.findByRole('button', { name: 'Ver Mapa da mina' })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: 'Mapas' })).toBeInTheDocument();
+  });
 });

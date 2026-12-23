@@ -1,6 +1,9 @@
 import {
   addCombatant,
   codexConditions,
+  computeDerived,
+  initiativeExpression,
+  summaryResources,
   combatantEffects,
   CREATURE_HP_MAX,
   damageCombatant,
@@ -13,7 +16,9 @@ import {
   startCombat,
   turnOrder,
   updateCombatant,
+  type CharacterSheet,
   type CodexPage,
+  type CompiledTemplate,
   type Combatant,
   type Creature,
   type CreatureOrigin,
@@ -36,6 +41,7 @@ import {
 } from 'lucide-react';
 import { useId, useMemo, useRef, useState, type FormEvent } from 'react';
 import { toast } from 'sonner';
+import { Link } from 'wouter';
 import { cn } from '@/lib/utils';
 import { useServices } from '@/app/services-context';
 import { Badge } from '@/components/ui/badge';
@@ -124,6 +130,7 @@ function RoundTitle({ tracker }: { tracker: { phase: string; round: number } | n
 }
 
 const NO_DICE: readonly CustomDie[] = [];
+const NO_NPCS: readonly CharacterSheet[] = [];
 const NO_BESTIARY = { campaign: [], system: [] };
 const NO_PAGES: readonly CodexPage[] = [];
 /** Valor do seletor de criatura quando o Mestre digita uma avulsa. */
@@ -138,12 +145,28 @@ const parseHp = (text: string): number | null => {
     : null;
 };
 
+/** Com o que um NPC entra no combate: o primeiro recurso do resumo da ficha e a iniciativa. */
+function npcStart(sheet: CharacterSheet, compiled: CompiledTemplate) {
+  const derived = computeDerived(compiled, sheet.values, sheet.bonuses);
+  const [life] = summaryResources(compiled, sheet.values, derived);
+  const max = Math.min(CREATURE_HP_MAX, Math.trunc(life?.max ?? 0));
+  return {
+    initiative: initiativeExpression(compiled, sheet.values, derived),
+    hp:
+      life && max >= 1
+        ? { value: Math.max(0, Math.min(max, Math.trunc(life.current))), max }
+        : undefined,
+  };
+}
+
 /** Ordem de turno, do lado do Mestre: monta o combate, define iniciativas e passa a vez. */
 export function GameMasterInitiative({
   campaignId,
   checkDice = '1d20',
   dice = NO_DICE,
   bestiary = NO_BESTIARY,
+  npcs = NO_NPCS,
+  compiled,
   codex = NO_PAGES,
 }: {
   campaignId: string;
@@ -153,6 +176,9 @@ export function GameMasterInitiative({
   dice?: readonly CustomDie[] | undefined;
   /** Criaturas prontas: do bestiário da campanha e do sistema. */
   bestiary?: { campaign: readonly Creature[]; system: readonly Creature[] } | undefined;
+  /** NPCs da campanha, com ficha inteira, e o sistema para ler o PV e a iniciativa dela. */
+  npcs?: readonly CharacterSheet[] | undefined;
+  compiled?: CompiledTemplate | undefined;
   /** Códice do sistema: as condições sugeridas e a página de cada uma. */
   codex?: readonly CodexPage[] | undefined;
 }) {
@@ -168,6 +194,7 @@ export function GameMasterInitiative({
   const [hidden, setHidden] = useState(false);
   const [hpText, setHpText] = useState('');
   const [picked, setPicked] = useState<{ origin: CreatureOrigin; id: string } | null>(null);
+  const [pickedNpc, setPickedNpc] = useState<string | null>(null);
   const [sheetOf, setSheetOf] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
   const nameRef = useRef<HTMLInputElement>(null);
@@ -193,8 +220,16 @@ export function GameMasterInitiative({
     ref &&
     (ref.origin === 'campanha' ? bestiary.campaign : bestiary.system).find((c) => c.id === ref.id);
   const pick = (value: string) => {
-    if (value === AVULSA) {
-      setPicked(null);
+    setPicked(null);
+    setPickedNpc(null);
+    if (value === AVULSA) return;
+    const npc = npcs.find((sheet) => value === `npc:${sheet.id}`);
+    if (npc) {
+      const start = compiled && npcStart(npc, compiled);
+      setPickedNpc(npc.id);
+      setName(npc.name.slice(0, 60));
+      setInitiative(start?.initiative ?? '');
+      setHpText(start?.hp ? String(start.hp.max) : '');
       return;
     }
     const [origin, id] = value.split(/:(.*)/s) as [CreatureOrigin, string];
@@ -205,7 +240,7 @@ export function GameMasterInitiative({
     setInitiative(creature.initiative ?? '');
     setHpText(String(creature.hp));
   };
-  const hasBestiary = bestiary.campaign.length + bestiary.system.length > 0;
+  const hasBestiary = bestiary.campaign.length + bestiary.system.length + npcs.length > 0;
   const hpValue = parseHp(hpText);
   const validHp = hpText.trim() === '' || hpValue !== null;
   const parsedInitiative = parseInitiativeInput(initiative, checkDice, dice);
@@ -215,6 +250,10 @@ export function GameMasterInitiative({
   // Adiciona uma ou mais criaturas. Com modificador ou rolagem, cada uma rola a própria
   // iniciativa, em segredo (só o Mestre vê no registro).
   const add = async (event: FormEvent) => {
+    // O NPC entra com o PV que tem na ficha agora, se o máximo não foi mudado aqui.
+    const npc = npcs.find((sheet) => sheet.id === pickedNpc);
+    const npcHp = npc && compiled ? npcStart(npc, compiled).hp : undefined;
+    const hpOf = (max: number) => (npcHp?.max === max ? npcHp : { value: max, max });
     event.preventDefault();
     const baseName = name.trim();
     if (!baseName || !parsedInitiative || !validCount || !validHp || adding) return;
@@ -243,7 +282,8 @@ export function GameMasterInitiative({
           initiative: initiativeValue,
           kind: 'npc',
           hidden,
-          ...(hpValue !== null ? { hp: { value: hpValue, max: hpValue } } : {}),
+          ...(hpValue !== null ? { hp: hpOf(hpValue) } : {}),
+          ...(pickedNpc ? { npcSheetId: pickedNpc } : {}),
           ...(picked ? { creature: picked } : {}),
         });
       }
@@ -258,6 +298,7 @@ export function GameMasterInitiative({
       setQuantity('1');
       setHpText('');
       setPicked(null);
+      setPickedNpc(null);
       nameRef.current?.focus();
     } finally {
       setAdding(false);
@@ -450,6 +491,17 @@ export function GameMasterInitiative({
                         <ScrollTextIcon />
                       </Button>
                     )}
+                    {npcs.some((sheet) => sheet.id === combatant.npcSheetId) && (
+                      <Button size="icon" variant="ghost" asChild>
+                        <Link
+                          href={`/fichas/${combatant.npcSheetId}`}
+                          aria-label={`Ficha de ${combatant.name}`}
+                          title="Ficha do NPC"
+                        >
+                          <ScrollTextIcon />
+                        </Link>
+                      </Button>
+                    )}
                     {combatant.kind === 'npc' && (
                       <Button
                         size="icon"
@@ -493,10 +545,16 @@ export function GameMasterInitiative({
           {hasBestiary && (
             <div className="col-span-3 space-y-1">
               <Label htmlFor={`${base}-bestiario`} className="text-xs">
-                Do bestiário
+                {npcs.length > 0 ? 'Do bestiário ou dos NPCs' : 'Do bestiário'}
               </Label>
               <Select
-                value={picked ? pickKey(picked.origin, picked.id) : AVULSA}
+                value={
+                  pickedNpc
+                    ? `npc:${pickedNpc}`
+                    : picked
+                      ? pickKey(picked.origin, picked.id)
+                      : AVULSA
+                }
                 onValueChange={pick}
               >
                 <SelectTrigger id={`${base}-bestiario`} size="sm" className="w-full">
@@ -504,6 +562,16 @@ export function GameMasterInitiative({
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value={AVULSA}>Criatura avulsa (digitar)</SelectItem>
+                  {npcs.length > 0 && (
+                    <SelectGroup>
+                      <SelectLabel>NPCs</SelectLabel>
+                      {npcs.map((sheet) => (
+                        <SelectItem key={sheet.id} value={`npc:${sheet.id}`}>
+                          {sheet.name}
+                        </SelectItem>
+                      ))}
+                    </SelectGroup>
+                  )}
                   {bestiary.campaign.length > 0 && (
                     <SelectGroup>
                       <SelectLabel>Da campanha</SelectLabel>

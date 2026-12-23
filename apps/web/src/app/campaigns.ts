@@ -12,6 +12,7 @@ import {
   offerSheet,
   withdrawOffer,
   LIMITS,
+  NPC_LIMIT,
   ok,
   roleOf,
   COVER_MAX_CHARS,
@@ -210,6 +211,74 @@ export class CampaignService {
     if (campaign) {
       await this.campaigns.save(withdrawOffer(campaign, sheetId, this.clock.now()));
     }
+  }
+
+  /** O Mestre põe uma ficha dele entre os NPCs da campanha. */
+  async addNpc(campaignId: string, sheetId: string): Promise<Result<void, Issue>> {
+    const campaign = await this.campaigns.get(campaignId);
+    const sheet = await this.sheetRepository.get(sheetId);
+    if (!campaign || !sheet) return failure('ficha-ausente', 'Ficha não encontrada.');
+    if (roleOf(campaign, await this.device.getDeviceId()) !== 'mestre') {
+      return failure('nao-e-mestre', 'Só o Mestre guarda NPCs na campanha.');
+    }
+    if (sheet.templateRef.id !== campaign.templateRef.id) {
+      return failure('sistema-diferente', `Esta campanha usa "${campaign.templateName}".`);
+    }
+    // Fichas apagadas deixam de contar.
+    const known = await Promise.all(
+      (campaign.npcs ?? []).map(async (id) => ((await this.sheetRepository.get(id)) ? [id] : [])),
+    );
+    const npcs = known.flat().filter((id) => id !== sheetId);
+    if (npcs.length >= NPC_LIMIT) {
+      return failure('npcs-demais', `A campanha tem o limite de ${NPC_LIMIT} NPCs.`);
+    }
+    await this.campaigns.save({
+      ...campaign,
+      npcs: [...npcs, sheetId],
+      updatedAt: this.clock.now(),
+    });
+    return ok(undefined);
+  }
+
+  /** Cria a ficha de um NPC no sistema da campanha. */
+  async createNpc(campaignId: string, name: string): Promise<Result<CharacterSheet, Issue>> {
+    const campaign = await this.campaigns.get(campaignId);
+    if (!campaign) return failure('campanha-ausente', 'Campanha não encontrada.');
+    if (!(await this.catalog.get(campaign.templateRef.id))) {
+      return failure('sistema-ausente', `O sistema "${campaign.templateName}" não está instalado.`);
+    }
+    if ((campaign.npcs?.length ?? 0) >= NPC_LIMIT) {
+      return failure('npcs-demais', `A campanha tem o limite de ${NPC_LIMIT} NPCs.`);
+    }
+    const sheet = await this.sheets.create({ name, templateId: campaign.templateRef.id });
+    const added = await this.addNpc(campaignId, sheet.id);
+    return added.ok ? ok(sheet) : added;
+  }
+
+  /** Tira o NPC da campanha. A ficha continua em Fichas. */
+  async removeNpc(campaignId: string, sheetId: string): Promise<void> {
+    const campaign = await this.campaigns.get(campaignId);
+    if (!campaign?.npcs) return;
+    await this.campaigns.save({
+      ...campaign,
+      npcs: campaign.npcs.filter((id) => id !== sheetId),
+      updatedAt: this.clock.now(),
+    });
+  }
+
+  /** Onde o Mestre guarda esta ficha: entre os NPCs ou os personagens de uma campanha dele. */
+  async gmPlaceOf(
+    sheetId: string,
+    userId: string,
+  ): Promise<{ campaignId: string; npc: boolean } | undefined> {
+    for (const campaign of await this.campaigns.list()) {
+      if (roleOf(campaign, userId) !== 'mestre') continue;
+      const npc = campaign.npcs?.includes(sheetId) ?? false;
+      if (npc || campaign.offers?.some((offer) => offer.sheetId === sheetId)) {
+        return { campaignId: campaign.id, npc };
+      }
+    }
+    return undefined;
   }
 
   /** O jogador guarda a ficha que pegou do Mestre, como dele, e já a vincula à campanha. */

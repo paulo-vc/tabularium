@@ -13,7 +13,7 @@ export const CAMPAIGN_SECTIONS = [
 export type CampaignSectionId = (typeof CAMPAIGN_SECTIONS)[number];
 
 /** As partes da campanha para o jogador. */
-export const PLAYER_SECTIONS = ['mesa', 'mural', 'documentos'] as const;
+export const PLAYER_SECTIONS = ['mesa', 'mural', 'documentos', 'imagens'] as const;
 export type PlayerSectionId = (typeof PLAYER_SECTIONS)[number];
 
 /** O que está aberto numa campanha, lido do endereço. */

@@ -39,6 +39,9 @@ export const GmSecretKeySchema = z
   .string()
   .regex(/^[A-Za-z0-9_-]{43}$/, 'Chave privada do Mestre inválida');
 
+/** Fichas de NPC numa campanha. */
+export const NPC_LIMIT = 100;
+
 export const CampaignMemberSchema = z.object({
   userId: IdSchema,
   displayName: LabelSchema,
@@ -80,6 +83,8 @@ export const CampaignSchema = z.object({
   bestiary: BestiarySchema.optional(),
   /** Fichas colocadas na mesa (só no Mestre). */
   offers: z.array(SheetOfferSchema).max(LIMITS.members).optional(),
+  /** Fichas de NPC do Mestre (só no aparelho dele): abrem inteiras e entram no combate. */
+  npcs: z.array(IdSchema).max(NPC_LIMIT).optional(),
   createdAt: TimestampSchema,
   updatedAt: TimestampSchema,
 });

@@ -2,6 +2,12 @@
 
 As mudanças de cada versão, para quem usa o Tabularium RPG. Detalhes técnicos ficam nos PRs e em [`docs/`](docs/).
 
+## Próxima versão
+
+- **Imagens para rever:** o que o Mestre mostra à mesa fica guardado na campanha de cada jogador, em **Imagens**, para olhar quando quiser. No **Acervo**, cada imagem pode ser **NPC**, **Lugar** ou **Mapa**, e a galeria se separa por tipo. Tocar numa imagem a abre grande, com a legenda, e o lápis muda o nome, a legenda e o tipo.
+- **NPCs com ficha inteira:** em **Consulta › NPCs**, o Mestre cria um NPC ou chefe com a ficha completa do sistema, ou traz uma ficha que já tem. No combate, eles aparecem na mesma lista do bestiário, com iniciativa e PV preenchidos, e a ficha abre pela ordem de turno. Só o Mestre vê.
+- **Personagens que abrem a ficha:** tocar num cartão de **Personagens**, na mesa, abre a ficha. Se alguém já a pegou e a sessão está aberta, abre a ficha do jogador, e não a original.
+
 ## v1.4.4
 
 Relay WebSocket dedicado (Cloudflare Workers) ativado por padrão para sessões ao vivo estáveis em qualquer rede, e cartões compactos e recolhíveis nas habilidades da ficha de **One Piece**.

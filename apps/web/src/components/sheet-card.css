@@ -60,6 +60,27 @@ a:hover .cartao-retrato {
   line-height: 1.1;
   overflow-wrap: anywhere;
 }
+/* Cartão com botões: o nome é o link e cobre o cartão; os botões ficam por cima. */
+.cartao-abre {
+  position: relative;
+}
+.cartao-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.cartao-link:focus-visible {
+  outline: none;
+}
+.cartao-link:focus-visible::after {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.cartao-abre button {
+  position: relative;
+  z-index: 2;
+}
 /* O movimento de fundo só corre no cartão apontado: uma lista longa não pesa. */
 .cartao-figura :is(.op-cena, .m-cena) * {
   animation-play-state: paused;

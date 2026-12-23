@@ -42,6 +42,8 @@ export const CombatantSchema = z.object({
   creature: z
     .object({ origin: z.enum(['sistema', 'campanha'] satisfies CreatureOrigin[]), id: IdSchema })
     .optional(),
+  /** NPC com ficha inteira: o Mestre a abre pelo combate. */
+  npcSheetId: IdSchema.optional(),
   /** Condições do participante, na ordem em que foram marcadas. */
   effects: z.array(EffectSchema).max(EFFECT_LIMIT).optional(),
   /**
@@ -97,6 +99,7 @@ export const PublicTrackerSchema = z
           hidden: true,
           hp: true,
           creature: true,
+          npcSheetId: true,
           effectUntil: true,
         }).extend({
           /** Estado aproximado de uma criatura com PV ("ferida"), no lugar do número. */
@@ -319,6 +322,7 @@ export function publicView(tracker: Tracker): PublicTracker {
         hidden: _hidden,
         hp,
         creature: _creature,
+        npcSheetId: _npcSheetId,
         effects: _effects,
         effectUntil: _until,
         ...rest

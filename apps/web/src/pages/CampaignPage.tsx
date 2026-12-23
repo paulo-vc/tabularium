@@ -13,6 +13,7 @@ import {
   DownloadIcon,
   FileTextIcon,
   FileUpIcon,
+  ImageIcon,
   LibraryBigIcon,
   LoaderCircleIcon,
   LogOutIcon,
@@ -31,6 +32,7 @@ import { useDeviceId } from '@/components/use-device';
 import { CampaignCover } from '@/components/campaign/CampaignCover';
 import { CampaignMenu, type CampaignSection } from '@/components/campaign/CampaignMenu';
 import { PlayerJournal } from '@/components/campaign/JournalPanel';
+import { PlayerImages } from '@/components/campaign/PlayerImages';
 import { PlayerDocuments } from '@/components/documents/PlayerDocuments';
 import { PlayerInitiative } from '@/components/live/InitiativePanel';
 import { RollLog } from '@/components/live/RollLog';
@@ -196,6 +198,12 @@ function PlayerView({
       icon: FileTextIcon,
       href: campaignPath(campaign.id, 'documentos'),
     },
+    {
+      id: 'imagens',
+      label: 'Imagens',
+      icon: ImageIcon,
+      href: campaignPath(campaign.id, 'imagens'),
+    },
   ];
 
   return (
@@ -212,6 +220,7 @@ function PlayerView({
       <div className={cn('min-w-0 space-y-4', !wide && 'xl:col-start-2 xl:row-start-1')}>
         {section === 'mural' && <CampaignMural campaign={campaign} userId={userId} />}
         {section === 'documentos' && <PlayerDocuments campaignId={campaign.id} />}
+        {section === 'imagens' && <PlayerImages campaignId={campaign.id} />}
         {section === 'mesa' && (
           <>
             <PlayerSession campaign={campaign} hasSheet={Boolean(linked)} />
