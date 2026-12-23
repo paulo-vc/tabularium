@@ -281,6 +281,100 @@ describe('sessão', () => {
   });
 });
 
+describe('um jogador, uma posição na mesa', () => {
+  it('trocar de ficha não cria outro jogador', async () => {
+    const network = new MemoryNetwork();
+    const { host } = startHost(network);
+    const first = startPlayer(network, 'ana', newSheet('s1', 'ana'));
+    await network.settle();
+    await first.client.stop();
+    const second = startPlayer(network, 'ana', newSheet('s2', 'ana'));
+    await network.settle();
+    expect(host.players()).toMatchObject([{ userId: 'ana', sheetId: 's2', online: true }]);
+
+    // De volta à primeira, mesmo que a conexão anterior ainda não tenha caído.
+    startPlayer(network, 'ana', newSheet('s1', 'ana'));
+    await network.settle();
+    expect(host.players()).toMatchObject([{ userId: 'ana', sheetId: 's1', online: true }]);
+    second.client.update(withValue(newSheet('s2', 'ana'), 'forca', 3));
+    await network.settle();
+    expect(host.players()).toHaveLength(1);
+  });
+
+  it('quem sai continua na mesa com a última ficha, também depois de o Mestre reabrir', async () => {
+    const network = new MemoryNetwork();
+    const { host } = startHost(network);
+    for (const id of ['s2', 's1']) {
+      const { client } = startPlayer(network, 'ana', newSheet(id, 'ana'));
+      await network.settle();
+      await client.stop();
+      await network.settle();
+    }
+    const seat = [{ userId: 'ana', sheetId: 's1', online: false }];
+    expect(host.players()).toMatchObject(seat);
+    const saved = host.exportState();
+    await host.stop();
+    expect(startHost(network, saved).host.players()).toMatchObject(seat);
+  });
+
+  it('mesas salvas antes, com o jogador repetido, mostram uma posição só', async () => {
+    const network = new MemoryNetwork();
+    const { host } = startHost(network);
+    for (const id of ['s1', 's2']) {
+      startPlayer(network, 'ana', newSheet(id, 'ana'));
+      await network.settle();
+    }
+    const old = new Map(
+      [...host.exportState()].map(([id, { userId, displayName, state }]) => [
+        id,
+        { userId, displayName, state },
+      ]),
+    );
+    await host.stop();
+    expect(startHost(network, old).host.players()).toHaveLength(1);
+  });
+
+  it('o que o Mestre mudou na ficha anterior chega quando o jogador volta a ela', async () => {
+    const network = new MemoryNetwork();
+    const { host } = startHost(network);
+    const sheet = newSheet('s1', 'ana');
+    const first = startPlayer(network, 'ana', sheet);
+    await network.settle();
+    const saved = first.client.exportState();
+    await first.client.stop();
+    const second = startPlayer(network, 'ana', newSheet('s2', 'ana'));
+    await network.settle();
+    host.setValues('s1', { forca: 19 });
+    await second.client.stop();
+    startPlayer(network, 'ana', sheet, saved);
+    await network.settle();
+    expect(playerSheet(host, 's1')?.sheet?.values.forca).toBe(19);
+  });
+
+  it('com a sala cheia, quem já está nela pode trocar de ficha', async () => {
+    const network = new MemoryNetwork();
+    const host = new SessionHost(network.join(), CAMPAIGN, new Map(), 1);
+    host.start();
+    startPlayer(network, 'ana', newSheet('s1', 'ana'));
+    await network.settle();
+    const { client } = startPlayer(network, 'ana', newSheet('s2', 'ana'));
+    await network.settle();
+    expect(client.status()).toEqual({ state: 'conectado' });
+    expect(host.players()).toMatchObject([{ sheetId: 's2', online: true }]);
+  });
+
+  it('a ficha que veio de outra pessoa (arquivo importado) chega ao Mestre', async () => {
+    const network = new MemoryNetwork();
+    const { host } = startHost(network);
+    const imported = newSheet('s1', 'quem-exportou');
+    const { client } = startPlayer(network, 'ana', imported);
+    await network.settle();
+    client.update(withValue(imported, 'forca', 18));
+    await network.settle();
+    expect(playerSheet(host, 's1')?.sheet).toMatchObject({ ownerId: 'ana', values: { forca: 18 } });
+  });
+});
+
 describe('convergência (propriedade)', () => {
   type Step =
     | { kind: 'editar'; field: 'forca' | 'nome' | 'envenenado'; value: number | string | boolean }

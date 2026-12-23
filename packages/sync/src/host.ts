@@ -136,6 +136,8 @@ export interface SavedSheetState {
   userId: string;
   displayName: string;
   state: Uint8Array;
+  /** É a ficha com que o jogador está na mesa (as outras são de antes de ele trocar). */
+  seated?: boolean;
 }
 
 interface Entry {
@@ -155,6 +157,11 @@ interface Entry {
  */
 export class SessionHost {
   private readonly entries = new Map<string, Entry>();
+  /**
+   * A ficha com que cada pessoa está na mesa (`userId` → `sheetId`): uma posição por jogador.
+   * As fichas anteriores ficam em `entries`, com o que o Mestre mudou nelas, caso ele volte.
+   */
+  private readonly seats = new Map<string, string>();
   private readonly talk = new RateLimiter(TALK_LIMIT.max, TALK_LIMIT.windowMs);
   private readonly rolling = new RateLimiter(ROLL_LIMIT.max, ROLL_LIMIT.windowMs);
   private readonly pinning = new RateLimiter(MURAL_LIMIT.max, MURAL_LIMIT.windowMs);
@@ -219,7 +226,9 @@ export class SessionHost {
     saved: ReadonlyMap<string, SavedSheetState> = new Map(),
     private readonly maxPlayers: number = LIMITS.members,
   ) {
-    for (const [sheetId, { userId, displayName, state }] of saved) {
+    for (const [sheetId, { userId, displayName, state, seated }] of saved) {
+      // Estados salvos por versões antigas não dizem qual é a atual: vale uma até ele voltar.
+      if (seated || !this.seats.has(userId)) this.seats.set(userId, sheetId);
       const entry = this.createEntry(sheetId, userId, displayName);
       try {
         Y.applyUpdate(entry.doc, state);
@@ -261,9 +270,11 @@ export class SessionHost {
     this.notify();
   }
 
-  /** Jogadores conhecidos nesta sessão (online ou não), na ordem em que chegaram. */
+  /** Jogadores conhecidos nesta sessão (online ou não), cada um com a ficha atual. */
   players(): HostPlayer[] {
-    return [...this.entries].map(([sheetId, entry]) => {
+    return [...this.seats.values()].flatMap((sheetId) => {
+      const entry = this.entries.get(sheetId);
+      if (!entry) return [];
       if (entry.snapshot === undefined) {
         const snapshot = readSheet(entry.doc);
         // A ficha precisa ser a anunciada e do jogador que a anunciou.
@@ -272,13 +283,15 @@ export class SessionHost {
             ? snapshot
             : null;
       }
-      return {
-        sheetId,
-        userId: entry.userId,
-        displayName: entry.displayName,
-        online: entry.peerId !== null,
-        sheet: entry.snapshot,
-      };
+      return [
+        {
+          sheetId,
+          userId: entry.userId,
+          displayName: entry.displayName,
+          online: entry.peerId !== null,
+          sheet: entry.snapshot,
+        },
+      ];
     });
   }
 
@@ -470,7 +483,7 @@ export class SessionHost {
     const ids = this.openSeals
       .filter((seal) => seal.authorId === userId && this.toReveal.has(seal.id))
       .map((seal) => seal.id);
-    const peerId = [...this.entries.values()].find((e) => e.userId === userId)?.peerId;
+    const peerId = this.entries.get(this.seats.get(userId) ?? '')?.peerId;
     if (ids.length > 0 && peerId) this.send(peerId, encodeSeal({ kind: 'revelar', ids }));
   }
 
@@ -824,6 +837,7 @@ export class SessionHost {
           userId: entry.userId,
           displayName: entry.displayName,
           state: Y.encodeStateAsUpdate(entry.doc),
+          ...(this.seats.get(entry.userId) === sheetId && { seated: true }),
         },
       ]),
     );
@@ -920,14 +934,22 @@ export class SessionHost {
     if (existing && existing.userId !== hello.userId) {
       return reject('ficha-de-outro', 'Esta ficha pertence a outro jogador da campanha.');
     }
-    const online = new Set(this.sheetOfPeer.values()).size;
-    if (!existing && online >= this.maxPlayers) {
+    // Quem já está na mesa e volta com outra ficha não ocupa mais um lugar.
+    const others = [...this.entries.values()].filter(
+      (entry) => entry.peerId !== null && entry.userId !== hello.userId,
+    );
+    if (!existing && others.length >= this.maxPlayers) {
       return reject('sala-cheia', 'A sessão atingiu o limite de jogadores.');
     }
 
     // O participante trocou de ficha: solta a anterior.
     const previous = this.sheetOfPeer.get(peerId);
     if (previous !== undefined && previous !== hello.sheetId) this.detach(peerId);
+    // Ou trocou por outra conexão, e a antiga ainda não caiu: a mais nova assume.
+    const seat = this.seats.get(hello.userId);
+    const before = seat === undefined ? undefined : this.entries.get(seat);
+    if (seat !== hello.sheetId && before?.peerId) this.detach(before.peerId);
+    this.seats.set(hello.userId, hello.sheetId);
 
     const entry = existing ?? this.createEntry(hello.sheetId, hello.userId, hello.displayName);
     const firstHello = entry.peerId !== peerId;

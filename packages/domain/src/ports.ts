@@ -117,6 +117,8 @@ export interface SessionStateRecord {
   key: string;
   userId?: string;
   displayName?: string;
+  /** Do lado do Mestre: é a ficha com que o jogador está na mesa agora. */
+  seated?: boolean;
   state: Uint8Array;
   updatedAt: number;
 }
