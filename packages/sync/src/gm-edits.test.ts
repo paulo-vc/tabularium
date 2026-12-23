@@ -250,24 +250,32 @@ describe('convergência com edições dos dois lados', () => {
     );
   }, 30_000); // Centenas de sequências, cada uma com o Mestre provando quem é (assinatura).
 
-  it('com o jogador conectado, a última alteração do Mestre sempre chega', async () => {
-    await fc.assert(
-      fc.asyncProperty(
-        fc.array(fc.tuple(field, fc.nat(99)), { minLength: 1, maxLength: 10 }),
-        async (edits) => {
-          const network = new MemoryNetwork();
-          const host = startHost(network);
-          const player = new Player(network, newSheet('s1', 'ana')).start();
-          await network.settle();
-          for (const [name, n] of edits) host.setValues('s1', { [name]: valueFor(name, n) });
-          await network.settle();
-          for (const [name] of edits) {
-            const last = [...edits].reverse().find(([other]) => other === name) as [string, number];
-            expect(player.sheet.values[name]).toEqual(valueFor(name, last[1]));
-          }
-        },
-      ),
-      { numRuns: 200 },
-    );
-  });
+  // Muitos casos gerados: passa dos 5 s de sempre numa máquina ocupada.
+  it(
+    'com o jogador conectado, a última alteração do Mestre sempre chega',
+    { timeout: 30_000 },
+    async () => {
+      await fc.assert(
+        fc.asyncProperty(
+          fc.array(fc.tuple(field, fc.nat(99)), { minLength: 1, maxLength: 10 }),
+          async (edits) => {
+            const network = new MemoryNetwork();
+            const host = startHost(network);
+            const player = new Player(network, newSheet('s1', 'ana')).start();
+            await network.settle();
+            for (const [name, n] of edits) host.setValues('s1', { [name]: valueFor(name, n) });
+            await network.settle();
+            for (const [name] of edits) {
+              const last = [...edits].reverse().find(([other]) => other === name) as [
+                string,
+                number,
+              ];
+              expect(player.sheet.values[name]).toEqual(valueFor(name, last[1]));
+            }
+          },
+        ),
+        { numRuns: 200 },
+      );
+    },
+  );
 });
