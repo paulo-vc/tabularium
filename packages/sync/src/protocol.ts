@@ -40,6 +40,11 @@ import {
   CharacterSheetSchema,
   type CharacterSheet,
   LIMITS,
+  SESSION_DATE_LIMIT,
+  SessionDatesSchema,
+  type SessionDates,
+  SessionReplySchema,
+  type SessionReply,
 } from '@tabula/domain';
 import * as decoding from 'lib0/decoding';
 import * as encoding from 'lib0/encoding';
@@ -79,6 +84,8 @@ import { SealedWhisperSchema, WhisperKeySchema, type SealedWhisper } from './whi
  *   SHIP             [24][json]       o que mudou no navio do bando, nos dois sentidos
  *   OFFER            [25][json]       fichas que o Mestre coloca na mesa para os jogadores
  *                                     (ver `OfferMessageSchema`)
+ *   DATES           [26][json]        sessões marcadas, enviadas pelo Mestre
+ *   REPLIES         [27][json]        se o jogador vai às sessões marcadas
  *
  * Topologia em estrela: jogadores só conversam com o Mestre; cada ficha é um documento
  * separado, sincronizado apenas entre o dono e o Mestre (jogadores não recebem as fichas
@@ -116,6 +123,8 @@ const MessageType = {
   Mural: 23,
   Ship: 24,
   Offer: 25,
+  Dates: 26,
+  Replies: 27,
 } as const;
 
 const base = {
@@ -192,7 +201,9 @@ export type IncomingMessage =
   | { type: 'document-keep'; ids: string[] }
   | { type: 'mural'; changes: Mural; done: boolean }
   | { type: 'ship'; changes: Ship; done: boolean }
-  | { type: 'offer'; offer: OfferMessage };
+  | { type: 'offer'; offer: OfferMessage }
+  | { type: 'dates'; dates: SessionDates }
+  | { type: 'replies'; replies: SessionReply[] };
 
 /** Quantos lacres abertos a mesa guarda (os mais antigos saem). */
 export const SEAL_LIMIT = 100;
@@ -396,6 +407,16 @@ export const encodeOffer = (message: OfferMessage): Uint8Array =>
 export const sheetFitsOffer = (sheet: CharacterSheet): boolean =>
   encodeOffer({ kind: 'ficha', sheet, mine: true }).byteLength <= MAX_MESSAGE_BYTES;
 
+export const encodeDates = ({ updatedAt, sessions }: SessionDates): Uint8Array =>
+  encodeJson(MessageType.Dates, { updatedAt, sessions });
+
+const RepliesSchema = z.object({
+  replies: z.array(SessionReplySchema).min(1).max(SESSION_DATE_LIMIT),
+});
+
+export const encodeReplies = (replies: readonly SessionReply[]): Uint8Array =>
+  encodeJson(MessageType.Replies, { replies });
+
 const CutsceneMessageSchema = z.object({ cutscene: CutsceneSchema.nullable() });
 const ImageRequestSchema = z.object({ hash: ImageHashSchema });
 
@@ -596,6 +617,14 @@ export function decodeMessage(data: Uint8Array): IncomingMessage | null {
       case MessageType.Offer: {
         const offer = OfferMessageSchema.safeParse(parseJson(decoding.readVarString(decoder)));
         return offer.success ? { type: 'offer', offer: offer.data } : null;
+      }
+      case MessageType.Dates: {
+        const dates = SessionDatesSchema.safeParse(parseJson(decoding.readVarString(decoder)));
+        return dates.success ? { type: 'dates', dates: dates.data } : null;
+      }
+      case MessageType.Replies: {
+        const message = RepliesSchema.safeParse(parseJson(decoding.readVarString(decoder)));
+        return message.success ? { type: 'replies', replies: message.data.replies } : null;
       }
       case MessageType.Turn: {
         const turn = TurnSchema.safeParse(parseJson(decoding.readVarString(decoder)));

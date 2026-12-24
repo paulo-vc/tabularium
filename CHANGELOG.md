@@ -4,6 +4,9 @@ As mudanças de cada versão, para quem usa o Tabularium RPG. Detalhes técnicos
 
 ## Próxima versão
 
+- **Calendário de sessões:** o Mestre marca o dia e a hora na **Mesa** da campanha, com um recado curto, e cada jogador responde se **vai**, **talvez** ou **não vai**. O Mestre vê quem respondeu. Se o dia ou a hora mudar, as respostas recomeçam.
+- **Agenda:** as sessões de todas as campanhas num calendário só, cada uma com sua cor, em **Campanhas › Agenda**. As próximas aparecem no **Início**. Cada sessão pode ir para o Google Agenda ou, no computador, para um arquivo `.ics`.
+- **Como a data chega:** quem entra na sessão recebe as datas na hora. Quem é amigo do Mestre recebe também com a mesa fechada, e a resposta volta do mesmo jeito. Precisa da mesma versão nos dois aparelhos.
 - **Imagens para rever:** o que o Mestre mostra à mesa fica guardado na campanha de cada jogador, em **Imagens**, para olhar quando quiser. No **Acervo**, cada imagem pode ser **NPC**, **Lugar** ou **Mapa**, e a galeria se separa por tipo. Tocar numa imagem a abre grande, com a legenda, e o lápis muda o nome, a legenda e o tipo.
 - **NPCs com ficha inteira:** em **Consulta › NPCs**, o Mestre cria um NPC ou chefe com a ficha completa do sistema, ou traz uma ficha que já tem. No combate, eles aparecem na mesma lista do bestiário, com iniciativa e PV preenchidos, e a ficha abre pela ordem de turno. Só o Mestre vê.
 - **Personagens que abrem a ficha:** tocar num cartão de **Personagens**, na mesa, abre a ficha. Se alguém já a pegou e a sessão está aberta, abre a ficha do jogador, e não a original.

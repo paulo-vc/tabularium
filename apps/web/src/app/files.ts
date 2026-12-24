@@ -32,6 +32,8 @@ const asInstalled = (template: SystemTemplate): SystemTemplate => ({
 export interface ExportFile {
   filename: string;
   content: string;
+  /** Tipo do conteúdo (JSON, se não disser). */
+  type?: string;
 }
 
 /** Nome de arquivo seguro: "Thorin, o Anão!" → "thorin-o-anao". */

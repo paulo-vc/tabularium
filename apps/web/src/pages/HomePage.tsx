@@ -12,6 +12,8 @@ import { FriendSheets } from '@/components/friends/FriendSheets';
 import { BackupReminder } from '@/components/BackupSection';
 import { NewSystemDialog } from '@/components/editor/NewSystemDialog';
 import { NewSheetDialog } from '@/components/NewSheetDialog';
+import { NextSessions } from '@/components/schedule/NextSessions';
+import { useAgenda, useNow } from '@/components/schedule/use-agenda';
 import { SheetCard, useSheetAtTable } from '@/components/SheetCard';
 import { SystemIcon } from '@/components/SystemIcon';
 import { useLiveSession } from '@/components/live/use-live-session';
@@ -74,6 +76,28 @@ function LiveBanner({ campaigns }: { campaigns: Campaign[] }) {
   );
 }
 
+/** As próximas sessões marcadas. À parte: a hora anda sem redesenhar o Início inteiro. */
+function UpcomingSessions() {
+  const now = useNow();
+  const agenda = useAgenda(now) ?? [];
+  if (agenda.length === 0) return null;
+  return (
+    <Section
+      title="Próximas sessões"
+      action={
+        <Link
+          href="/campanhas/agenda"
+          className="text-muted-foreground hover:text-foreground font-sans text-xs font-medium tracking-normal normal-case underline-offset-2 hover:underline"
+        >
+          Ver a agenda
+        </Link>
+      }
+    >
+      <NextSessions entries={agenda.slice(0, 3)} now={now} />
+    </Section>
+  );
+}
+
 /**
  * Início: a sessão ao vivo, as fichas mais recentes, as campanhas e os sistemas instalados.
  * Num aparelho vazio, abre nas boas-vindas.
@@ -130,6 +154,8 @@ export function HomePage() {
         <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
           <div className="min-w-0 space-y-6">
             {campaigns && <LiveBanner campaigns={campaigns} />}
+
+            <UpcomingSessions />
 
             {recent.length > 0 && (
               <Section

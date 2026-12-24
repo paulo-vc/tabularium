@@ -36,6 +36,9 @@ import {
   offerIsFor,
   type SheetOffer,
   type CharacterSheet,
+  type MemberReply,
+  type SessionDates,
+  type SessionReply,
 } from '@tabula/domain';
 import * as encoding from 'lib0/encoding';
 import * as syncProtocol from 'y-protocols/sync';
@@ -64,6 +67,7 @@ import {
   encodeMural,
   encodeShip,
   encodeCutscene,
+  encodeDates,
   encodeImagePart,
   encodeOffer,
   encodeSeal,
@@ -205,6 +209,9 @@ export class SessionHost {
   private music: { state: MusicState; data: Uint8Array } | null = null;
   /** Quantas vezes cada participante pediu a trilha atual (contra pedidos sem fim). */
   private readonly trackRequests = new Map<string, number>();
+  /** Sessões marcadas, enviadas a quem entra e a todos quando mudam. */
+  private dates: SessionDates | null = null;
+  private readonly replyListeners = new Set<(replies: MemberReply[]) => void>();
   /** Capa da campanha, enviada a quem entra e a todos quando muda. */
   private cover: Cover | null = null;
   /** Imagem mostrada à mesa agora (e o conteúdo, enviado a quem pedir). */
@@ -750,6 +757,29 @@ export class SessionHost {
     for (const peerId of this.sheetOfPeer.keys()) this.send(peerId, message);
   }
 
+  /** As sessões marcadas pelo Mestre. A mesma versão não segue de novo. */
+  setDates(dates: SessionDates): void {
+    if (this.stopped || dates.updatedAt === this.dates?.updatedAt) return;
+    this.dates = dates;
+    const message = encodeDates(dates);
+    for (const peerId of this.sheetOfPeer.keys()) this.send(peerId, message);
+  }
+
+  /** Avisa quando um jogador diz se vai (com o ID e o nome com que está na mesa). */
+  onReplies(listener: (replies: MemberReply[]) => void): () => void {
+    this.replyListeners.add(listener);
+    return () => this.replyListeners.delete(listener);
+  }
+
+  private receiveReplies(peerId: string, replies: SessionReply[]): void {
+    const sheetId = this.sheetOfPeer.get(peerId);
+    const player = sheetId === undefined ? undefined : this.entries.get(sheetId);
+    if (!player || !this.talk.allow(peerId)) return;
+    const { userId, displayName: name } = player;
+    const signed = replies.map((reply) => ({ ...reply, userId, name }));
+    for (const listener of this.replyListeners) listener(signed);
+  }
+
   /** Mensagens do chat de sessões anteriores (para quem entrar receber o contexto). */
   seedChat(messages: readonly ChatMessage[]): void {
     this.recentChat = messages.slice(-CHAT_LIMIT);
@@ -892,6 +922,8 @@ export class SessionHost {
       this.send(peerId, encodeTemplate(template));
     } else if (message.type === 'offer') {
       this.receiveOffer(peerId, message.offer);
+    } else if (message.type === 'replies') {
+      this.receiveReplies(peerId, message.replies);
     } else if (message.type === 'image-request') {
       if (this.cutscene?.info.hash === message.hash) this.sendImage(peerId, message.hash);
       else if (this.sheetOfPeer.has(peerId)) void this.muralImages?.asked(peerId, message.hash);
@@ -1000,6 +1032,7 @@ export class SessionHost {
     }
     // A capa vai sempre (mesmo nenhuma): o jogador apaga a antiga se o Mestre a removeu.
     if (firstHello) this.send(peerId, encodeCover(this.cover));
+    if (firstHello && this.dates) this.send(peerId, encodeDates(this.dates));
     if (firstHello && this.turnOrder) this.send(peerId, encodeTurn(this.turnOrder));
     if (firstHello && this.cutscene) this.send(peerId, encodeCutscene(this.cutscene.info));
     if (firstHello && this.music) this.send(peerId, encodeMusic(this.music.state));

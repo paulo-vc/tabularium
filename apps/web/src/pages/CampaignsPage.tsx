@@ -1,6 +1,12 @@
 import { roleOf } from '@tabula/domain';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { DoorOpenIcon, LoaderCircleIcon, PlusIcon, UsersIcon } from 'lucide-react';
+import {
+  CalendarDaysIcon,
+  DoorOpenIcon,
+  LoaderCircleIcon,
+  PlusIcon,
+  UsersIcon,
+} from 'lucide-react';
 import { parseShortCode } from '@tabula/sync';
 import { useState, type FormEvent, type ReactElement } from 'react';
 import { toast } from 'sonner';
@@ -42,7 +48,12 @@ export function CampaignsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-bold tracking-tight">Campanhas</h1>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          <Button variant="outline" asChild>
+            <Link href="/campanhas/agenda">
+              <CalendarDaysIcon /> Agenda
+            </Link>
+          </Button>
           <JoinDialog />
           <NewCampaignDialog />
         </div>

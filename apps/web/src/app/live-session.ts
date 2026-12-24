@@ -5,6 +5,10 @@ import {
   mergeShip,
   type Ship,
   type ShipRepository,
+  addReply,
+  receiveDates,
+  type Schedule,
+  type ScheduleRepository,
   type MusicState,
   RECEIVED_TRACKS_BYTES,
   type TrackRepository,
@@ -282,6 +286,7 @@ export class LiveSessionManager {
     private readonly documents: DocumentRepository,
     private readonly murals: MuralRepository,
     private readonly ships: ShipRepository,
+    private readonly schedules: ScheduleRepository,
   ) {
     this.rooms = new TransportPool(createTransport);
   }
@@ -358,6 +363,16 @@ export class LiveSessionManager {
     const unwatchShip = this.watch(
       () => this.ships.get(campaignId),
       (ship) => host.setShip(ship),
+    );
+    // Sessões marcadas: vão a quem entra, e cada um diz se vai.
+    const schedule = await this.schedules.get(campaignId);
+    if (schedule) host.setDates(schedule);
+    const stopReplies = host.onReplies((replies) =>
+      this.changeSchedule(campaignId, (current) => replies.reduce(addReply, current)),
+    );
+    const unwatchSchedule = this.watch(
+      () => this.schedules.get(campaignId),
+      (current) => current && host.setDates(current),
     );
     // Fichas na mesa: seguem sem os campos do Mestre nem as anotações dele.
     const compiled = await this.compiledFor(campaign);
@@ -521,6 +536,8 @@ export class LiveSessionManager {
         stopMural();
         unwatchShip();
         stopShip();
+        unwatchSchedule();
+        stopReplies();
         unwatchOffers();
         stopTakes();
         stopRolls();
@@ -890,6 +907,8 @@ export class LiveSessionManager {
         },
         onMural: (changes) => this.receiveMural(campaignId, changes),
         onShip: (changes) => this.receiveShip(campaignId, changes),
+        onDates: (dates) =>
+          this.changeSchedule(campaignId, (current) => receiveDates(current, dates)),
         muralStore: this.muralImages(campaignId),
         onTurnOrder: (tracker) => {
           initiative = tracker;
@@ -1009,6 +1028,11 @@ export class LiveSessionManager {
       () => this.ships.get(campaignId),
       (ship) => client.setShip(ship),
     );
+    client.setReplies((await this.schedules.get(campaignId))?.replies ?? []);
+    const unwatchSchedule = this.watch(
+      () => this.schedules.get(campaignId),
+      (current) => current && client.setReplies(current.replies),
+    );
 
     const save = () =>
       this.states.save([
@@ -1046,6 +1070,7 @@ export class LiveSessionManager {
         unwatchLink();
         unwatchMural();
         unwatchShip();
+        unwatchSchedule();
         unsubscribe();
         await client.stop();
         // Se saiu sem conseguir conectar, descarta a sala parada para a próxima entrada ser limpa.
@@ -1584,6 +1609,12 @@ export class LiveSessionManager {
       clearTimeout(timer);
       watch.unsubscribe();
     };
+  }
+
+  private changeSchedule(campaignId: string, change: (schedule: Schedule) => Schedule): void {
+    this.schedules
+      .change(campaignId, change)
+      .catch((error: unknown) => console.error('Falha ao guardar a agenda', error));
   }
 
   /** Encerra a sessão atual, salvando o estado para continuar depois. */

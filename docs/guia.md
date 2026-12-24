@@ -38,6 +38,8 @@ Na sessão, o Mestre também tem: o **combate** (ordem de turno, com criaturas o
 
 **As partes da campanha.** **Mesa** (os jogadores e o convite), **História** (capítulos, canvas, grafo, colunas e diário), **Mural** (o quadro de investigação da mesa), **Acervo** (documentos, imagens e música), **Consulta** (bestiário, NPCs e códice) e **Ajustes** (capa, convite e excluir). No computador, elas ficam numa coluna ao lado do menu do app, e o combate e as rolagens aparecem ao lado da mesa. No celular, ficam na barra de baixo, junto com o combate e as rolagens, e o resto está em **Mais**.
 
+**Próximas sessões.** Na **Mesa**, toque em **Marcar sessão** e escolha o dia e a hora, com um recado se quiser. Dá para deixar até seis marcadas. Os jogadores respondem se vão, e os nomes aparecem embaixo de cada data. O lápis muda ou desmarca; mudar o dia ou a hora pede as respostas de novo. A data chega a quem entra na sessão e, com a mesa fechada, a quem é seu [amigo](#amigos) no app e foi convidado por lá ou já jogou nesta campanha.
+
 **História.** É onde você prepara a campanha. São as mesmas notas, vistas de quatro jeitos:
 
 - **Escrever:** crie capítulos e ponha as cenas na ordem, arrastando (no celular, segure um instante) ou pelo menu de cada uma. Tocar no nome do capítulo mostra ele inteiro para ler. As notas fora dos capítulos ficam embaixo, por tipo (Pessoa, Lugar, Pista…). Uma nota em branco oferece modelos com perguntas.
@@ -85,6 +87,8 @@ Em **Mandar → Fixar no mural**, o documento vira um cartão que toda a mesa ab
 3. Quando o Mestre abrir a sessão, toque em **Entrar na sessão**. A ficha vai junto: o que você mudar nela aparece para o Mestre na hora.
 
 ![A campanha do lado do jogador](imagens/jogador-campanha.png)
+
+**Próximas sessões.** Quando o Mestre marca uma sessão, ela aparece no **Início** e na campanha: responda **Vou**, **Talvez** ou **Não vou** (só o Mestre vê). Em **Campanhas → Agenda** ficam as sessões de todas as suas campanhas num calendário só. O botão ao lado de cada uma a salva no Google Agenda ou, no computador, num arquivo `.ics` que as outras agendas abrem. Se o Mestre desmarcar, apague o evento na sua agenda também.
 
 **Anotações.** A aba **Anotações** da ficha guarda um cartão para cada pista, pessoa, lugar, missão ou sessão. Toque em **+ Anotação** para criar e no cartão para abrir. O texto aceita a mesma formatação da [História](#para-o-mestre): `[[` liga a outra anotação, ou a uma página do códice, e `#` põe uma tag. Só você vê o que anota. Numa campanha, **Mostrar ao Mestre** deixa o Mestre ler aquela anotação, e **Esconder do Mestre** volta atrás. As anotações vão junto com a ficha quando você a exporta, também as que só você vê. O alfinete do cartão, ou **Fixar no mural** com a anotação aberta, coloca uma cópia dela no [mural](#mural), que toda a mesa vê; fixar de novo atualiza o cartão.
 

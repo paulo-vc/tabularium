@@ -1,14 +1,20 @@
 import {
+  addReply,
   err,
   FRIEND_INVITE_MS,
   inviteFor,
   isOnline,
+  MAX_FRIEND_SCHEDULES,
   MAX_FRIEND_SHEETS,
+  MAX_FRIEND_TABLES,
   MAX_SHEETS_SEEN,
   MAX_FRIEND_REQUESTS,
   MAX_FRIENDS,
   ok,
+  receiveDates,
   roleOf,
+  upcomingSessions,
+  type CampaignReplies,
   type CampaignRepository,
   type CharacterSheet,
   type DeviceRepository,
@@ -17,12 +23,17 @@ import {
   type FriendRepository,
   type FriendSelf,
   type FriendTable,
+  type GmKeyRepository,
   type Issue,
   type Result,
+  type Schedule,
+  type ScheduleRepository,
   type SentSheet,
   type SheetRepository,
+  type SignedDates,
 } from '@tabula/domain';
 import {
+  fitsLetter,
   fitsSheetTalk,
   friendCode,
   friendTableId,
@@ -41,6 +52,8 @@ import {
   sealPresence,
   sealRequest,
   sealSheetTalk,
+  signDates,
+  verifyDates,
   type FriendLetter,
   type FriendRequest,
   type PairBoxes,
@@ -60,6 +73,8 @@ export const HEARTBEAT_MS = 2 * 60_000;
 const REFRESH_MS = 3 * 24 * 60 * 60_000;
 /** Espera um pouco antes de avisar a mudança de mesa (jogadores entrando um atrás do outro). */
 const TABLE_DELAY_MS = 1_500;
+/** Datas desmarcadas seguem nos bilhetes por este tempo, para quem ainda não abriu o app (ms). */
+const DATES_KEPT_MS = 60 * 24 * 60 * 60_000;
 const MAX_HANDLED = 500;
 const MAX_OUTBOX = 200;
 
@@ -68,6 +83,10 @@ type Talk = SheetTalk extends infer T ? (T extends SheetTalk ? Omit<T, 'bond'> :
 
 const failure = (code: string, message: string): { ok: false; error: Issue } =>
   err({ code, path: [], message });
+
+/** As campanhas de um amigo com mais esta (as mais antigas saem, se passar do limite). */
+const withTable = (tables: readonly string[] = [], campaignId: string): string[] =>
+  [...tables.filter((id) => id !== campaignId), campaignId].slice(-MAX_FRIEND_TABLES);
 
 /** O convite que chegou, para avisar na tela. */
 export interface InviteNotice {
@@ -124,6 +143,8 @@ export class FriendsService {
     private readonly sheets: SheetRepository,
     private readonly catalog: TemplateCatalog,
     createTransport: TransportFactory,
+    private readonly schedules: ScheduleRepository,
+    private readonly gmKeys: GmKeyRepository,
   ) {
     this.rooms = new TransportPool(createTransport);
   }
@@ -316,7 +337,8 @@ export class FriendsService {
         return failure('nao-e-mestre', 'Só o Mestre convida para a campanha.');
       }
       const sent = { id: this.ids.newId(), at: this.clock.now(), invite: inviteFor(campaign) };
-      const updated = await this.friends.update(code, { sent });
+      const tables = withTable(friend.tables, campaignId);
+      const updated = await this.friends.update(code, { sent, tables });
       if (updated) await this.write(updated);
       return ok(undefined);
     });
@@ -335,6 +357,103 @@ export class FriendsService {
     for (const { code, received } of await this.friends.list()) {
       if (received?.invite.campaignId === campaignId) await this.answerInvite(code);
     }
+    // As datas podem ter chegado antes de a pessoa entrar na mesa.
+    await this.run(async () => {
+      for (const friend of await this.friends.list()) {
+        const signed = friend.schedules?.find((other) => other.campaignId === campaignId);
+        if (signed) await this.receiveSchedule(friend, signed);
+      }
+    });
+  }
+
+  // -------------------------------------------------------------------------------------------
+  // Sessões marcadas
+
+  /**
+   * A agenda da campanha mudou neste aparelho: o Mestre manda as datas aos amigos que jogam nela;
+   * o jogador manda ao Mestre, se for amigo dele, se vai.
+   */
+  shareSchedule(campaignId: string): Promise<void> {
+    return this.run(async () => {
+      if (!this.self) return;
+      const schedule = await this.schedules.get(campaignId);
+      for (const friend of await this.friends.list()) {
+        if (friend.status !== 'amigo') continue;
+        if (friend.tables?.includes(campaignId) || schedule?.friend === friend.code) {
+          await this.write(friend);
+        }
+      }
+    });
+  }
+
+  /** O que o bilhete deste amigo leva da agenda: as mais próximas antes, até onde couber. */
+  private async withSchedules(friend: Friend, base: FriendLetter): Promise<FriendLetter> {
+    const now = this.clock.now();
+    const next = (s: Schedule) => upcomingSessions(s.sessions, now)[0]?.at ?? Infinity;
+    const all = (await this.schedules.list())
+      .filter((s) => next(s) < Infinity || now - s.updatedAt < DATES_KEPT_MS)
+      .sort((a, b) => next(a) - next(b));
+    let letter = base;
+    for (const schedule of all) {
+      const { campaignId } = schedule;
+      let larger = letter;
+      if (friend.tables?.includes(campaignId)) {
+        const key = await this.gmKeys.get(campaignId);
+        const signed = key && signDates(key.secretKey, campaignId, schedule);
+        if (signed) larger = { ...letter, schedules: [...(letter.schedules ?? []), signed] };
+      } else if (schedule.friend === friend.code) {
+        const userId = await this.device.getDeviceId();
+        const replies = schedule.replies
+          .filter((reply) => reply.userId === userId)
+          .map(({ userId: _userId, name: _name, ...reply }) => reply);
+        if (replies.length > 0) {
+          const mine: CampaignReplies = { campaignId, userId, replies };
+          larger = { ...letter, replies: [...(letter.replies ?? []), mine] };
+        }
+      }
+      const count = Math.max(larger.schedules?.length ?? 0, larger.replies?.length ?? 0);
+      if (count <= MAX_FRIEND_SCHEDULES && fitsLetter(larger)) letter = larger;
+    }
+    return letter;
+  }
+
+  /** Datas que vieram num bilhete: só as que a chave da campanha assinou, e só as mais novas. */
+  private async receiveSchedule(friend: Friend, signed: SignedDates): Promise<void> {
+    const { campaignId, dates } = signed;
+    const campaign = await this.campaigns.get(campaignId);
+    if (!campaign?.gmKey || roleOf(campaign, await this.device.getDeviceId()) === 'mestre') return;
+    const current = await this.schedules.get(campaignId);
+    const known = current?.friend === friend.code;
+    if (known && dates.updatedAt <= current.updatedAt) return;
+    if (!verifyDates(campaign.gmKey, signed)) return;
+    const updated = await this.schedules.change(campaignId, (schedule) => ({
+      ...(dates.updatedAt > schedule.updatedAt ? receiveDates(schedule, dates) : schedule),
+      friend: friend.code,
+    }));
+    // Respondeu na sessão, antes de saber que o Mestre é este amigo.
+    if (!known && updated.replies.length > 0) await this.write(friend);
+  }
+
+  private async receiveReplies(friend: Friend, theirs: CampaignReplies): Promise<void> {
+    const { campaignId, userId, replies } = theirs;
+    const campaign = await this.campaigns.get(campaignId);
+    if (!campaign || !friend.tables?.includes(campaignId) || userId === campaign.gmId) return;
+    const name = friend.name ?? 'Jogador';
+    await this.schedules.change(campaignId, (schedule) =>
+      replies.reduce((next, reply) => addReply(next, { ...reply, userId, name }), schedule),
+    );
+  }
+
+  /** Um amigo apareceu numa mesa: se é minha, ele joga nela e passa a receber as datas. */
+  private async noticeSeat(friend: Friend, table: FriendTable): Promise<void> {
+    const me = await this.device.getDeviceId();
+    const mine = (await this.campaigns.list()).find(
+      (campaign) => roleOf(campaign, me) === 'mestre' && friendTableId(campaign.id) === table.id,
+    );
+    if (!mine || friend.tables?.includes(mine.id)) return;
+    const tables = withTable(friend.tables, mine.id);
+    const updated = await this.friends.update(friend.code, { tables });
+    if (updated && (await this.schedules.get(mine.id))) await this.write(updated);
   }
 
   // -------------------------------------------------------------------------------------------
@@ -544,6 +663,10 @@ export class FriendsService {
         if (presence && presence.at > (friend.presence?.at ?? 0)) {
           await this.friends.update(friend.code, { presence });
           await this.meet();
+          const { table } = presence;
+          if (table && table.id !== friend.presence?.table?.id) {
+            await this.noticeSeat(friend, table);
+          }
         }
       }
     });
@@ -608,7 +731,12 @@ export class FriendsService {
       presenceKey: letter.presence,
       received: isNew ? invite : invite && friend.received,
       sheetsWaiting: letter.sheets,
+      schedules: letter.schedules,
     });
+    if (updated) {
+      for (const signed of letter.schedules ?? []) await this.receiveSchedule(updated, signed);
+      for (const replies of letter.replies ?? []) await this.receiveReplies(updated, replies);
+    }
     await this.watch();
     await this.meet();
     if (isNew && updated) {
@@ -670,7 +798,12 @@ export class FriendsService {
     const invite = sent && at - sent.at < FRIEND_INVITE_MS ? { invite: sent } : {};
     const letter: FriendLetter = gone
       ? { ...base, gone }
-      : { ...base, presence: presenceKeyOf(this.self.presence), ...invite, ...sheets };
+      : await this.withSchedules(friend, {
+          ...base,
+          presence: presenceKeyOf(this.self.presence),
+          ...invite,
+          ...sheets,
+        });
     if (!gone) await this.friends.update(friend.code, { sentAt: at });
     await this.post(await sealLetter(boxes, letter));
   }

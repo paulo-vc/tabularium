@@ -7,6 +7,7 @@ import { Toaster } from '@/components/ui/sonner';
 import { animateNavigation } from '@/lib/page-transition';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import type { CampaignPlace } from '@/lib/campaign-path';
+import { AgendaPage } from '@/pages/AgendaPage';
 import { CampaignPage } from '@/pages/CampaignPage';
 import { CampaignsPage } from '@/pages/CampaignsPage';
 import { CommunityPage } from '@/pages/CommunityPage';
@@ -44,6 +45,7 @@ export function App({ services }: { services: Services }) {
                 {(params) => <SystemPage key={params.id} id={params.id} />}
               </Route>
               <Route path="/campanhas" component={CampaignsPage} />
+              <Route path="/campanhas/agenda" component={AgendaPage} />
               <Route path="/amigos" component={FriendsPage} />
               <Route path="/configuracoes" component={SettingsPage} />
               <Route path="/campanhas/:id/jogadores/:sheetId">

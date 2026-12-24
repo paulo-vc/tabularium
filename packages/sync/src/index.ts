@@ -41,6 +41,7 @@ export {
   shortInviteCode,
   type InviteLobbyResult,
 } from './invite-lobby';
+export { signDates, verifyDates } from './schedule';
 export { formatCodeInput, parseShortCode } from './short-code';
 export {
   friendCode,
@@ -52,6 +53,7 @@ export {
   openPresence,
   openRequest,
   openSheetTalk,
+  fitsLetter,
   fitsSheetTalk,
   pairBoxes,
   presenceKeyOf,

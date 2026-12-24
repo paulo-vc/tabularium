@@ -33,6 +33,7 @@ import { useDiceAccent } from '@/components/live/use-dice-table';
 import { systemTheme } from '@/components/use-system-accent';
 import { CampaignBestiary } from '@/components/bestiary/CampaignBestiary';
 import { CampaignCharacters } from '@/components/campaign/CampaignCharacters';
+import { CampaignSchedule } from '@/components/schedule/CampaignSchedule';
 import { CampaignShip } from '@/components/campaign/CampaignShip';
 import { CampaignMenu, type CampaignSection } from '@/components/campaign/CampaignMenu';
 import { CampaignCoverEditor } from '@/components/campaign/CampaignCover';
@@ -215,6 +216,7 @@ export function GameMasterView({ campaign, place }: { campaign: Campaign; place:
           {main === 'mesa' && (
             <>
               <InviteButton campaign={campaign} />
+              <CampaignSchedule campaign={campaign} gm />
               <GameMasterPlayers
                 campaign={campaign}
                 onRequestRoll={(userId) => setRequesting({ to: [userId] })}

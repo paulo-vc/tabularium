@@ -6,6 +6,7 @@ import type { StoredDocument } from './document/schema';
 import type { JournalEntry } from './journal/schema';
 import type { StoredImage } from './cutscene/schema';
 import type { Mural } from './mural/schema';
+import type { Schedule } from './schedule/schema';
 import type { Ship } from './ship/schema';
 import type { StoredTrack } from './music/schema';
 import type { StoryNote, StoryOutline } from './story/schema';
@@ -232,6 +233,15 @@ export interface ShipRepository {
   get(campaignId: string): Promise<Ship>;
   /** Como em `MuralRepository.change`: lê e grava numa transação. */
   change(campaignId: string, change: (ship: Ship) => Ship): Promise<Ship>;
+  deleteCampaign(campaignId: string): Promise<void>;
+}
+
+/** As sessões marcadas e quem vai: a cópia deste aparelho, por campanha. */
+export interface ScheduleRepository {
+  get(campaignId: string): Promise<Schedule | undefined>;
+  list(): Promise<Schedule[]>;
+  /** Lê e grava numa transação. Sem agenda ainda, `change` recebe uma vazia. */
+  change(campaignId: string, change: (schedule: Schedule) => Schedule): Promise<Schedule>;
   deleteCampaign(campaignId: string): Promise<void>;
 }
 

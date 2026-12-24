@@ -46,6 +46,10 @@ import {
   type JournalRepository,
   EMPTY_MURAL,
   EMPTY_SHIP,
+  emptySchedule,
+  ScheduleSchema,
+  type Schedule,
+  type ScheduleRepository,
   ShipSchema,
   type Ship,
   type ShipRepository,
@@ -548,6 +552,36 @@ export class DexieShipRepository implements ShipRepository {
 
   async deleteCampaign(campaignId: string): Promise<void> {
     await this.db.ships.delete(campaignId);
+  }
+}
+
+export class DexieScheduleRepository implements ScheduleRepository {
+  constructor(private readonly db: TabulaDatabase) {}
+
+  get(campaignId: string): Promise<Schedule | undefined> {
+    return this.db.schedules.get(campaignId);
+  }
+
+  list(): Promise<Schedule[]> {
+    return this.db.schedules.toArray();
+  }
+
+  async change(campaignId: string, change: (schedule: Schedule) => Schedule): Promise<Schedule> {
+    return this.db.transaction('rw', this.db.schedules, async () => {
+      const current = (await this.get(campaignId)) ?? emptySchedule(campaignId);
+      const next = change(current);
+      if (next === current) return current;
+      const parsed = ScheduleSchema.safeParse(next);
+      if (!parsed.success) {
+        throw new InvalidDataError('Agenda inválida', zodIssues(parsed.error.issues));
+      }
+      await this.db.schedules.put(parsed.data);
+      return parsed.data;
+    });
+  }
+
+  async deleteCampaign(campaignId: string): Promise<void> {
+    await this.db.schedules.delete(campaignId);
   }
 }
 
