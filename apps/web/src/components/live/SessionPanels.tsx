@@ -24,9 +24,9 @@ import { RoundTable, seatOrder } from './RoundTable';
 import { PlayerSealsRow, SealModeSwitch, seatMarks } from './SealPanels';
 import { useLiveSession } from './use-live-session';
 
-/** Mensagem para quando a conexão direta falha (sem relay, ADR 0008). */
+/** Mensagem para quando a conexão direta falha (o relay entra no lugar, ADR 0012). */
 const DIRECT_FAILURE =
-  'A conexão direta não abriu. Isso costuma acontecer em redes de empresa ou escola, ou quando os dois lados estão no 4G. Tentem outra rede (por exemplo, Wi-Fi de casa). Em Configurações → Conexão, cada um pode testar a própria rede.';
+  'O app tenta sozinho pelo servidor de apoio, em alguns segundos. Se não entrar, confiram se todos estão na mesma versão ou tentem outra rede.';
 
 function useBusy() {
   const [busy, setBusy] = useState(false);
@@ -105,8 +105,8 @@ export function GameMasterSessionBar({
           <TriangleAlertIcon className="size-4 shrink-0" />
           <span>
             {live.connectionFailures === 1
-              ? 'Um jogador não conseguiu se conectar.'
-              : `${live.connectionFailures} tentativas de conexão falharam.`}{' '}
+              ? 'Uma conexão direta não abriu.'
+              : `${live.connectionFailures} conexões diretas não abriram.`}{' '}
             {DIRECT_FAILURE}
           </span>
         </p>
@@ -301,7 +301,7 @@ export function PlayerSession({ campaign, hasSheet }: { campaign: Campaign; hasS
               {status.state === 'recusado'
                 ? `${PLAYER_STATUS.recusado} ${status.reason.message}`
                 : PLAYER_STATUS[status.state]}
-              {failed && ` ${DIRECT_FAILURE}`}
+              {failed && ` A conexão direta não abriu. ${DIRECT_FAILURE}`}
               {progress && <span className="text-muted-foreground"> {progress}</span>}
             </span>
           </p>

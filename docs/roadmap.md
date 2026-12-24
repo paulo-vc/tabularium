@@ -42,7 +42,7 @@ Entregue na v1.4.0: fichas próprias em tela cheia com animações, visualizaç�
 ### Decisões tomadas
 
 - Desktop e Android; o site deixa de ser distribuído (desligado em 2026-10-28, [ADR 0010](adr/0010-distribuicao-desktop-e-android.md)); sem iOS.
-- Sem retransmissão (TURN): só conexão direta, com a falha bem explicada.
+- Conexão direta sempre que der; quando não der, relay próprio e cifrado ([ADR 0012](adr/0012-relay-cifrado.md), desde a 1.4.3).
 - Custo zero também para o projeto: Android pelo APK nas releases, sem Play Store.
 - O app traz só o D&D 5e (SRD); os outros sistemas vivem no repositório da comunidade como fichas de fã, com o nome original quando a política do dono permite (decidido em 2026-11-03).
 - Sem mapa de batalha (grid com fichas arrastáveis) no Tabularium (decidido em 2026-11-05).

@@ -1,6 +1,6 @@
 # 0008 — Lançar a v0.1 sem relay (apenas P2P)
 
-- **Status:** Aceita. Altera a [ADR 0004](0004-sincronizacao.md) no ponto do relay de último recurso.
+- **Status:** Substituída pela [ADR 0012](0012-relay-cifrado.md). Alterava a [ADR 0004](0004-sincronizacao.md) no ponto do relay de último recurso.
 - **Data:** 2026-10-05
 
 ## Contexto

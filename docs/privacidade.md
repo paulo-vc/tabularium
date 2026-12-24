@@ -8,7 +8,7 @@ Tudo: fichas, campanhas, sistemas, diário, notas da história, mural, navio do 
 
 ## O que passa pela rede, e por onde
 
-**Na sessão**, os aparelhos da mesa se falam direto, sem passar por servidor (WebRTC, conexão cifrada). Vai de um aparelho ao outro o que a mesa precisa: a ficha de cada jogador (para o Mestre), com as anotações que ele escolheu mostrar, rolagens, mensagens do chat, imagens e músicas do Mestre e os documentos que ele mandou, cada um só para quem ele escolheu. O mural vai inteiro para todos os aparelhos da campanha: os cartões, as imagens deles e o nome de quem os colocou, incluindo as anotações e os documentos que alguém fixou nele. O navio do bando também vai inteiro para todos, com o nome dos personagens e o registro de quem mudou o quê. Os sussurros entre jogadores vão cifrados de ponta a ponta: o Mestre repassa, mas não consegue ler. As anotações que o jogador não mostrou nem fixou no mural não saem do aparelho do jogador.
+**Na sessão**, os aparelhos da mesa se falam direto sempre que a rede deixa (WebRTC, conexão cifrada). Quando não deixa, passam pelo servidor de apoio, descrito abaixo, também cifrado. Vai de um aparelho ao outro o que a mesa precisa: a ficha de cada jogador (para o Mestre), com as anotações que ele escolheu mostrar, rolagens, mensagens do chat, imagens e músicas do Mestre e os documentos que ele mandou, cada um só para quem ele escolheu. O mural vai inteiro para todos os aparelhos da campanha: os cartões, as imagens deles e o nome de quem os colocou, incluindo as anotações e os documentos que alguém fixou nele. O navio do bando também vai inteiro para todos, com o nome dos personagens e o registro de quem mudou o quê. Os sussurros entre jogadores vão cifrados de ponta a ponta: o Mestre repassa, mas não consegue ler. As anotações que o jogador não mostrou nem fixou no mural não saem do aparelho do jogador.
 
 **Para os aparelhos se acharem**, o app usa serviços públicos de terceiros:
 
@@ -16,11 +16,17 @@ Tudo: fichas, campanhas, sistemas, diário, notas da história, mural, navio do 
 - **Servidores STUN públicos** (do Google e da Cloudflare): veem o endereço de internet (IP) do aparelho, para descobrir o caminho da conexão direta.
 - **Os outros participantes da mesa** também veem o seu endereço de internet: é assim que funciona uma conexão direta entre aparelhos.
 
+**Quando a conexão direta não abre**, a sessão passa por um servidor de apoio (relay) do Tabularium, que roda na Cloudflare. O app se liga a ele em toda sessão, e também ao trocar fichas com amigos, para já estar pronto se precisar:
+
+- **O que ele vê:** o endereço de internet de cada aparelho, um código embaralhado da sala, quem está nela ao mesmo tempo, e o tamanho e a hora do que passa por ele.
+- **O que ele não vê:** o conteúdo. Tudo vai cifrado de um aparelho ao outro com uma chave que sai do segredo do convite, que ele nunca recebe. O código dele não guarda mensagens.
+- **Outro servidor:** em **Configurações → Conexão** dá para informar o endereço de um relay seu. A mesa toda precisa usar o mesmo.
+
 **Se você usa os Amigos** (só depois de abrir essa página pela primeira vez), o app se liga a seis relays Nostr públicos sempre que está aberto. Pedidos, convites e o aviso de que você está no app ficam guardados lá, cifrados, até a outra pessoa abrir o app:
 
 - **Os relays** veem o seu endereço de internet e quando você se conecta. Não conseguem ler nomes, códigos, convites nem em que mesa você está.
 - **Os seus amigos** veem o seu nome, se você está com o app aberto, o nome da mesa em que você está e quando foi visto por último. Quem você remove ou bloqueia deixa de ver.
-- **Uma ficha enviada a um amigo** vai direto do seu aparelho para o dele, cifrada, sem as suas anotações. Para isso os dois aparelhos se conectam como numa sessão, e ele vê o seu endereço de internet.
+- **Uma ficha enviada a um amigo** vai do seu aparelho para o dele, cifrada, sem as suas anotações. Para isso os dois aparelhos se conectam como numa sessão, e ele vê o seu endereço de internet.
 - **Quem tem o seu código** pode mandar um pedido e descobrir quem mais mandou. Passe o código só a quem você quer adicionar.
 
 **Fora da sessão:**

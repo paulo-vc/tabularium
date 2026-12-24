@@ -130,6 +130,7 @@ export function fetchInviteByCode(
     if (signal?.aborted) return onAbort();
     signal?.addEventListener('abort', onAbort);
 
+    transport.setSeeking?.(true);
     transport.setHandlers({
       onPeerJoin: (peerId) => transport.send(peerId, Uint8Array.of(REQUEST)),
       onPeerLeave: () => {},

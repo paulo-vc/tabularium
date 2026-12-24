@@ -48,6 +48,7 @@ export class TransportPool {
     entry.inUse = true;
     const current = entry;
     let released = false;
+    current.transport.setSeeking?.(null);
 
     return {
       send: (peerId, data) => {
@@ -56,6 +57,9 @@ export class TransportPool {
       setHandlers: (handlers) => {
         if (!released) current.transport.setHandlers(handlers);
       },
+      setSeeking: (seeking) => {
+        if (!released) current.transport.setSeeking?.(seeking);
+      },
       connectionInfo: async (peerId) =>
         released ? null : ((await current.transport.connectionInfo?.(peerId)) ?? null),
       leave: async () => {
@@ -63,6 +67,7 @@ export class TransportPool {
         released = true;
         current.inUse = false;
         current.transport.setHandlers(IGNORE);
+        current.transport.setSeeking?.(false);
         current.idle = setTimeout(() => {
           if (current.inUse || this.rooms.get(key) !== current) return;
           this.rooms.delete(key);

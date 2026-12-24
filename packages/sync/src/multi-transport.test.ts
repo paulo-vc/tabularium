@@ -130,4 +130,36 @@ describe('createMultiTransport', () => {
     vi.advanceTimersByTime(200);
     expect(relay.activated).toBe(1);
   });
+
+  const searching = () => {
+    vi.useFakeTimers();
+    const direct = fakeTransport();
+    const relay = fakeRelay();
+    const multi = createMultiTransport({
+      primaries: [{ prefix: 'n', transport: direct }],
+      fallback: relay,
+      fallbackDelayMs: 3_000,
+    });
+    multi.setSeeking?.(true);
+    return { direct, relay, multi };
+  };
+
+  it('segue para o relay com outro jogador em conexão direta, se falta o Mestre', () => {
+    const { direct, relay, multi } = searching();
+    direct.handlers?.onPeerJoin('outro-jogador');
+    vi.advanceTimersByTime(5_000);
+    expect(relay.activated).toBeGreaterThan(0);
+
+    multi.setSeeking?.(false);
+    const before = relay.activated;
+    vi.advanceTimersByTime(20_000);
+    expect(relay.activated).toBe(before);
+  });
+
+  it('usa o relay na hora se a conexão com o Mestre falha, mesmo ligado a outro jogador', () => {
+    const { direct, relay } = searching();
+    direct.handlers?.onPeerJoin('outro-jogador');
+    direct.handlers?.onConnectionFailure?.('mestre');
+    expect(relay.activated).toBe(1);
+  });
 });

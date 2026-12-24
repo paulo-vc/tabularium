@@ -52,10 +52,12 @@ export function watchOffers(
     asked.delete(peerId);
     if (peerId !== gmPeer) return;
     gmPeer = null;
+    transport.setSeeking?.(true);
     box.clear();
     publish();
   };
 
+  transport.setSeeking?.(true);
   transport.setHandlers({
     onPeerJoin: ask,
     onPeerLeave: leave,
@@ -81,6 +83,7 @@ export function watchOffers(
           return;
         }
         gmPeer = peerId;
+        transport.setSeeking?.(false);
         publish();
         return;
       }

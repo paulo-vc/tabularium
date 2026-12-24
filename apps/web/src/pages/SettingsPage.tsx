@@ -492,16 +492,18 @@ function MusicSection() {
 /** O essencial da política de privacidade, com o link para a completa. */
 function PrivacySection() {
   return (
-    <Section
-      title="Privacidade"
-      description="Sem conta, sem servidor próprio, sem anúncios e sem rastreamento."
-    >
+    <Section title="Privacidade" description="Sem conta, sem anúncios e sem rastreamento.">
       <ul className="text-muted-foreground list-disc space-y-1.5 pl-5 text-sm">
         <li>Tudo o que você cria fica neste aparelho.</li>
         <li>
           Na sessão, os aparelhos da mesa se falam direto, numa conexão cifrada. Para se acharem,
           usam serviços públicos (relays Nostr e servidores STUN), e os participantes veem o
           endereço de internet uns dos outros.
+        </li>
+        <li>
+          Se a conexão direta não abrir, a sessão passa por um servidor de apoio na Cloudflare. O
+          app se liga a ele em toda sessão. Ele vê o endereço de internet de cada aparelho, mas não
+          lê o conteúdo.
         </li>
         <li>Sussurros entre jogadores são cifrados de ponta a ponta: o Mestre não lê.</li>
         <li>

@@ -54,8 +54,11 @@ type WirePacket =
   | { t: 'msg'; from: string; to: string; f: RelayFrame };
 
 export interface EncryptedRelayTransport extends SyncTransport {
-  /** Ativa o envio de presença no relay (usado quando o WebRTC direto demora ou falha). */
-  activate(): void;
+  /**
+   * Chama pelo relay quem está na sala (o WebRTC direto demorou ou falhou). Repetir é
+   * inofensivo. Sem `urgent`, quem acabou de chegar ainda tem um tempo para conectar direto.
+   */
+  activate(urgent?: boolean): void;
 }
 
 function randomId(len = 12): string {

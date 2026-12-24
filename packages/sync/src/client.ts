@@ -260,15 +260,25 @@ export class SessionClient {
   }
 
   start(): void {
+    const peers = new Set<string>();
+    const greet = (peerId: string) => this.transport.send(peerId, encodeHello(this.hello()));
+    this.transport.setSeeking?.(true);
     this.transport.setHandlers({
-      onPeerJoin: (peerId) => this.transport.send(peerId, encodeHello(this.hello())),
+      onPeerJoin: (peerId) => {
+        peers.add(peerId);
+        greet(peerId);
+      },
       onPeerLeave: (peerId) => {
+        peers.delete(peerId);
         this.challenged.delete(peerId);
         if (peerId !== this.gmPeer) return;
         this.gmPeer = null;
         this.leaveTable(peerId);
         this.setWhisperPeers([]);
-        if (this.current.state !== 'recusado') this.setStatus({ state: 'procurando-mestre' });
+        if (this.current.state === 'recusado') return;
+        this.setStatus({ state: 'procurando-mestre' });
+        // O Mestre pode seguir ao alcance por outro caminho, que ficou de reserva.
+        for (const other of peers) greet(other);
       },
       onMessage: (peerId, data) => this.receive(peerId, data),
       onConnectionFailure: () => {
@@ -773,6 +783,7 @@ export class SessionClient {
 
   private setStatus(status: ClientStatus): void {
     this.current = status;
+    this.transport.setSeeking?.(status.state === 'procurando-mestre');
     for (const listener of this.listeners) listener();
   }
 }
