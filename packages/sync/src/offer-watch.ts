@@ -1,13 +1,8 @@
 import type { CharacterSheet } from '@tabula/domain';
 import { newChallenge, verifyChallenge } from './identity';
+import { OfferBox, type OfferedSheet } from './offer-box';
 import { decodeMessage, encodeBye, encodeOffer, PROTOCOL_VERSION } from './protocol';
 import type { SyncTransport } from './transport';
-
-/** Uma ficha que o jogador pode pegar; `mine`: o Mestre a separou para ele. */
-export interface OfferedSheet {
-  sheet: CharacterSheet;
-  mine: boolean;
-}
 
 export interface OffersState {
   connected: boolean;
@@ -17,13 +12,10 @@ export interface OffersState {
 }
 
 export interface OfferWatch {
-  /** Pega a ficha. `null`: outra pessoa a pegou antes, ou o Mestre não respondeu. */
-  take(sheetId: string): Promise<CharacterSheet | null>;
+  /** Pega a ficha (`copyId`: o ID da cópia neste aparelho). `null`: outra pessoa a pegou antes, ou o Mestre não respondeu. */
+  take(sheetId: string, copyId?: string): Promise<CharacterSheet | null>;
   stop(): void;
 }
-
-/** Quanto esperar a resposta do Mestre ao pegar uma ficha. */
-const TAKE_TIMEOUT_MS = 10_000;
 
 /**
  * Quem ainda não tem ficha não entra na sessão (ver `SessionClient`), mas vê as fichas que o
@@ -37,15 +29,14 @@ export function watchOffers(
 ): OfferWatch {
   const challenge = newChallenge();
   const asked = new Set<string>();
-  let offers = new Map<string, OfferedSheet>();
   let gmPeer: string | null = null;
   let failures = 0;
   let stopped = false;
-  let taking: { sheetId: string; finish: (sheet: CharacterSheet | null) => void } | null = null;
 
   const publish = () => {
-    if (!stopped) onChange({ connected: gmPeer !== null, failures, offers: [...offers.values()] });
+    if (!stopped) onChange({ connected: gmPeer !== null, failures, offers: box.list() });
   };
+  const box = new OfferBox(publish);
   const ask = (peerId: string) =>
     transport.send(
       peerId,
@@ -61,8 +52,7 @@ export function watchOffers(
     asked.delete(peerId);
     if (peerId !== gmPeer) return;
     gmPeer = null;
-    offers = new Map();
-    taking?.finish(null);
+    box.clear();
     publish();
   };
 
@@ -97,42 +87,22 @@ export function watchOffers(
       if (peerId !== gmPeer) return;
       if (message.type === 'bye') return leave(peerId);
       if (message.type !== 'offer') return;
-      const { offer } = message;
-      if (offer.kind === 'ficha') {
-        offers.set(offer.sheet.id, { sheet: offer.sheet, mine: offer.mine });
-        publish();
-      } else if (offer.kind === 'valem') {
-        const keep = new Set(offer.ids);
-        offers = new Map([...offers].filter(([id]) => keep.has(id)));
-        if (taking && !keep.has(taking.sheetId)) taking.finish(null);
-        publish();
-      } else if (offer.kind === 'entregue' && taking?.sheetId === offer.sheetId) {
-        taking.finish(offers.get(offer.sheetId)?.sheet ?? null);
-      }
+      box.receive(message.offer);
     },
   });
 
   return {
-    take(sheetId) {
+    take(sheetId, copyId) {
       const peer = gmPeer;
-      if (stopped || peer === null || taking || !offers.has(sheetId)) return Promise.resolve(null);
-      return new Promise((resolve) => {
-        const finish = (sheet: CharacterSheet | null) => {
-          clearTimeout(timer);
-          taking = null;
-          resolve(sheet);
-        };
-        const timer = setTimeout(() => finish(null), TAKE_TIMEOUT_MS);
-        taking = { sheetId, finish };
-        transport.send(peer, encodeOffer({ kind: 'pegar', sheetId }));
-      });
+      if (stopped || peer === null) return Promise.resolve(null);
+      return box.take(sheetId, copyId, (data) => transport.send(peer, data));
     },
     stop() {
       if (stopped) return;
       // A sala pode continuar aberta por um tempo: avisa que saiu.
       if (gmPeer !== null) transport.send(gmPeer, encodeBye());
       stopped = true;
-      taking?.finish(null);
+      box.clear();
       void transport.leave();
     },
   };

@@ -42,7 +42,7 @@ import { CampaignMural } from '@/components/mural/CampaignMural';
 import { DangerZone } from '@/components/campaign/DangerZone';
 import { CharacterSummary } from '@/components/campaign/CharacterSummary';
 import { GameMasterView } from '@/components/campaign/GameMasterView';
-import { OfferedSheets } from '@/components/campaign/OfferedSheets';
+import { OfferedSheets, SessionOffers } from '@/components/campaign/OfferedSheets';
 import { useImport } from '@/components/use-import';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -250,6 +250,7 @@ function PlayerView({
                 )}
               </CardHeader>
               <CardContent className="space-y-4">
+                {!pack && <SessionOffers campaign={campaign} />}
                 {linked &&
                   !choosing &&
                   (linkedSheet ? (

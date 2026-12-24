@@ -115,3 +115,51 @@ test('trocar de ficha na sessão troca a da mesa, sem criar outro jogador', asyn
   await expect(cards).toContainText('Online');
   await expect(cards).toHaveCount(1);
 });
+
+test('Personagens mostra a ficha que o jogador trouxe, e quem já joga recebe outra', async ({
+  browser,
+}) => {
+  const gm = await newDevice(browser);
+  await gm.setViewportSize({ width: 1440, height: 900 });
+  await createSheet(gm, 'Nico Vance');
+  await createCampaign(gm, 'Rota do sul', 'Rui');
+  const link = await inviteLink(gm);
+  const ana = await newDevice(browser);
+  await ana.setViewportSize({ width: 390, height: 844 });
+  await joinWithInvite(ana, link, 'Ana', 'Lia');
+  await startTable(gm, ana, 'Ana');
+
+  const table = gm.getByRole('region', { name: 'Personagens' });
+  await expect(table.getByText('Ficha de Ana')).toBeVisible();
+  await expect(table.getByRole('link', { name: 'Lia' })).toBeVisible();
+  await expect(table.getByRole('button', { name: 'Tirar Lia da mesa' })).toHaveCount(0);
+
+  await ana.getByRole('link', { name: 'Abrir ficha' }).click();
+  await expect(ana).toHaveURL(/#\/fichas\//);
+  await table.getByRole('button', { name: 'Colocar ficha' }).click();
+  const dialog = gm.getByRole('dialog');
+  await dialog.getByRole('radio', { name: 'Ana · Lia' }).check();
+  await capture(gm, 'pc-para-quem-joga');
+  await dialog.getByRole('button', { name: 'Colocar', exact: true }).click();
+  await expect(table.getByText('Para Ana')).toBeVisible();
+
+  // Em outra tela, um aviso leva à oferta; na Mesa, ela aparece sozinha.
+  await ana.getByRole('button', { name: 'Ver', exact: true }).click();
+  await expect(ana.getByText('Rui separou para você')).toBeVisible();
+  await ana.getByRole('button', { name: 'Jogar com Nico Vance' }).scrollIntoViewIfNeeded();
+  await fits(ana);
+  await capture(ana, 'celular-oferta-na-sessao');
+  await ana.getByRole('button', { name: 'Jogar com Nico Vance' }).click();
+
+  // Um cartão só: a ficha do Mestre passa a ser a da Ana, e a Lia sai.
+  await expect(table.getByText('Com Ana')).toBeVisible();
+  await expect(table.getByRole('article')).toHaveCount(1);
+  await expect(gm.getByRole('article', { name: 'Jogador Ana' })).toContainText('Nico Vance');
+  await expect(ana.getByText(/Conectado\./)).toBeVisible();
+  await expect(ana.getByRole('button', { name: 'Jogar com Nico Vance' })).toBeHidden();
+  await table.scrollIntoViewIfNeeded();
+  await fits(gm);
+  await capture(gm, 'pc-personagens-ao-vivo');
+  await table.getByRole('link', { name: 'Nico Vance' }).click();
+  await expect(gm).toHaveURL(/\/jogadores\//);
+});

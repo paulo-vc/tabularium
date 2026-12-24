@@ -6,7 +6,8 @@ import { useServices } from '@/app/services-context';
 import { Initials } from '@/components/friends/FriendPerson';
 import { useLiveSession } from '@/components/live/use-live-session';
 import { NewSheetDialog } from '@/components/NewSheetDialog';
-import { SheetPoster } from '@/components/SheetCard';
+import { SheetPoster, type PosterSheet } from '@/components/SheetCard';
+import type { HostPlayer } from '@tabula/sync';
 import { Button } from '@/components/ui/button';
 import { Choice } from '@/components/ui/choice';
 import {
@@ -20,9 +21,22 @@ import {
 
 type Person = NonNullable<SheetOffer['to']>;
 
+interface TableCharacter {
+  key: string;
+  sheet: PosterSheet;
+  href: string;
+  playing: boolean;
+  status: string;
+  /** A ficha do Mestre por trás do cartão (a que o jogador trouxe não tem). */
+  offer?: { sheet: CharacterSheet; taken: boolean; reserved: boolean };
+}
+
+const playerPage = (campaignId: string, player: HostPlayer) =>
+  `/campanhas/${campaignId}/jogadores/${player.sheetId}`;
+
 /**
- * Personagens prontos que o Mestre coloca na mesa, para alguém ou para quem quiser. Quem ainda
- * não tem ficha escolhe na própria campanha, com a sessão aberta.
+ * Os personagens da mesa: as fichas que o Mestre colocou, para alguém ou para quem quiser, e as
+ * que os jogadores trouxeram. A ficha de quem está jogando é a dele, ao vivo.
  */
 export function CampaignCharacters({ campaign }: { campaign: Campaign }) {
   const { campaigns, catalog, sheetRepository } = useServices();
@@ -44,21 +58,66 @@ export function CampaignCharacters({ campaign }: { campaign: Campaign }) {
   const own = useLiveQuery(() => campaigns.compatibleSheets(campaign), [campaigns, campaign]);
   if (!offers || !own) return null;
 
-  const waiting = live.kind === 'mestre' && live.campaignId === campaign.id ? live.waiting : [];
-  // A ficha de quem já pegou é a do jogador, não a original que ficou aqui.
-  const players = live.kind === 'mestre' && live.campaignId === campaign.id ? live.players : [];
-  const pageOf = (offer: SheetOffer) => {
-    const theirs = players.filter((p) => p.userId === offer.takenBy?.userId && p.sheet);
-    const player = theirs.find((p) => p.online) ?? theirs[0];
-    return player
-      ? `/campanhas/${campaign.id}/jogadores/${player.sheetId}`
-      : `/fichas/${offer.sheetId}`;
-  };
+  const active = live.kind === 'mestre' && live.campaignId === campaign.id;
+  const waiting = active ? live.waiting : [];
+  const players = active ? live.players : [];
+  // Quem pegou a ficha joga com a cópia dele. Versões antigas não dizem qual é: vale a atual.
+  const holderOf = ({ takenBy }: SheetOffer) =>
+    players.find(
+      (p) =>
+        p.sheet &&
+        p.userId === takenBy?.userId &&
+        (takenBy.sheetId === undefined || p.sheetId === takenBy.sheetId),
+    );
+  const cards: TableCharacter[] = offers.map(({ sheet, ...offer }) => {
+    const holder = holderOf(offer);
+    const { takenBy, to } = offer;
+    const elsewhere = !holder && players.some((p) => p.sheet && p.userId === takenBy?.userId);
+    return {
+      key: sheet.id,
+      sheet: holder?.sheet ?? sheet,
+      href: holder ? playerPage(campaign.id, holder) : `/fichas/${sheet.id}`,
+      playing: takenBy !== undefined && !elsewhere,
+      status: takenBy
+        ? elsewhere
+          ? `${takenBy.displayName} joga com outra ficha`
+          : `Com ${takenBy.displayName}`
+        : to
+          ? `Para ${to.displayName}`
+          : 'Livre',
+      offer: { sheet, taken: takenBy !== undefined, reserved: to !== undefined },
+    };
+  });
+  const held = new Set(offers.map((offer) => holderOf(offer)?.sheetId));
+  for (const player of players) {
+    if (!player.sheet || held.has(player.sheetId)) continue;
+    cards.push({
+      key: player.sheetId,
+      sheet: player.sheet,
+      href: playerPage(campaign.id, player),
+      playing: true,
+      status: `Ficha de ${player.displayName}`,
+    });
+  }
   const served = new Set(offers.map((offer) => (offer.takenBy ?? offer.to)?.userId));
   const without = waiting.filter((person) => !served.has(person.userId));
   const free = own.filter((sheet) => !offers.some((offer) => offer.sheetId === sheet.id));
   const current = offers.find((offer) => offer.sheetId === editing?.sheet?.id);
-  const people = current?.to ? [current.to, ...without] : without;
+  // Qualquer um da mesa: quem já joga com uma ficha recebe a oferta sem sair da sessão.
+  const people = [
+    ...new Map(
+      [
+        ...(current?.to ? [current.to] : []),
+        ...without,
+        ...waiting,
+        ...players.map(({ userId, displayName, sheet }) => ({
+          userId,
+          displayName,
+          ...(sheet && { playing: sheet.name }),
+        })),
+      ].map((person) => [person.userId, person] as const),
+    ).values(),
+  ];
 
   return (
     <section aria-labelledby="personagens-da-mesa" className="space-y-4">
@@ -70,51 +129,42 @@ export function CampaignCharacters({ campaign }: { campaign: Campaign }) {
           Colocar ficha
         </Button>
       </div>
-      {offers.length > 0 && (
+      {cards.length > 0 && (
         <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,13rem),1fr))] gap-4">
-          {offers.map(({ sheet, sheetId, to, takenBy }, index) => (
-            <li key={sheet.id}>
-              <SheetPoster
-                sheet={sheet}
-                template={template}
-                position={index}
-                href={pageOf({ sheetId, takenBy })}
-              >
+          {cards.map(({ key, sheet, href, playing, status, offer }, index) => (
+            <li key={key}>
+              <SheetPoster sheet={sheet} template={template} position={index} href={href}>
                 <p className="flex items-center gap-2">
                   <span
                     aria-hidden
                     className={
-                      takenBy
+                      playing
                         ? 'size-2 shrink-0 rounded-full bg-(--sucesso,#2f7a4e)'
                         : 'size-2 shrink-0 rounded-full border border-current'
                     }
                   />
-                  <span className="truncate">
-                    {takenBy
-                      ? `Com ${takenBy.displayName}`
-                      : to
-                        ? `Para ${to.displayName}`
-                        : 'Livre'}
-                  </span>
+                  <span className="truncate">{status}</span>
                 </p>
-                <div className="flex flex-wrap gap-2">
-                  {!takenBy && (to || without.length > 0) && (
+                {offer && (
+                  <div className="flex flex-wrap gap-2">
+                    {!offer.taken && (offer.reserved || people.length > 0) && (
+                      <Button
+                        variant="outline"
+                        aria-label={`Para quem vai ${sheet.name}`}
+                        onClick={() => setEditing({ sheet: offer.sheet })}
+                      >
+                        Para quem
+                      </Button>
+                    )}
                     <Button
                       variant="outline"
-                      aria-label={`Para quem vai ${sheet.name}`}
-                      onClick={() => setEditing({ sheet })}
+                      aria-label={`Tirar ${sheet.name} da mesa`}
+                      onClick={() => void campaigns.withdrawOffer(campaign.id, offer.sheet.id)}
                     >
-                      Para quem
+                      Tirar
                     </Button>
-                  )}
-                  <Button
-                    variant="outline"
-                    aria-label={`Tirar ${sheet.name} da mesa`}
-                    onClick={() => void campaigns.withdrawOffer(campaign.id, sheet.id)}
-                  >
-                    Tirar
-                  </Button>
-                </div>
+                  </div>
+                )}
               </SheetPoster>
             </li>
           ))}
@@ -165,7 +215,8 @@ function OfferForm({
   sheet: CharacterSheet | undefined;
   sheets: readonly CharacterSheet[];
   to: Person | undefined;
-  people: readonly Person[];
+  /** `playing`: o personagem com que a pessoa já joga. */
+  people: readonly (Person & { playing?: string })[];
   onDone: () => void;
 }) {
   const { campaigns } = useServices();
@@ -176,7 +227,11 @@ function OfferForm({
     event.preventDefault();
     if (!chosen) return;
     const person = people.find((p) => p.userId === owner);
-    const result = await campaigns.offerSheet(campaign.id, chosen, person);
+    const result = await campaigns.offerSheet(
+      campaign.id,
+      chosen,
+      person && { userId: person.userId, displayName: person.displayName },
+    );
     if (result.ok) onDone();
     else toast.error('Não foi possível colocar a ficha', { description: result.error.message });
   };
@@ -212,7 +267,7 @@ function OfferForm({
         <fieldset>
           <legend className="mb-2 text-base font-medium">Para quem</legend>
           <div className="flex flex-wrap gap-2">
-            {[{ userId: '', displayName: 'Quem quiser' }, ...people].map((person) => (
+            {[{ userId: '', displayName: 'Quem quiser', playing: '' }, ...people].map((person) => (
               <Choice
                 key={person.userId}
                 name={`${id}-dono`}
@@ -221,6 +276,9 @@ function OfferForm({
                 onChoose={setOwner}
               >
                 {person.displayName}
+                {person.playing && (
+                  <span className="text-muted-foreground text-sm"> · {person.playing}</span>
+                )}
               </Choice>
             ))}
           </div>

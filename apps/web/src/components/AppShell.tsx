@@ -25,6 +25,7 @@ import { DocumentOverlay } from './live/DocumentOverlay';
 import { DiceWindow } from './live/DiceWindow';
 import { MusicPlayer } from './live/MusicPlayer';
 import { GmChangeNotice } from './live/GmChangeNotice';
+import { SheetOfferNotice } from './live/SheetOfferNotice';
 import { LiveSessionIndicator } from './live/LiveSessionIndicator';
 import { RollNotice } from './live/RollNotice';
 import { RollRequestNotice } from './live/RollRequestNotice';
@@ -424,6 +425,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="print:hidden">
         <UpdateNotice />
         <GmChangeNotice />
+        <SheetOfferNotice />
         <FriendNotices />
         <ChatDock />
         <CutsceneOverlay />

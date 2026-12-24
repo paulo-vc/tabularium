@@ -56,7 +56,8 @@ const OfferPlayerSchema = z.object({ userId: IdSchema, displayName: LabelSchema 
 export const SheetOfferSchema = z.object({
   sheetId: IdSchema,
   to: OfferPlayerSchema.optional(),
-  takenBy: OfferPlayerSchema.optional(),
+  /** `sheetId`: a cópia com que a pessoa ficou (versões antigas não dizem). */
+  takenBy: OfferPlayerSchema.extend({ sheetId: IdSchema.optional() }).optional(),
 });
 export type SheetOffer = z.infer<typeof SheetOfferSchema>;
 

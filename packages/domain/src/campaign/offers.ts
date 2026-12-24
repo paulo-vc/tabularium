@@ -1,7 +1,7 @@
 import type { Campaign, SheetOffer } from './schema';
 
 /**
- * Fichas que o Mestre coloca na mesa para quem ainda não tem personagem. Ficam só na campanha
+ * Fichas que o Mestre coloca na mesa para os jogadores. Ficam só na campanha
  * dele; quem pega leva uma cópia, e a original continua com o Mestre.
  */
 
@@ -43,7 +43,7 @@ export const withdrawOffer = (campaign: Campaign, sheetId: string, now: number):
 export const takeOffer = (
   campaign: Campaign,
   sheetId: string,
-  player: NonNullable<Player>,
+  player: NonNullable<SheetOffer['takenBy']>,
   now: number,
 ): Campaign =>
   withOffers(

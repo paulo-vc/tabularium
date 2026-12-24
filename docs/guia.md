@@ -64,6 +64,8 @@ Um toque na ligação abre a página, ou cria a nota que falta; com o cursor em 
 
 **Imagens.** Em **Acervo → Imagens**, guarde imagens de NPCs, lugares e mapas, com nome e legenda, e use **Mostrar** para abri-las em tela cheia para a mesa. Quem viu pode rever quando quiser em **Imagens**, na campanha; quem não estava na sessão não a recebe até você mostrar de novo.
 
+**Personagens.** Na **Mesa**, com a sessão aberta, ficam os personagens de todos: os que os jogadores trouxeram e os que você colocou. Toque num para abrir a ficha. Para dar uma ficha sua, toque em **Colocar ficha** e escolha para quem vai: qualquer jogador da mesa ou quem quiser. Quem já joga com outra recebe a oferta na hora. O jogador leva uma cópia, e a sua continua com você.
+
 **Documentos.** Em **Acervo → Documentos**, escolha o modelo (pergaminho, carta, jornal, ficha policial, e-mail ou celular) e escreva: o papel aparece ao lado ou, no celular, na aba **Ver**. O texto salva sozinho. No modelo de celular, cada mensagem tem uma seta que troca o lado dela, e **Enter** começa a próxima. **Mandar** escolhe entre todos ou um jogador: quem está na mesa vê o papel abrir em tela cheia, e quem está fora recebe ao entrar na sessão. Se você mudar o texto depois, os jogadores continuam com a versão mandada até você mandar de novo. **Tirar dos jogadores**, no mesmo menu, recolhe o documento.
 
 Em **Mandar → Fixar no mural**, o documento vira um cartão que toda a mesa abre quando quiser.

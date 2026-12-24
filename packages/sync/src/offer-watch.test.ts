@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { SessionClient } from './client';
 import { SessionHost, type HostOffer } from './host';
 import { generateGmKeyPair } from './identity';
 import { MemoryNetwork } from './memory-transport';
@@ -123,5 +124,56 @@ describe('fichas na mesa', () => {
     await host.stop();
     await network.settle();
     expect(bia.state()).toMatchObject({ connected: false, offers: [] });
+  });
+});
+
+describe('fichas para quem já joga', () => {
+  function sit(network: MemoryNetwork, me: typeof BIA) {
+    let names: string[] = [];
+    const client = new SessionClient(
+      network.join(),
+      { id: CAMPAIGN.id, gmId: CAMPAIGN.gmId, gmKey: GM_IDENTITY.publicKey },
+      me,
+      newSheet(`de-${me.userId}`, me.userId),
+      undefined,
+      { onOffers: (sheets) => (names = sheets.map((sheet) => sheet.id)) },
+    );
+    client.start();
+    return { client, ids: () => names };
+  }
+
+  it('recebe só as separadas para a pessoa, e diz qual é a cópia ao pegar', async () => {
+    const network = new MemoryNetwork();
+    const host = open(network, [offer('livre'), offer('da-bia', { to: BIA })]);
+    const taken: unknown[] = [];
+    host.onTake((id, player) => taken.push([id, player]));
+    const bia = sit(network, BIA);
+    const caio = sit(network, CAIO);
+    await network.settle();
+    expect(bia.ids()).toEqual(['da-bia']);
+    expect(caio.ids()).toEqual([]);
+
+    // Separada com a sessão em andamento: chega na hora.
+    host.setOffers([offer('da-bia', { to: BIA }), offer('do-caio', { to: CAIO })]);
+    await network.settle();
+    expect(caio.ids()).toEqual(['do-caio']);
+
+    const taking = bia.client.takeOffer('da-bia', 'copia');
+    await network.settle();
+    expect((await taking)?.id).toBe('da-bia');
+    expect(taken).toEqual([['da-bia', { ...BIA, sheetId: 'copia' }]]);
+    expect(bia.ids()).toEqual([]);
+    expect(await caio.client.takeOffer('da-bia', 'outra')).toBeNull();
+  });
+
+  it('o fim da sessão tira as ofertas da tela', async () => {
+    const network = new MemoryNetwork();
+    const host = open(network, [offer('da-bia', { to: BIA })]);
+    const bia = sit(network, BIA);
+    await network.settle();
+    expect(bia.ids()).toEqual(['da-bia']);
+    await host.stop();
+    await network.settle();
+    expect(bia.ids()).toEqual([]);
   });
 });

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   addCombatant,
   combatantEffects,
+  followSheets,
   nextTurn,
   previousTurn,
   publicView,
@@ -234,5 +235,39 @@ describe('propriedade: qualquer sequência de operações mantém a ordem válid
         }
       }),
     );
+  });
+});
+
+describe('troca de ficha no combate', () => {
+  it('a ficha nova fica no lugar da anterior, com a iniciativa e a vez', () => {
+    const fighting = nextTurn(table());
+    expect(fighting.activeId).toBe('ana');
+    const next = followSheets(fighting, [
+      { id: 'nico', name: 'Nico', userId: 'u-ana' },
+      { id: 'bia', name: 'Bia', userId: 'u-bia' },
+    ]);
+    expect(ids(next)).toEqual(['nico', 'goblin', 'bia']);
+    expect(next.activeId).toBe('nico');
+    expect(next.combatants[0]).toMatchObject({ name: 'Nico', initiative: 15, userId: 'u-ana' });
+  });
+
+  it('se a nova já estava no combate, sai só a anterior', () => {
+    const both = addCombatant(nextTurn(table()), {
+      ...npc('nico', 3),
+      kind: 'jogador',
+      userId: 'u-ana',
+    });
+    const next = followSheets(both, [{ id: 'nico', name: 'Nico', userId: 'u-ana' }]);
+    expect(ids(next)).toEqual(['goblin', 'bia', 'nico']);
+    expect(TrackerSchema.safeParse(next).success).toBe(true);
+  });
+
+  it('sem troca, o combate é o mesmo; quem está fora não entra', () => {
+    const tracker = table();
+    const players = [
+      { id: 'ana', name: 'Outro nome', userId: 'u-ana' },
+      { id: 'caio', name: 'Caio', userId: 'u-caio' },
+    ];
+    expect(followSheets(tracker, players)).toBe(tracker);
   });
 });
