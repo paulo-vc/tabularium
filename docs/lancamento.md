@@ -293,3 +293,16 @@ Versão com relay WebSocket dedicado na Cloudflare Workers como padrão e cartõ
 - [ ] Na 1.4.3 instalada no Windows, a atualização chega sozinha.
 - [ ] Sessão ao vivo em 4G/5G ou rede restritiva: conecta em ~3s via relay dedicado mostrando `Retransmitida · X ms` e sincroniza fichas e rolagens sem queda.
 - [ ] Ficha de One Piece com características e técnicas longas: cartões compactos expandem/recolhem no clique e abrem edição pelo botão de lápis.
+
+## v1.5.0
+
+Mesmo roteiro (PR da versão, tag `v1.5.0`, só Windows e Android, conferir o rascunho, publicar como versão normal). O banco local vai da v16 para a v17 (calendário): quem atualiza não consegue voltar à 1.4 com os mesmos dados. O protocolo ganhou as mensagens 26 e 27 (datas e respostas), que a 1.4 ignora. O D&D 5e vai para 1.16.0. O app de computador ganhou permissão para abrir o Google Agenda.
+
+- [ ] Na 1.4.4 instalada no Windows, a atualização chega sozinha e fichas e campanhas continuam lá.
+- [ ] No Android, o APK novo instala por cima da 1.4.4, com os dados no lugar.
+- [ ] Calendário entre dois aparelhos: o Mestre marca, o jogador responde com a sessão aberta e, sendo amigos, com a mesa fechada. Abrir no Google Agenda, no Windows e no Android.
+- [ ] Conexão: em redes comuns, o painel mostra `conexão direta`; com um jogador no 4G, ele entra em poucos segundos, mesmo que seja `via servidor`.
+- [ ] Personagens: a ficha que o jogador trouxe aparece sozinha, e o Mestre dá outra a quem já joga.
+- [ ] NPC com ficha inteira no combate, e as imagens mostradas ficam em **Imagens** para o jogador.
+- [ ] Notas da release: o trecho da v1.5.0 do CHANGELOG.
+- [ ] Publicada a versão, responder e fechar as issues #141, #142 e #143.

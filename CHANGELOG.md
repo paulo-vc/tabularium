@@ -2,21 +2,34 @@
 
 As mudanças de cada versão, para quem usa o Tabularium RPG. Detalhes técnicos ficam nos PRs e em [`docs/`](docs/).
 
-## Próxima versão
+## v1.5.0
 
-- **Conexão direta primeiro, de verdade:** a mesa ia para o servidor de apoio mesmo quando os aparelhos conseguiam se ligar direto. Agora ele só entra quando a conexão direta demora ou falha. Vale por inteiro com todos nesta versão.
-- **Quem não alcança o Mestre usa o servidor de apoio:** antes, estar ligado direto a outro jogador podia deixar a pessoa em "procurando o Mestre".
-- **Avisos de conexão e privacidade** explicam o servidor de apoio: quando entra e o que ele vê.
+A campanha ganha **calendário de sessões**, com a resposta de cada jogador, e uma agenda com todas as mesas. O Mestre pode usar **NPCs com ficha inteira** no combate e ver em **Personagens** as fichas da mesa toda, e as **imagens mostradas** ficam guardadas para rever. A sessão volta a preferir a **conexão direta** entre os aparelhos.
+
+> **Ao atualizar:** no computador, a atualização chega sozinha; no Android, baixe o APK novo na página da versão. Fichas, campanhas e sistemas continuam como estavam. Combine com a mesa de todos atualizarem: o calendário, a ficha para quem já joga e a melhora da conexão dependem da 1.5 nos dois lados. Depois de atualizar, não dá para voltar à 1.4 com os mesmos dados, então faça antes uma cópia em **Configurações › Cópia de segurança**.
+
+### Calendário
+
 - **Calendário de sessões:** o Mestre marca o dia e a hora na **Mesa** da campanha, com um recado curto, e cada jogador responde se **vai**, **talvez** ou **não vai**. O Mestre vê quem respondeu. Se o dia ou a hora mudar, as respostas recomeçam.
 - **Agenda:** as sessões de todas as campanhas num calendário só, cada uma com sua cor, em **Campanhas › Agenda**. As próximas aparecem no **Início**. Cada sessão pode ir para o Google Agenda ou, no computador, para um arquivo `.ics`.
 - **Como a data chega:** quem entra na sessão recebe as datas na hora. Quem é amigo do Mestre recebe também com a mesa fechada, e a resposta volta do mesmo jeito. Precisa da mesma versão nos dois aparelhos.
-- **Imagens para rever:** o que o Mestre mostra à mesa fica guardado na campanha de cada jogador, em **Imagens**, para olhar quando quiser. No **Acervo**, cada imagem pode ser **NPC**, **Lugar** ou **Mapa**, e a galeria se separa por tipo. Tocar numa imagem a abre grande, com a legenda, e o lápis muda o nome, a legenda e o tipo.
-- **NPCs com ficha inteira:** em **Consulta › NPCs**, o Mestre cria um NPC ou chefe com a ficha completa do sistema, ou traz uma ficha que já tem. No combate, eles aparecem na mesma lista do bestiário, com iniciativa e PV preenchidos, e a ficha abre pela ordem de turno. Só o Mestre vê.
-- **Personagens que abrem a ficha:** tocar num cartão de **Personagens**, na mesa, abre a ficha. Se alguém já a pegou e a sessão está aberta, abre a ficha do jogador, e não a original.
+
+### Personagens, NPCs e imagens
+
 - **Personagens reúne a mesa toda:** a ficha que o jogador já tinha aparece ali sozinha quando ele entra na sessão, ao lado das que o Mestre colocou. A ficha que alguém pegou mostra o personagem como está agora, e não a original.
+- **Personagens que abrem a ficha:** tocar num cartão de **Personagens**, na mesa, abre a ficha. Se alguém já a pegou e a sessão está aberta, abre a ficha do jogador, e não a original.
 - **Ficha para quem já joga:** em **Para quem**, o Mestre escolhe qualquer jogador da mesa, mesmo quem já tem personagem. Ele recebe a oferta sem sair da sessão e troca com um toque. Precisa da mesma versão nos dois aparelhos.
-- **Trocar de ficha no combate:** quem troca continua no mesmo lugar da ordem de turno, com a ficha nova, e a anterior não fica para trás.
+- **NPCs com ficha inteira:** em **Consulta › NPCs**, o Mestre cria um NPC ou chefe com a ficha completa do sistema, ou traz uma ficha que já tem. No combate, eles aparecem na mesma lista do bestiário, com iniciativa e PV preenchidos, e a ficha abre pela ordem de turno. Só o Mestre vê.
+- **Imagens para rever:** o que o Mestre mostra à mesa fica guardado na campanha de cada jogador, em **Imagens**, para olhar quando quiser. No **Acervo**, cada imagem pode ser **NPC**, **Lugar** ou **Mapa**, e a galeria se separa por tipo. Tocar numa imagem a abre grande, com a legenda, e o lápis muda o nome, a legenda e o tipo.
 - **História e aparência no D&D 5e:** a aba **Personagem** ganha espaço para a história do personagem, a aparência e os aliados e organizações. As fichas que já existem ficam como estão, com os campos novos vazios.
+
+### Sessão e conexão
+
+- **Conexão direta primeiro, de verdade:** a mesa ia para o servidor de apoio mesmo quando os aparelhos conseguiam se ligar direto. Agora ele só entra quando a conexão direta demora ou falha. Vale por inteiro com todos nesta versão.
+- **Quem não alcança o Mestre usa o servidor de apoio:** antes, estar ligado direto a outro jogador podia deixar a pessoa em "procurando o Mestre".
+- **Um lugar por jogador:** quem trocava de ficha ou voltava à mesa podia aparecer repetido para o Mestre, e uma ficha importada de um arquivo de outra pessoa não chegava a ele.
+- **Trocar de ficha no combate:** quem troca continua no mesmo lugar da ordem de turno, com a ficha nova, e a anterior não fica para trás.
+- **Avisos de conexão e privacidade** explicam o servidor de apoio: quando entra e o que ele vê.
 
 ## v1.4.4
 
