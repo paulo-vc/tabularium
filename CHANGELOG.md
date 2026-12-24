@@ -10,6 +10,7 @@ As mudanças de cada versão, para quem usa o Tabularium RPG. Detalhes técnicos
 - **Personagens reúne a mesa toda:** a ficha que o jogador já tinha aparece ali sozinha quando ele entra na sessão, ao lado das que o Mestre colocou. A ficha que alguém pegou mostra o personagem como está agora, e não a original.
 - **Ficha para quem já joga:** em **Para quem**, o Mestre escolhe qualquer jogador da mesa, mesmo quem já tem personagem. Ele recebe a oferta sem sair da sessão e troca com um toque. Precisa da mesma versão nos dois aparelhos.
 - **Trocar de ficha no combate:** quem troca continua no mesmo lugar da ordem de turno, com a ficha nova, e a anterior não fica para trás.
+- **História e aparência no D&D 5e:** a aba **Personagem** ganha espaço para a história do personagem, a aparência e os aliados e organizações. As fichas que já existem ficam como estão, com os campos novos vazios.
 
 ## v1.4.4
 
