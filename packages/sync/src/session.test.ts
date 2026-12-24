@@ -95,6 +95,43 @@ describe('sessão', () => {
     expect(playerSheet(host, 's1')?.online).toBe(true);
   });
 
+  it('se um caminho até o Mestre cai, o jogador segue pelo outro que já estava aberto', async () => {
+    const network = new MemoryNetwork();
+    const { host, transport } = startHost(network);
+    // O mesmo Mestre visto por dois caminhos (conexão direta e relay).
+    const other = network.join();
+    const second = new SessionHost(other, CAMPAIGN);
+    second.start();
+    const { client } = startPlayer(network, 'ana', newSheet('s1', 'ana'));
+    await network.settle();
+    expect(client.status()).toEqual({ state: 'conectado' });
+
+    // O jogador usa o primeiro que provou ser o Mestre; o outro fica de reserva.
+    network.disconnect(transport);
+    await network.settle();
+    expect(playerSheet(host, 's1')?.online).toBe(false);
+    expect(client.status()).toEqual({ state: 'conectado' });
+    expect(playerSheet(second, 's1')?.online).toBe(true);
+  });
+
+  it('diz ao transporte se ainda falta achar o Mestre', async () => {
+    const network = new MemoryNetwork();
+    const transport = network.join();
+    const seeking: (boolean | null)[] = [];
+    Object.assign(transport, { setSeeking: (value: boolean | null) => seeking.push(value) });
+    startPlayer(network, 'ana', newSheet('s1', 'ana'), undefined, transport);
+    startPlayer(network, 'bia', newSheet('s2', 'bia'));
+    await network.settle();
+    expect(seeking.at(-1)).toBe(true);
+
+    const gm = startHost(network);
+    await network.settle();
+    expect(seeking.at(-1)).toBe(false);
+    network.disconnect(gm.transport);
+    await network.settle();
+    expect(seeking.at(-1)).toBe(true);
+  });
+
   it('cada jogador sincroniza só a própria ficha (estrela)', async () => {
     const network = new MemoryNetwork();
     const { host } = startHost(network);

@@ -2,7 +2,7 @@
 
 # Tabularium RPG
 
-Fichas de RPG de mesa com **sessão ao vivo**: o Mestre acompanha a ficha de cada jogador em tempo real, a mesa rola dados em 3D, conversa no chat e ouve a música do Mestre. No computador (Windows e Linux) e no Android. Gratuito, sem conta e sem servidor: os dados ficam no seu aparelho, e a mesa se conecta direto entre os participantes.
+Fichas de RPG de mesa com **sessão ao vivo**: o Mestre acompanha a ficha de cada jogador em tempo real, a mesa rola dados em 3D, conversa no chat e ouve a música do Mestre. No computador (Windows e Linux) e no Android. Gratuito e sem conta: os dados ficam no seu aparelho, e a mesa se conecta direto entre os participantes.
 
 ![O Mestre com a sessão aberta](docs/imagens/mestre-sessao.png)
 
@@ -35,7 +35,7 @@ O [guia de uso](docs/guia.md) mostra como mestrar, jogar e criar sistemas, com i
 
 ## Como a mesa se conecta
 
-Os participantes se conectam **diretamente** (WebRTC), sem servidor do Tabularium no meio: é isso que mantém o app gratuito para todos. Serviços públicos só ajudam os aparelhos a se encontrarem. A conexão direta funciona na maioria das redes; em algumas (empresa, faculdade e, às vezes, o 4G), ela é bloqueada, e trocar de rede resolve. Em **Configurações → Conexão → Testar minha rede**, o app diz em segundos se a sua rede deixa a conexão abrir. Detalhes em [Privacidade](docs/privacidade.md).
+Os participantes se conectam **diretamente** (WebRTC); serviços públicos ajudam os aparelhos a se encontrarem. Em algumas redes (empresa, faculdade e, às vezes, o 4G) a conexão direta é bloqueada, e o app passa sozinho para um [servidor de apoio](services/relay/README.md), que repassa tudo cifrado sem conseguir ler. Em **Configurações → Conexão → Testar minha rede**, o app diz em segundos se a sua rede deixa a conexão direta abrir. Detalhes em [Privacidade](docs/privacidade.md).
 
 ## Sistemas incluídos e licenças
 

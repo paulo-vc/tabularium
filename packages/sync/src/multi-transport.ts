@@ -10,14 +10,20 @@ export interface PrimaryLayer {
 /** Tempo sem nenhum par WebRTC direto antes de acionar o relay cifrado na porta 443. */
 export const DEFAULT_FALLBACK_DELAY_MS = 4_500;
 
+/** De quanto em quanto tempo chamar pelo relay enquanto ainda falta alguém. */
+export const FALLBACK_RETRY_MS = 1_000;
+
 /**
  * Combina múltiplas camadas de transporte (`primary`: WebRTC direto por Nostr + MQTT;
  * `fallback`: relay cifrado na porta 443) atrás de um único `SyncTransport`.
  *
  * - As camadas primárias conectam em paralelo (quem fechar primeiro ganha).
- * - O fallback fica em escuta passiva; se nenhum par primário conectar dentro de
- *   `fallbackDelayMs`, ou se qualquer camada primária reportar `onConnectionFailure`
- *   (CGNAT / NAT simétrico), o fallback é ativado automaticamente.
+ * - O fallback fica em escuta passiva; se faltar alguém por `fallbackDelayMs`, ou se uma
+ *   camada primária reportar `onConnectionFailure` (CGNAT / NAT simétrico), ele é ativado,
+ *   e de novo a cada `FALLBACK_RETRY_MS`, até não faltar mais.
+ * - Falta alguém quando não há nenhum par primário ou, se quem usa o transporte procura uma
+ *   pessoa certa (`setSeeking`), enquanto ela não aparecer: estar ligado direto a outro
+ *   jogador não ajuda quem não alcança o Mestre.
  */
 export function createMultiTransport({
   primaries,
@@ -39,18 +45,21 @@ export function createMultiTransport({
     fallbackTimer = undefined;
   };
 
-  const activateFallback = () => {
-    if (closed || !fallback) return;
-    clearFallbackTimer();
-    fallback.activate();
-  };
+  let seeking: boolean | null = null;
+  const missing = () => seeking ?? primaryPeers.size === 0;
 
-  const scheduleFallback = () => {
-    if (closed || !fallback || primaryPeers.size > 0 || fallbackTimer !== undefined) return;
+  const scheduleFallback = (delayMs = fallbackDelayMs) => {
+    if (closed || !fallback || !missing() || fallbackTimer !== undefined) return;
     fallbackTimer = setTimeout(() => {
       fallbackTimer = undefined;
-      if (!closed && primaryPeers.size === 0) fallback.activate();
-    }, fallbackDelayMs);
+      if (closed || !missing()) return;
+      fallback.activate();
+      scheduleFallback(FALLBACK_RETRY_MS);
+    }, delayMs);
+  };
+  const review = () => {
+    if (missing()) scheduleFallback();
+    else clearFallbackTimer();
   };
 
   const wireLayer = (prefix: string, layer: SyncTransport, isPrimary: boolean) => {
@@ -62,7 +71,7 @@ export function createMultiTransport({
         allPeers.set(id, { layer, rawId });
         if (isPrimary) {
           primaryPeers.add(id);
-          clearFallbackTimer();
+          review();
         }
         handlers?.onPeerJoin(id);
       },
@@ -72,7 +81,7 @@ export function createMultiTransport({
         allPeers.delete(id);
         if (isPrimary) {
           primaryPeers.delete(id);
-          if (primaryPeers.size === 0) scheduleFallback();
+          review();
         }
         handlers?.onPeerLeave(id);
       },
@@ -82,10 +91,8 @@ export function createMultiTransport({
       },
       onConnectionFailure: (rawId) => {
         if (closed) return;
-        if (isPrimary && primaryPeers.size === 0) {
-          // Falha direta de WebRTC/ICE: ativa o relay cifrado imediatamente, sem esperar.
-          activateFallback();
-        }
+        // Falha direta de WebRTC/ICE: ativa o relay cifrado imediatamente, sem esperar.
+        if (isPrimary && missing()) fallback?.activate(true);
         handlers?.onConnectionFailure?.(tag(rawId));
       },
     });
@@ -108,6 +115,10 @@ export function createMultiTransport({
     setHandlers(next) {
       handlers = next;
       for (const peerId of allPeers.keys()) next.onPeerJoin(peerId);
+    },
+    setSeeking(next) {
+      seeking = next;
+      review();
     },
     async leave() {
       if (closed) return;

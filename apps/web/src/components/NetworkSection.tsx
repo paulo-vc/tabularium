@@ -27,13 +27,13 @@ const RESULT: Record<NatType, { tone: Tone; title: string; detail: string }> = {
     tone: 'aviso',
     title: 'Sua rede é restritiva.',
     detail:
-      'Comum no 4G. Você conecta com quem está numa rede comum, mas pode não conectar com outra pessoa numa rede restritiva. Se falhar, tente um Wi-Fi.',
+      'Comum no 4G. Quando a conexão direta não abrir, o app usa o servidor de apoio, com um pouco mais de demora.',
   },
   'udp-bloqueado': {
     tone: 'erro',
     title: 'Esta rede bloqueia a conexão direta.',
     detail:
-      'Acontece em redes de empresa, faculdade ou escola. Para jogar, use outra rede (o Wi-Fi de casa ou o 4G).',
+      'Acontece em redes de empresa, faculdade ou escola. O app usa o servidor de apoio; se nem ele abrir, use outra rede.',
   },
   indeterminado: {
     tone: 'aviso',
@@ -94,7 +94,8 @@ export function NetworkSection() {
           <h2>Conexão</h2>
         </CardTitle>
         <CardDescription>
-          Os aparelhos da mesa se conectam direto. Teste se a rede em que você está deixa.
+          Os aparelhos da mesa se conectam direto. Quando a rede não deixa, o app usa um servidor de
+          apoio.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">

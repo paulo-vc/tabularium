@@ -423,7 +423,7 @@ const RECEIPT_FAILURE: Record<'mestre-ausente' | 'falha-de-conexao' | 'campanha-
     'mestre-ausente':
       'O Mestre não respondeu. Peça ao Mestre para abrir a sessão da campanha e tente de novo.',
     'falha-de-conexao':
-      'A conexão direta com o Mestre não abriu (redes de empresa/escola ou 4G dos dois lados costumam bloquear). Tentem outra rede ou importe o arquivo do sistema.',
+      'A conexão com o Mestre não abriu, nem pelo servidor de apoio. Tentem outra rede ou importe o arquivo do sistema.',
     'campanha-ausente': 'Campanha não encontrada.',
   };
 

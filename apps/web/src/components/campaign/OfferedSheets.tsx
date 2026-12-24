@@ -133,7 +133,7 @@ export function OfferedSheets({ campaign, onDone }: { campaign: Campaign; onDone
     return (
       <p role="status" className="text-muted-foreground text-sm">
         {state.failures > 0
-          ? 'A conexão direta com o Mestre não abriu. Tente outra rede para ver as fichas da mesa.'
+          ? 'A conexão direta com o Mestre não abriu. O app tenta pelo servidor de apoio; se demorar, tente outra rede.'
           : `As fichas que ${campaign.gmName} colocar na mesa aparecem aqui quando a sessão abrir.`}
       </p>
     );

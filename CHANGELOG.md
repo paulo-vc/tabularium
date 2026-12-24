@@ -4,6 +4,9 @@ As mudanças de cada versão, para quem usa o Tabularium RPG. Detalhes técnicos
 
 ## Próxima versão
 
+- **Conexão direta primeiro, de verdade:** a mesa ia para o servidor de apoio mesmo quando os aparelhos conseguiam se ligar direto. Agora ele só entra quando a conexão direta demora ou falha. Vale por inteiro com todos nesta versão.
+- **Quem não alcança o Mestre usa o servidor de apoio:** antes, estar ligado direto a outro jogador podia deixar a pessoa em "procurando o Mestre".
+- **Avisos de conexão e privacidade** explicam o servidor de apoio: quando entra e o que ele vê.
 - **Calendário de sessões:** o Mestre marca o dia e a hora na **Mesa** da campanha, com um recado curto, e cada jogador responde se **vai**, **talvez** ou **não vai**. O Mestre vê quem respondeu. Se o dia ou a hora mudar, as respostas recomeçam.
 - **Agenda:** as sessões de todas as campanhas num calendário só, cada uma com sua cor, em **Campanhas › Agenda**. As próximas aparecem no **Início**. Cada sessão pode ir para o Google Agenda ou, no computador, para um arquivo `.ics`.
 - **Como a data chega:** quem entra na sessão recebe as datas na hora. Quem é amigo do Mestre recebe também com a mesa fechada, e a resposta volta do mesmo jeito. Precisa da mesma versão nos dois aparelhos.

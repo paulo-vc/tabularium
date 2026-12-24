@@ -4,6 +4,10 @@ import { MAX_EARLY_MESSAGES, type ConnectionInfo, type TransportHandlers } from 
 
 const PING_MS = 20_000;
 const RECONNECT_MS = 2_500;
+/** Quanto tempo quem acabou de chegar à sala tem para conectar direto antes de ser chamado. */
+export const DIRECT_GRACE_MS = 2_500;
+/** Quantas vezes chamar quem não responde (ex.: conexão que caiu e o servidor não percebeu). */
+const MAX_CALLS = 8;
 
 const enc = new TextEncoder();
 const dec = new TextDecoder();
@@ -62,12 +66,14 @@ export function normalizeRelayUrl(raw: string | undefined): string | null {
 }
 
 /**
- * Transporte pelo relay WebSocket próprio do Tabularium (`services/relay/main.ts`, Deno Deploy).
+ * Transporte pelo relay WebSocket próprio do Tabularium (`services/relay/main.ts`, Cloudflare Workers).
  *
  * - 100% cifrado ponta a ponta em AES-256-GCM (o servidor só vê o hash opaco da sala e bytes cifrados).
  * - Fica conectado em escuta passiva para responder na hora se algum jogador precisar do fallback;
- *   quando `activate()` é chamado (WebRTC falhou ou demorou > 3 s), anuncia presença a todos os
- *   pares na sala e fecha a conexão em ~200 ms.
+ *   quando `activate()` é chamado (WebRTC falhou ou demorou > 3 s), chama os pares que já
+ *   estavam na sala e fecha a conexão em ~200 ms.
+ * - Só chama quem precisa: responder a um chamado não faz este lado chamar os outros. Senão o
+ *   Mestre, sozinho até o primeiro jogador chegar, puxaria a mesa inteira para o relay.
  */
 export function createWsRelayTransport({
   roomId,
@@ -83,14 +89,15 @@ export function createWsRelayTransport({
   let handlers: TransportHandlers | null = null;
   const early: [string, Uint8Array][] = [];
   /** Pares presentes na sala do servidor (ainda podem não estar usando o relay). */
-  const roomPeers = new Set<string>();
+  const roomPeers = new Map<string, { since: number; calls: number }>();
   /** Pares que de fato ativaram o relay e foram expostos à camada superior. */
   const activePeers = new Set<string>();
+  /** Pares que já usaram o relay: se a conexão cair, voltam por ele na hora. */
+  const known = new Set<string>();
 
   let cryptoReady: RelayCrypto | null = null;
   let socket: WebSocket | null = null;
   let reconnectTimer: ReturnType<typeof setTimeout> | undefined;
-  let active = false;
   let closed = false;
   let rttMs: number | null = null;
 
@@ -120,17 +127,24 @@ export function createWsRelayTransport({
   const exposePeer = (peerId: string) => {
     if (activePeers.has(peerId)) return;
     activePeers.add(peerId);
+    known.add(peerId);
     handlers?.onPeerJoin(peerId);
   };
 
-  const announceTo = (peerId: string) => {
-    if (!active || closed) return;
-    sendEncrypted(peerId, { t: 'hi', ts: Date.now() });
+  const call = (peerId: string) => sendEncrypted(peerId, { t: 'hi', ts: Date.now() });
+
+  const enterRoom = (peerId: string) => {
+    if (peerId === selfId || roomPeers.has(peerId)) return;
+    roomPeers.set(peerId, { since: Date.now(), calls: 0 });
+    if (known.has(peerId)) call(peerId);
   };
 
-  const announceAll = () => {
-    if (!active || closed) return;
-    for (const peerId of roomPeers) announceTo(peerId);
+  /** A conexão com o servidor caiu: ninguém mais está ao alcance até ela voltar. */
+  const dropAll = () => {
+    roomPeers.clear();
+    const lost = [...activePeers];
+    activePeers.clear();
+    for (const peerId of lost) handlers?.onPeerLeave(peerId);
   };
 
   const handleEncrypted = async (from: string, cipher: string) => {
@@ -144,10 +158,9 @@ export function createWsRelayTransport({
       return;
     }
     if (!packet || typeof packet !== 'object') return;
-    roomPeers.add(from);
+    enterRoom(from);
 
     if (packet.t === 'hi') {
-      active = true;
       exposePeer(from);
       sendEncrypted(from, { t: 'ack', ts: packet.ts });
       return;
@@ -201,16 +214,12 @@ export function createWsRelayTransport({
         }
         if (msg.t === 'peers' && Array.isArray(msg.ids)) {
           for (const id of msg.ids) {
-            if (typeof id === 'string' && id !== selfId) {
-              roomPeers.add(id);
-              if (active) announceTo(id);
-            }
+            if (typeof id === 'string') enterRoom(id);
           }
           return;
         }
-        if (msg.t === 'join' && typeof msg.id === 'string' && msg.id !== selfId) {
-          roomPeers.add(msg.id);
-          if (active) announceTo(msg.id);
+        if (msg.t === 'join' && typeof msg.id === 'string') {
+          enterRoom(msg.id);
           return;
         }
         if (msg.t === 'leave' && typeof msg.id === 'string') {
@@ -224,7 +233,10 @@ export function createWsRelayTransport({
       };
 
       const scheduleReconnect = () => {
-        if (socket === ws) socket = null;
+        if (socket === ws) {
+          socket = null;
+          if (!closed) dropAll();
+        }
         if (closed || reconnectTimer !== undefined) return;
         reconnectTimer = setTimeout(() => {
           reconnectTimer = undefined;
@@ -247,7 +259,6 @@ export function createWsRelayTransport({
     if (closed) return;
     if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
     connect();
-    if (active) announceAll();
   };
   if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     window.addEventListener('online', onWake);
@@ -261,11 +272,15 @@ export function createWsRelayTransport({
   });
 
   return {
-    activate() {
-      if (closed || active) return;
-      active = true;
-      connect();
-      announceAll();
+    activate(urgent = false) {
+      if (closed) return;
+      const now = Date.now();
+      for (const [peerId, peer] of roomPeers) {
+        if (activePeers.has(peerId) || peer.calls >= MAX_CALLS) continue;
+        if (!urgent && now - peer.since < DIRECT_GRACE_MS) continue;
+        peer.calls++;
+        call(peerId);
+      }
     },
     send(peerId, data) {
       if (closed || !activePeers.has(peerId)) return;

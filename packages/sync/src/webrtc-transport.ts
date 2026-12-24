@@ -133,7 +133,7 @@ function wrapTrysteroRoom(room: TrysteroRoom, onLeave?: () => void): SyncTranspo
  * Transporte real em camadas, sem configuração pelo usuário:
  * 1. WebRTC direto via Nostr (compatível com versões anteriores);
  * 2. Relay cifrado na porta 443 (`wss://`, AES-256-GCM) ativado automaticamente se o
- *    WebRTC direto demorar (4,5 s) ou falhar (4G/5G CGNAT, NAT simétrico, firewalls).
+ *    WebRTC direto demorar (3 s) ou falhar (4G/5G CGNAT, NAT simétrico, firewalls).
  *
  * Só funciona no navegador; os testes usam `MemoryNetwork`.
  */

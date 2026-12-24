@@ -1,6 +1,6 @@
 # 0004 — Sincronização P2P com relay de último recurso
 
-- **Status:** Aceita. O relay de último recurso foi **adiado** pela [ADR 0008](0008-lancar-sem-relay.md), com base no teste de conexão.
+- **Status:** Aceita. O relay de último recurso foi **adiado** pela [ADR 0008](0008-lancar-sem-relay.md), com base no teste de conexão, e retomado pela [ADR 0012](0012-relay-cifrado.md).
 - **Data:** 2026-10-04
 
 ## Contexto

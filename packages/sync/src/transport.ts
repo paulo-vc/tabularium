@@ -1,7 +1,7 @@
 /**
  * Porta de transporte da sessão (ADR 0004/0008). O motor de sincronização só conversa por
  * esta interface: o adaptador real é WebRTC (Trystero); nos testes, uma rede em memória.
- * Um relay futuro seria apenas outro adaptador.
+ * O relay cifrado (ADR 0012) é outro adaptador, combinado em `createMultiTransport`.
  */
 export interface TransportHandlers {
   onPeerJoin: (peerId: string) => void;
@@ -10,7 +10,7 @@ export interface TransportHandlers {
   onMessage: (peerId: string, data: Uint8Array) => void;
   /**
    * Dois participantes se encontraram, mas a conexão direta não abriu (rede restritiva).
-   * Sem relay (ADR 0008), a interface deve explicar isso ao usuário.
+   * O relay cifrado entra no lugar (ADR 0012); a interface avisa, caso ele também falhe.
    */
   onConnectionFailure?: (peerId: string) => void;
 }
@@ -40,6 +40,12 @@ export interface SyncTransport {
   send(peerId: string, data: Uint8Array): void;
   /** Define os tratadores de eventos. Participantes já conectados são anunciados de novo. */
   setHandlers(handlers: TransportHandlers): void;
+  /**
+   * Diz se ainda falta achar quem se procura (o Mestre). Enquanto `true`, o relay entra em
+   * ação mesmo que outros participantes já estejam em conexão direta; `false`, já achou;
+   * `null` (o padrão), basta qualquer conexão direta.
+   */
+  setSeeking?(seeking: boolean | null): void;
   /** Sai da sala. */
   leave(): Promise<void>;
   /** Caminho e latência da conexão com um participante (se o transporte souber medir). */

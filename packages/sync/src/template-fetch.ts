@@ -44,6 +44,7 @@ export function fetchTemplate(
     if (signal?.aborted) return onAbort();
     signal?.addEventListener('abort', onAbort);
 
+    transport.setSeeking?.(true);
     transport.setHandlers({
       onPeerJoin: () => {},
       onPeerLeave: (peerId) => {
