@@ -68,6 +68,7 @@ export type {
   JournalRepository,
   MuralRepository,
   ShipRepository,
+  ScheduleRepository,
   RollLogRepository,
   SecretValuesRecord,
   SecretValuesRepository,
@@ -124,6 +125,9 @@ export * from './mural/merge';
 export * from './ship/schema';
 export * from './ship/merge';
 export * from './ship/actions';
+export * from './schedule/schema';
+export * from './schedule/operations';
+export * from './schedule/format';
 export * from './chat/schema';
 export * from './preferences/sounds';
 export * from './music/schema';

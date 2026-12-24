@@ -40,6 +40,7 @@ import { PlayerSession } from '@/components/live/SessionPanels';
 import { useLiveSession } from '@/components/live/use-live-session';
 import { CampaignMural } from '@/components/mural/CampaignMural';
 import { DangerZone } from '@/components/campaign/DangerZone';
+import { CampaignSchedule } from '@/components/schedule/CampaignSchedule';
 import { CharacterSummary } from '@/components/campaign/CharacterSummary';
 import { GameMasterView } from '@/components/campaign/GameMasterView';
 import { OfferedSheets, SessionOffers } from '@/components/campaign/OfferedSheets';
@@ -224,6 +225,7 @@ function PlayerView({
         {section === 'mesa' && (
           <>
             <PlayerSession campaign={campaign} hasSheet={Boolean(linked)} />
+            <CampaignSchedule campaign={campaign} gm={false} />
             <Card>
               <CardHeader className="flex flex-wrap items-start justify-between gap-2">
                 <div className="space-y-1.5">

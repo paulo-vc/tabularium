@@ -13,6 +13,7 @@ import { TabulaDatabase } from './database';
 import {
   DexieMuralRepository,
   DexieShipRepository,
+  DexieScheduleRepository,
   DexieImageRepository,
   DexieCampaignRepository,
   DexieDeviceRepository,
@@ -134,6 +135,20 @@ describe('cópia de segurança', () => {
     if (!read.ok) throw new Error(read.error.message);
     await restoreBackup(fresh, read.value);
     expect(await new DexieShipRepository(fresh).get('c1')).toEqual(ship);
+  });
+
+  it('leva a agenda e recusa uma alterada', async () => {
+    const schedule = await new DexieScheduleRepository(old).change('c1', (current) => ({
+      ...current,
+      updatedAt: 3,
+      sessions: [{ id: 's1', at: 50, note: 'Na casa da Bia' }],
+    }));
+    const text = await createBackup(old, { media: false });
+    const read = readBackup(text, fresh.verno);
+    if (!read.ok) throw new Error(read.error.message);
+    await restoreBackup(fresh, read.value);
+    expect(await new DexieScheduleRepository(fresh).get('c1')).toEqual(schedule);
+    expect(readBackup(text.replace('"Na casa da Bia"', '""'), fresh.verno).ok).toBe(false);
   });
 
   it('leva o mural, com as imagens dele se a pessoa quiser', async () => {

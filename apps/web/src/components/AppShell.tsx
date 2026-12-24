@@ -173,7 +173,9 @@ function Trilho() {
   const [escolha, setEscolha] = useState(() => localStorage.getItem(TRILHO) !== 'recolhido');
   const pedidos = useFriendRequests();
   const [naFicha] = useRoute('/fichas/*');
-  const [naCampanha] = useRoute('/campanhas/*');
+  const [emCampanhas] = useRoute('/campanhas/*');
+  const [naAgenda] = useRoute('/campanhas/agenda');
+  const naCampanha = emCampanhas && !naAgenda;
   const fixo = naFicha || naCampanha;
   const aberto = escolha && !fixo;
   const alternar = () => {

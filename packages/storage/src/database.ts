@@ -11,6 +11,7 @@ import type {
   Mural,
   Ship,
   RollEntry,
+  Schedule,
   SecretValuesRecord,
   SessionStateRecord,
   StoryChapter,
@@ -129,6 +130,7 @@ export class TabulaDatabase extends Dexie {
   documents!: Table<DocumentRecord, [string, string]>;
   murals!: EntityTable<MuralRecord, 'campaignId'>;
   ships!: EntityTable<ShipRecord, 'campaignId'>;
+  schedules!: EntityTable<Schedule, 'campaignId'>;
 
   constructor(name: string = DEFAULT_DATABASE_NAME) {
     super(name);
@@ -197,6 +199,10 @@ export class TabulaDatabase extends Dexie {
     // v16: navio do bando (uma cópia em cada aparelho da mesa).
     this.version(16).stores({
       ships: 'campaignId',
+    });
+    // v17: sessões marcadas e quem vai (uma cópia em cada aparelho da mesa).
+    this.version(17).stores({
+      schedules: 'campaignId',
     });
   }
 }

@@ -10,6 +10,7 @@ import {
   compileTemplate,
   createCampaign,
   createSheet,
+  addReply,
   EMPTY_SHIP,
   type CharacterSheet,
   type SystemTemplate,
@@ -31,6 +32,7 @@ import {
   DexieJournalRepository,
   DexieMuralRepository,
   DexieShipRepository,
+  DexieScheduleRepository,
   DexieSecretValuesRepository,
   DexieSheetRepository,
   DexieStoryRepository,
@@ -359,6 +361,27 @@ describe('DexieShipRepository', () => {
   });
 });
 
+describe('DexieScheduleRepository', () => {
+  it('junta respostas simultâneas, recusa o inválido e apaga com a campanha', async () => {
+    const schedules = new DexieScheduleRepository(db);
+    expect(await schedules.get('c1')).toBeUndefined();
+    await schedules.change('c1', (s) => ({ ...s, updatedAt: 1, sessions: [{ id: 's1', at: 50 }] }));
+    const reply = { sessionId: 's1', startsAt: 50, attendance: 'vou' as const, at: 1 };
+    await Promise.all(
+      ['ana', 'bruno'].map((userId) =>
+        schedules.change('c1', (s) => addReply(s, { ...reply, userId, name: userId })),
+      ),
+    );
+    expect((await schedules.get('c1'))?.replies.map((r) => r.userId)).toEqual(['ana', 'bruno']);
+    await expect(
+      schedules.change('c1', (s) => ({ ...s, sessions: [{ id: '', at: 1 }] })),
+    ).rejects.toThrow();
+    expect(await schedules.list()).toHaveLength(1);
+    await schedules.deleteCampaign('c1');
+    expect(await schedules.list()).toEqual([]);
+  });
+});
+
 describe('DexieMuralRepository', () => {
   const card = (id: string) => ({
     id,
@@ -435,7 +458,7 @@ describe('migração do banco', () => {
     try {
       expect(await new DexieSheetRepository(current).get('antiga')).toBeDefined();
       expect(await new DexieCampaignRepository(current).list()).toEqual([]);
-      expect(current.verno).toBe(16);
+      expect(current.verno).toBe(17);
     } finally {
       current.close();
       await Dexie.delete(name);

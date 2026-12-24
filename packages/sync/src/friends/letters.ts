@@ -1,11 +1,14 @@
 import {
+  CampaignRepliesSchema,
   FriendInviteSchema,
   IdSchema,
   LabelSchema,
+  MAX_FRIEND_SCHEDULES,
   MAX_FRIEND_SHEETS,
   PresenceKeySchema,
   PresenceSchema,
   SentSheetSchema,
+  SignedDatesSchema,
   TimestampSchema,
   type Presence,
   type PresenceKey,
@@ -20,7 +23,7 @@ import { z } from 'zod';
 import { fromBase64Url, generateGmKeyPair, toBase64Url } from '../identity';
 import { concat, formatShortCode, text } from '../short-code';
 import { MAX_MESSAGE_BYTES } from '../protocol';
-import { createPost, type PostEvent } from './post-office';
+import { createPost, MAX_POST_CHARS, type PostEvent } from './post-office';
 
 /**
  * As mensagens entre amigos, todas cifradas, em três tipos de caixa (ver `post-office.ts`):
@@ -205,10 +208,20 @@ const LetterSchema = z.object({
   invite: FriendInviteSchema.optional(),
   /** Fichas que ela tem para mandar: os dois aparelhos se encontram numa sala (`pairRoom`). */
   sheets: z.array(IdSchema).max(MAX_FRIEND_SHEETS).optional(),
+  /**
+   * Datas das campanhas dela em que o amigo joga, e se ela vai às dele. Um formato futuro que
+   * este app não entenda fica de fora, sem perder o resto do bilhete.
+   */
+  schedules: z.array(SignedDatesSchema).max(MAX_FRIEND_SCHEDULES).optional().catch(undefined),
+  replies: z.array(CampaignRepliesSchema).max(MAX_FRIEND_SCHEDULES).optional().catch(undefined),
   /** A pessoa desfez a amizade. */
   gone: z.boolean().optional(),
 });
 export type FriendLetter = z.infer<typeof LetterSchema>;
+
+/** O bilhete cabe numa mensagem dos relays? (Cifrado: 28 bytes a mais, em base64.) */
+export const fitsLetter = (letter: FriendLetter): boolean =>
+  Math.ceil(((text(JSON.stringify(letter)).length + 28) * 4) / 3) <= MAX_POST_CHARS;
 
 interface Box {
   box: string;

@@ -12,6 +12,7 @@ import {
   DexieJournalRepository,
   DexieMuralRepository,
   DexieShipRepository,
+  DexieScheduleRepository,
   DexieSecretValuesRepository,
   DexieSessionStateRepository,
   DexieSheetRepository,
@@ -33,6 +34,7 @@ import { FriendsService } from './friends';
 import { JournalService } from './journal';
 import { MuralService } from './mural';
 import { ShipService } from './ship';
+import { ScheduleService } from './schedule';
 import { MusicService } from './music';
 import { SoundService } from './sounds';
 import { createWebAudioPlayer, type SoundPlayer } from '@/lib/sounds';
@@ -83,6 +85,8 @@ export interface Services {
   mural: MuralService;
   /** Navio do bando (One Piece), um por campanha. */
   ship: ShipService;
+  /** Sessões marcadas em cada campanha e quem vai. */
+  schedule: ScheduleService;
   music: MusicService;
   /** Cópia de segurança do aparelho (fazer, conferir e restaurar). */
   backup: BackupService;
@@ -176,6 +180,7 @@ export function createServices(
   const images = new DexieImageRepository(db);
   const murals = new DexieMuralRepository(db);
   const ships = new DexieShipRepository(db);
+  const schedules = new DexieScheduleRepository(db);
   const chat = new DexieChatRepository(db);
   const tracks = new DexieTrackRepository(db);
   const files = new FileService(sheetRepository, templateRepository, catalog, clock, ids);
@@ -201,8 +206,23 @@ export function createServices(
     documents,
     murals,
     ships,
+    schedules,
   );
   const friendRepository = new DexieFriendRepository(db);
+  const friends = new FriendsService(
+    friendRepository,
+    device,
+    campaignRepository,
+    session,
+    clock,
+    ids,
+    createPostOffice,
+    sheetRepository,
+    catalog,
+    createTransport,
+    schedules,
+    gmKeys,
+  );
   return {
     catalog,
     oneShots,
@@ -210,18 +230,7 @@ export function createServices(
     sheetRepository,
     campaignRepository,
     friendRepository,
-    friends: new FriendsService(
-      friendRepository,
-      device,
-      campaignRepository,
-      session,
-      clock,
-      ids,
-      createPostOffice,
-      sheetRepository,
-      catalog,
-      createTransport,
-    ),
+    friends,
     sheets,
     sheetNotes: new SheetNoteService(sheetRepository, clock, ids),
     files,
@@ -241,6 +250,9 @@ export function createServices(
     story: new StoryService(story, clock, ids),
     mural: new MuralService(murals, images, campaignRepository, device, processImage, clock, ids),
     ship: new ShipService(ships, campaignRepository, device, clock, ids),
+    schedule: new ScheduleService(schedules, campaignRepository, device, clock, ids, (campaignId) =>
+      friends.shareSchedule(campaignId),
+    ),
     diceTable: new DiceTable(session),
     sounds: new SoundService(device, soundPlayer ?? createWebAudioPlayer()),
     attention: attention ?? createBrowserAttention(),
@@ -269,6 +281,7 @@ export function createServices(
       documents,
       murals,
       ships,
+      schedules,
     ),
   };
 }

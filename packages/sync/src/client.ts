@@ -27,6 +27,8 @@ import {
   type RollRequest,
   type RollSeal,
   type SharedDocument,
+  type MemberReply,
+  type SessionDates,
 } from '@tabula/domain';
 import * as encoding from 'lib0/encoding';
 import * as syncProtocol from 'y-protocols/sync';
@@ -41,6 +43,7 @@ import {
   encodeImageRequest,
   encodeMural,
   encodeShip,
+  encodeReplies,
   encodeTrackRequest,
   encodeSeal,
   PROTOCOL_VERSION,
@@ -109,6 +112,8 @@ export interface ClientCallbacks {
   onTrackProgress?: (hash: string, received: number, total: number) => void;
   /** A capa da campanha (`null`: o Mestre não tem ou removeu). */
   onCover?: (cover: Cover | null) => void;
+  /** As sessões marcadas pelo Mestre (ao entrar e quando mudam). */
+  onDates?: (dates: SessionDates) => void;
   /** A ordem de turno do combate mudou (`null`: o Mestre encerrou o combate). */
   onTurnOrder?: (tracker: PublicTracker | null) => void;
   /** O Mestre compartilhou (ou alterou) uma entrada do diário. */
@@ -182,6 +187,9 @@ export class SessionClient {
   private ship: Ship = EMPTY_SHIP;
   private shipAtGm: Ship = EMPTY_SHIP;
   private shipLive = false;
+  /** Se este jogador vai às sessões marcadas, e quando foi cada resposta que o Mestre já tem. */
+  private replies: readonly MemberReply[] = [];
+  private repliesAtGm: ReadonlyMap<string, number> | null = null;
   /** Música atual (para saber qual trilha aceitar) e a trilha sendo recebida. */
   private music: MusicState | null = null;
   private trackAssembler: FileAssembler | null = null;
@@ -331,6 +339,31 @@ export class SessionClient {
     this.transport.send(this.gmPeer, encodeShip(changes));
   }
 
+  /** As respostas deste aparelho. As novas seguem ao Mestre (já ou quando ele mandar as datas). */
+  setReplies(replies: readonly MemberReply[]): void {
+    this.replies = replies;
+    this.sendReplies();
+  }
+
+  private sendReplies(): void {
+    const sent = this.repliesAtGm;
+    if (!sent || this.gmPeer === null || this.stopped) return;
+    const news = this.replies.filter((reply) => sent.get(reply.sessionId) !== reply.at);
+    if (news.length === 0) return;
+    this.repliesAtGm = new Map([...sent, ...news.map((r) => [r.sessionId, r.at] as const)]);
+    this.transport.send(
+      this.gmPeer,
+      encodeReplies(
+        news.map(({ sessionId, startsAt, attendance, at }) => ({
+          sessionId,
+          startsAt,
+          attendance,
+          at,
+        })),
+      ),
+    );
+  }
+
   private receiveShip(changes: Ship, done: boolean): void {
     this.shipAtGm = mergeShip(this.shipAtGm, changes);
     const before = this.ship;
@@ -383,6 +416,7 @@ export class SessionClient {
     this.muralImages?.forget(peerId);
     this.shipLive = false;
     this.shipAtGm = EMPTY_SHIP;
+    this.repliesAtGm = null;
   }
 
   /** Caminho e latência da conexão com o Mestre (`null` sem Mestre ou sem medida). */
@@ -675,6 +709,13 @@ export class SessionClient {
 
     if (message.type === 'offer') {
       this.offers.receive(message.offer);
+      return;
+    }
+
+    if (message.type === 'dates') {
+      this.callbacks.onDates?.(message.dates);
+      this.repliesAtGm ??= new Map();
+      this.sendReplies();
       return;
     }
 

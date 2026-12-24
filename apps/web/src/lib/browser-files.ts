@@ -1,8 +1,8 @@
 import type { ExportFile } from '@/app/files';
 
 /** Oferece o arquivo para download no navegador. */
-export function downloadFile({ filename, content }: ExportFile): void {
-  const url = URL.createObjectURL(new Blob([content], { type: 'application/json' }));
+export function downloadFile({ filename, content, type = 'application/json' }: ExportFile): void {
+  const url = URL.createObjectURL(new Blob([content], { type }));
   const link = document.createElement('a');
   link.href = url;
   link.download = filename;

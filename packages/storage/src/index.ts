@@ -26,6 +26,7 @@ export {
   DexieJournalRepository,
   DexieMuralRepository,
   DexieShipRepository,
+  DexieScheduleRepository,
   DexieRollLogRepository,
   DexieSecretValuesRepository,
   DexieSessionStateRepository,

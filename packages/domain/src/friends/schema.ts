@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { CampaignInviteSchema } from '../campaign/schema';
+import { MAX_FRIEND_SCHEDULES, SignedDatesSchema } from '../schedule/schema';
 import { IdSchema, LabelSchema, TimestampSchema } from '../schema/primitives';
 import { CharacterSheetSchema } from '../sheet/schema';
 
@@ -52,6 +53,8 @@ export type FriendInvite = z.infer<typeof FriendInviteSchema>;
 
 /** Fichas de um amigo esperando ao mesmo tempo (para mandar, ou para responder). */
 export const MAX_FRIEND_SHEETS = 5;
+/** De quantas campanhas minhas lembrar que um amigo participa. */
+export const MAX_FRIEND_TABLES = 50;
 /** Quantos envios já respondidos são lembrados, para não receber o mesmo de novo. */
 export const MAX_SHEETS_SEEN = 100;
 
@@ -104,6 +107,10 @@ export const FriendSchema = z.object({
   sheetsIn: z.array(SentSheetSchema).max(MAX_FRIEND_SHEETS).optional(),
   /** Envios dela já respondidos. */
   sheetsSeen: z.array(IdSchema).max(MAX_SHEETS_SEEN).optional(),
+  /** Campanhas deste aparelho em que ela joga (ou para as quais foi chamada). */
+  tables: z.array(IdSchema).max(MAX_FRIEND_TABLES).optional(),
+  /** Datas das campanhas dela, como chegaram: servem também a quem entrar na mesa depois. */
+  schedules: z.array(SignedDatesSchema).max(MAX_FRIEND_SCHEDULES).optional(),
 });
 export type Friend = z.infer<typeof FriendSchema>;
 
