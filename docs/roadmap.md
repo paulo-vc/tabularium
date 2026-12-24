@@ -39,6 +39,8 @@ Entregue na v1.3.0: a história do Mestre (notas ligadas, capítulos, grafo, can
 
 Entregue na v1.4.0: fichas próprias em tela cheia com animações, visualização das fichas próprias pelo Mestre na sessão, fichas colocadas na mesa pelo Mestre, envio de ficha a um amigo, munição com máximo no Ordem Paranormal 2, exclusão de qualquer ficha pelo cartão e correção do tema dos avisos.
 
+Entregue na v1.5.0: calendário de sessões com respostas e agenda, Personagens com as fichas da mesa toda, ficha para quem já joga, NPCs com ficha inteira, imagens para rever, história e aparência no D&D 5e e a conexão direta antes do relay (que chegou na 1.4.3).
+
 ### Decisões tomadas
 
 - Desktop e Android; o site deixa de ser distribuído (desligado em 2026-10-28, [ADR 0010](adr/0010-distribuicao-desktop-e-android.md)); sem iOS.

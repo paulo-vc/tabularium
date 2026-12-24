@@ -17,8 +17,8 @@ Antes da 1.0 (em 2026-10), sem usuários a proteger, saiu o que existia só por 
 | Cópia de segurança                   | `format: tabula/backup`, `version: 1` | `storage/backup.ts`                                                      |
 | Convite (link e código)              | formato binário `2`, convite `v: 1`   | `app/invite-codec.ts`, `app/invite-link.ts`                              |
 | Código curto do convite              | 20 caracteres (base32 de Crockford)   | `sync/invite-lobby.ts`                                                   |
-| Protocolo da sessão                  | `PROTOCOL_VERSION = 1`                | `sync/protocol.ts` (mensagens 0 a 25) e sala do convite (`0xC8`, `0xC9`) |
-| Banco local (IndexedDB)              | versão 16                             | `storage/database.ts`                                                    |
+| Protocolo da sessão                  | `PROTOCOL_VERSION = 1`                | `sync/protocol.ts` (mensagens 0 a 27) e sala do convite (`0xC8`, `0xC9`) |
+| Banco local (IndexedDB)              | versão 17                             | `storage/database.ts`                                                    |
 
 `apps/web/src/app/formats.test.ts` trava os bytes do convite e do código curto: se um deles mudar, o teste quebra.
 
