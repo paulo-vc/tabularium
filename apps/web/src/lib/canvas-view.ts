@@ -46,6 +46,13 @@ export function fitView(spots: readonly Point[], width: number, height: number):
   };
 }
 
+/** Um cartão no meio da moldura, no tamanho normal. */
+export const centerView = (spot: Point, width: number, height: number): View => ({
+  zoom: 1,
+  x: width / 2 - spot.x - CARD_WIDTH / 2,
+  y: height / 2 - spot.y - CARD_HEIGHT / 2,
+});
+
 /** Um lugar perto de `wanted` em que o cartão novo não cobre outro. */
 export function freeSpot(spots: readonly Point[], wanted: Point): Point {
   const free = (spot: Point) =>

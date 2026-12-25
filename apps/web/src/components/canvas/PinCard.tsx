@@ -26,6 +26,7 @@ export function PinCard({
   paper,
   moving,
   source,
+  found,
   openLabel,
   options,
   onClick,
@@ -40,6 +41,8 @@ export function PinCard({
   moving: boolean;
   /** O fio está saindo deste cartão. */
   source: boolean;
+  /** Quem abriu o quadro veio por este cartão. */
+  found: boolean;
   openLabel: string;
   options: ReactNode;
   onClick: () => void;
@@ -53,7 +56,12 @@ export function PinCard({
     <li
       data-nota={card.id}
       data-papel={paper}
-      className={cn('canvas-cartao', moving && 'z-10', source && 'canvas-cartao-origem')}
+      className={cn(
+        'canvas-cartao',
+        moving && 'z-10',
+        source && 'canvas-cartao-origem',
+        found && 'canvas-cartao-achado',
+      )}
       style={{ left: card.spot.x, top: card.spot.y, width: CARD_WIDTH }}
     >
       <button

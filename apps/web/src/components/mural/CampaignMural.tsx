@@ -1,8 +1,9 @@
 import { canEditMuralCard, type Campaign, type MuralCard, type MuralKind } from '@tabula/domain';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { FileTextIcon, ImageIcon, PlusIcon, SearchIcon, UserIcon } from 'lucide-react';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
+import { useLocation } from 'wouter';
 import type { NewMuralCard } from '@/app/mural';
 import { useServices } from '@/app/services-context';
 import { PinBoard, type PinBoardHandle } from '@/components/canvas/PinBoard';
@@ -25,6 +26,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { campaignPath } from '@/lib/campaign-path';
 import type { Point } from '@/lib/canvas-view';
 import { cn } from '@/lib/utils';
 import { MuralCardDialog } from './MuralCardDialog';
@@ -42,8 +44,19 @@ const KINDS = {
  * Mural de investigação: o quadro que o Mestre e os jogadores montam juntos. Todos arrastam e
  * ligam os cartões; o que está escrito neles, só quem colocou e o Mestre mudam.
  */
-export function CampaignMural({ campaign, userId }: { campaign: Campaign; userId: string }) {
-  const { mural, gallery } = useServices();
+export function CampaignMural({
+  campaign,
+  userId,
+  cardId,
+}: {
+  campaign: Campaign;
+  userId: string;
+  /** O cartão que veio no endereço: o quadro abre nele. */
+  cardId?: string | undefined;
+}) {
+  const { mural } = useServices();
+  const [, navigate] = useLocation();
+  const [focus] = useState(cardId);
   const board = useRef<PinBoardHandle>(null);
   const file = useRef<HTMLInputElement>(null);
   const [open, setOpen] = useState<{ id: string; fresh: boolean } | null>(null);
@@ -58,6 +71,10 @@ export function CampaignMural({ campaign, userId }: { campaign: Campaign; userId
         .map(({ a, b, label }) => ({ from: a, to: b, label, kind: 'fio' as const })),
     [threads],
   );
+  // O endereço volta a ser o do mural: abrir de novo mostra o quadro inteiro.
+  useEffect(() => {
+    if (cardId) navigate(campaignPath(campaign.id, 'mural'), { replace: true });
+  }, [cardId, campaign.id, navigate]);
   if (!content) return null;
 
   const isGm = userId === campaign.gmId;
@@ -70,6 +87,11 @@ export function CampaignMural({ campaign, userId }: { campaign: Campaign; userId
     const added = await mural.add(campaign.id, input);
     if (added.ok) setOpen({ id: added.value.id, fresh: true });
     else toast.error('Não foi possível criar o cartão', { description: added.error.message });
+  };
+  const addFromGallery = async (imageId: string) => {
+    const pinned = await mural.pinImage(campaign.id, imageId, spot());
+    if (pinned.ok) setOpen({ id: pinned.value.card.id, fresh: pinned.value.fresh });
+    else toast.error('Não foi possível usar a imagem', { description: pinned.error.message });
   };
   const addImage = async (image: Blob, title: string) => {
     const added = await mural.addImage(campaign.id, image, {
@@ -93,6 +115,7 @@ export function CampaignMural({ campaign, userId }: { campaign: Campaign; userId
           isGm ? 'max-md:h-[calc(100dvh-24.5rem)]' : 'max-md:h-[calc(100dvh-20rem)]',
         )}
         cards={content.cards}
+        focus={focus}
         links={links}
         busy={open !== null || removing !== null || choosingImage}
         openLabel="Abrir"
@@ -112,7 +135,7 @@ export function CampaignMural({ campaign, userId }: { campaign: Campaign; userId
             <p className="font-heading text-xl tracking-wide uppercase">Mural vazio</p>
             <p className="max-w-sm opacity-75">
               Toque duas vezes em qualquer lugar para prender uma pista. Também dá para fixar aqui
-              anotações da ficha e documentos.
+              imagens, anotações da ficha e documentos.
             </p>
           </>
         }
@@ -172,13 +195,7 @@ export function CampaignMural({ campaign, userId }: { campaign: Campaign; userId
           campaignId={campaign.id}
           description="Todos na campanha veem a imagem escolhida."
           onClose={() => setChoosingImage(false)}
-          onPick={(image) =>
-            void gallery.get(campaign.id, image.id).then((stored) => {
-              if (!stored) return;
-              const data = stored.data as Uint8Array<ArrayBuffer>;
-              return addImage(new Blob([data], { type: stored.meta.mime }), image.title);
-            })
-          }
+          onPick={(image) => void addFromGallery(image.id)}
         />
       )}
       <AlertDialog

@@ -113,7 +113,7 @@ export function CampaignPage({ id, place }: { id: string; place: CampaignPlace }
       {role === 'mestre' ? (
         <GameMasterView campaign={campaign} place={place} />
       ) : (
-        <PlayerView campaign={campaign} userId={deviceId} section={section} />
+        <PlayerView campaign={campaign} userId={deviceId} section={section} part={place.part} />
       )}
     </div>
   );
@@ -123,10 +123,12 @@ function PlayerView({
   campaign,
   userId,
   section,
+  part,
 }: {
   campaign: Campaign;
   userId: string;
   section: PlayerSectionId;
+  part?: string | undefined;
 }) {
   const { campaigns, catalog, sheetRepository, sheets, oneShots } = useServices();
   const [, navigate] = useLocation();
@@ -219,7 +221,7 @@ function PlayerView({
     >
       <CampaignMenu sections={sections} active={section} />
       <div className={cn('min-w-0 space-y-4', !wide && 'xl:col-start-2 xl:row-start-1')}>
-        {section === 'mural' && <CampaignMural campaign={campaign} userId={userId} />}
+        {section === 'mural' && <CampaignMural campaign={campaign} userId={userId} cardId={part} />}
         {section === 'documentos' && <PlayerDocuments campaignId={campaign.id} />}
         {section === 'imagens' && <PlayerImages campaignId={campaign.id} />}
         {section === 'mesa' && (

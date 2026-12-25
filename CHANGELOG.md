@@ -21,6 +21,7 @@ A campanha ganha **calendário de sessões**, com a resposta de cada jogador, e 
 - **Ficha para quem já joga:** em **Para quem**, o Mestre escolhe qualquer jogador da mesa, mesmo quem já tem personagem. Ele recebe a oferta sem sair da sessão e troca com um toque. Precisa da mesma versão nos dois aparelhos.
 - **NPCs com ficha inteira:** em **Consulta › NPCs**, o Mestre cria um NPC ou chefe com a ficha completa do sistema, ou traz uma ficha que já tem. No combate, eles aparecem na mesma lista do bestiário, com iniciativa e PV preenchidos, e a ficha abre pela ordem de turno. Só o Mestre vê.
 - **Imagens para rever:** o que o Mestre mostra à mesa fica guardado na campanha de cada jogador, em **Imagens**, para olhar quando quiser. No **Acervo**, cada imagem pode ser **NPC**, **Lugar** ou **Mapa**, e a galeria se separa por tipo. Tocar numa imagem a abre grande, com a legenda, e o lápis muda o nome, a legenda e o tipo.
+- **Imagem direto para o mural:** com uma imagem aberta, **Fixar no mural** a prende no quadro com o nome e a legenda. Vale para o Mestre e para quem já viu a imagem, e fixar de novo leva ao cartão que já existe.
 - **História e aparência no D&D 5e:** a aba **Personagem** ganha espaço para a história do personagem, a aparência e os aliados e organizações. As fichas que já existem ficam como estão, com os campos novos vazios.
 
 ### Sessão e conexão

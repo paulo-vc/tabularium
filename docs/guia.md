@@ -101,6 +101,7 @@ Quando chega a sua vez no combate, o app avisa com uma faixa grande na tela e um
 O quadro de investigação da campanha, em **Mural**, no menu dela. O Mestre e os jogadores montam juntos.
 
 - **Cartões:** em **Cartão**, escolha **Pista**, **Pessoa** ou **Imagem**, ou toque duas vezes no fundo. Toque num cartão para abrir. Cada um mostra quem o colocou.
+- **Imagens da campanha:** abra a imagem em **Acervo → Imagens** (ou em **Imagens**, para o jogador) e toque em **Fixar no mural**. O cartão leva o nome e a legenda. Se ela já está no mural, o botão leva até o cartão.
 - **Arrastar e ligar:** todos podem arrastar qualquer cartão e ligar dois deles com um fio, puxando pelo alfinete ou com **Ligar com fio**. Toque no fio para escrever o que liga os dois ou para cortá-lo.
 - **Escrever e tirar:** só quem colocou o cartão e o Mestre. **Tirar do mural**, no menu do cartão, vale para todos e não tem volta.
 - **Ao vivo:** com a sessão do Mestre aberta, e você nela, as mudanças aparecem para todos na hora. Fora da sessão, cada um mexe na própria cópia, e tudo se junta na próxima. Se dois mudaram o mesmo texto, fica o mais recente.
