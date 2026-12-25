@@ -12,6 +12,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useLocation } from 'wouter';
 import { useServices } from '@/app/services-context';
 import { CreatureCard } from '@/components/bestiary/CreatureCard';
+import { CreaturePortrait } from '@/components/bestiary/CreaturePortrait';
 import { GameMasterJournal } from '@/components/campaign/JournalPanel';
 import { CodexPageDialog } from '@/components/codex/CodexPageDialog';
 import { TabBar, type TabItem } from '@/components/TabBar';
@@ -152,7 +153,15 @@ export function CampaignStory({
               </DialogTitle>
               <DialogDescription>{creature.kind ?? 'Bestiário'}</DialogDescription>
             </DialogHeader>
-            <CreatureCard creature={creature} header={false} />
+            <CreatureCard
+              creature={creature}
+              header={false}
+              portrait={
+                creature.portrait && (
+                  <CreaturePortrait campaignId={campaignId} creature={creature} />
+                )
+              }
+            />
           </DialogContent>
         )}
       </Dialog>

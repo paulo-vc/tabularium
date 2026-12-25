@@ -21,8 +21,9 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
+import { CampaignCreatureDialog } from './CampaignCreatureDialog';
 import { CreatureCard } from './CreatureCard';
-import { CreatureDialog } from './CreatureDialog';
+import { CreaturePortrait } from './CreaturePortrait';
 
 /**
  * Bestiário do Mestre na campanha: as criaturas dele (criadas aqui ou copiadas do sistema e
@@ -42,10 +43,6 @@ export function CampaignBestiary({
   const [editing, setEditing] = useState<Creature | null>(null);
   const full = own.length >= BESTIARY_LIMIT;
 
-  const save = async (creature: Creature) => {
-    const result = await campaigns.saveCreature(campaign.id, creature);
-    return result.ok ? null : result.error.message;
-  };
   const copy = async (creature: Creature) => {
     const copied = { ...creature, id: crypto.randomUUID() };
     const result = await campaigns.saveCreature(campaign.id, copied);
@@ -64,7 +61,7 @@ export function CampaignBestiary({
           <h2>Bestiário</h2>
         </CardTitle>
         <CardDescription>
-          Criaturas para o combate, com PV, ataques que rolam e habilidades. Só você vê.
+          Criaturas para o combate, com PV, recursos e habilidades. Só você vê.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-5">
@@ -95,6 +92,11 @@ export function CampaignBestiary({
           ) : (
             <CreatureList
               creatures={own}
+              portrait={(creature) =>
+                creature.portrait && (
+                  <CreaturePortrait campaignId={campaign.id} creature={creature} />
+                )
+              }
               actions={(creature) => (
                 <>
                   <Button
@@ -143,7 +145,8 @@ export function CampaignBestiary({
         )}
       </CardContent>
 
-      <CreatureDialog
+      <CampaignCreatureDialog
+        campaignId={campaign.id}
         creature={editing}
         title={
           editing && own.some((creature) => creature.id === editing.id)
@@ -152,7 +155,6 @@ export function CampaignBestiary({
         }
         checkDice={template?.checkDice}
         dice={template?.dice}
-        onSave={save}
         onClose={() => setEditing(null)}
       />
     </Card>
@@ -163,8 +165,10 @@ export function CampaignBestiary({
 function CreatureList({
   creatures,
   actions,
+  portrait,
 }: {
   creatures: readonly Creature[];
+  portrait?: (creature: Creature) => ReactNode;
   actions: (creature: Creature) => ReactNode;
 }) {
   const [openId, setOpenId] = useState<string | null>(null);
@@ -200,7 +204,12 @@ function CreatureList({
               {actions(creature)}
             </div>
             {open && (
-              <CreatureCard creature={creature} header={false} className="border-t px-3 py-3" />
+              <CreatureCard
+                creature={creature}
+                portrait={portrait?.(creature)}
+                header={false}
+                className="border-t px-3 py-3"
+              />
             )}
           </li>
         );

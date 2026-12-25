@@ -13,6 +13,7 @@ import {
   previousTurn,
   removeCombatant,
   setCombatantEffects,
+  spendCombatant,
   startCombat,
   turnOrder,
   updateCombatant,
@@ -59,6 +60,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { CampaignCreatureDialog } from '@/components/bestiary/CampaignCreatureDialog';
+import { CreatureFace } from '@/components/bestiary/CreaturePortrait';
 import { ConditionTags } from '@/components/codex/CodexPageDialog';
 import {
   CombatantConditions,
@@ -196,6 +199,7 @@ export function GameMasterInitiative({
   const [picked, setPicked] = useState<{ origin: CreatureOrigin; id: string } | null>(null);
   const [pickedNpc, setPickedNpc] = useState<string | null>(null);
   const [sheetOf, setSheetOf] = useState<string | null>(null);
+  const [editing, setEditing] = useState<Creature | null>(null);
   const [adding, setAdding] = useState(false);
   const nameRef = useRef<HTMLInputElement>(null);
   if (live.kind !== 'mestre' || live.campaignId !== campaignId) return null;
@@ -428,9 +432,15 @@ export function GameMasterInitiative({
                       aria-label="Jogador"
                     />
                   ) : (
-                    <SkullIcon
-                      className="text-muted-foreground size-4 shrink-0"
-                      aria-label="Criatura"
+                    <CreatureFace
+                      campaignId={campaignId}
+                      creature={findCreature(combatant.creature)}
+                      fallback={
+                        <SkullIcon
+                          className="text-muted-foreground size-4 shrink-0"
+                          aria-label="Criatura"
+                        />
+                      }
                     />
                   )}
                   <span className="min-w-24 flex-1">
@@ -682,13 +692,32 @@ export function GameMasterInitiative({
       </CardContent>
       {(() => {
         const combatant = tracker.combatants.find((c) => c.id === sheetOf);
+        const creature = findCreature(combatant?.creature) ?? null;
         return (
           <CreatureSheetDialog
-            name={combatant?.name ?? ''}
-            creature={findCreature(combatant?.creature) ?? null}
-            hp={combatant?.hp}
+            campaignId={campaignId}
+            combatant={combatant}
+            creature={creature}
+            onDamage={(amount) =>
+              change((t) => (t && combatant ? damageCombatant(t, combatant.id, amount) : t))
+            }
+            onSpend={(...spent) =>
+              change((t) => (t && combatant ? spendCombatant(t, combatant.id, ...spent) : t))
+            }
+            onEdit={
+              combatant?.creature?.origin === 'campanha' ? () => setEditing(creature) : undefined
+            }
             onClose={() => setSheetOf(null)}
-          />
+          >
+            <CampaignCreatureDialog
+              campaignId={campaignId}
+              creature={editing}
+              title={`Editar ${editing?.name ?? ''}`}
+              checkDice={checkDice}
+              dice={dice}
+              onClose={() => setEditing(null)}
+            />
+          </CreatureSheetDialog>
         );
       })()}
     </Card>

@@ -41,7 +41,7 @@ import {
   type SheetRepository,
   type StoryRepository,
 } from '@tabula/domain';
-import { sheetFitsOffer, type GmKeyPair } from '@tabula/sync';
+import { hashImage, sheetFitsOffer, type GmKeyPair } from '@tabula/sync';
 import { embedImage, type ImageProcessor } from '@/lib/image-processing';
 import type { TemplateCatalog } from './catalog';
 import { inviteUrl } from './invite-link';
@@ -50,6 +50,12 @@ import { ensureGmIdentity } from './gm-identity';
 
 const failure = (code: string, message: string): { ok: false; error: Issue } =>
   err({ code, path: [], message });
+
+/** Retratos do bestiário: na tela, até 10rem; abertos ou mostrados à mesa, em tela cheia. */
+const PORTRAIT_LIMITS = { maxSide: 1200, maxBytes: 600 * 1024 };
+
+/** Um retrato por conteúdo, à parte da galeria: duas criaturas podem usar o mesmo. */
+export const portraitId = (hash: string) => `criatura-${hash.slice(0, 55)}`;
 
 /** Casos de uso das campanhas (mesas), do lado do Mestre e do jogador. */
 export class CampaignService {
@@ -366,9 +372,14 @@ export class CampaignService {
 
   /**
    * Cria ou altera uma criatura do bestiário da campanha (só o Mestre). A criatura passa pelo
-   * mesmo formato e pelas mesmas rolagens que o bestiário de um sistema.
+   * mesmo formato e pelas mesmas rolagens que o bestiário de um sistema. `portrait` é o retrato
+   * novo; sem ele, fica o que a criatura diz ter.
    */
-  async saveCreature(campaignId: string, input: Creature): Promise<Result<Creature, Issue>> {
+  async saveCreature(
+    campaignId: string,
+    input: Creature,
+    portrait?: Blob,
+  ): Promise<Result<Creature, Issue>> {
     const campaign = await this.campaigns.get(campaignId);
     if (!campaign) return failure('campanha-ausente', 'Campanha não encontrada.');
     if (roleOf(campaign, await this.device.getDeviceId()) !== 'mestre') {
@@ -386,24 +397,74 @@ export class CampaignService {
     if (!exists && bestiary.length >= BESTIARY_LIMIT) {
       return failure('bestiario-cheio', `O bestiário tem o limite de ${BESTIARY_LIMIT} criaturas.`);
     }
-    await this.campaigns.save({
-      ...campaign,
-      bestiary: exists
-        ? bestiary.map((creature) => (creature.id === parsed.data.id ? parsed.data : creature))
-        : [...bestiary, parsed.data],
-      updatedAt: this.clock.now(),
-    });
-    return ok(parsed.data);
+    let saved = parsed.data;
+    if (portrait) {
+      const hash = await this.savePortrait(campaignId, saved.name, portrait);
+      if (!hash.ok) return hash;
+      saved = { ...saved, portrait: hash.value };
+    }
+    await this.saveBestiary(
+      campaign,
+      exists
+        ? bestiary.map((creature) => (creature.id === saved.id ? saved : creature))
+        : [...bestiary, saved],
+    );
+    return ok(saved);
   }
 
   async removeCreature(campaignId: string, creatureId: string): Promise<void> {
     const campaign = await this.campaigns.get(campaignId);
     if (!campaign?.bestiary) return;
-    await this.campaigns.save({
-      ...campaign,
-      bestiary: campaign.bestiary.filter((creature) => creature.id !== creatureId),
-      updatedAt: this.clock.now(),
+    await this.saveBestiary(
+      campaign,
+      campaign.bestiary.filter((creature) => creature.id !== creatureId),
+    );
+  }
+
+  /** Reduz o retrato e o guarda com as imagens da campanha. */
+  private async savePortrait(
+    campaignId: string,
+    title: string,
+    file: Blob,
+  ): Promise<Result<string, Issue>> {
+    let processed;
+    try {
+      processed = await this.processImage(file, PORTRAIT_LIMITS);
+    } catch (error) {
+      return failure(
+        'imagem-invalida',
+        error instanceof Error ? error.message : 'Não foi possível usar a imagem.',
+      );
+    }
+    const { data, mime, width, height } = processed;
+    const hash = hashImage(data);
+    await this.images.save(campaignId, {
+      meta: {
+        id: portraitId(hash),
+        origin: 'criatura',
+        hash,
+        mime,
+        size: data.byteLength,
+        width,
+        height,
+        title,
+        caption: '',
+        createdAt: this.clock.now(),
+      },
+      data,
     });
+    return ok(hash);
+  }
+
+  /** Grava o bestiário e apaga os retratos que nenhuma criatura usa mais. */
+  private async saveBestiary(campaign: Campaign, bestiary: Creature[]): Promise<void> {
+    await this.campaigns.save({ ...campaign, bestiary, updatedAt: this.clock.now() });
+    const used = new Set(bestiary.map((creature) => creature.portrait));
+    for (const { portrait } of campaign.bestiary ?? []) {
+      if (portrait && !used.has(portrait)) {
+        await this.images.delete(campaign.id, portraitId(portrait));
+      }
+    }
   }
 
   /** Apaga a campanha deste dispositivo (o Mestre encerra; o jogador sai). Fichas ficam. */
