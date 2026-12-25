@@ -21,6 +21,7 @@ import {
 import { Button } from '@/components/ui/button';
 import {
   CARD_WIDTH,
+  centerView,
   fitView,
   freeSpot,
   threadPath,
@@ -72,6 +73,7 @@ export function PinBoard<T extends BoardCard>({
   empty,
   busy,
   className,
+  focus,
   face,
   paper,
   openLabel,
@@ -94,6 +96,8 @@ export function PinBoard<T extends BoardCard>({
   busy: boolean;
   /** A altura do quadro, fora da tela cheia. */
   className?: string;
+  /** Abre com este cartão no meio, marcado até o primeiro toque. */
+  focus?: string | undefined;
   face: (card: T) => ReactNode;
   /** O tipo de papel do cartão. */
   paper?: (card: T) => string | undefined;
@@ -120,6 +124,7 @@ export function PinBoard<T extends BoardCard>({
   const [linking, setLinking] = useState<{ from: string | null; at?: Point } | null>(null);
   const [selected, setSelected] = useState<[string, string] | null>(null);
   const [full, setFull] = useState(false);
+  const [found, setFound] = useState(focus);
 
   const held = moving && cards.find((card) => card.id === moving.id);
   const stale = moving !== null && !(held && same(held.spot, moving.from));
@@ -147,7 +152,12 @@ export function PinBoard<T extends BoardCard>({
       ),
     );
   };
-  const firstFit = useRef(fit);
+  const firstFit = useRef(() => {
+    const card = byId(found);
+    const { width, height } = size();
+    if (card) setView(centerView(card.spot, width, height));
+    else fit();
+  });
   useLayoutEffect(() => firstFit.current(), []);
 
   useImperativeHandle(ref, () => ({
@@ -245,6 +255,7 @@ export function PinBoard<T extends BoardCard>({
       return;
     }
     const at = local(event);
+    setFound(undefined);
     pointers.current.set(event.pointerId, at);
     dragged.current = false;
     const [first, second] = [...pointers.current.values()];
@@ -426,6 +437,7 @@ export function PinBoard<T extends BoardCard>({
                 paper={paper?.(card)}
                 moving={!stale && moving?.id === card.id}
                 source={linking?.from === card.id}
+                found={found === card.id}
                 openLabel={openLabel}
                 options={options?.(card)}
                 onClick={() => onCardClick(card.id)}

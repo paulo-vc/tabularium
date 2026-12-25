@@ -159,6 +159,43 @@ describe('cutscene', () => {
     ).toBeInTheDocument();
   });
 
+  it('a imagem vai para o mural com o nome e a legenda, uma vez só para a mesa toda', async () => {
+    const { campaign } = await setUpTable();
+    const added = await gm.gallery.add(campaign.id, new Blob([fakePng(1000)]), {
+      title: 'A mina',
+      caption: 'Fechada há anos.',
+    });
+    if (!added.ok) throw new Error(added.error.message);
+    await gm.session.startAsGameMaster(campaign.id);
+    await player.session.joinAsPlayer(campaign.id);
+    await until(() =>
+      expect(gm.session.getSnapshot()).toMatchObject({ players: [{ online: true }] }),
+    );
+    await gm.session.showCutscene(campaign.id, added.value.id);
+    await until(async () => {
+      expect(await player.gallery.received(campaign.id)).toHaveLength(1);
+    });
+
+    const user = renderApp(player, `#/campanhas/${campaign.id}/imagens`);
+    const shown = await screen.findByRole('dialog', { name: 'A mina' });
+    await user.click(within(shown).getByRole('button', { name: 'Fechar' }));
+    await user.click(await screen.findByRole('button', { name: 'Ver A mina' }));
+    await user.click(await screen.findByRole('button', { name: 'Fixar no mural' }));
+    const list = await screen.findByRole('list', { name: 'Cartões do mural' });
+    const card = await within(list).findByRole('button', { name: 'A mina' });
+    expect(card).toHaveTextContent('Fechada há anos.');
+    expect(card.closest('li')).toHaveClass('canvas-cartao-achado');
+    await waitFor(() => expect(window.location.hash).toBe(`#/campanhas/${campaign.id}/mural`));
+
+    // Para o Mestre, a mesma imagem já está lá: não vira outro cartão.
+    await until(async () => {
+      expect((await gm.mural.get(campaign.id)).cards).toHaveLength(1);
+    });
+    const again = await gm.mural.pinImage(campaign.id, added.value.id);
+    expect(again).toMatchObject({ ok: true, value: { fresh: false, card: { title: 'A mina' } } });
+    expect((await gm.mural.get(campaign.id)).cards).toHaveLength(1);
+  });
+
   it('o Mestre muda o nome e o tipo de uma imagem da galeria', async () => {
     const { campaign } = await setUpTable();
     await gm.gallery.add(campaign.id, new Blob([fakePng(1000)]), { title: 'Mapa', caption: '' });

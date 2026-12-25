@@ -199,3 +199,43 @@ test('mural: fixa uma anotação da ficha', async ({ browser }) => {
   await ana.getByRole('link', { name: 'Mural' }).click();
   await expect(card(ana, 'O símbolo na árvore')).toContainText('Igual ao do anel do barão.');
 });
+
+test('mural: fixa uma imagem da galeria e abre o quadro nela', async ({ browser }) => {
+  const gm = await newDevice(browser);
+  await gm.setViewportSize(PC);
+  await createCampaign(gm, 'O Segredo na Mata', 'Paulo');
+  await gm.getByRole('link', { name: 'Mural' }).click();
+  for (const title of ['O barão mentiu', 'Pegadas na trilha', 'A carruagem']) {
+    await pinClue(gm, title, 'Uma pista para o quadro.');
+  }
+  await gm.getByRole('link', { name: 'Acervo' }).click();
+  await gm.getByRole('tab', { name: 'Imagens' }).click();
+  await gm.getByLabel('Escolher imagem').setInputFiles({
+    name: 'A mata.jpg',
+    mimeType: 'image/jpeg',
+    buffer: await photo(gm),
+  });
+  await gm.getByLabel('Legenda (opcional)').fill('Ninguém entra depois das seis.');
+  await gm.getByRole('button', { name: 'Adicionar', exact: true }).click();
+  await gm.getByRole('button', { name: 'Ver A mata' }).click();
+  await expect(gm.getByRole('dialog', { name: 'A mata' }).getByRole('img')).toBeVisible();
+  await capture(gm, 'imagem-aberta-pc');
+  await gm.getByRole('button', { name: 'Fixar no mural' }).click();
+  await expect(card(gm, 'A mata')).toBeInViewport();
+  await expect(card(gm, 'A mata').locator('img')).toBeVisible();
+  await expect(card(gm, 'A mata')).toContainText('Ninguém entra depois das seis.');
+  await capture(gm, 'imagem-fixada-pc');
+
+  // De novo pela galeria, no celular: o mesmo cartão, e o quadro abre nele.
+  await gm.setViewportSize(PHONE);
+  await gm.getByRole('button', { name: /^Mais/ }).click();
+  await gm.getByRole('menuitem', { name: 'Acervo' }).click();
+  await gm.getByRole('button', { name: 'Ver A mata' }).click();
+  await expect(gm.getByRole('button', { name: 'Ver no mural' })).toBeVisible();
+  await capture(gm, 'imagem-aberta-celular');
+  await gm.getByRole('button', { name: 'Ver no mural' }).click();
+  await expect(card(gm, 'A mata')).toBeInViewport();
+  await expect(card(gm, 'A mata')).toHaveCount(1);
+  await fits(gm);
+  await capture(gm, 'imagem-fixada-celular');
+});

@@ -229,7 +229,9 @@ export function GameMasterView({ campaign, place }: { campaign: Campaign; place:
           {main === 'historia' && (
             <CampaignStory campaign={campaign} template={template} place={place} />
           )}
-          {main === 'mural' && <CampaignMural campaign={campaign} userId={campaign.gmId} />}
+          {main === 'mural' && (
+            <CampaignMural campaign={campaign} userId={campaign.gmId} cardId={place.part} />
+          )}
           {main === 'navio' && compiled && <CampaignShip campaign={campaign} compiled={compiled} />}
           {main === 'acervo' && (
             <>

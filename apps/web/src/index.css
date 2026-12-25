@@ -899,7 +899,8 @@ html {
   border-radius: 2px;
   box-shadow: 2px 4px 12px #0008;
 }
-.canvas-cartao:has([data-cartao]:focus-visible) {
+.canvas-cartao:has([data-cartao]:focus-visible),
+.canvas-cartao-achado {
   outline: 2px solid #e9e2d6;
   outline-offset: 3px;
 }

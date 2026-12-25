@@ -40,6 +40,9 @@ export type NewMuralCard = Pick<MuralCard, 'kind' | 'title'> &
 /** Uma imagem por conteúdo, à parte da galeria e das cutscenes recebidas. */
 const imageId = (hash: string) => `mural-${hash.slice(0, 58)}`;
 
+/** De onde veio o cartão de uma imagem da campanha: a mesma no Mestre e em quem já a viu. */
+export const imageSource = (hash: string) => `imagem-${hash.slice(0, 57)}`;
+
 /** Guarda a imagem de um cartão neste aparelho. */
 export const storeMuralImage = (
   images: ImageRepository,
@@ -207,7 +210,7 @@ export class MuralService {
   async addImage(
     campaignId: string,
     file: Blob,
-    card: Pick<NewMuralCard, 'title' | 'spot'>,
+    card: Pick<NewMuralCard, 'title' | 'text' | 'source' | 'spot'>,
   ): Promise<Result<MuralCard, Issue>> {
     let processed;
     try {
@@ -229,6 +232,32 @@ export class MuralService {
       if (!used) await this.images.delete(campaignId, imageId(image.hash));
     }
     return added;
+  }
+
+  /**
+   * Fixa uma imagem da campanha, com o nome e a legenda. Se ela já está no mural, colocada por
+   * qualquer pessoa, devolve o cartão que existe.
+   */
+  async pinImage(
+    campaignId: string,
+    imageId: string,
+    spot?: Point,
+  ): Promise<Result<{ card: MuralCard; fresh: boolean }, Issue>> {
+    const stored = await this.images.get(campaignId, imageId);
+    if (!stored) return invalid('Esta imagem não existe mais.');
+    const { hash, mime, title, caption } = stored.meta;
+    const source = imageSource(hash);
+    const { cards } = await this.murals.get(campaignId);
+    const current = cards.find((card) => card.source === source);
+    if (current) return ok({ card: current, fresh: false });
+    const file = new Blob([stored.data as Uint8Array<ArrayBuffer>], { type: mime });
+    const added = await this.addImage(campaignId, file, {
+      title: title.trim() || 'Imagem',
+      text: caption,
+      source,
+      ...(spot && { spot }),
+    });
+    return added.ok ? ok({ card: added.value, fresh: true }) : added;
   }
 
   private change(campaignId: string, change: (mural: Mural) => Mural): Promise<Mural> {
