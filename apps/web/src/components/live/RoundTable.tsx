@@ -93,7 +93,10 @@ interface Seat {
 }
 
 /** O primeiro recurso em destaque (em geral, a vida), para a barrinha do lugar. */
-function firstResource(compiled: CompiledTemplate | undefined, player: HostPlayer): Seat['hp'] {
+export function firstResource(
+  compiled: CompiledTemplate | undefined,
+  player: HostPlayer,
+): Seat['hp'] {
   const sheet = player.sheet;
   if (!compiled || !sheet) return null;
   const hidden = conditionallyHidden(compiled, sheet.values);

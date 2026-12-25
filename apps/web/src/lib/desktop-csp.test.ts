@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -19,6 +19,18 @@ function directive(name: string): string[] {
     .find(([directiveName]) => directiveName === name);
   return found?.slice(1) ?? [];
 }
+
+describe('janelas do app desktop', () => {
+  it('só a principal tem permissões (a do OBS só desenha)', () => {
+    const folder = resolve(process.cwd(), '../desktop/src-tauri/capabilities');
+    for (const file of readdirSync(folder)) {
+      const capability = JSON.parse(readFileSync(resolve(folder, file), 'utf8')) as {
+        windows: string[];
+      };
+      expect(capability.windows).toEqual(['main']);
+    }
+  });
+});
 
 describe('CSP do app desktop', () => {
   it('mostra imagens guardadas no aparelho (galeria e cutscene usam blob:)', () => {

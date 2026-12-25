@@ -28,6 +28,7 @@ import { GmChangeNotice } from './live/GmChangeNotice';
 import { SheetOfferNotice } from './live/SheetOfferNotice';
 import { LiveSessionIndicator } from './live/LiveSessionIndicator';
 import { RollNotice } from './live/RollNotice';
+import { ObsFeed } from '@/components/obs/ObsFeed';
 import { RollRequestNotice } from './live/RollRequestNotice';
 import { SessionNotices } from './live/SessionNotices';
 import { useLiveSession } from './live/use-live-session';
@@ -434,6 +435,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <DocumentOverlay />
         <MusicPlayer />
         <RollNotice />
+        <ObsFeed />
         <DiceWindow />
         <SessionNotices />
         <RollRequestNotice />
