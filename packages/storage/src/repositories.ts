@@ -56,6 +56,9 @@ import {
   ShipSchema,
   type Ship,
   type ShipRepository,
+  type WorldCalendar,
+  type WorldCalendarRepository,
+  WorldCalendarSchema,
   MuralSchema,
   type Mural,
   type MuralRepository,
@@ -575,6 +578,42 @@ export class DexieShipRepository implements ShipRepository {
 
   async deleteCampaign(campaignId: string): Promise<void> {
     await this.db.ships.delete(campaignId);
+  }
+}
+
+export class DexieWorldCalendarRepository implements WorldCalendarRepository {
+  constructor(private readonly db: TabulaDatabase) {}
+
+  async get(campaignId: string): Promise<WorldCalendar | undefined> {
+    const record = await this.db.worldCalendars.get(campaignId);
+    if (!record) return undefined;
+    const { campaignId: _campaignId, ...calendar } = record;
+    return calendar;
+  }
+
+  async change(
+    campaignId: string,
+    change: (calendar: WorldCalendar | undefined) => WorldCalendar | undefined,
+  ): Promise<WorldCalendar | undefined> {
+    return this.db.transaction('rw', this.db.worldCalendars, async () => {
+      const current = await this.get(campaignId);
+      const next = change(current);
+      if (next === current) return current;
+      if (!next) {
+        await this.db.worldCalendars.delete(campaignId);
+        return undefined;
+      }
+      const parsed = WorldCalendarSchema.safeParse(next);
+      if (!parsed.success) {
+        throw new InvalidDataError('Calendário inválido', zodIssues(parsed.error.issues));
+      }
+      await this.db.worldCalendars.put({ campaignId, ...parsed.data });
+      return parsed.data;
+    });
+  }
+
+  async deleteCampaign(campaignId: string): Promise<void> {
+    await this.db.worldCalendars.delete(campaignId);
   }
 }
 

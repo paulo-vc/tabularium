@@ -11,6 +11,7 @@ import type {
   JournalEntry,
   Mural,
   Ship,
+  WorldCalendar,
   RollEntry,
   Schedule,
   SecretValuesRecord,
@@ -84,6 +85,11 @@ export interface MuralRecord extends Mural {
   campaignId: string;
 }
 
+/** O calendário do mundo de uma campanha. */
+export interface WorldCalendarRecord extends WorldCalendar {
+  campaignId: string;
+}
+
 /** A cópia do navio do bando neste aparelho. */
 export interface ShipRecord extends Ship {
   campaignId: string;
@@ -133,6 +139,7 @@ export class TabulaDatabase extends Dexie {
   ships!: EntityTable<ShipRecord, 'campaignId'>;
   schedules!: EntityTable<Schedule, 'campaignId'>;
   discord!: EntityTable<DiscordNotices, 'campaignId'>;
+  worldCalendars!: EntityTable<WorldCalendarRecord, 'campaignId'>;
 
   constructor(name: string = DEFAULT_DATABASE_NAME) {
     super(name);
@@ -209,6 +216,10 @@ export class TabulaDatabase extends Dexie {
     // v18: avisos no Discord. O endereço é um segredo e fica fora da cópia de segurança.
     this.version(18).stores({
       discord: 'campaignId',
+    });
+    // v19: calendário do mundo.
+    this.version(19).stores({
+      worldCalendars: 'campaignId',
     });
   }
 }

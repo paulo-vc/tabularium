@@ -45,6 +45,8 @@ import { CharacterSummary } from '@/components/campaign/CharacterSummary';
 import { GameMasterView } from '@/components/campaign/GameMasterView';
 import { OfferedSheets, SessionOffers } from '@/components/campaign/OfferedSheets';
 import { useImport } from '@/components/use-import';
+import { WorldCalendarView } from '@/components/world/WorldCalendarView';
+import { WorldDateBar } from '@/components/world/WorldDate';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -219,13 +221,15 @@ function PlayerView({
       )}
       {...theme}
     >
-      <CampaignMenu sections={sections} active={section} />
+      <CampaignMenu sections={sections} active={section === 'calendario' ? 'mesa' : section} />
       <div className={cn('min-w-0 space-y-4', !wide && 'xl:col-start-2 xl:row-start-1')}>
         {section === 'mural' && <CampaignMural campaign={campaign} userId={userId} cardId={part} />}
         {section === 'documentos' && <PlayerDocuments campaignId={campaign.id} />}
         {section === 'imagens' && <PlayerImages campaignId={campaign.id} />}
+        {section === 'calendario' && <WorldCalendarView campaignId={campaign.id} gm={false} />}
         {section === 'mesa' && (
           <>
+            <WorldDateBar campaignId={campaign.id} gm={false} />
             <PlayerSession campaign={campaign} hasSheet={Boolean(linked)} />
             <CampaignSchedule campaign={campaign} gm={false} />
             <Card>

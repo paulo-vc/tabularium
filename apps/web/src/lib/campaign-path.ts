@@ -9,11 +9,13 @@ export const CAMPAIGN_SECTIONS = [
   'acervo',
   'consulta',
   'ajustes',
+  // Fora do menu: abre pela data do mundo, na Mesa.
+  'calendario',
 ] as const;
 export type CampaignSectionId = (typeof CAMPAIGN_SECTIONS)[number];
 
 /** As partes da campanha para o jogador. */
-export const PLAYER_SECTIONS = ['mesa', 'mural', 'documentos', 'imagens'] as const;
+export const PLAYER_SECTIONS = ['mesa', 'mural', 'documentos', 'imagens', 'calendario'] as const;
 export type PlayerSectionId = (typeof PLAYER_SECTIONS)[number];
 
 /** O que está aberto numa campanha, lido do endereço. */

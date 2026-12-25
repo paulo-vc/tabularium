@@ -9,6 +9,7 @@ import {
   receiveDates,
   type Schedule,
   type ScheduleRepository,
+  type WorldCalendarRepository,
   type MusicState,
   RECEIVED_TRACKS_BYTES,
   type TrackRepository,
@@ -287,6 +288,7 @@ export class LiveSessionManager {
     private readonly murals: MuralRepository,
     private readonly ships: ShipRepository,
     private readonly schedules: ScheduleRepository,
+    private readonly worlds: WorldCalendarRepository,
   ) {
     this.rooms = new TransportPool(createTransport);
   }
@@ -373,6 +375,11 @@ export class LiveSessionManager {
     const unwatchSchedule = this.watch(
       () => this.schedules.get(campaignId),
       (current) => current && host.setDates(current),
+    );
+    host.setWorld((await this.worlds.get(campaignId)) ?? null);
+    const unwatchWorld = this.watch(
+      async () => ({ calendar: await this.worlds.get(campaignId) }),
+      ({ calendar }) => host.setWorld(calendar ?? null),
     );
     // Fichas na mesa: seguem sem os campos do Mestre nem as anotações dele.
     const compiled = await this.compiledFor(campaign);
@@ -536,6 +543,7 @@ export class LiveSessionManager {
         stopMural();
         unwatchShip();
         stopShip();
+        unwatchWorld();
         unwatchSchedule();
         stopReplies();
         unwatchOffers();
@@ -909,6 +917,10 @@ export class LiveSessionManager {
         onShip: (changes) => this.receiveShip(campaignId, changes),
         onDates: (dates) =>
           this.changeSchedule(campaignId, (current) => receiveDates(current, dates)),
+        onWorld: (calendar) =>
+          this.worlds
+            .change(campaignId, () => calendar ?? undefined)
+            .catch((error: unknown) => console.error('Falha ao guardar o calendário', error)),
         muralStore: this.muralImages(campaignId),
         onTurnOrder: (tracker) => {
           initiative = tracker;
