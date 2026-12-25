@@ -1,3 +1,4 @@
+import type { DiscordNotices } from './discord/notices';
 import type { Campaign } from './campaign/schema';
 import type { RollEntry } from './dice/log';
 import type { ChatMessage } from './chat/schema';
@@ -165,6 +166,13 @@ export interface GmKeyRecord {
 export interface GmKeyRepository {
   get(campaignId: string): Promise<GmKeyRecord | undefined>;
   save(record: GmKeyRecord): Promise<void>;
+  deleteCampaign(campaignId: string): Promise<void>;
+}
+
+/** Avisos no Discord, por campanha. Só no aparelho do Mestre: a cópia de segurança não os leva. */
+export interface DiscordRepository {
+  get(campaignId: string): Promise<DiscordNotices | undefined>;
+  save(notices: DiscordNotices): Promise<void>;
   deleteCampaign(campaignId: string): Promise<void>;
 }
 

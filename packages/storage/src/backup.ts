@@ -31,6 +31,9 @@ import type { TabulaDatabase } from './database';
  *
  * Imagens e trilhas são opcionais (pesam): as do próprio Mestre (galeria e biblioteca) e as do
  * mural; as outras recebidas voltam a baixar na sessão.
+ *
+ * A tabela `discord` fica de fora de propósito: quem tem o endereço escreve no canal, e a cópia
+ * pode parar em outras mãos. Restaurar não mexe nela.
  */
 export const BACKUP_FORMAT = 'tabula/backup';
 export const BACKUP_VERSION = 1;

@@ -1,16 +1,17 @@
 import { SwordsIcon, XIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { toast } from 'sonner';
 import { useServices } from '@/app/services-context';
 import { Button } from '@/components/ui/button';
 import { useLiveSession } from './use-live-session';
 
 /**
  * Avisos da sessão em qualquer tela do app: a vez do jogador no combate (faixa na tela,
- * som e aviso fora do app) e o som das mensagens do chat. As rolagens têm o aviso delas
+ * som e aviso fora do app), o som das mensagens do chat e o aviso que não chegou ao Discord. As rolagens têm o aviso delas
  * (`RollNotice`).
  */
 export function SessionNotices() {
-  const { session, sounds, attention } = useServices();
+  const { session, sounds, attention, discord } = useServices();
   const live = useLiveSession();
 
   useEffect(
@@ -19,6 +20,14 @@ export function SessionNotices() {
         void sounds.play(message.to === undefined ? 'mensagem' : 'sussurro');
       }),
     [session, sounds],
+  );
+
+  useEffect(
+    () =>
+      discord.onFailure((problem) =>
+        toast.error('O aviso não chegou ao Discord', { description: problem.message }),
+      ),
+    [discord],
   );
 
   // A vez do jogador: uma vez por turno (rodada e participante ativo).

@@ -24,6 +24,7 @@ import {
   type CampaignRepository,
   type CharacterSheet,
   type DeviceRepository,
+  type DiscordRepository,
   type DocumentRepository,
   type GmKeyRepository,
   type JournalRepository,
@@ -83,6 +84,7 @@ export class CampaignService {
     private readonly murals: MuralRepository,
     private readonly ships: ShipRepository,
     private readonly schedules: ScheduleRepository,
+    private readonly discord: DiscordRepository,
   ) {}
 
   /** O Mestre cria a campanha e define o sistema oficial dela. */
@@ -482,6 +484,7 @@ export class CampaignService {
     await this.murals.deleteCampaign(campaignId);
     await this.ships.deleteCampaign(campaignId);
     await this.schedules.deleteCampaign(campaignId);
+    await this.discord.deleteCampaign(campaignId);
     await this.campaigns.delete(campaignId);
   }
 

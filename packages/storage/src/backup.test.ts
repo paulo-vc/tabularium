@@ -137,6 +137,19 @@ describe('cópia de segurança', () => {
     expect(await new DexieShipRepository(fresh).get('c1')).toEqual(ship);
   });
 
+  it('não leva o endereço do Discord, e restaurar não apaga o deste aparelho', async () => {
+    const url = 'https://discord.com/api/webhooks/123/segredo';
+    const notices = { campaignId: 'c1', url, scheduled: true, started: true, canceled: false };
+    await old.discord.put(notices);
+    const text = await createBackup(old, { media: true });
+    expect(text).not.toContain('segredo');
+    const read = readBackup(text, fresh.verno);
+    if (!read.ok) throw new Error(read.error.message);
+    await fresh.discord.put(notices);
+    await restoreBackup(fresh, read.value);
+    expect(await fresh.discord.get('c1')).toEqual(notices);
+  });
+
   it('leva a agenda e recusa uma alterada', async () => {
     const schedule = await new DexieScheduleRepository(old).change('c1', (current) => ({
       ...current,

@@ -36,12 +36,16 @@ export function sessionWhen(at: number, now: number): string {
   const hour = sessionHour(at);
   if (day === midnight(now)) return `hoje ${hour}`;
   if (day === midnight(now, 1)) return `amanhã ${hour}`;
+  if (day > now && day < midnight(now, 7)) return `${WEEKDAYS[new Date(at).getDay()]} ${hour}`;
+  return sessionDate(at, now);
+}
+
+/** "sábado, 14 de março, às 20h": por extenso, para o que será lido depois. */
+export function sessionDate(at: number, now: number): string {
   const date = new Date(at);
-  const weekday = WEEKDAYS[date.getDay()];
-  if (day > now && day < midnight(now, 7)) return `${weekday} ${hour}`;
   const year =
     date.getFullYear() === new Date(now).getFullYear() ? '' : ` de ${date.getFullYear()}`;
-  return `${weekday}, ${date.getDate()} de ${MONTHS[date.getMonth()]}${year}, ${hour}`;
+  return `${WEEKDAYS[date.getDay()]}, ${date.getDate()} de ${MONTHS[date.getMonth()]}${year}, ${sessionHour(at)}`;
 }
 
 export const monthName = (month: number): string => MONTHS[month] ?? '';

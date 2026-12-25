@@ -53,7 +53,7 @@ export function GameMasterSessionBar({
   /** Abre o "Pedir rolagem" (com a sessão aberta). */
   onRequestRoll?: () => void;
 }) {
-  const { session } = useServices();
+  const { session, discord } = useServices();
   const live = useLiveSession();
   const [busy, run] = useBusy();
   const active = live.kind === 'mestre' && live.campaignId === campaign.id;
@@ -63,6 +63,12 @@ export function GameMasterSessionBar({
       const result = await session.startAsGameMaster(campaign.id);
       if (!result.ok)
         toast.error('Não foi possível iniciar a sessão', { description: result.error.message });
+      // Só aqui: voltar à mesa depois de uma queda não é começar.
+      else {
+        discord
+          .started(campaign.id)
+          .catch((error: unknown) => console.error('Falha ao avisar no Discord', error));
+      }
     });
 
   const online = active ? live.players.filter((p) => p.online).length : 0;

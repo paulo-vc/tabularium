@@ -2,6 +2,7 @@ import type {
   Campaign,
   CharacterSheet,
   ChatMessage,
+  DiscordNotices,
   Friend,
   GmKeyRecord,
   StoredDocument,
@@ -131,6 +132,7 @@ export class TabulaDatabase extends Dexie {
   murals!: EntityTable<MuralRecord, 'campaignId'>;
   ships!: EntityTable<ShipRecord, 'campaignId'>;
   schedules!: EntityTable<Schedule, 'campaignId'>;
+  discord!: EntityTable<DiscordNotices, 'campaignId'>;
 
   constructor(name: string = DEFAULT_DATABASE_NAME) {
     super(name);
@@ -203,6 +205,10 @@ export class TabulaDatabase extends Dexie {
     // v17: sessões marcadas e quem vai (uma cópia em cada aparelho da mesa).
     this.version(17).stores({
       schedules: 'campaignId',
+    });
+    // v18: avisos no Discord. O endereço é um segredo e fica fora da cópia de segurança.
+    this.version(18).stores({
+      discord: 'campaignId',
     });
   }
 }

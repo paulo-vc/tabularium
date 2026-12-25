@@ -13,6 +13,7 @@ A campanha ganha **calendário de sessões**, com a resposta de cada jogador, e 
 - **Calendário de sessões:** o Mestre marca o dia e a hora na **Mesa** da campanha, com um recado curto, e cada jogador responde se **vai**, **talvez** ou **não vai**. O Mestre vê quem respondeu. Se o dia ou a hora mudar, as respostas recomeçam.
 - **Agenda:** as sessões de todas as campanhas num calendário só, cada uma com sua cor, em **Campanhas › Agenda**. As próximas aparecem no **Início**. Cada sessão pode ir para o Google Agenda ou, no computador, para um arquivo `.ics`.
 - **Como a data chega:** quem entra na sessão recebe as datas na hora. Quem é amigo do Mestre recebe também com a mesa fechada, e a resposta volta do mesmo jeito. Precisa da mesma versão nos dois aparelhos.
+- **Avisos no Discord:** em **Ajustes** da campanha, o Mestre cola o endereço de um webhook e o canal recebe um aviso quando a sessão é marcada, muda de dia, é desmarcada ou começa. Dá para escolher quais. Os jogadores não configuram nada, e o endereço fica só no aparelho do Mestre.
 
 ### Personagens, NPCs e imagens
 

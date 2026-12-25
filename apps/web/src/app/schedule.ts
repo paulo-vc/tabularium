@@ -18,6 +18,7 @@ import {
   type ScheduleRepository,
   type SessionDate,
 } from '@tabula/domain';
+import type { DiscordService } from './discord';
 import type { Clock, IdGenerator } from './sheets';
 
 const failure = (code: string, message: string): { ok: false; error: Issue } =>
@@ -43,6 +44,7 @@ export class ScheduleService {
     private readonly clock: Clock,
     private readonly ids: IdGenerator,
     private readonly share: (campaignId: string) => Promise<void>,
+    private readonly discord: Pick<DiscordService, 'scheduled' | 'canceled'>,
   ) {}
 
   get(campaignId: string): Promise<Schedule | undefined> {
@@ -92,7 +94,9 @@ export class ScheduleService {
     const now = this.clock.now();
     if (isSessionOver(session, now)) return failure('data-passada', 'Este dia já passou.');
     let full = false;
+    let before: SessionDate | undefined;
     await this.schedules.change(campaignId, (schedule) => {
+      before = schedule.sessions.find((s) => s.id === session.id);
       const others = upcomingSessions(schedule.sessions, now).filter((s) => s.id !== session.id);
       full = others.length >= SESSION_DATE_LIMIT;
       return full ? schedule : changeSessions(schedule, () => [...others, session], now);
@@ -101,19 +105,23 @@ export class ScheduleService {
       return failure('agenda-cheia', `Dá para marcar até ${SESSION_DATE_LIMIT} sessões.`);
     }
     this.send(campaignId);
+    this.notify(this.discord.scheduled(campaignId, session, before));
     return ok(session);
   }
 
   async remove(campaignId: string, sessionId: string): Promise<void> {
     if (!(await this.isGameMaster(campaignId))) return;
-    await this.schedules.change(campaignId, (schedule) =>
-      changeSessions(
+    let removed: SessionDate | undefined;
+    await this.schedules.change(campaignId, (schedule) => {
+      removed = schedule.sessions.find((session) => session.id === sessionId);
+      return changeSessions(
         schedule,
         (sessions) => sessions.filter((session) => session.id !== sessionId),
         this.clock.now(),
-      ),
-    );
+      );
+    });
     this.send(campaignId);
+    if (removed) this.notify(this.discord.canceled(campaignId, removed));
   }
 
   /** O jogador diz se vai. Sem conexão, a resposta segue quando houver. */
@@ -140,6 +148,11 @@ export class ScheduleService {
     this.share(campaignId).catch((error: unknown) =>
       console.error('Falha ao mandar a agenda aos amigos', error),
     );
+  }
+
+  /** O aviso sai por trás: marcar a sessão não espera o Discord. */
+  private notify(sending: Promise<void>): void {
+    sending.catch((error: unknown) => console.error('Falha ao avisar no Discord', error));
   }
 
   private async isGameMaster(campaignId: string): Promise<boolean> {

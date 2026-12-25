@@ -33,6 +33,7 @@ Tudo: fichas, campanhas, sistemas, diário, notas da história, mural, navio do 
 
 - **Atualizações:** o app consulta o GitHub para saber se há versão nova, e o app de computador baixa as atualizações de lá.
 - **Catálogo da comunidade:** ao abrir "Explorar comunidade", a lista de sistemas vem do GitHub (pelo jsDelivr).
+- **Avisos no Discord** (só se o Mestre ligar, em cada campanha): o app do Mestre manda ao canal o nome da campanha e a data e o recado das sessões. O Discord vê o endereço de internet do Mestre. O convite e os nomes e as respostas dos jogadores não vão. O endereço do webhook fica só no aparelho do Mestre, fora da cópia de segurança.
 - **"Reportar um problema"** abre a página do projeto no GitHub, no seu navegador.
 
 ## Arquivos que você gera
