@@ -16,6 +16,10 @@ A campanha ganha **calendário de sessões**, com a resposta de cada jogador, e 
 - **Avisos no Discord:** em **Ajustes** da campanha, o Mestre cola o endereço de um webhook e o canal recebe um aviso quando a sessão é marcada, muda de dia, é desmarcada ou começa. Dá para escolher quais. Os jogadores não configuram nada, e o endereço fica só no aparelho do Mestre.
 - **Calendário do mundo:** a campanha pode ter a data da história no topo da **Mesa**, para todos. O Mestre usa o calendário comum ou cria os meses e os dias da semana do seu mundo, passa os dias e anota o que acontece em cada um, para a mesa ver ou só para ele. Os jogadores recebem as mudanças na sessão.
 
+### Transmissão
+
+- **Tela para o OBS:** no app de computador, em **Ajustes** da campanha, o Mestre abre uma segunda janela com o grupo e a vida de cada um, a ordem do combate e a última rolagem, sobre um fundo que o OBS tira com o filtro Chroma Key. Dá para escolher o que aparece. Só entra o que os jogadores já veem: nada de rolagem secreta, participante oculto ou PV de criatura.
+
 ### Personagens, NPCs e imagens
 
 - **Personagens reúne a mesa toda:** a ficha que o jogador já tinha aparece ali sozinha quando ele entra na sessão, ao lado das que o Mestre colocou. A ficha que alguém pegou mostra o personagem como está agora, e não a original.

@@ -52,6 +52,7 @@ import { GameMasterPlayers, GameMasterSessionBar } from '@/components/live/Sessi
 import { useLiveSession } from '@/components/live/use-live-session';
 import { ONE_PIECE_TEMPLATE_ID } from '@/components/sheet/one-piece/rules';
 import { CampaignStory } from '@/components/story/CampaignStory';
+import { ObsPanel } from '@/components/obs/ObsPanel';
 import { NewWorldCalendar, WorldDateBar } from '@/components/world/WorldDate';
 import { WorldCalendarView } from '@/components/world/WorldCalendarView';
 import { oneShotPack } from '@/oneshot/pacote';
@@ -292,6 +293,7 @@ export function GameMasterView({ campaign, place }: { campaign: Campaign; place:
                 </CardContent>
               </Card>
               <DiscordPanel campaignId={campaign.id} />
+              <ObsPanel />
               <InviteButton campaign={campaign} />
               <DangerZone
                 campaign={campaign}

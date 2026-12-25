@@ -53,6 +53,12 @@ export default defineConfig({
   },
   build: {
     target: 'es2023',
+    // `obs.html`: a segunda janela do app de computador, sem carregar o app inteiro.
+    rolldownOptions: {
+      input: ['index.html', 'obs.html'].map((page) =>
+        fileURLToPath(new URL(page, import.meta.url)),
+      ),
+    },
   },
   test: {
     environment: 'jsdom',
