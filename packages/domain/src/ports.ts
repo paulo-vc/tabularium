@@ -15,6 +15,7 @@ import type { CharacterSheet, FieldValue } from './sheet/schema';
 import type { Portrait } from './sheet/portrait';
 import type { SoundSettings } from './preferences/sounds';
 import type { SystemTemplate } from './template/schema';
+import type { WorldCalendar } from './world/schema';
 
 /**
  * Portas de persistência. O domínio e a aplicação dependem destas interfaces; a
@@ -250,6 +251,17 @@ export interface ScheduleRepository {
   list(): Promise<Schedule[]>;
   /** Lê e grava numa transação. Sem agenda ainda, `change` recebe uma vazia. */
   change(campaignId: string, change: (schedule: Schedule) => Schedule): Promise<Schedule>;
+  deleteCampaign(campaignId: string): Promise<void>;
+}
+
+/** O calendário do mundo, por campanha. O do jogador só tem o que a mesa vê. */
+export interface WorldCalendarRepository {
+  get(campaignId: string): Promise<WorldCalendar | undefined>;
+  /** Lê e grava numa transação. `change` devolve o mesmo objeto para não gravar nada. */
+  change(
+    campaignId: string,
+    change: (calendar: WorldCalendar | undefined) => WorldCalendar | undefined,
+  ): Promise<WorldCalendar | undefined>;
   deleteCampaign(campaignId: string): Promise<void>;
 }
 

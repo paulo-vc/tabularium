@@ -7,6 +7,7 @@ import {
   JournalEntrySchema,
   MuralSchema,
   ShipSchema,
+  WorldCalendarSchema,
   ok,
   RollEntrySchema,
   ScheduleSchema,
@@ -60,6 +61,7 @@ const DATA_TABLES = [
   'murals',
   'ships',
   'schedules',
+  'worldCalendars',
 ] as const;
 const MEDIA_TABLES = ['images', 'tracks'] as const;
 type TableName = (typeof DATA_TABLES)[number] | (typeof MEDIA_TABLES)[number];
@@ -228,6 +230,8 @@ const RECORD_CHECKS: Record<TableName, (record: Row) => boolean> = {
   murals: (record) => isText(record.campaignId) && MuralSchema.safeParse(record).success,
   ships: (record) => isText(record.campaignId) && ShipSchema.safeParse(record).success,
   schedules: (record) => ScheduleSchema.safeParse(record).success,
+  worldCalendars: (record) =>
+    isText(record.campaignId) && WorldCalendarSchema.safeParse(record).success,
   friends: (record) => FriendSchema.safeParse(record).success,
   rollLog: (record) => inCampaign(record) && RollEntrySchema.safeParse(record.entry).success,
   images: (record) => {

@@ -26,6 +26,8 @@ import {
   type SharedDocument,
   MuralSchema,
   ShipSchema,
+  WorldCalendarSchema,
+  type WorldCalendar,
   type Mural,
   type Ship,
   type PublicTracker,
@@ -86,6 +88,7 @@ import { SealedWhisperSchema, WhisperKeySchema, type SealedWhisper } from './whi
  *                                     (ver `OfferMessageSchema`)
  *   DATES           [26][json]        sessões marcadas, enviadas pelo Mestre
  *   REPLIES         [27][json]        se o jogador vai às sessões marcadas
+ *   WORLD           [28][json]        calendário do mundo, só com o que a mesa vê (ou nenhum)
  *
  * Topologia em estrela: jogadores só conversam com o Mestre; cada ficha é um documento
  * separado, sincronizado apenas entre o dono e o Mestre (jogadores não recebem as fichas
@@ -125,6 +128,7 @@ const MessageType = {
   Offer: 25,
   Dates: 26,
   Replies: 27,
+  World: 28,
 } as const;
 
 const base = {
@@ -203,6 +207,7 @@ export type IncomingMessage =
   | { type: 'ship'; changes: Ship; done: boolean }
   | { type: 'offer'; offer: OfferMessage }
   | { type: 'dates'; dates: SessionDates }
+  | { type: 'world'; calendar: WorldCalendar | null }
   | { type: 'replies'; replies: SessionReply[] };
 
 /** Quantos lacres abertos a mesa guarda (os mais antigos saem). */
@@ -409,6 +414,11 @@ export const sheetFitsOffer = (sheet: CharacterSheet): boolean =>
 
 export const encodeDates = ({ updatedAt, sessions }: SessionDates): Uint8Array =>
   encodeJson(MessageType.Dates, { updatedAt, sessions });
+
+const WorldSchema = z.object({ calendar: WorldCalendarSchema.nullable() });
+
+export const encodeWorld = (calendar: WorldCalendar | null): Uint8Array =>
+  encodeJson(MessageType.World, { calendar });
 
 const RepliesSchema = z.object({
   replies: z.array(SessionReplySchema).min(1).max(SESSION_DATE_LIMIT),
@@ -621,6 +631,10 @@ export function decodeMessage(data: Uint8Array): IncomingMessage | null {
       case MessageType.Dates: {
         const dates = SessionDatesSchema.safeParse(parseJson(decoding.readVarString(decoder)));
         return dates.success ? { type: 'dates', dates: dates.data } : null;
+      }
+      case MessageType.World: {
+        const world = WorldSchema.safeParse(parseJson(decoding.readVarString(decoder)));
+        return world.success ? { type: 'world', calendar: world.data.calendar } : null;
       }
       case MessageType.Replies: {
         const message = RepliesSchema.safeParse(parseJson(decoding.readVarString(decoder)));

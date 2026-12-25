@@ -29,6 +29,7 @@ import {
   type SharedDocument,
   type MemberReply,
   type SessionDates,
+  type WorldCalendar,
 } from '@tabula/domain';
 import * as encoding from 'lib0/encoding';
 import * as syncProtocol from 'y-protocols/sync';
@@ -114,6 +115,8 @@ export interface ClientCallbacks {
   onCover?: (cover: Cover | null) => void;
   /** As sessões marcadas pelo Mestre (ao entrar e quando mudam). */
   onDates?: (dates: SessionDates) => void;
+  /** O calendário do mundo como a mesa o vê (`null`: o Mestre não tem ou apagou). */
+  onWorld?: (calendar: WorldCalendar | null) => void;
   /** A ordem de turno do combate mudou (`null`: o Mestre encerrou o combate). */
   onTurnOrder?: (tracker: PublicTracker | null) => void;
   /** O Mestre compartilhou (ou alterou) uma entrada do diário. */
@@ -726,6 +729,11 @@ export class SessionClient {
       this.callbacks.onDates?.(message.dates);
       this.repliesAtGm ??= new Map();
       this.sendReplies();
+      return;
+    }
+
+    if (message.type === 'world') {
+      this.callbacks.onWorld?.(message.calendar);
       return;
     }
 

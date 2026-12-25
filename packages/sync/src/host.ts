@@ -38,6 +38,8 @@ import {
   type CharacterSheet,
   type MemberReply,
   type SessionDates,
+  publicCalendar,
+  type WorldCalendar,
   type SessionReply,
 } from '@tabula/domain';
 import * as encoding from 'lib0/encoding';
@@ -68,6 +70,7 @@ import {
   encodeShip,
   encodeCutscene,
   encodeDates,
+  encodeWorld,
   encodeImagePart,
   encodeOffer,
   encodeSeal,
@@ -211,6 +214,8 @@ export class SessionHost {
   private readonly trackRequests = new Map<string, number>();
   /** Sessões marcadas, enviadas a quem entra e a todos quando mudam. */
   private dates: SessionDates | null = null;
+  /** O calendário do mundo como a mesa o vê, já escrito. */
+  private world: Uint8Array | null = null;
   private readonly replyListeners = new Set<(replies: MemberReply[]) => void>();
   /** Capa da campanha, enviada a quem entra e a todos quando muda. */
   private cover: Cover | null = null;
@@ -765,6 +770,16 @@ export class SessionHost {
     for (const peerId of this.sheetOfPeer.keys()) this.send(peerId, message);
   }
 
+  /** O calendário do mundo (`null`: não tem). O que é só do Mestre não sai daqui. */
+  setWorld(calendar: WorldCalendar | null): void {
+    if (this.stopped) return;
+    const message = encodeWorld(calendar && publicCalendar(calendar));
+    // Mudou só o que é do Mestre: a mesa não recebe nada, nem fica sabendo.
+    if (this.world && String(this.world) === String(message)) return;
+    this.world = message;
+    for (const peerId of this.sheetOfPeer.keys()) this.send(peerId, message);
+  }
+
   /** Avisa quando um jogador diz se vai (com o ID e o nome com que está na mesa). */
   onReplies(listener: (replies: MemberReply[]) => void): () => void {
     this.replyListeners.add(listener);
@@ -1033,6 +1048,7 @@ export class SessionHost {
     // A capa vai sempre (mesmo nenhuma): o jogador apaga a antiga se o Mestre a removeu.
     if (firstHello) this.send(peerId, encodeCover(this.cover));
     if (firstHello && this.dates) this.send(peerId, encodeDates(this.dates));
+    if (firstHello && this.world) this.send(peerId, this.world);
     if (firstHello && this.turnOrder) this.send(peerId, encodeTurn(this.turnOrder));
     if (firstHello && this.cutscene) this.send(peerId, encodeCutscene(this.cutscene.info));
     if (firstHello && this.music) this.send(peerId, encodeMusic(this.music.state));

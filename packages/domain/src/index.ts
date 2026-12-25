@@ -70,6 +70,7 @@ export type {
   MuralRepository,
   ShipRepository,
   ScheduleRepository,
+  WorldCalendarRepository,
   RollLogRepository,
   SecretValuesRecord,
   SecretValuesRepository,
@@ -128,7 +129,17 @@ export * from './ship/merge';
 export * from './ship/actions';
 export * from './schedule/schema';
 export * from './schedule/operations';
-export * from './schedule/format';
+export {
+  calendarFile,
+  googleCalendarUrl,
+  monthName,
+  sessionDate,
+  sessionHour,
+  sessionWhen,
+} from './schedule/format';
+export * from './world/schema';
+export * from './world/dates';
+export * from './world/operations';
 export * from './discord/notices';
 export * from './chat/schema';
 export * from './preferences/sounds';

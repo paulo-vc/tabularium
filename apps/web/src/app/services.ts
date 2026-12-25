@@ -14,6 +14,7 @@ import {
   DexieMuralRepository,
   DexieShipRepository,
   DexieScheduleRepository,
+  DexieWorldCalendarRepository,
   DexieSecretValuesRepository,
   DexieSessionStateRepository,
   DexieSheetRepository,
@@ -35,6 +36,7 @@ import { FriendsService } from './friends';
 import { JournalService } from './journal';
 import { MuralService } from './mural';
 import { ShipService } from './ship';
+import { WorldCalendarService } from './world';
 import { ScheduleService } from './schedule';
 import { MusicService } from './music';
 import { SoundService } from './sounds';
@@ -90,6 +92,8 @@ export interface Services {
   ship: ShipService;
   /** Sessões marcadas em cada campanha e quem vai. */
   schedule: ScheduleService;
+  /** O calendário do mundo de cada campanha: a data da história e o que acontece nela. */
+  world: WorldCalendarService;
   /** Avisos das sessões num canal do Discord (só do Mestre). */
   discord: DiscordService;
   music: MusicService;
@@ -189,6 +193,7 @@ export function createServices(
   const murals = new DexieMuralRepository(db);
   const ships = new DexieShipRepository(db);
   const schedules = new DexieScheduleRepository(db);
+  const worlds = new DexieWorldCalendarRepository(db);
   const discordNotices = new DexieDiscordRepository(db);
   const discord = new DiscordService(discordNotices, campaignRepository, sendWebhook, clock);
   const chat = new DexieChatRepository(db);
@@ -217,6 +222,7 @@ export function createServices(
     murals,
     ships,
     schedules,
+    worlds,
   );
   const friendRepository = new DexieFriendRepository(db);
   const friends = new FriendsService(
@@ -270,6 +276,7 @@ export function createServices(
       discord,
     ),
     discord,
+    world: new WorldCalendarService(worlds, campaignRepository, device, ids),
     diceTable: new DiceTable(session),
     sounds: new SoundService(device, soundPlayer ?? createWebAudioPlayer()),
     attention: attention ?? createBrowserAttention(),
@@ -300,6 +307,7 @@ export function createServices(
       ships,
       schedules,
       discordNotices,
+      worlds,
     ),
   };
 }

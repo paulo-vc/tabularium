@@ -52,6 +52,8 @@ import { GameMasterPlayers, GameMasterSessionBar } from '@/components/live/Sessi
 import { useLiveSession } from '@/components/live/use-live-session';
 import { ONE_PIECE_TEMPLATE_ID } from '@/components/sheet/one-piece/rules';
 import { CampaignStory } from '@/components/story/CampaignStory';
+import { NewWorldCalendar, WorldDateBar } from '@/components/world/WorldDate';
+import { WorldCalendarView } from '@/components/world/WorldCalendarView';
 import { oneShotPack } from '@/oneshot/pacote';
 import { TabBar, type TabItem } from '@/components/TabBar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -110,6 +112,7 @@ export function GameMasterView({ campaign, place }: { campaign: Campaign; place:
     tab === 'historia' ||
     tab === 'mural' ||
     tab === 'navio' ||
+    tab === 'calendario' ||
     (tab === 'acervo' && collection === 'documentos');
   const wide = roomy && !active;
   // No computador, o combate e as rolagens não são abas: o painel ao lado mostra a mesa.
@@ -196,7 +199,7 @@ export function GameMasterView({ campaign, place }: { campaign: Campaign; place:
           onOpenChange={(open) => !open && setRequesting(null)}
         />
       )}
-      <CampaignMenu sections={sections} active={tab} />
+      <CampaignMenu sections={sections} active={tab === 'calendario' ? 'mesa' : tab} />
       {/*
         Telas largas: combate e rolagens à esquerda e, no centro, a mesa redonda com os
         jogadores. Telas médias: mesa e, ao lado, combate e rolagens. Celular: abas.
@@ -216,7 +219,11 @@ export function GameMasterView({ campaign, place }: { campaign: Campaign; place:
         >
           {main === 'mesa' && (
             <>
-              <InviteButton campaign={campaign} />
+              <WorldDateBar campaignId={campaign.id} gm />
+              <div className="flex flex-wrap gap-2">
+                <InviteButton campaign={campaign} />
+                <NewWorldCalendar campaignId={campaign.id} />
+              </div>
               <CampaignSchedule campaign={campaign} gm />
               <GameMasterPlayers
                 campaign={campaign}
@@ -227,6 +234,7 @@ export function GameMasterView({ campaign, place }: { campaign: Campaign; place:
               )}
             </>
           )}
+          {main === 'calendario' && <WorldCalendarView campaignId={campaign.id} gm />}
           {main === 'historia' && (
             <CampaignStory campaign={campaign} template={template} place={place} />
           )}

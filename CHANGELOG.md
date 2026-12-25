@@ -14,6 +14,7 @@ A campanha ganha **calendário de sessões**, com a resposta de cada jogador, e 
 - **Agenda:** as sessões de todas as campanhas num calendário só, cada uma com sua cor, em **Campanhas › Agenda**. As próximas aparecem no **Início**. Cada sessão pode ir para o Google Agenda ou, no computador, para um arquivo `.ics`.
 - **Como a data chega:** quem entra na sessão recebe as datas na hora. Quem é amigo do Mestre recebe também com a mesa fechada, e a resposta volta do mesmo jeito. Precisa da mesma versão nos dois aparelhos.
 - **Avisos no Discord:** em **Ajustes** da campanha, o Mestre cola o endereço de um webhook e o canal recebe um aviso quando a sessão é marcada, muda de dia, é desmarcada ou começa. Dá para escolher quais. Os jogadores não configuram nada, e o endereço fica só no aparelho do Mestre.
+- **Calendário do mundo:** a campanha pode ter a data da história no topo da **Mesa**, para todos. O Mestre usa o calendário comum ou cria os meses e os dias da semana do seu mundo, passa os dias e anota o que acontece em cada um, para a mesa ver ou só para ele. Os jogadores recebem as mudanças na sessão.
 
 ### Personagens, NPCs e imagens
 

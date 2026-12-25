@@ -14,6 +14,7 @@ import {
   DexieMuralRepository,
   DexieShipRepository,
   DexieScheduleRepository,
+  DexieWorldCalendarRepository,
   DexieImageRepository,
   DexieCampaignRepository,
   DexieDeviceRepository,
@@ -148,6 +149,22 @@ describe('cópia de segurança', () => {
     await fresh.discord.put(notices);
     await restoreBackup(fresh, read.value);
     expect(await fresh.discord.get('c1')).toEqual(notices);
+  });
+
+  it('leva o calendário do mundo e recusa um alterado', async () => {
+    const calendar = {
+      weekdays: ['Lua', 'Sal'],
+      months: [{ id: 'm1', name: 'Brumal', days: 30 }],
+      today: { year: 1207, month: 'm1', day: 14 },
+      events: [{ id: 'e1', year: 1207, month: 'm1', day: 19, text: 'O navio', shared: false }],
+    };
+    await new DexieWorldCalendarRepository(old).change('c1', () => calendar);
+    const text = await createBackup(old, { media: false });
+    const read = readBackup(text, fresh.verno);
+    if (!read.ok) throw new Error(read.error.message);
+    await restoreBackup(fresh, read.value);
+    expect(await new DexieWorldCalendarRepository(fresh).get('c1')).toEqual(calendar);
+    expect(readBackup(text.replace('"day":14', '"day":31'), fresh.verno).ok).toBe(false);
   });
 
   it('leva a agenda e recusa uma alterada', async () => {

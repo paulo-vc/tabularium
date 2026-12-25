@@ -1,7 +1,15 @@
 import { SESSION_SPAN_MS, type SessionDate } from './schema';
 
-const WEEKDAYS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'] as const;
-const MONTHS = [
+export const WEEKDAYS = [
+  'domingo',
+  'segunda',
+  'terça',
+  'quarta',
+  'quinta',
+  'sexta',
+  'sábado',
+] as const;
+export const MONTHS = [
   'janeiro',
   'fevereiro',
   'março',
