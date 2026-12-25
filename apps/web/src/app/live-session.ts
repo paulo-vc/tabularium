@@ -1536,8 +1536,15 @@ export class LiveSessionManager {
     }
   }
 
-  /** O Mestre mostra uma imagem da galeria à mesa, em tela cheia. */
-  async showCutscene(campaignId: string, imageId: string): Promise<Result<void, Issue>> {
+  /**
+   * O Mestre mostra uma imagem da campanha à mesa, em tela cheia. `title` troca o nome que a
+   * mesa lê (o retrato de uma criatura leva o nome atual dela).
+   */
+  async showCutscene(
+    campaignId: string,
+    imageId: string,
+    title?: string,
+  ): Promise<Result<void, Issue>> {
     const snapshot = this.snapshot;
     if (snapshot.kind !== 'mestre' || snapshot.campaignId !== campaignId) {
       return failure('sem-sessao', 'Abra a sessão para mostrar imagens à mesa.');
@@ -1545,7 +1552,10 @@ export class LiveSessionManager {
     const image = await this.images.get(campaignId, imageId);
     if (!image) return failure('imagem-ausente', 'Esta imagem não existe mais.');
     const { id: _id, origin: _origin, createdAt: _createdAt, ...info } = image.meta;
-    this.active?.setCutscene?.({ info, data: image.data });
+    this.active?.setCutscene?.({
+      info: title === undefined ? info : { ...info, title },
+      data: image.data,
+    });
     return ok(undefined);
   }
 

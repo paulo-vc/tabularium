@@ -1,4 +1,4 @@
-import { inviteFor, type SystemTemplate } from '@tabula/domain';
+import { inviteFor, type Creature, type SystemTemplate } from '@tabula/domain';
 import { TabulaDatabase } from '@tabula/storage';
 import { MemoryNetwork } from '@tabula/sync';
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { App } from './App';
 import { createServices, type Services } from './app/services';
 import { openFromMore } from './testing/campaign-menu';
+import { fakePng, fakeProcessImage } from './testing/fake-images';
 
 let network: MemoryNetwork;
 let gmDb: TabulaDatabase;
@@ -20,8 +21,8 @@ beforeEach(() => {
   gmDb = new TabulaDatabase(`ui-bestiario-mestre-${crypto.randomUUID()}`);
   playerDb = new TabulaDatabase(`ui-bestiario-jogador-${crypto.randomUUID()}`);
   const createTransport = () => network.join();
-  gm = createServices(gmDb, { createTransport });
-  player = createServices(playerDb, { createTransport });
+  gm = createServices(gmDb, { createTransport, processImage: fakeProcessImage });
+  player = createServices(playerDb, { createTransport, processImage: fakeProcessImage });
 });
 
 afterEach(async () => {
@@ -104,7 +105,9 @@ describe('bestiário e criaturas no combate', () => {
     expect(
       within(sheet).getByRole('button', { name: 'Rolar o acerto de Cimitarra (1d20+4)' }),
     ).toBeInTheDocument();
-    expect(within(sheet).getByText(/2 de 7 PV/)).toBeInTheDocument();
+    expect(within(sheet).getByRole('button', { name: /PV de Goblin: 2 de 7/ })).toBeInTheDocument();
+    // As do sistema mudam no editor, não por aqui.
+    expect(within(sheet).queryByRole('button', { name: 'Editar' })).not.toBeInTheDocument();
   });
 
   it('o Mestre marca condições do códice; a mesa vê e abre a página', async () => {
@@ -220,12 +223,142 @@ describe('bestiário e criaturas no combate', () => {
     await user.click(screen.getByRole('tab', { name: /Bestiário/ }));
     await user.click(await screen.findByRole('button', { name: 'Nova criatura' }));
     const dialog = await screen.findByRole('dialog', { name: 'Nova criatura' });
-    await user.click(within(dialog).getByRole('button', { name: 'Ataque' }));
-    await user.type(within(dialog).getByRole('textbox', { name: 'Nome do ataque 1' }), 'Mordida');
+    await user.click(within(dialog).getByRole('button', { name: 'Habilidade' }));
+    await user.type(
+      within(dialog).getByRole('textbox', { name: 'Nome da habilidade 1' }),
+      'Mordida',
+    );
     await user.type(within(dialog).getByRole('textbox', { name: 'Mordida: dano' }), '2d4+x');
     await user.click(within(dialog).getByRole('button', { name: 'Salvar criatura' }));
     expect(await within(dialog).findByRole('alert')).toHaveTextContent('Mordida');
     expect((await gm.campaignRepository.get(campaign.id))?.bestiary).toBeUndefined();
+  });
+});
+
+describe('criatura completa', () => {
+  const lantern = { id: 'oleo', name: 'Óleo da lanterna', max: 3 };
+  const keeper: Creature = {
+    id: 'faroleiro',
+    name: 'O Faroleiro',
+    hp: 95,
+    stats: [],
+    resources: [lantern],
+    attacks: [
+      { id: 'gancho', name: 'Golpe de gancho', roll: '1d20+7', damage: '2d8+4' },
+      { id: 'nevoa', name: 'Feito de neblina', type: 'passiva', notes: 'Metade do dano.' },
+      { id: 'nome', name: 'Chamar pelo nome', type: 'especial', uses: 2 },
+    ],
+  };
+  const png = (seed: number) => new File([fakePng(5_000, seed)], 'r.png', { type: 'image/png' });
+  const portraits = async (campaignId: string) =>
+    (await gm.gallery.list(campaignId)).length === 0
+      ? (await gmDb.images.where({ campaignId }).toArray()).map((image) => image.origin)
+      : 'na galeria';
+
+  it('o Mestre cria com retrato, recurso e habilidade com tipo e usos', async () => {
+    const campaign = await setUpTable();
+    const user = renderApp(gm, `#/campanhas/${campaign.id}`);
+    await openFromMore(user, 'Consulta');
+    await user.click(screen.getByRole('tab', { name: /Bestiário/ }));
+    await user.click(await screen.findByRole('button', { name: 'Nova criatura' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Nova criatura' });
+    const field = (name: string) => within(dialog).getByRole('textbox', { name });
+    await user.clear(field('Nome'));
+    await user.type(field('Nome'), 'O Faroleiro');
+    await user.upload(within(dialog).getByLabelText('Escolher o retrato'), png(3));
+    await user.click(within(dialog).getByRole('button', { name: 'Recurso' }));
+    await user.type(field('Nome do recurso 1'), 'Óleo');
+    await user.click(within(dialog).getByRole('button', { name: 'Habilidade' }));
+    await user.type(field('Nome da habilidade 1'), 'Grito');
+    await user.click(within(dialog).getByRole('combobox', { name: 'Grito: tipo' }));
+    await user.click(await screen.findByRole('option', { name: 'Reação' }));
+    await user.type(field('Grito: usos'), '20');
+    await user.click(within(dialog).getByRole('button', { name: 'Salvar criatura' }));
+    expect(await within(dialog).findByRole('alert')).toHaveTextContent('Usos de Grito');
+    await user.clear(field('Grito: usos'));
+    await user.type(field('Grito: usos'), '2');
+    await user.click(within(dialog).getByRole('button', { name: 'Salvar criatura' }));
+    expect(await within(dialog).findByRole('alert')).toHaveTextContent('Máximo de Óleo');
+    await user.type(field('Óleo: máximo'), '8');
+    await user.click(within(dialog).getByRole('button', { name: 'Salvar criatura' }));
+
+    await user.click(await screen.findByRole('button', { name: /^O Faroleiro/ }));
+    expect(
+      await screen.findByRole('button', { name: 'Ver o retrato de O Faroleiro' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Reações' })).toHaveTextContent('2 usos');
+    const saved = (await gm.campaignRepository.get(campaign.id))?.bestiary?.[0];
+    expect(saved).toMatchObject({
+      resources: [{ name: 'Óleo', max: 8 }],
+      attacks: [{ name: 'Grito', type: 'reacao', uses: 2 }],
+    });
+    expect(await portraits(campaign.id)).toEqual(['criatura']);
+  });
+
+  it('o retrato sem uso sai do aparelho; um que outra criatura usa fica', async () => {
+    const campaign = await setUpTable();
+    const first = await gm.campaigns.saveCreature(campaign.id, keeper, png(1));
+    if (!first.ok) throw new Error(first.error.message);
+    await gm.campaigns.saveCreature(campaign.id, { ...first.value, id: 'outro' });
+    await gm.campaigns.saveCreature(campaign.id, first.value, png(2));
+    expect(await portraits(campaign.id)).toHaveLength(2);
+    await gm.campaigns.removeCreature(campaign.id, 'outro');
+    expect(await portraits(campaign.id)).toHaveLength(1);
+    await gm.campaigns.saveCreature(campaign.id, keeper);
+    expect(await portraits(campaign.id)).toEqual([]);
+  });
+
+  it('no combate, gasta só os dela e mostra o retrato à mesa', async () => {
+    const campaign = await setUpTable();
+    await gm.campaigns.saveCreature(campaign.id, keeper, png(1));
+    const user = renderApp(gm, `#/campanhas/${campaign.id}`);
+    await user.click(await screen.findByRole('button', { name: 'Iniciar sessão' }));
+    await player.session.joinAsPlayer(campaign.id);
+    await user.click(await screen.findByRole('button', { name: 'Iniciar combate' }));
+    await user.click(screen.getByRole('combobox', { name: 'Do bestiário' }));
+    await user.click(await screen.findByRole('option', { name: 'O Faroleiro · 95 PV' }));
+    await user.type(screen.getByRole('textbox', { name: 'Iniciativa' }), '17');
+    const quantity = screen.getByRole('textbox', { name: 'Qtd.' });
+    await user.clear(quantity);
+    await user.type(quantity, '2');
+    await user.click(screen.getByRole('button', { name: 'Adicionar' }));
+
+    await user.click(await screen.findByRole('button', { name: 'Ficha de O Faroleiro 1' }));
+    const sheet = await screen.findByRole('dialog', { name: 'O Faroleiro 1' });
+    const inSheet = within(sheet);
+    await user.click(inSheet.getByRole('button', { name: 'Tirar 1 de Óleo da lanterna' }));
+    await user.click(inSheet.getByRole('button', { name: 'Tirar 1 de PV' }));
+    const [use] = inSheet.getAllByRole('button', { name: 'Gastar um uso de Chamar pelo nome' });
+    await user.click(use as HTMLElement);
+    expect(inSheet.getByRole('list', { name: 'Recursos' })).toHaveTextContent('2/3');
+    expect(inSheet.getByRole('button', { name: /PV de O Faroleiro 1: 94 de 95/ })).toBeVisible();
+    expect(
+      inSheet.getByRole('group', { name: 'Usos de Chamar pelo nome: 1 de 2' }),
+    ).toBeInTheDocument();
+    const live = gm.session.getSnapshot();
+    const [one, two] = (live.kind === 'mestre' && live.initiative?.combatants.slice(-2)) || [];
+    expect(one).toMatchObject({ spentResources: { oleo: 1 }, spentUses: { nome: 1 } });
+    expect(two).not.toHaveProperty('spentResources');
+
+    await user.click(inSheet.getByRole('button', { name: 'Ver o retrato de O Faroleiro' }));
+    const image = await screen.findByRole('dialog', { name: 'O Faroleiro' });
+    await user.click(within(image).getByRole('button', { name: 'Mostrar à mesa' }));
+    expect(
+      await within(image).findByRole('button', { name: 'Parar de mostrar' }),
+    ).toBeInTheDocument();
+    await until(() => {
+      const snapshot = player.session.getSnapshot();
+      if (snapshot.kind !== 'jogador') throw new Error('fora da sessão');
+      expect(snapshot.cutscene).toMatchObject({ ready: true, info: { title: 'O Faroleiro' } });
+      // O nome e o estado, e nada do que ela tem ou gastou.
+      expect(snapshot.initiative?.combatants.find((c) => c.name === 'O Faroleiro 1')).toEqual({
+        id: one?.id,
+        name: 'O Faroleiro 1',
+        initiative: 17,
+        kind: 'npc',
+        condition: 'ferida',
+      });
+    });
   });
 });
 

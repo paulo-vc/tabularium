@@ -1,7 +1,6 @@
 import type { ImageGroup, StoredImage } from '@tabula/domain';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ImageIcon, PinIcon, XIcon } from 'lucide-react';
-import { Dialog as DialogPrimitive } from 'radix-ui';
+import { ImageIcon, PinIcon } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
 import { toast } from 'sonner';
 import { useLocation } from 'wouter';
@@ -10,8 +9,8 @@ import { useServices } from '@/app/services-context';
 import { useImageUrl } from '@/components/live/CutsceneOverlay';
 import { TabBar } from '@/components/TabBar';
 import { Button } from '@/components/ui/button';
-import { Dialog, DialogPortal } from '@/components/ui/dialog';
 import { campaignPath } from '@/lib/campaign-path';
+import { FullImage, ON_IMAGE } from './FullImage';
 import { IMAGE_GROUP_LABELS } from './image-groups';
 
 type Filter = 'todas' | ImageGroup;
@@ -91,8 +90,6 @@ function Thumbnail({ campaignId, image }: { campaignId: string; image: StoredIma
   );
 }
 
-const ON_IMAGE = 'text-white hover:bg-white/10 hover:text-white dark:hover:bg-white/10';
-
 /** A imagem grande, com o nome e a descrição. */
 function ImageViewer({
   campaignId,
@@ -108,45 +105,16 @@ function ImageViewer({
     async () => (image ? await gallery.get(campaignId, image.id) : undefined),
     [gallery, campaignId, image?.id],
   );
+  if (!image) return null;
   return (
-    <Dialog open={image !== null} onOpenChange={(open) => !open && onClose()}>
-      {image && (
-        <DialogPortal>
-          <DialogPrimitive.Content
-            aria-describedby={undefined}
-            className="fixed inset-0 z-50 flex flex-col bg-black/90 text-white outline-none"
-          >
-            <div className="flex shrink-0 justify-end gap-1 px-3 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2">
-              <PinImage campaignId={campaignId} image={image} />
-              <DialogPrimitive.Close asChild>
-                <Button variant="ghost" className={ON_IMAGE}>
-                  <XIcon /> Fechar
-                </Button>
-              </DialogPrimitive.Close>
-            </div>
-            <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-              <div className="grid min-h-full content-center justify-items-center gap-3">
-                {url && (
-                  <img
-                    src={url}
-                    alt={image.caption || image.title}
-                    className="max-h-[75dvh] max-w-full rounded-md object-contain"
-                  />
-                )}
-                <DialogPrimitive.Title className="text-center text-2xl">
-                  {image.title || 'Sem nome'}
-                </DialogPrimitive.Title>
-                {image.caption && (
-                  <p className="max-w-2xl text-center whitespace-pre-wrap text-white/80">
-                    {image.caption}
-                  </p>
-                )}
-              </div>
-            </div>
-          </DialogPrimitive.Content>
-        </DialogPortal>
-      )}
-    </Dialog>
+    <FullImage
+      open
+      url={url}
+      title={image.title || 'Sem nome'}
+      caption={image.caption}
+      actions={<PinImage campaignId={campaignId} image={image} />}
+      onClose={onClose}
+    />
   );
 }
 

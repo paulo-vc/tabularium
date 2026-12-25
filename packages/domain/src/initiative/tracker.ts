@@ -1,6 +1,8 @@
 import { z } from 'zod';
 import {
+  ABILITY_USES_MAX,
   CREATURE_HP_MAX,
+  CREATURE_RESOURCE_MAX,
   WOUND_CONDITIONS,
   woundCondition,
   type CreatureOrigin,
@@ -42,6 +44,9 @@ export const CombatantSchema = z.object({
   creature: z
     .object({ origin: z.enum(['sistema', 'campanha'] satisfies CreatureOrigin[]), id: IdSchema })
     .optional(),
+  /** Quanto esta criatura já gastou de cada recurso e habilidade (só o Mestre vê). */
+  spentResources: z.record(IdSchema, z.number().int().min(1).max(CREATURE_RESOURCE_MAX)).optional(),
+  spentUses: z.record(IdSchema, z.number().int().min(1).max(ABILITY_USES_MAX)).optional(),
   /** NPC com ficha inteira: o Mestre a abre pelo combate. */
   npcSheetId: IdSchema.optional(),
   /** Condições do participante, na ordem em que foram marcadas. */
@@ -99,6 +104,8 @@ export const PublicTrackerSchema = z
           hidden: true,
           hp: true,
           creature: true,
+          spentResources: true,
+          spentUses: true,
           npcSheetId: true,
           effectUntil: true,
         }).extend({
@@ -213,6 +220,31 @@ export function damageCombatant(tracker: Tracker, id: string, amount: number): T
           }
         : c,
     ),
+  };
+}
+
+/**
+ * Gasta (positivo) ou devolve (negativo) um recurso ou uso de habilidade desta criatura, entre
+ * nada e o máximo. Cada criatura do combate tem a própria conta.
+ */
+export function spendCombatant(
+  tracker: Tracker,
+  id: string,
+  kind: 'spentResources' | 'spentUses',
+  item: { id: string; max: number },
+  amount: number,
+): Tracker {
+  return {
+    ...tracker,
+    combatants: tracker.combatants.map((c) => {
+      if (c.id !== id) return c;
+      const { [kind]: before = {}, ...rest } = c;
+      const { [item.id]: spent = 0, ...others } = before;
+      // O máximo pode ter diminuído no meio do combate: conta a partir do que ainda cabe.
+      const next = Math.max(0, Math.min(item.max, Math.min(item.max, spent) + Math.trunc(amount)));
+      const after = next > 0 ? { ...others, [item.id]: next } : others;
+      return Object.keys(after).length > 0 ? { ...rest, [kind]: after } : rest;
+    }),
   };
 }
 
@@ -347,6 +379,8 @@ export function publicView(tracker: Tracker): PublicTracker {
         hidden: _hidden,
         hp,
         creature: _creature,
+        spentResources: _spentResources,
+        spentUses: _spentUses,
         npcSheetId: _npcSheetId,
         effects: _effects,
         effectUntil: _until,

@@ -3,6 +3,7 @@ import {
   addCombatant,
   damageCombatant,
   publicView,
+  spendCombatant,
   startCombat,
   type Combatant,
 } from '../initiative/tracker';
@@ -78,8 +79,30 @@ describe('criaturas no combate', () => {
     expect(tracker.combatants[0]?.hp?.value).toBe(7);
   });
 
-  it('os jogadores veem só o estado, sem o PV nem a ficha', () => {
-    const tracker = addCombatant(startCombat([]), creature(3));
+  it('cada criatura gasta os próprios recursos e usos, entre nada e o máximo', () => {
+    const mana = { id: 'mana', max: 5 };
+    let tracker = addCombatant(startCombat([]), creature(7));
+    tracker = addCombatant(tracker, { ...creature(7), id: 'g2', name: 'Goblin 2' });
+    tracker = spendCombatant(tracker, 'g1', 'spentResources', mana, 3);
+    tracker = spendCombatant(tracker, 'g1', 'spentUses', { id: 'grito', max: 1 }, 1);
+    expect(tracker.combatants[0]).toMatchObject({
+      spentResources: { mana: 3 },
+      spentUses: { grito: 1 },
+    });
+    expect(tracker.combatants[1]).not.toHaveProperty('spentResources');
+    tracker = spendCombatant(tracker, 'g1', 'spentResources', mana, 9);
+    expect(tracker.combatants[0]?.spentResources).toEqual({ mana: 5 });
+    // O Mestre baixou o máximo no meio do combate: devolver 1 já aparece.
+    tracker = spendCombatant(tracker, 'g1', 'spentResources', { id: 'mana', max: 2 }, -1);
+    expect(tracker.combatants[0]?.spentResources).toEqual({ mana: 1 });
+    tracker = spendCombatant(tracker, 'g1', 'spentResources', mana, -9);
+    expect(tracker.combatants[0]).not.toHaveProperty('spentResources');
+  });
+
+  it('os jogadores veem só o estado, sem o PV, a ficha nem o que ela gastou', () => {
+    let tracker = addCombatant(startCombat([]), creature(3));
+    tracker = spendCombatant(tracker, 'g1', 'spentResources', { id: 'mana', max: 5 }, 3);
+    tracker = spendCombatant(tracker, 'g1', 'spentUses', { id: 'grito', max: 1 }, 1);
     const [seen] = publicView(tracker).combatants;
     expect(seen).toEqual({
       id: 'g1',

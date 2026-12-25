@@ -151,7 +151,7 @@ describe('cópia de segurança', () => {
     expect(readBackup(text.replace('"Na casa da Bia"', '""'), fresh.verno).ok).toBe(false);
   });
 
-  it('leva o mural, com as imagens dele se a pessoa quiser', async () => {
+  it('leva o mural, com as imagens dele e os retratos se a pessoa quiser', async () => {
     const data = new Uint8Array(40);
     data.set([0xff, 0xd8, 0xff]);
     const image = {
@@ -180,16 +180,22 @@ describe('cópia de segurança', () => {
       removed: ['velho'],
     };
     await new DexieMuralRepository(old).change('c1', () => mural);
-    await new DexieImageRepository(old).save('c1', {
-      meta: { ...image, id: image.hash, origin: 'mural', title: '', caption: '', createdAt: 1 },
-      data,
-    });
+    for (const origin of ['mural', 'criatura', 'recebida'] as const) {
+      await new DexieImageRepository(old).save('c1', {
+        meta: { ...image, id: origin, origin, title: '', caption: '', createdAt: 1 },
+        data,
+      });
+    }
     const text = await createBackup(old, { media: true });
     const read = readBackup(text, fresh.verno);
     if (!read.ok) throw new Error(read.error.message);
     await restoreBackup(fresh, read.value);
     expect(await new DexieMuralRepository(fresh).get('c1')).toEqual(mural);
-    expect((await new DexieImageRepository(fresh).get('c1', image.hash))?.data).toEqual(data);
+    const images = new DexieImageRepository(fresh);
+    expect((await images.get('c1', 'mural'))?.data).toEqual(data);
+    // O retrato de uma criatura também não volta sozinho; a imagem recebida, sim.
+    expect((await images.get('c1', 'criatura'))?.data).toEqual(data);
+    expect(await images.get('c1', 'recebida')).toBeUndefined();
     expect(readBackup(text.replace('"A porteira"', '""'), fresh.verno).ok).toBe(false);
   });
 

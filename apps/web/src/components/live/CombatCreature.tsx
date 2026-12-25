@@ -4,15 +4,17 @@ import {
   WOUND_LABELS,
   woundCondition,
   type ActiveEffect,
+  type Combatant,
   type Creature,
   type CreatureAttack,
   type WoundCondition,
 } from '@tabula/domain';
-import { HeartIcon, PlusIcon, SwordIcon, TagIcon } from 'lucide-react';
-import { useId, useState, type FormEvent } from 'react';
+import { HeartIcon, PencilIcon, PlusIcon, SwordIcon, TagIcon } from 'lucide-react';
+import { useId, useState, type FormEvent, type ReactNode } from 'react';
 import { toast } from 'sonner';
 import { useServices } from '@/app/services-context';
-import { CreatureCard } from '@/components/bestiary/CreatureCard';
+import { Counter, CreatureCard, type CombatCounts } from '@/components/bestiary/CreatureCard';
+import { CreaturePortrait } from '@/components/bestiary/CreaturePortrait';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -130,20 +132,34 @@ export function CombatantHp({
 
 /**
  * Ficha da criatura no combate: o bloco de estatísticas, com os ataques rolando em nome dela
- * ("Goblin 1: Cimitarra"). Em segredo, só o Mestre vê o resultado.
+ * ("Goblin 1: Cimitarra") e a conta de PV, recursos e usos só desta. Em segredo, só o Mestre vê
+ * o resultado.
  */
 export function CreatureSheetDialog({
-  name,
+  campaignId,
+  combatant,
   creature,
-  hp,
+  onDamage,
+  onSpend,
+  onEdit,
   onClose,
+  children,
 }: {
-  /** Nome no combate ("Goblin 2"). */
-  name: string;
+  campaignId: string;
+  /** Quem está no combate, com o nome dali ("Goblin 2"). */
+  combatant: Combatant | undefined;
   creature: Creature | null;
-  hp?: { value: number; max: number } | undefined;
+  /** Positivo: dano; negativo: cura. */
+  onDamage: (amount: number) => void;
+  onSpend: CombatCounts['onSpend'];
+  /** Só as da campanha: as do sistema mudam no editor. */
+  onEdit?: (() => void) | undefined;
   onClose: () => void;
+  /** A janela de editar, por cima desta. */
+  children?: ReactNode;
 }) {
+  const name = combatant?.name ?? '';
+  const hp = combatant?.hp;
   const { session } = useServices();
   const { enabled: tray } = useDiceSettings();
   const base = useId();
@@ -160,20 +176,39 @@ export function CreatureSheetDialog({
   return (
     <Dialog open={creature !== null} onOpenChange={(open) => !open && onClose()}>
       {creature && (
-        <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
+        <DialogContent
+          className="max-h-[90dvh] overflow-y-auto sm:max-w-2xl"
+          {...(creature.kind ? {} : { 'aria-describedby': undefined })}
+        >
           <DialogHeader>
             <DialogTitle>{name}</DialogTitle>
-            <DialogDescription>
-              {[creature.kind, hp && `${hp.value} de ${hp.max} PV`].filter(Boolean).join(' · ')}
-            </DialogDescription>
-            <p className="text-muted-foreground text-xs">Os ataques rolam em nome da criatura.</p>
+            {creature.kind && <DialogDescription>{creature.kind}</DialogDescription>}
           </DialogHeader>
           <CreatureCard
             creature={creature}
             header={false}
             onRoll={(...args) => void roll(...args)}
+            portrait={
+              creature.portrait && <CreaturePortrait campaignId={campaignId} creature={creature} />
+            }
+            combat={{
+              spentResources: combatant?.spentResources,
+              spentUses: combatant?.spentUses,
+              onSpend,
+              hp: hp && (
+                <Counter
+                  name="PV"
+                  canTake={hp.value > 0}
+                  canGive={hp.value < hp.max}
+                  onTake={() => onDamage(1)}
+                  onGive={() => onDamage(-1)}
+                >
+                  <CombatantHp name={name} hp={hp} onDamage={onDamage} />
+                </Counter>
+              ),
+            }}
           />
-          <div className="flex items-center gap-2 border-t pt-3">
+          <div className="flex min-h-9 items-center gap-2 border-t pt-3">
             <Checkbox
               id={`${base}-segredo`}
               checked={secret}
@@ -182,7 +217,13 @@ export function CreatureSheetDialog({
             <Label htmlFor={`${base}-segredo`} className="font-normal">
               Rolar em segredo (só você vê)
             </Label>
+            {onEdit && (
+              <Button size="sm" variant="outline" className="ml-auto" onClick={onEdit}>
+                <PencilIcon /> Editar
+              </Button>
+            )}
           </div>
+          {children}
         </DialogContent>
       )}
     </Dialog>

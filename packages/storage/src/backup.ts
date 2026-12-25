@@ -112,9 +112,9 @@ const reviver = (_key: string, value: unknown) => {
   return value;
 };
 
-/** Imagem ou trilha do próprio Mestre, ou do mural (as recebidas não entram na cópia). */
-const isOwnMedia = (record: { origin?: unknown }) =>
-  record.origin === 'galeria' || record.origin === 'mural' || record.origin === 'biblioteca';
+/** O que não volta sozinho: imagens e trilhas do Mestre e do mural (as recebidas ficam de fora). */
+const OWN_MEDIA: readonly unknown[] = ['galeria', 'mural', 'criatura', 'biblioteca'];
+const isOwnMedia = (record: { origin?: unknown }) => OWN_MEDIA.includes(record.origin);
 
 export async function createBackup(
   db: TabulaDatabase,
