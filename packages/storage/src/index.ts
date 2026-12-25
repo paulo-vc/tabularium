@@ -20,6 +20,7 @@ export {
   DexieDocumentRepository,
   DexieDraftRepository,
   DexieFriendRepository,
+  DexieDiscordRepository,
   DexieGmKeyRepository,
   DexieImageRepository,
   DexieTrackRepository,

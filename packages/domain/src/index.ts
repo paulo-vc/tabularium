@@ -56,6 +56,7 @@ export type {
   CampaignRepository,
   ChatRepository,
   DeviceRepository,
+  DiscordRepository,
   DocumentRepository,
   DraftRepository,
   FriendRepository,
@@ -128,6 +129,7 @@ export * from './ship/actions';
 export * from './schedule/schema';
 export * from './schedule/operations';
 export * from './schedule/format';
+export * from './discord/notices';
 export * from './chat/schema';
 export * from './preferences/sounds';
 export * from './music/schema';

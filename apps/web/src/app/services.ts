@@ -1,6 +1,7 @@
 import {
   DexieCampaignRepository,
   DexieDeviceRepository,
+  DexieDiscordRepository,
   DexieDocumentRepository,
   DexieDraftRepository,
   DexieRollLogRepository,
@@ -39,6 +40,8 @@ import { MusicService } from './music';
 import { SoundService } from './sounds';
 import { createWebAudioPlayer, type SoundPlayer } from '@/lib/sounds';
 import { createBrowserAttention, type Attention } from '@/lib/attention';
+import { sendToDiscord, type WebhookSender } from '@/lib/discord-http';
+import { DiscordService } from './discord';
 import { GalleryService } from './gallery';
 import { processImage as browserProcessImage, type ImageProcessor } from '@/lib/image-processing';
 import { randomSecret } from './invite-link';
@@ -87,6 +90,8 @@ export interface Services {
   ship: ShipService;
   /** Sessões marcadas em cada campanha e quem vai. */
   schedule: ScheduleService;
+  /** Avisos das sessões num canal do Discord (só do Mestre). */
+  discord: DiscordService;
   music: MusicService;
   /** Cópia de segurança do aparelho (fazer, conferir e restaurar). */
   backup: BackupService;
@@ -117,6 +122,8 @@ export interface ServiceOptions {
   /** Toca os avisos sonoros (nos testes, um que só anota). */
   soundPlayer?: SoundPlayer;
   attention?: Attention;
+  /** Manda os avisos ao Discord (nos testes, um que só anota). */
+  sendWebhook?: WebhookSender;
   /** Transporte da sessão ao vivo: WebRTC no app; rede em memória nos testes. */
   createTransport?: TransportFactory;
   /** Correio dos amigos: relays públicos no app; em memória nos testes. Sem ele, não há rede. */
@@ -140,6 +147,7 @@ export function createServices(
     processImage = browserProcessImage,
     soundPlayer,
     attention,
+    sendWebhook = sendToDiscord,
     createTransport = () => {
       throw new Error('Transporte da sessão não configurado');
     },
@@ -181,6 +189,8 @@ export function createServices(
   const murals = new DexieMuralRepository(db);
   const ships = new DexieShipRepository(db);
   const schedules = new DexieScheduleRepository(db);
+  const discordNotices = new DexieDiscordRepository(db);
+  const discord = new DiscordService(discordNotices, campaignRepository, sendWebhook, clock);
   const chat = new DexieChatRepository(db);
   const tracks = new DexieTrackRepository(db);
   const files = new FileService(sheetRepository, templateRepository, catalog, clock, ids);
@@ -250,9 +260,16 @@ export function createServices(
     story: new StoryService(story, clock, ids),
     mural: new MuralService(murals, images, campaignRepository, device, processImage, clock, ids),
     ship: new ShipService(ships, campaignRepository, device, clock, ids),
-    schedule: new ScheduleService(schedules, campaignRepository, device, clock, ids, (campaignId) =>
-      friends.shareSchedule(campaignId),
+    schedule: new ScheduleService(
+      schedules,
+      campaignRepository,
+      device,
+      clock,
+      ids,
+      (campaignId) => friends.shareSchedule(campaignId),
+      discord,
     ),
+    discord,
     diceTable: new DiceTable(session),
     sounds: new SoundService(device, soundPlayer ?? createWebAudioPlayer()),
     attention: attention ?? createBrowserAttention(),
@@ -282,6 +299,7 @@ export function createServices(
       murals,
       ships,
       schedules,
+      discordNotices,
     ),
   };
 }

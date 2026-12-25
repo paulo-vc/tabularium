@@ -44,6 +44,7 @@ import { CampaignMural } from '@/components/mural/CampaignMural';
 import { MusicPanel } from '@/components/campaign/MusicPanel';
 import { InviteButton } from '@/components/friends/CampaignInviteDialog';
 import { DangerZone } from '@/components/campaign/DangerZone';
+import { DiscordPanel } from '@/components/campaign/DiscordPanel';
 import { GameMasterInitiative } from '@/components/live/InitiativePanel';
 import { RollLog } from '@/components/live/RollLog';
 import { GameMasterSeals, RequestRollDialog } from '@/components/live/SealPanels';
@@ -282,6 +283,7 @@ export function GameMasterView({ campaign, place }: { campaign: Campaign; place:
                   <CampaignCoverEditor campaign={campaign} />
                 </CardContent>
               </Card>
+              <DiscordPanel campaignId={campaign.id} />
               <InviteButton campaign={campaign} />
               <DangerZone
                 campaign={campaign}

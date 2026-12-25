@@ -36,9 +36,11 @@ Na sessão, o Mestre também tem: o **combate** (ordem de turno, com criaturas o
 
 ![Combate com uma criatura](imagens/combate.png)
 
-**As partes da campanha.** **Mesa** (os jogadores e o convite), **História** (capítulos, canvas, grafo, colunas e diário), **Mural** (o quadro de investigação da mesa), **Acervo** (documentos, imagens e música), **Consulta** (bestiário, NPCs e códice) e **Ajustes** (capa, convite e excluir). No computador, elas ficam numa coluna ao lado do menu do app, e o combate e as rolagens aparecem ao lado da mesa. No celular, ficam na barra de baixo, junto com o combate e as rolagens, e o resto está em **Mais**.
+**As partes da campanha.** **Mesa** (os jogadores e o convite), **História** (capítulos, canvas, grafo, colunas e diário), **Mural** (o quadro de investigação da mesa), **Acervo** (documentos, imagens e música), **Consulta** (bestiário, NPCs e códice) e **Ajustes** (capa, avisos no Discord, convite e excluir). No computador, elas ficam numa coluna ao lado do menu do app, e o combate e as rolagens aparecem ao lado da mesa. No celular, ficam na barra de baixo, junto com o combate e as rolagens, e o resto está em **Mais**.
 
 **Próximas sessões.** Na **Mesa**, toque em **Marcar sessão** e escolha o dia e a hora, com um recado se quiser. Dá para deixar até seis marcadas. Os jogadores respondem se vão, e os nomes aparecem embaixo de cada data. O lápis muda ou desmarca; mudar o dia ou a hora pede as respostas de novo. A data chega a quem entra na sessão e, com a mesa fechada, a quem é seu [amigo](#amigos) no app e foi convidado por lá ou já jogou nesta campanha.
+
+**Avisos no Discord.** Em **Ajustes**, o app pode avisar um canal do seu servidor quando você marca, muda ou desmarca uma sessão e quando ela começa. No Discord, abra **Editar canal › Integrações › Webhooks**, crie um webhook e toque em **Copiar URL**. Cole no Tabularium e toque em **Salvar e testar**: uma mensagem de teste aparece no canal. Os jogadores não precisam configurar nada. Quem tem esse endereço consegue escrever no canal, então não o mostre: ele fica só neste aparelho e não vai na cópia de segurança. Se ele vazar, apague o webhook no Discord e crie outro.
 
 **História.** É onde você prepara a campanha. São as mesmas notas, vistas de quatro jeitos:
 

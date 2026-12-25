@@ -15,6 +15,9 @@ import {
   type ChatMessage,
   type ChatRepository,
   type DeviceRepository,
+  DiscordNoticesSchema,
+  type DiscordNotices,
+  type DiscordRepository,
   type DraftRepository,
   FieldValueSchema,
   FriendSchema,
@@ -362,6 +365,26 @@ export class DexieGmKeyRepository implements GmKeyRepository {
 
   async deleteCampaign(campaignId: string): Promise<void> {
     await this.db.gmKeys.delete(campaignId);
+  }
+}
+
+export class DexieDiscordRepository implements DiscordRepository {
+  constructor(private readonly db: TabulaDatabase) {}
+
+  get(campaignId: string): Promise<DiscordNotices | undefined> {
+    return this.db.discord.get(campaignId);
+  }
+
+  async save(notices: DiscordNotices): Promise<void> {
+    const parsed = DiscordNoticesSchema.safeParse(notices);
+    if (!parsed.success) {
+      throw new InvalidDataError('Avisos do Discord inválidos', zodIssues(parsed.error.issues));
+    }
+    await this.db.discord.put(parsed.data);
+  }
+
+  async deleteCampaign(campaignId: string): Promise<void> {
+    await this.db.discord.delete(campaignId);
   }
 }
 
