@@ -9,6 +9,16 @@ export async function newDevice(browser: Browser): Promise<Page> {
   return context.newPage();
 }
 
+/** O app do Android: a versão do celular, que só joga (`isPhoneApp`). */
+export async function newPhone(
+  browser: Browser,
+  viewport = { width: 390, height: 844 },
+): Promise<Page> {
+  const context = await browser.newContext({ viewport, hasTouch: true });
+  await context.addInitScript(() => localStorage.setItem('tabula:celular', '1'));
+  return context.newPage();
+}
+
 /** Abre a página Amigos pela primeira vez e dá um nome. @returns o código do aparelho. */
 export async function signUpForFriends(page: Page, name: string): Promise<string> {
   await page.goto('#/amigos');

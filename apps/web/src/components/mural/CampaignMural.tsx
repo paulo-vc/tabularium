@@ -254,7 +254,7 @@ function MuralStatus({ campaignId, isGm }: { campaignId: string; isGm: boolean }
   );
 }
 
-function CardFace({ campaignId, card }: { campaignId: string; card: MuralCard }) {
+export function CardFace({ campaignId, card }: { campaignId: string; card: MuralCard }) {
   const { label, icon: Icon } = KINDS[card.kind];
   const text = card.document?.body ?? card.text;
   return (

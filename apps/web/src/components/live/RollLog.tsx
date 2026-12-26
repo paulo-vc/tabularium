@@ -18,6 +18,8 @@ import { Label } from '@/components/ui/label';
 
 /** Quantas rolagens o painel mostra (o registro guarda mais). */
 const SHOWN = 30;
+/** No celular, até pedir as outras. */
+const SHOWN_BRIEF = 6;
 
 const time = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit' });
 
@@ -28,9 +30,12 @@ const time = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digi
 export function RollLog({
   campaignId,
   isGameMaster,
+  brief = false,
 }: {
   campaignId: string;
   isGameMaster: boolean;
+  /** Só as últimas, sem a rolagem livre (no celular, quem rola é a ficha). */
+  brief?: boolean;
 }) {
   const { session } = useServices();
   const live = useLiveSession();
@@ -39,6 +44,7 @@ export function RollLog({
   const rolls = useLiveQuery(() => session.rolls(campaignId), [session, campaignId]);
   const [expression, setExpression] = useState('1d20');
   const [secret, setSecret] = useState(false);
+  const [all, setAll] = useState(!brief);
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
@@ -59,7 +65,7 @@ export function RollLog({
     });
   };
 
-  const recent = [...(rolls ?? [])].reverse().slice(0, SHOWN);
+  const recent = [...(rolls ?? [])].reverse().slice(0, all ? SHOWN : SHOWN_BRIEF);
   // Dados lacrados desta sessão: os lacres da mesa (sem resultado) e, para o jogador, os dele.
   const here =
     (live.kind === 'mestre' || live.kind === 'jogador') && live.campaignId === campaignId;
@@ -84,34 +90,36 @@ export function RollLog({
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        <form onSubmit={submit} className="flex flex-wrap items-end gap-2">
-          <div className="space-y-1.5">
-            <Label htmlFor={`${base}-dados`}>Rolagem livre</Label>
-            <Input
-              id={`${base}-dados`}
-              value={expression}
-              maxLength={100}
-              className="w-40 font-mono"
-              onChange={(event) => setExpression(event.target.value)}
-            />
-          </div>
-          <Button type="submit">
-            <DicesIcon /> Rolar
-          </Button>
-          <DiceButton>Mesa de dados</DiceButton>
-          {isGameMaster && (
-            <div className="flex h-9 items-center gap-2">
-              <Checkbox
-                id={`${base}-secreta`}
-                checked={secret}
-                onCheckedChange={(checked) => setSecret(checked === true)}
+        {!brief && (
+          <form onSubmit={submit} className="flex flex-wrap items-end gap-2">
+            <div className="space-y-1.5">
+              <Label htmlFor={`${base}-dados`}>Rolagem livre</Label>
+              <Input
+                id={`${base}-dados`}
+                value={expression}
+                maxLength={100}
+                className="w-40 font-mono"
+                onChange={(event) => setExpression(event.target.value)}
               />
-              <Label htmlFor={`${base}-secreta`} className="font-normal">
-                Secreta
-              </Label>
             </div>
-          )}
-        </form>
+            <Button type="submit">
+              <DicesIcon /> Rolar
+            </Button>
+            <DiceButton>Mesa de dados</DiceButton>
+            {isGameMaster && (
+              <div className="flex h-9 items-center gap-2">
+                <Checkbox
+                  id={`${base}-secreta`}
+                  checked={secret}
+                  onCheckedChange={(checked) => setSecret(checked === true)}
+                />
+                <Label htmlFor={`${base}-secreta`} className="font-normal">
+                  Secreta
+                </Label>
+              </div>
+            )}
+          </form>
+        )}
 
         {mode && (
           <p className="bg-secondary flex items-center gap-2 rounded-sm px-3 py-2 text-sm text-(--sistema-texto,var(--foreground))">
@@ -214,6 +222,11 @@ export function RollLog({
               </li>
             ))}
           </ol>
+        )}
+        {!all && (rolls?.length ?? 0) > SHOWN_BRIEF && (
+          <Button variant="outline" className="w-full" onClick={() => setAll(true)}>
+            Ver mais rolagens
+          </Button>
         )}
       </CardContent>
     </Card>

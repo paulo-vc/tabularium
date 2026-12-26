@@ -1430,12 +1430,17 @@ export class LiveSessionManager {
     });
   }
 
+  /** Pelo id, a campanha guardada; no convite, a que ainda não está neste aparelho. */
+  private async campaignOf(target: string | Campaign): Promise<Campaign | undefined> {
+    return typeof target === 'string' ? this.campaigns.get(target) : target;
+  }
+
   /**
    * Pede ao Mestre o sistema da campanha e o instala. Funciona quando o Mestre está com a
    * sessão aberta; espera por ele até o tempo limite.
    */
-  async receiveTemplate(campaignId: string, signal?: AbortSignal): Promise<TemplateReceipt> {
-    const campaign = await this.campaigns.get(campaignId);
+  async receiveTemplate(target: string | Campaign, signal?: AbortSignal): Promise<TemplateReceipt> {
+    const campaign = await this.campaignOf(target);
     if (!campaign) return { ok: false, reason: 'campanha-ausente' };
     const result = await fetchTemplate(this.transportFor(campaign), {
       campaign: { id: campaign.id, gmId: campaign.gmId },
@@ -1453,10 +1458,10 @@ export class LiveSessionManager {
 
   /** As fichas que o Mestre colocou na mesa, para quem ainda não tem personagem. */
   async watchOffers(
-    campaignId: string,
+    target: string | Campaign,
     onChange: (state: OffersState) => void,
   ): Promise<OfferWatch | null> {
-    const campaign = await this.campaigns.get(campaignId);
+    const campaign = await this.campaignOf(target);
     if (!campaign) return null;
     const userId = await this.device.getDeviceId();
     const member = campaign.members.find((m) => m.userId === userId);

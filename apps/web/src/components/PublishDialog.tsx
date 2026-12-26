@@ -30,7 +30,7 @@ export function PublishDialog({
   const start = async () => {
     if (!template) return;
     const file = files.exportTemplate(template);
-    downloadFile(file);
+    void downloadFile(file);
     await openExternal(registry.publishUrl(template));
     onClose();
   };

@@ -12,10 +12,14 @@ interface ActiveSession {
  *
  * Usa `sessionStorage`: vale só para esta aba e some quando ela é fechada. Assim, recarregar
  * volta para a mesa, mas abrir o app de novo em outra aba não entra sozinho numa sessão.
+ *
+ * No app do celular, o Android fecha o app sem avisar quando falta memória: lá o registro vai em
+ * `localStorage` e vale por `maxAge` (em ms) desde a última novidade da sessão.
  */
 export function keepSessionAcrossReloads(
   session: LiveSessionManager,
   storage: Storage = sessionStorage,
+  maxAge = Infinity,
 ) {
   const read = (): ActiveSession | null => {
     try {
@@ -26,7 +30,9 @@ export function keepSessionAcrossReloads(
         'campaignId' in value &&
         typeof value.campaignId === 'string' &&
         'kind' in value &&
-        (value.kind === 'mestre' || value.kind === 'jogador')
+        (value.kind === 'mestre' || value.kind === 'jogador') &&
+        (maxAge === Infinity ||
+          ('at' in value && typeof value.at === 'number' && Date.now() - value.at < maxAge))
       ) {
         return { kind: value.kind, campaignId: value.campaignId };
       }
@@ -43,7 +49,11 @@ export function keepSessionAcrossReloads(
       else
         storage.setItem(
           KEY,
-          JSON.stringify({ kind: snapshot.kind, campaignId: snapshot.campaignId }),
+          JSON.stringify({
+            kind: snapshot.kind,
+            campaignId: snapshot.campaignId,
+            at: Date.now(),
+          }),
         );
     } catch {
       // armazenamento indisponível (ex.: modo privado restrito): só não retoma

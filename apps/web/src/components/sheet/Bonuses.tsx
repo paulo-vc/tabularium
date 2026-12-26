@@ -487,22 +487,36 @@ export function BonusesButton({ editor }: { editor: BonusEditor }) {
           </Badge>
         )}
       </Button>
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
-          <BonusManager editor={editor}>
-            {({ add, list }) => (
-              <>
-                <DialogHeader className="flex-row items-center justify-between gap-2 pr-8">
-                  <DialogTitle>Bônus e efeitos</DialogTitle>
-                  {add}
-                </DialogHeader>
-                {list}
-              </>
-            )}
-          </BonusManager>
-        </DialogContent>
-      </Dialog>
+      <BonusesDialog editor={editor} open={open} onOpenChange={setOpen} />
     </>
+  );
+}
+
+export function BonusesDialog({
+  editor,
+  open,
+  onOpenChange,
+}: {
+  editor: BonusEditor;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
+        <BonusManager editor={editor}>
+          {({ add, list }) => (
+            <>
+              <DialogHeader className="flex-row items-center justify-between gap-2 pr-8">
+                <DialogTitle>Bônus e efeitos</DialogTitle>
+                {add}
+              </DialogHeader>
+              {list}
+            </>
+          )}
+        </BonusManager>
+      </DialogContent>
+    </Dialog>
   );
 }
 

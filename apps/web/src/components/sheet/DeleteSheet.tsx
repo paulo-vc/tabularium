@@ -13,6 +13,7 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
+import { isPhoneApp } from '@/lib/open-external';
 
 interface SheetToDelete {
   id: string;
@@ -37,7 +38,8 @@ export function DeleteSheetDialog({
         <AlertDialogHeader>
           <AlertDialogTitle>Excluir "{sheet.name}"?</AlertDialogTitle>
           <AlertDialogDescription>
-            A ficha será apagada deste dispositivo. Exporte antes se quiser guardar uma cópia.
+            A ficha será apagada deste dispositivo.
+            {!isPhoneApp() && ' Exporte antes se quiser guardar uma cópia.'}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

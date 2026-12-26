@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useServices } from '@/app/services-context';
 import { useLiveSession } from '@/components/live/use-live-session';
 import { useDeviceId } from '@/components/use-device';
+import { isPhoneApp } from '@/lib/open-external';
 
 /** Todos os da lista deste aparelho: amigos, pedidos e bloqueados. `undefined` ao carregar. */
 export function useFriendList(): Friend[] | undefined {
@@ -31,7 +32,8 @@ export function useInviteTargets(): Campaign[] {
   const live = useLiveSession();
   const deviceId = useDeviceId();
   const campaigns = useLiveQuery(() => campaignRepository.list(), [campaignRepository]);
-  if (!campaigns || !deviceId) return [];
+  // No celular não há como abrir a mesa: quem convida é o computador.
+  if (!campaigns || !deviceId || isPhoneApp()) return [];
   const mine = campaigns.filter((c) => c.gmKey && roleOf(c, deviceId) === 'mestre');
   const open = live.kind === 'mestre' && mine.find((c) => c.id === live.campaignId);
   return open ? [open] : mine;

@@ -59,7 +59,7 @@ function ReservedSheets({
 function useTakeSheet(
   campaignId: string,
   ask: (sheetId: string, copyId: string) => Promise<CharacterSheet | null | undefined>,
-  onDone?: () => void,
+  onDone?: (sheetId: string) => void,
 ) {
   const { campaigns } = useServices();
   const [busy, setBusy] = useState(false);
@@ -75,7 +75,7 @@ function useTakeSheet(
         return;
       }
       const adopted = await campaigns.adoptSheet(campaignId, sheet, copyId);
-      if (adopted.ok) onDone?.();
+      if (adopted.ok) onDone?.(copyId);
       else toast.error('Não foi possível guardar a ficha', { description: adopted.error.message });
     } finally {
       setBusy(false);
@@ -85,10 +85,21 @@ function useTakeSheet(
 }
 
 /** Na sessão, com uma ficha: as que o Mestre separou para este jogador. */
-export function SessionOffers({ campaign }: { campaign: Campaign }) {
+export function SessionOffers({
+  campaign,
+  onTaken,
+}: {
+  campaign: Campaign;
+  /** Pegou uma delas: a cópia deste jogador. */
+  onTaken?: (sheetId: string) => void;
+}) {
   const { session } = useServices();
   const live = useLiveSession();
-  const { busy, take } = useTakeSheet(campaign.id, (id, copyId) => session.takeOffer(id, copyId));
+  const { busy, take } = useTakeSheet(
+    campaign.id,
+    (id, copyId) => session.takeOffer(id, copyId),
+    onTaken,
+  );
   if (live.kind !== 'jogador' || live.campaignId !== campaign.id) return null;
   return (
     <ReservedSheets

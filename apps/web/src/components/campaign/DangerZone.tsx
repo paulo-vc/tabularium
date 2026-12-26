@@ -36,28 +36,53 @@ export function DangerZone({
       <Button variant="ghost" className="text-destructive" onClick={() => setConfirm(true)}>
         {icon} {title}
       </Button>
-      <AlertDialog open={confirm} onOpenChange={setConfirm}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>
-              {title}: "{campaign.name}"?
-            </AlertDialogTitle>
-            <AlertDialogDescription>{description}</AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction
-              variant="destructive"
-              onClick={async () => {
-                await campaigns.delete(campaign.id);
-                navigate('/campanhas');
-              }}
-            >
-              {action}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      <RemoveCampaignDialog
+        {...{ campaign, title, description, action }}
+        open={confirm}
+        onOpenChange={setConfirm}
+        onConfirm={async () => {
+          await campaigns.delete(campaign.id);
+          navigate('/campanhas');
+        }}
+      />
     </div>
+  );
+}
+
+/** A confirmação de apagar a campanha deste aparelho. */
+export function RemoveCampaignDialog({
+  campaign,
+  title,
+  description,
+  action,
+  open,
+  onOpenChange,
+  onConfirm,
+}: {
+  campaign: Campaign;
+  title: string;
+  description: string;
+  action: string;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onConfirm: () => Promise<void>;
+}) {
+  return (
+    <AlertDialog open={open} onOpenChange={onOpenChange}>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>
+            {title}: "{campaign.name}"?
+          </AlertDialogTitle>
+          <AlertDialogDescription>{description}</AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancelar</AlertDialogCancel>
+          <AlertDialogAction variant="destructive" onClick={() => void onConfirm()}>
+            {action}
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
   );
 }

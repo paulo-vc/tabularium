@@ -1,6 +1,6 @@
 import type { Portrait } from '@tabula/domain';
 import { ImageIcon, LoaderCircleIcon, Trash2Icon, UserRoundIcon } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { useServices } from '@/app/services-context';
@@ -49,10 +49,15 @@ export function PortraitPicker({
   sheetId,
   name,
   portrait,
+  face,
+  className = 'size-14 rounded-full',
 }: {
   sheetId: string;
   name: string;
   portrait: Portrait | undefined;
+  /** Outro desenho do retrato; o `className` diz o tamanho. */
+  face?: ReactNode;
+  className?: string;
 }) {
   const { sheets } = useServices();
   const input = useRef<HTMLInputElement>(null);
@@ -72,11 +77,11 @@ export function PortraitPicker({
   };
 
   const avatar = busy ? (
-    <span className="bg-muted grid size-14 place-items-center rounded-full">
+    <span className={cn('bg-muted grid place-items-center', className)}>
       <LoaderCircleIcon className="size-5 animate-spin" aria-hidden />
     </span>
   ) : (
-    <CharacterPortrait portrait={portrait} name={name} className="size-14" />
+    (face ?? <CharacterPortrait portrait={portrait} name={name} className="size-14" />)
   );
 
   return (
@@ -95,7 +100,7 @@ export function PortraitPicker({
           <DropdownMenuTrigger asChild>
             <Button
               variant="ghost"
-              className="size-14 shrink-0 rounded-full p-0"
+              className={cn('shrink-0 p-0', className)}
               aria-label="Retrato do personagem"
               disabled={busy}
             >
@@ -117,7 +122,7 @@ export function PortraitPicker({
       ) : (
         <Button
           variant="ghost"
-          className="size-14 shrink-0 rounded-full p-0"
+          className={cn('shrink-0 p-0', className)}
           aria-label="Escolher retrato"
           title="Escolher retrato"
           disabled={busy}

@@ -1,4 +1,12 @@
-import type { FieldValue } from '@tabula/domain';
+import type {
+  Campaign,
+  CharacterSheet,
+  CompiledTemplate,
+  DerivedValues,
+  FieldValue,
+  SheetValues,
+} from '@tabula/domain';
+import { applyCharacter } from '@/oneshot/apply-character';
 import { OneShotPage } from '@/oneshot/OneShotPage';
 import { oneShotPack } from '@/oneshot/pacote';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -12,7 +20,14 @@ import {
   Trash2Icon,
   TriangleAlertIcon,
 } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type ComponentType,
+  type ReactNode,
+} from 'react';
 import { toast } from 'sonner';
 import { Link, useLocation } from 'wouter';
 import type { OpenedSheet } from '@/app/sheets';
@@ -51,12 +66,38 @@ import {
 import { Input } from '@/components/ui/input';
 import { campaignPath } from '@/lib/campaign-path';
 import { downloadFile } from '@/lib/browser-files';
+import { isPhoneApp } from '@/lib/open-external';
 import { PortraitPicker } from '@/components/sheet/Portrait';
 import { MysteriumSheet } from '@/components/sheet/mysterium/MysteriumSheet';
 import { OnePieceSheet } from '@/components/sheet/one-piece/OnePieceSheet';
 import { ONE_PIECE_TEMPLATE_ID } from '@/components/sheet/one-piece/rules';
 
-export function SheetPage({ id }: { id: string }) {
+/** O que a ficha entrega a quem desenha o cabeçalho e o menu dela de outro jeito. */
+export interface SheetFrameProps {
+  sheet: CharacterSheet;
+  compiled: CompiledTemplate;
+  values: SheetValues;
+  derived: DerivedValues;
+  onChange: (fieldId: string, value: FieldValue) => void;
+  /** A campanha em que a ficha joga (`null`: nenhuma; `undefined`: carregando). */
+  campaign: Campaign | null | undefined;
+  bonusEditor: BonusEditor;
+  /** `simples`: a do sistema; `propria`: folha desenhada; `imagem`: personagem de one-shot. */
+  look: 'simples' | 'propria' | 'imagem';
+  children: ReactNode;
+}
+
+/**
+ * A ficha. `frame` troca o cabeçalho e o menu dela pelos de quem a abre: no app do celular, o
+ * cabeçalho também leva à mesa (`phone/PhoneSheet`).
+ */
+export function SheetPage({
+  id,
+  frame,
+}: {
+  id: string;
+  frame?: ComponentType<SheetFrameProps> | undefined;
+}) {
   const services = useServices();
   const [opened, setOpened] = useState<OpenedSheet | null>(null);
 
@@ -77,7 +118,11 @@ export function SheetPage({ id }: { id: string }) {
       return (
         <Message
           title="Sistema não instalado"
-          text={`Esta ficha usa o sistema "${opened.sheet.templateRef.id}", que não está instalado. Importe o sistema para abri-la.`}
+          text={`Esta ficha usa o sistema "${opened.sheet.templateRef.id}", que não está instalado. ${
+            isPhoneApp()
+              ? 'Ele chega ao entrar na mesa do Mestre, ou por uma ficha nova do mesmo sistema.'
+              : 'Importe o sistema para abri-la.'
+          }`}
         >
           <DeleteSheetButton sheet={opened.sheet} />
         </Message>
@@ -100,7 +145,7 @@ export function SheetPage({ id }: { id: string }) {
         </Message>
       );
     case 'pronta':
-      return <SheetEditor id={id} compiled={opened.compiled} />;
+      return <SheetEditor id={id} compiled={opened.compiled} frame={frame} />;
   }
 }
 
@@ -114,7 +159,7 @@ function Message({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="mx-auto max-w-lg space-y-4 py-16 text-center">
+    <div className="celular:px-4 mx-auto max-w-lg space-y-4 py-16 text-center">
       <TriangleAlertIcon className="text-muted-foreground mx-auto size-10" />
       <h1 className="text-xl font-semibold">{title}</h1>
       <p className="text-muted-foreground">{text}</p>
@@ -128,7 +173,15 @@ function Message({
   );
 }
 
-function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['compiled'] }) {
+function SheetEditor({
+  id,
+  compiled,
+  frame: Frame,
+}: {
+  id: string;
+  compiled: OpenedReady['compiled'];
+  frame: ComponentType<SheetFrameProps> | undefined;
+}) {
   const services = useServices();
   const [, navigate] = useLocation();
   const sheet = useLiveQuery(() => services.sheetRepository.get(id), [services, id]);
@@ -196,25 +249,48 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
   const [sending, setSending] = useState(false);
 
   if (!sheet) return null;
+  const bonusEditor: BonusEditor = {
+    compiled,
+    bonuses: sheet.bonuses ?? [],
+    onChange: (bonuses) => void services.sheets.setBonuses(id, bonuses),
+    newId: () => crypto.randomUUID(),
+  };
+  const framed = (look: SheetFrameProps['look'], content: ReactNode) =>
+    Frame ? (
+      <Frame
+        sheet={sheet}
+        compiled={compiled}
+        values={values}
+        derived={derived}
+        onChange={onChange}
+        campaign={playerCampaign}
+        bonusEditor={bonusEditor}
+        look={look}
+      >
+        {content}
+      </Frame>
+    ) : (
+      content
+    );
   // One-shot com personagens prontos: a ficha é a imagem do personagem.
   const pack = oneShotPack(compiled.template.id, services.oneShots);
   if (pack) {
-    return (
+    return framed(
+      'imagem',
       <OneShotPage
         pack={pack}
         values={values}
         onChange={onChange}
-        back={home ?? '/fichas'}
-        backLabel={home ? 'Voltar à campanha' : 'Voltar às fichas'}
-        actions={<DeleteSheetButton sheet={sheet} iconOnly />}
+        {...(!Frame && {
+          back: home ?? '/fichas',
+          backLabel: home ? 'Voltar à campanha' : 'Voltar às fichas',
+          actions: <DeleteSheetButton sheet={sheet} iconOnly />,
+        })}
         onPick={async (character) => {
-          // Em sequência: cada gravação lê a ficha inteira, e em paralelo uma apagaria a outra.
           await services.sheets.rename(id, character.nome);
-          await services.sheets.setValue(id, 'personagem', character.id);
-          await services.sheets.setValue(id, 'pv', { current: character.pv, max: character.pv });
-          await services.sheets.setValue(id, 'pd', { current: character.pd, max: character.pd });
+          await applyCharacter(services.sheets, id, character);
         }}
-      />
+      />,
     );
   }
   const { template } = compiled;
@@ -222,14 +298,9 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
   const isOnePiece = template.id === ONE_PIECE_TEMPLATE_ID;
   // Fichas próprias: o nome e o retrato ficam na folha.
   const ownSheet = isMysterium || isOnePiece;
-  const bonusEditor: BonusEditor = {
-    compiled,
-    bonuses: sheet.bonuses ?? [],
-    onChange: (bonuses) => void services.sheets.setBonuses(id, bonuses),
-    newId: () => crypto.randomUUID(),
-  };
 
-  const back = (
+  // Com outra moldura, voltar, descansar e o menu ficam nela.
+  const back = Frame ? null : (
     <Button variant="ghost" size="icon" asChild>
       {/* Ficha de uma campanha: volta a ela, de onde se costuma vir. */}
       <Link href={home ?? '/fichas'} aria-label={home ? 'Voltar à campanha' : 'Voltar às fichas'}>
@@ -237,17 +308,17 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
       </Link>
     </Button>
   );
-  const rest = (
+  const rest = Frame ? null : (
     <RestButton compiled={compiled} values={values} derived={derived} onChange={onChange} />
   );
   const tools = (
     <>
       <DiceButton className="max-md:hidden" />
       {/* Sem aba própria no sistema, os bônus ficam neste botão. */}
-      {!template.bonusTab && <BonusesButton editor={bonusEditor} />}
+      {!template.bonusTab && !Frame && <BonusesButton editor={bonusEditor} />}
     </>
   );
-  const menu = (
+  const menu = Frame ? null : (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" aria-label="Ações da ficha">
@@ -256,7 +327,9 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem
-          onSelect={() => downloadFile(services.files.exportSheet({ ...sheet, values }, template))}
+          onSelect={() =>
+            void downloadFile(services.files.exportSheet({ ...sheet, values }, template))
+          }
         >
           <DownloadIcon /> Exportar
         </DropdownMenuItem>
@@ -282,13 +355,14 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
     </DropdownMenu>
   );
 
-  return (
+  return framed(
+    ownSheet ? 'propria' : 'simples',
     <div
       className={ownSheet ? 'folha-cheia' : 'space-y-4'}
       data-entrada={isOnePiece ? 'mare' : isMysterium ? 'corte' : undefined}
       {...systemTheme(compiled.template)}
     >
-      {!ownSheet && (
+      {!ownSheet && !Frame && (
         <div className="flex flex-wrap items-center gap-2">
           {back}
           <PortraitPicker sheetId={id} name={sheet.name} portrait={sheet.portrait} />
@@ -376,7 +450,7 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
               /* Em telas largas, o painel vira uma coluna fixa à esquerda da ficha. */
               <div className="space-y-4 xl:grid xl:grid-cols-[22rem_minmax(0,1fr)] xl:items-start xl:gap-6 xl:space-y-0 xl:has-[>:first-child:empty]:grid-cols-1">
                 {/* Em telas largas, a coluna da esquerda é fixa: PV, defesa e as seções sempre à vista. */}
-                <div className="space-y-4 empty:hidden max-xl:contents xl:sticky xl:top-6 xl:max-h-[calc(100dvh-7.5rem)] xl:overflow-y-auto">
+                <div className="space-y-4 empty:hidden max-xl:contents celular:xl:top-[calc(var(--topo-ficha,0px)+1.5rem)] celular:xl:max-h-[calc(100dvh-var(--topo-ficha,0px)-3rem)] xl:sticky xl:top-6 xl:max-h-[calc(100dvh-7.5rem)] xl:overflow-y-auto">
                   <SheetVitals
                     compiled={compiled}
                     values={values}
@@ -423,7 +497,7 @@ function SheetEditor({ id, compiled }: { id: string; compiled: OpenedReady['comp
 
       <SendSheetDialog sheet={{ ...sheet, values }} open={sending} onOpenChange={setSending} />
       <DeleteSheetDialog sheet={sheet} open={confirmDelete} onOpenChange={setConfirmDelete} />
-    </div>
+    </div>,
   );
 }
 

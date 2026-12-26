@@ -39,6 +39,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import { useHeightVar } from '@/components/use-height-var';
 import { sheetImagesChars } from '@/lib/image-processing';
 import { cn } from '@/lib/utils';
 import { attackExpression, RollContext } from '../roll-context';
@@ -166,6 +167,7 @@ export function MysteriumSheet({
   rest: ReactNode;
 }) {
   const roller = useContext(RollContext);
+  const thumbBar = useHeightVar('--barra-polegar');
   const [view, setView] = useState<Side>('frente');
   const [direction, setDirection] = useState<1 | -1>(1);
   const [training, setTraining] = useState(false);
@@ -947,6 +949,7 @@ export function MysteriumSheet({
 
       {/* Barra rápida no celular */}
       <div
+        ref={thumbBar}
         role="toolbar"
         aria-label="Ações rápidas"
         className="bg-background/95 fixed inset-x-0 bottom-0 z-30 flex gap-1 border-t px-2 pt-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden print:hidden"

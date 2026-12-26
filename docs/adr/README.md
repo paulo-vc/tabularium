@@ -13,9 +13,10 @@ Cada decisão estrutural do projeto é registrada aqui, com contexto, alternativ
 | [0007](0007-fluxo-git.md)                      | Fluxo de Git e proteção da `main`                   | Aceita                           |
 | [0008](0008-lancar-sem-relay.md)               | Lançar a v0.1 sem relay (apenas P2P)                | Substituída pela 0012            |
 | [0009](0009-identidade-do-mestre.md)           | Identidade do Mestre provada por assinatura         | Aceita                           |
-| [0010](0010-distribuicao-desktop-e-android.md) | Distribuição da 1.0: desktop e Android, sem site    | Aceita                           |
+| [0010](0010-distribuicao-desktop-e-android.md) | Distribuição da 1.0: desktop e Android, sem site    | Aceita (Android revisto na 0013) |
 | [0011](0011-amigos-por-relays-nostr.md)        | Amigos por caixas cifradas em relays Nostr          | Aceita                           |
 | [0012](0012-relay-cifrado.md)                  | Relay cifrado quando a conexão direta falha         | Aceita                           |
+| [0013](0013-celular-so-para-jogar.md)          | O app do Android é só para jogar                    | Aceita                           |
 
 ## Como criar uma ADR
 

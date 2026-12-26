@@ -20,7 +20,7 @@ export function SaveToCalendar({ title, session }: { title: string; session: Ses
     );
   };
   const file = () =>
-    downloadFile({
+    void downloadFile({
       filename: `${slugify(title)}.ics`,
       content: calendarFile(title, session, Date.now()),
       type: 'text/calendar',

@@ -7,6 +7,7 @@ import { createServices } from './app/services';
 import { keepSessionAcrossReloads } from './lib/session-resume';
 import { activeRelayUrl } from './lib/relay-setting';
 import { applyMotion } from './lib/motion';
+import { isPhoneApp } from './lib/open-external';
 import { startTheme } from './lib/theme';
 import { createRelayTransport } from './testing/relay-transport';
 import './index.css';
@@ -24,7 +25,8 @@ const services = createServices(undefined, {
     : (room) => createWebRtcTransport({ ...room, relayUrl: activeRelayUrl() }),
   createPostOffice: () => new NostrPostOffice(e2eRelay ? [`${e2eRelay}/amigos`] : undefined),
 });
-keepSessionAcrossReloads(services.session);
+if (isPhoneApp()) keepSessionAcrossReloads(services.session, localStorage, 3 * 60 * 60_000);
+else keepSessionAcrossReloads(services.session);
 // Campanhas antigas do Mestre ganham a chave (todo convite leva a chave do Mestre).
 void services.campaigns
   .ensureGmKeys()

@@ -57,6 +57,9 @@ jobs:
         working-directory: apps/desktop
         run: |
           pnpm tauri android init --ci
+          # Salvar arquivos, imprimir e o espaço das barras do sistema e do teclado.
+          cp android/MainActivity.kt src-tauri/gen/android/app/src/main/java/io/github/paulovc/tabularpg/
+          cp android/ponte.pro src-tauri/gen/android/app/
           # Ícone adaptável: fundo e d20 em camadas separadas, para o corte do aparelho não comer o desenho.
           pnpm tauri icon src-tauri/icons/fonte/manifesto.json
       - name: Assinatura de release

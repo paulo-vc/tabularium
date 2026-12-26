@@ -43,6 +43,7 @@ test('boas-vindas, ficha de exemplo e celular', async ({ browser }) => {
   await shot(page, 'ficha.png');
 
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => localStorage.setItem('tabula:celular', '1'));
   await page.reload();
   await expect(page.getByRole('toolbar', { name: 'Ações rápidas' })).toBeVisible();
   await settle(page);

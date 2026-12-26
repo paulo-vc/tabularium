@@ -49,7 +49,7 @@ export function PinCard({
   onOpen: () => void;
   onPin: () => void;
   onLink: () => void;
-  onMove: (spot: Point) => void;
+  onMove: ((spot: Point) => void) | undefined;
   children: ReactNode;
 }) {
   return (
@@ -68,48 +68,54 @@ export function PinCard({
         type="button"
         data-cartao={card.id}
         aria-label={card.title}
-        aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown"
+        aria-keyshortcuts={onMove && 'ArrowLeft ArrowRight ArrowUp ArrowDown'}
         className="block w-full cursor-[inherit] px-3 pt-3.5 pb-3 text-left outline-none"
         onClick={onClick}
         onKeyDown={(event) => {
           const step = ARROWS[event.key];
-          if (!step) return;
+          if (!step || !onMove) return;
           event.preventDefault();
           onMove({ x: card.spot.x + step[0], y: card.spot.y + step[1] });
         }}
       >
         {children}
       </button>
-      <button
-        type="button"
-        data-alfinete={card.id}
-        aria-label={`Puxar um fio de ${card.title}`}
-        title="Puxar um fio"
-        className="canvas-alfinete"
-        onClick={onPin}
-      />
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <button
-            type="button"
-            data-fixo
-            aria-label={`Opções de ${card.title}`}
-            className="canvas-opcoes absolute top-1.5 right-1 grid size-7 cursor-pointer place-items-center rounded-sm"
-          >
-            <EllipsisVerticalIcon className="size-4" />
-          </button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent data-fixo align="end" className="w-56">
-          <DropdownMenuItem onSelect={onOpen}>{openLabel}</DropdownMenuItem>
-          <DropdownMenuItem onSelect={onLink}>Ligar com fio</DropdownMenuItem>
-          {options && (
-            <>
-              <DropdownMenuSeparator />
-              {options}
-            </>
-          )}
-        </DropdownMenuContent>
-      </DropdownMenu>
+      {onMove ? (
+        <button
+          type="button"
+          data-alfinete={card.id}
+          aria-label={`Puxar um fio de ${card.title}`}
+          title="Puxar um fio"
+          className="canvas-alfinete"
+          onClick={onPin}
+        />
+      ) : (
+        <span aria-hidden className="canvas-alfinete pointer-events-none" />
+      )}
+      {onMove && (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <button
+              type="button"
+              data-fixo
+              aria-label={`Opções de ${card.title}`}
+              className="canvas-opcoes absolute top-1.5 right-1 grid size-7 cursor-pointer place-items-center rounded-sm"
+            >
+              <EllipsisVerticalIcon className="size-4" />
+            </button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent data-fixo align="end" className="w-56">
+            <DropdownMenuItem onSelect={onOpen}>{openLabel}</DropdownMenuItem>
+            <DropdownMenuItem onSelect={onLink}>Ligar com fio</DropdownMenuItem>
+            {options && (
+              <>
+                <DropdownMenuSeparator />
+                {options}
+              </>
+            )}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      )}
     </li>
   );
 }

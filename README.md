@@ -12,7 +12,7 @@ Na [página de versões](https://github.com/paulo-vc/tabularium/releases):
 
 - **Windows:** o instalador (`.exe` ou `.msi`), ou o executável que roda sem instalar. No computador, o app se atualiza sozinho.
 - **Linux:** `.AppImage`, `.deb` ou `.rpm`.
-- **Android:** o `.apk`, aberto pelo navegador do celular. Na primeira vez, o Android pede para permitir instalar de "fontes desconhecidas". O app avisa quando há versão nova.
+- **Android** (só para jogar; o Mestre usa o computador): o `.apk`, aberto pelo navegador do celular. Na primeira vez, o Android pede para permitir instalar de "fontes desconhecidas". O app avisa quando há versão nova.
 
 > No Windows, o aviso "O Windows protegeu seu computador" aparece porque o executável não tem assinatura digital paga. Clique em **Mais informações → Executar assim mesmo**.
 

@@ -20,6 +20,7 @@ import { toast } from 'sonner';
 import { useServices } from '@/app/services-context';
 import { CodexText } from '@/components/codex/CodexText';
 import { usePinToMural } from '@/components/mural/use-mural';
+import { isPhoneApp } from '@/lib/open-external';
 import { preloadStoryEditor } from '@/components/story/lazy-editor';
 import { Button } from '@/components/ui/button';
 import {
@@ -50,6 +51,8 @@ export function SheetNotes({
 }) {
   const { sheetNotes } = useServices();
   const inCampaign = campaignId !== undefined;
+  // No celular, o mural é só para ver.
+  const canPin = inCampaign && !isPhoneApp();
   const pinToMural = usePinToMural(campaignId);
   const pin = (note: Pick<SheetNote, 'id' | 'title' | 'body' | 'category'>) =>
     void pinToMural({
@@ -141,16 +144,18 @@ export function SheetNotes({
                 inCampaign && (
                   <>
                     <ShareButton sheetId={sheetId} note={note} size="sm" />
-                    <Button
-                      size="icon-sm"
-                      variant="ghost"
-                      className="text-muted-foreground hover:text-foreground ml-auto"
-                      aria-label={`Fixar ${note.title} no mural`}
-                      title="Fixar no mural"
-                      onClick={() => pin(note)}
-                    >
-                      <PinIcon />
-                    </Button>
+                    {canPin && (
+                      <Button
+                        size="icon-sm"
+                        variant="ghost"
+                        className="text-muted-foreground hover:text-foreground ml-auto"
+                        aria-label={`Fixar ${note.title} no mural`}
+                        title="Fixar no mural"
+                        onClick={() => pin(note)}
+                      >
+                        <PinIcon />
+                      </Button>
+                    )}
                   </>
                 )
               }
@@ -170,7 +175,7 @@ export function SheetNotes({
           setKind(null);
           setQuery(`#${tag}`);
         }}
-        onPin={inCampaign ? pin : undefined}
+        onPin={canPin ? pin : undefined}
         share={(note) => inCampaign && <ShareButton sheetId={sheetId} note={note} size="default" />}
       />
     </section>

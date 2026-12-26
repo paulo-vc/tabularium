@@ -78,7 +78,7 @@ export function ImageGallery({
   );
 }
 
-function Thumbnail({ campaignId, image }: { campaignId: string; image: StoredImage }) {
+export function Thumbnail({ campaignId, image }: { campaignId: string; image: StoredImage }) {
   const { gallery } = useServices();
   const url = useImageUrl(() => gallery.get(campaignId, image.id), [gallery, campaignId, image.id]);
   return url ? (
@@ -91,13 +91,16 @@ function Thumbnail({ campaignId, image }: { campaignId: string; image: StoredIma
 }
 
 /** A imagem grande, com o nome e a descrição. */
-function ImageViewer({
+export function ImageViewer({
   campaignId,
   image,
+  pin = true,
   onClose,
 }: {
   campaignId: string;
   image: StoredImage | null;
+  /** Oferece levar a imagem ao mural. */
+  pin?: boolean;
   onClose: () => void;
 }) {
   const { gallery } = useServices();
@@ -112,7 +115,7 @@ function ImageViewer({
       url={url}
       title={image.title || 'Sem nome'}
       caption={image.caption}
-      actions={<PinImage campaignId={campaignId} image={image} />}
+      actions={pin && <PinImage campaignId={campaignId} image={image} />}
       onClose={onClose}
     />
   );

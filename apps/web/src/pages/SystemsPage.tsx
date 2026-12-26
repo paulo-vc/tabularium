@@ -132,7 +132,7 @@ export function SystemsPage() {
                   <Button
                     variant="outline"
                     size="sm"
-                    onClick={() => downloadFile(files.exportTemplate(template))}
+                    onClick={() => void downloadFile(files.exportTemplate(template))}
                   >
                     <DownloadIcon /> Exportar
                   </Button>

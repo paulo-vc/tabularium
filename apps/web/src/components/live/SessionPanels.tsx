@@ -25,7 +25,7 @@ import { PlayerSealsRow, SealModeSwitch, seatMarks } from './SealPanels';
 import { useLiveSession } from './use-live-session';
 
 /** Mensagem para quando a conexão direta falha (o relay entra no lugar, ADR 0012). */
-const DIRECT_FAILURE =
+export const DIRECT_FAILURE =
   'O app tenta sozinho pelo servidor de apoio, em alguns segundos. Se não entrar, confiram se todos estão na mesma versão ou tentem outra rede.';
 
 function useBusy() {
@@ -223,12 +223,31 @@ const PLAYER_STATUS: Record<ClientStatus['state'], string> = {
   recusado: 'O Mestre recusou a entrada.',
 };
 
-/** Entrada do jogador na sessão. */
-export function PlayerSession({ campaign, hasSheet }: { campaign: Campaign; hasSheet: boolean }) {
+/** Alguém se passou pelo Mestre enquanto ele não estava na mesa. */
+export function ImpersonationWarning({ campaign }: { campaign: Campaign }) {
+  const live = useLiveSession();
+  if (live.kind !== 'jogador' || live.campaignId !== campaign.id) return null;
+  if (live.impersonations === 0 || live.status.state === 'conectado') return null;
+  return (
+    <p
+      role="alert"
+      className="mt-2 flex items-start gap-2 text-sm text-amber-600 dark:text-amber-400"
+    >
+      <TriangleAlertIcon className="mt-0.5 size-4 shrink-0" />
+      <span>
+        Alguém tentou se passar por {campaign.gmName} sem provar a identidade e foi ignorado.
+        Confira o convite com o Mestre.
+      </span>
+    </p>
+  );
+}
+
+/** A sessão desta campanha do lado do jogador: como está e o que dá para fazer. */
+export function usePlayerSession(campaign: Campaign) {
   const { session } = useServices();
   const live = useLiveSession();
   const [busy, run] = useBusy();
-  const active = live.kind === 'jogador' && live.campaignId === campaign.id;
+  const mine = live.kind === 'jogador' && live.campaignId === campaign.id ? live : null;
 
   const join = () =>
     run(async () => {
@@ -237,18 +256,37 @@ export function PlayerSession({ campaign, hasSheet }: { campaign: Campaign; hasS
         toast.error('Não foi possível entrar na sessão', { description: result.error.message });
     });
 
-  const status = active ? live.status : null;
-  const failed = active && live.status.state === 'procurando-mestre' && live.connectionFailures > 0;
-  const searchingSince = active ? live.searchingSince : null;
+  const searching = mine?.status.state === 'procurando-mestre';
+  const failed = searching && mine.connectionFailures > 0;
+  const searchingSince = mine?.searchingSince ?? null;
   const now = useNow(searchingSince !== null);
+  return {
+    mine,
+    busy,
+    failed,
+    now,
+    searchingSince,
+    /** A busca demora: vale tentar de novo à mão. */
+    canRetry: searching && (failed || (searchingSince !== null && now - searchingSince >= 8_000)),
+    join,
+    leave: () => run(() => session.stop()),
+    retry: () => run(() => session.reconnect()),
+  };
+}
+
+/** Entrada do jogador na sessão. */
+export function PlayerSession({ campaign, hasSheet }: { campaign: Campaign; hasSheet: boolean }) {
+  const { mine, busy, failed, now, searchingSince, canRetry, join, leave, retry } =
+    usePlayerSession(campaign);
+  const status = mine?.status;
   // Progresso: quanto tempo procurando; ao conectar, quanto levou e como ficou a conexão.
   const progress =
-    !active || !status
+    !mine || !status
       ? null
       : searchingSince !== null && status.state !== 'recusado'
         ? `(${describeDuration(Math.max(0, now - searchingSince))})`
-        : status.state === 'conectado' && live.connection
-          ? describeConnection(live.connection)
+        : status.state === 'conectado' && mine.connection
+          ? describeConnection(mine.connection)
           : null;
 
   return (
@@ -256,25 +294,14 @@ export function PlayerSession({ campaign, hasSheet }: { campaign: Campaign; hasS
       <CardHeader>
         <CardTitle className="flex flex-wrap items-center gap-3">
           <h2>Sessão</h2>
-          {active ? (
+          {mine ? (
             <div className="ml-auto flex items-center gap-1.5">
-              {status?.state === 'procurando-mestre' &&
-                (failed || (searchingSince !== null && now - searchingSince >= 8_000)) && (
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    disabled={busy}
-                    onClick={() => run(() => session.reconnect())}
-                  >
-                    <RefreshCwIcon /> Reconectar
-                  </Button>
-                )}
-              <Button
-                size="sm"
-                variant="outline"
-                disabled={busy}
-                onClick={() => run(() => session.stop())}
-              >
+              {canRetry && (
+                <Button size="sm" variant="secondary" disabled={busy} onClick={retry}>
+                  <RefreshCwIcon /> Reconectar
+                </Button>
+              )}
+              <Button size="sm" variant="outline" disabled={busy} onClick={leave}>
                 <SquareIcon /> Sair da sessão
               </Button>
             </div>
@@ -311,18 +338,7 @@ export function PlayerSession({ campaign, hasSheet }: { campaign: Campaign; hasS
               {progress && <span className="text-muted-foreground"> {progress}</span>}
             </span>
           </p>
-          {active && live.impersonations > 0 && live.status.state !== 'conectado' && (
-            <p
-              role="alert"
-              className="mt-2 flex items-start gap-2 text-sm text-amber-600 dark:text-amber-400"
-            >
-              <TriangleAlertIcon className="mt-0.5 size-4 shrink-0" />
-              <span>
-                Alguém tentou se passar por {campaign.gmName} sem provar a identidade e foi
-                ignorado. Confira o convite com o Mestre.
-              </span>
-            </p>
-          )}
+          <ImpersonationWarning campaign={campaign} />
         </CardContent>
       )}
     </Card>

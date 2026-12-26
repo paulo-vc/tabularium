@@ -10,6 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useHeightVar } from '@/components/use-height-var';
 import { useLiveSession } from './use-live-session';
 
 /** Quantos itens (mensagens e rolagens) o chat mostra (o registro guarda mais). */
@@ -39,6 +40,36 @@ export function openRollHistory(): void {
   window.dispatchEvent(new Event(OPEN_ROLLS));
 }
 
+/** Quem mostra as rolagens atende ao pedido de `openRollHistory`. */
+export function useRollHistoryRequest(show: () => void): void {
+  const latest = useRef(show);
+  useEffect(() => {
+    latest.current = show;
+  });
+  useEffect(() => {
+    const handle = () => latest.current();
+    window.addEventListener(OPEN_ROLLS, handle);
+    return () => window.removeEventListener(OPEN_ROLLS, handle);
+  }, []);
+}
+
+/** Com o chat fora da tela, conta as novidades (e avisa dos sussurros). */
+export function useUnreadChat(reading: boolean): number {
+  const { session } = useServices();
+  const [unread, setUnread] = useState(0);
+  if (reading && unread > 0) setUnread(0);
+  useEffect(() => {
+    if (reading) return;
+    return session.onChat((message) => {
+      setUnread((count) => count + 1);
+      if (message.to !== undefined) {
+        toast(`Sussurro de ${message.authorName}`, { description: message.text });
+      }
+    });
+  }, [session, reading]);
+  return unread;
+}
+
 /** Pessoa a quem dá para sussurrar. */
 interface Recipient {
   id: string;
@@ -56,9 +87,8 @@ export function ChatDock() {
 }
 
 function Dock({ live }: { live: Exclude<LiveSession, { kind: 'nenhuma' }> }) {
-  const { session } = useServices();
   const [open, setOpen] = useState(false);
-  const [unread, setUnread] = useState(0);
+  const unread = useUnreadChat(open);
   const [view, setView] = useState<View>('conversa');
 
   useEffect(() => {
@@ -69,35 +99,17 @@ function Dock({ live }: { live: Exclude<LiveSession, { kind: 'nenhuma' }> }) {
     [],
   );
 
-  useEffect(() => {
-    const show = () => {
-      setView('rolagens');
-      setOpen(true);
-    };
-    window.addEventListener(OPEN_ROLLS, show);
-    return () => window.removeEventListener(OPEN_ROLLS, show);
-  }, []);
-
-  // Com o chat fechado, conta as novidades (e avisa dos sussurros).
-  useEffect(() => {
-    if (open) return;
-    return session.onChat((message) => {
-      setUnread((count) => count + 1);
-      if (message.to !== undefined) {
-        toast(`Sussurro de ${message.authorName}`, { description: message.text });
-      }
-    });
-  }, [session, open]);
+  useRollHistoryRequest(() => {
+    setView('rolagens');
+    setOpen(true);
+  });
 
   if (!open) {
     return (
       <Button
         className="fixed right-4 bottom-[calc(1rem+var(--barra-polegar,0px))] z-40 shadow-lg"
         aria-label={unread > 0 ? `Abrir chat (${unread} novas)` : 'Abrir chat'}
-        onClick={() => {
-          setOpen(true);
-          setUnread(0);
-        }}
+        onClick={() => setOpen(true)}
       >
         <MessageCircleIcon /> Chat
         {unread > 0 && (
@@ -108,23 +120,43 @@ function Dock({ live }: { live: Exclude<LiveSession, { kind: 'nenhuma' }> }) {
       </Button>
     );
   }
-  return <ChatPanel live={live} view={view} onView={setView} onClose={() => setOpen(false)} />;
+  return (
+    <ChatPanel
+      campaignId={live.campaignId}
+      live={live}
+      view={view}
+      onView={setView}
+      onClose={() => setOpen(false)}
+    />
+  );
 }
 
+/** O chat na página, no app do celular: só a conversa, na altura que houver. */
+export function ChatPage({ campaignId }: { campaignId: string }) {
+  const live = useLiveSession();
+  const here = live.kind !== 'nenhuma' && live.campaignId === campaignId ? live : NO_SESSION;
+  return <ChatPanel campaignId={campaignId} live={here} view="conversa" />;
+}
+
+const NO_SESSION: LiveSession = { kind: 'nenhuma' };
+
 function ChatPanel({
+  campaignId,
   live,
   view,
   onView,
   onClose,
 }: {
-  live: Exclude<LiveSession, { kind: 'nenhuma' }>;
+  campaignId: string;
+  live: LiveSession;
   view: View;
-  onView: (view: View) => void;
-  onClose: () => void;
+  onView?: (view: View) => void;
+  /** Sem isto, o painel faz parte da página, em vez de ficar por cima dela. */
+  onClose?: () => void;
 }) {
   const { session, campaignRepository, sheetRepository } = useServices();
   const base = useId();
-  const { campaignId } = live;
+  const writing = useHeightVar('--escrita');
   const isGameMaster = live.kind === 'mestre';
   const messages = useLiveQuery(() => session.chat(campaignId), [session, campaignId]);
   const rolls = useLiveQuery(() => session.rolls(campaignId), [session, campaignId]);
@@ -150,6 +182,7 @@ function ChatPanel({
         .filter((player) => player.online)
         .map((player) => ({ id: player.userId, name: player.displayName }));
     }
+    if (live.kind === 'nenhuma') return [];
     return [
       ...(campaign ? [{ id: campaign.gmId, name: campaign.gmName }] : []),
       ...live.peers.map((peer) => ({ id: peer.userId, name: peer.displayName })),
@@ -175,6 +208,7 @@ function ChatPanel({
   }, [items.length, view]);
 
   useEffect(() => {
+    if (!onClose) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose();
     };
@@ -201,49 +235,57 @@ function ChatPanel({
     }
   };
 
-  const connected = live.kind === 'mestre' || live.status.state === 'conectado';
+  const connected =
+    live.kind === 'mestre' || (live.kind === 'jogador' && live.status.state === 'conectado');
 
   return (
     <section
       aria-label="Chat da sessão"
-      className="bg-background fixed right-4 bottom-[calc(1rem+var(--barra-polegar,0px))] z-40 flex h-[min(34rem,calc(100dvh-6rem))] w-[min(26rem,calc(100vw-2rem))] flex-col rounded-xl border shadow-xl"
+      className={cn(
+        'flex flex-col',
+        onClose
+          ? 'bg-background fixed right-4 bottom-[calc(1rem+var(--barra-polegar,0px))] z-40 h-[min(34rem,calc(100dvh-6rem))] w-[min(26rem,calc(100vw-2rem))] rounded-xl border shadow-xl'
+          : 'mx-auto min-h-0 w-full max-w-3xl flex-1',
+      )}
     >
-      <header className="flex items-center gap-2 border-b px-3 py-2">
-        <h2 className="sr-only">Chat da sessão</h2>
-        <div role="tablist" aria-label="O que mostrar" className="bg-muted flex rounded-lg p-0.5">
-          {(
-            [
-              ['conversa', 'Conversa', MessageCircleIcon],
-              ['rolagens', 'Rolagens', DicesIcon],
-            ] as const
-          ).map(([id, name, Icon]) => (
-            <button
-              key={id}
-              type="button"
-              role="tab"
-              aria-selected={view === id}
-              className={cn(
-                'flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors pointer-coarse:py-2',
-                view === id
-                  ? 'bg-background text-foreground shadow-sm'
-                  : 'text-muted-foreground hover:text-foreground',
-              )}
-              onClick={() => onView(id)}
-            >
-              <Icon className="size-3.5" /> {name}
-            </button>
-          ))}
-        </div>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="ml-auto size-8"
-          aria-label="Fechar chat"
-          onClick={onClose}
-        >
-          <XIcon />
-        </Button>
-      </header>
+      {onClose && (
+        <header className="flex items-center gap-2 border-b px-3 py-2">
+          <h2 className="sr-only">Chat da sessão</h2>
+          <div role="tablist" aria-label="O que mostrar" className="bg-muted flex rounded-lg p-0.5">
+            {(
+              [
+                ['conversa', 'Conversa', MessageCircleIcon],
+                ['rolagens', 'Rolagens', DicesIcon],
+              ] as const
+            ).map(([id, name, Icon]) => (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={view === id}
+                className={cn(
+                  'flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors pointer-coarse:py-2',
+                  view === id
+                    ? 'bg-background text-foreground shadow-sm'
+                    : 'text-muted-foreground hover:text-foreground',
+                )}
+                onClick={() => onView?.(id)}
+              >
+                <Icon className="size-3.5" /> {name}
+              </button>
+            ))}
+          </div>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="ml-auto size-8"
+            aria-label="Fechar chat"
+            onClick={onClose}
+          >
+            <XIcon />
+          </Button>
+        </header>
+      )}
 
       {items.length === 0 ? (
         <p className="text-muted-foreground flex-1 p-4 text-sm">
@@ -279,7 +321,11 @@ function ChatPanel({
         </ol>
       )}
 
-      <form onSubmit={submit} className="space-y-2 border-t p-3">
+      <form
+        ref={onClose ? undefined : writing}
+        onSubmit={submit}
+        className="space-y-2 border-t p-3"
+      >
         <div className="flex flex-wrap items-center gap-2 text-xs">
           {isGameMaster ? (
             <div className="flex items-center gap-1.5">
@@ -336,7 +382,7 @@ function ChatPanel({
             id={`${base}-texto`}
             value={text}
             maxLength={1000}
-            autoFocus
+            autoFocus={onClose !== undefined}
             autoComplete="off"
             disabled={!connected}
             placeholder={
@@ -344,7 +390,9 @@ function ChatPanel({
                 ? recipient
                   ? `Sussurrar para ${recipient.name}…`
                   : 'Mensagem, /me ação ou /r 1d20'
-                : 'Aguardando o Mestre…'
+                : live.kind === 'nenhuma'
+                  ? 'Entre na sessão para escrever'
+                  : 'Aguardando o Mestre…'
             }
             onChange={(event) => setText(event.target.value)}
           />
@@ -358,8 +406,8 @@ function ChatPanel({
 }
 
 /** ID de quem usa este aparelho na sessão (o jogador, ou o Mestre da campanha). */
-function myId(live: Exclude<LiveSession, { kind: 'nenhuma' }>, gmId: string | undefined) {
-  return live.kind === 'jogador' ? live.userId : gmId;
+function myId(live: LiveSession, gmId: string | undefined) {
+  return live.kind === 'jogador' ? live.userId : live.kind === 'mestre' ? gmId : undefined;
 }
 
 function ChatLine({ message, mine }: { message: ChatMessage; mine: boolean }) {
@@ -368,7 +416,8 @@ function ChatLine({ message, mine }: { message: ChatMessage; mine: boolean }) {
   return (
     <li
       className={cn(
-        'rounded-md px-3 py-1.5 text-sm',
+        'celular:w-fit celular:max-w-[86%] rounded-md px-3 py-1.5 text-sm',
+        mine && 'celular:ml-auto',
         whisper ? 'bg-violet-500/10 ring-1 ring-violet-500/30' : 'bg-muted/50',
       )}
     >

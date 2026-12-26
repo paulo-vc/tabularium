@@ -46,7 +46,7 @@ export function FriendsPage() {
   return (
     <div className="space-y-5">
       <div className="flex min-h-10 items-center gap-2 md:gap-4">
-        <h1 className="text-2xl max-md:mr-auto">Amigos</h1>
+        <h1 className="celular:sr-only text-2xl max-md:mr-auto">Amigos</h1>
         <span aria-hidden className="hachura hidden h-2 flex-1 md:block" />
         {ready && !wide && (
           <>
