@@ -4,9 +4,18 @@ As mudanças de cada versão, para quem usa o Tabularium RPG. Detalhes técnicos
 
 ## v1.5.0
 
-A campanha ganha **calendário de sessões**, com a resposta de cada jogador, e uma agenda com todas as mesas. O Mestre pode usar **NPCs com ficha inteira** no combate e ver em **Personagens** as fichas da mesa toda, e as **imagens mostradas** ficam guardadas para rever. A sessão volta a preferir a **conexão direta** entre os aparelhos.
+O app do **Android ficou simples e é só para jogar**: abre na ficha, e a mesa é o outro lado dela. A campanha ganha **calendário de sessões**, com a resposta de cada jogador, e uma agenda com todas as mesas. O Mestre pode usar **NPCs com ficha inteira** no combate e ver em **Personagens** as fichas da mesa toda, e as **imagens mostradas** ficam guardadas para rever. A sessão volta a preferir a **conexão direta** entre os aparelhos.
 
 > **Ao atualizar:** no computador, a atualização chega sozinha; no Android, baixe o APK novo na página da versão. Fichas, campanhas e sistemas continuam como estavam. Combine com a mesa de todos atualizarem: o calendário, a ficha para quem já joga e a melhora da conexão dependem da 1.5 nos dois lados. Depois de atualizar, não dá para voltar à 1.4 com os mesmos dados, então faça antes uma cópia em **Configurações › Cópia de segurança**.
+
+### No celular
+
+- **A ficha primeiro:** o app do Android abre na última ficha usada, sem menu embaixo. Numa ficha de campanha, **Ficha** e **Mesa** trocam de lado com um toque, e o Mestre continua vendo tudo ao vivo.
+- **A mesa em três partes:** **Agora** (a ordem do combate, as rolagens e a próxima sessão), **Mostrado** (imagens, documentos, o mural para olhar e o diário) e **Chat**.
+- **Entrar com convite numa tela só:** o código, o seu nome e quem você vai jogar.
+- **Mestrar é no computador:** criar campanha, História, Acervo, bestiário, criar sistemas e montar o mural saíram do celular. Se você mestrava por ele, a campanha continua guardada: abra-a em **Fichas**, toque em **Salvar cópia para levar** e restaure o arquivo no computador, em **Configurações › Cópia de segurança**.
+- **Salvar arquivo e PDF:** no Android, fazer uma cópia de segurança ou salvar a ficha em PDF não gravava nada. Agora o aparelho pergunta onde salvar.
+- **Volta à mesa sozinho:** se o Android fechar o app no meio do jogo, ele reabre dentro da sessão.
 
 ### Calendário
 

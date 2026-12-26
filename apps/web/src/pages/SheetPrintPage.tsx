@@ -9,6 +9,7 @@ import { replacedByNotes } from '@/components/sheet/hidden-fields';
 import { PrintSheet } from '@/components/sheet/PrintSheet';
 import { useDeviceId } from '@/components/use-device';
 import { Button } from '@/components/ui/button';
+import { printPage } from '@/lib/android';
 
 /**
  * Ficha para imprimir ou salvar em PDF. Na tela, uma prévia da folha; na impressão, só a
@@ -74,7 +75,7 @@ export function SheetPrintPage({ id }: { id: string }) {
         <p className="text-muted-foreground w-full text-sm sm:order-last">
           Para PDF, escolha "Salvar como PDF" como impressora.
         </p>
-        <Button className="ml-auto" onClick={() => window.print()}>
+        <Button className="ml-auto" onClick={printPage}>
           <PrinterIcon /> Imprimir ou salvar PDF
         </Button>
       </div>

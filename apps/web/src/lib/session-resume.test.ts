@@ -102,6 +102,23 @@ describe('retomar a sessão após recarregar', () => {
     await vi.waitFor(() => expect(storage.getItem('tabula:sessao-ativa')).toBeNull());
   });
 
+  it('com prazo, não volta a uma sessão antiga', () => {
+    const active = (at: number) =>
+      JSON.stringify({ kind: 'jogador', campaignId: 'mesa', at: Date.now() - at });
+    const join = vi.fn(() => Promise.resolve({ ok: true }));
+    const session = {
+      getSnapshot: () => ({ kind: 'nenhuma' }),
+      subscribe: () => () => {},
+      joinAsPlayer: join,
+    } as unknown as Services['session'];
+    storage.setItem('tabula:sessao-ativa', active(4000));
+    keepSessionAcrossReloads(session, storage, 3000);
+    expect(join).not.toHaveBeenCalled();
+    storage.setItem('tabula:sessao-ativa', active(1000));
+    keepSessionAcrossReloads(session, storage, 3000);
+    expect(join).toHaveBeenCalledWith('mesa');
+  });
+
   it('ignora conteúdo inválido no armazenamento', () => {
     storage.setItem('tabula:sessao-ativa', '{lixo');
     const services = reload();

@@ -13,6 +13,7 @@ import { toast } from 'sonner';
 import { Link, useLocation } from 'wouter';
 import { INVITE_ROUTE, decodeInvite, encodeInvite } from '@/app/invite-link';
 import { useServices } from '@/app/services-context';
+import { INVITE_SEARCH_FAILURE } from '@/components/campaign/invite-failure';
 import { SystemIcon } from '@/components/SystemIcon';
 import { useDeviceId, useDisplayName } from '@/components/use-device';
 import { Badge } from '@/components/ui/badge';
@@ -241,11 +242,7 @@ export function JoinDialog({ trigger }: { trigger?: ReactElement }) {
     setSearching(null);
     if (result.ok) return finish(result.invite);
     if (result.reason === 'cancelado') return;
-    setError(
-      result.reason === 'falha-de-conexao'
-        ? 'O Mestre foi encontrado, mas a conexão não abriu (rede restritiva). Peça o código completo do convite, que funciona sem a sessão aberta.'
-        : 'O Mestre não foi encontrado. O código curto só funciona com a sessão do Mestre aberta; confira o código ou peça o código completo do convite.',
-    );
+    setError(INVITE_SEARCH_FAILURE[result.reason]);
   };
 
   return (

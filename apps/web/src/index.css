@@ -23,6 +23,8 @@
 @import '@fontsource-variable/big-shoulders-display';
 
 @custom-variant dark (&:is(.dark *));
+/* O app do celular (`phone/PhoneApp`), em qualquer largura de tela. */
+@custom-variant celular (&:is([data-app='celular'] *));
 
 @theme inline {
   --font-heading: 'Barlow Condensed', 'Barlow', sans-serif;

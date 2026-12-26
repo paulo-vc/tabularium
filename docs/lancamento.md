@@ -304,5 +304,8 @@ Mesmo roteiro (PR da versão, tag `v1.5.0`, só Windows e Android, conferir o ra
 - [ ] Conexão: em redes comuns, o painel mostra `conexão direta`; com um jogador no 4G, ele entra em poucos segundos, mesmo que seja `via servidor`.
 - [ ] Personagens: a ficha que o jogador trouxe aparece sozinha, e o Mestre dá outra a quem já joga.
 - [ ] NPC com ficha inteira no combate, e as imagens mostradas ficam em **Imagens** para o jogador.
+- [ ] No Android: o app abre na última ficha; entrar com o código, jogar um combate e usar o chat com o teclado aberto (o campo fica acima dele).
+- [ ] No Android: **Fazer cópia** pergunta onde salvar e o arquivo abre no computador; **Salvar em PDF** abre a impressão. Uma campanha mestrada no celular na 1.4 continua lá e vai para o computador pela cópia.
+- [ ] No Android: bloquear a tela por alguns minutos no meio da sessão e voltar à mesa.
 - [ ] Notas da release: o trecho da v1.5.0 do CHANGELOG.
 - [ ] Publicada a versão, responder e fechar as issues #141, #142 e #143.

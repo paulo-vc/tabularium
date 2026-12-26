@@ -10,29 +10,20 @@ import {
   UsersIcon,
   type LucideIcon,
 } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import { Link, useRoute } from 'wouter';
 import { cn } from '@/lib/utils';
 import { useServices } from '@/app/services-context';
-import { FriendNotices } from './friends/FriendNotices';
 import { useFriendRequests } from './friends/use-friends';
 import { Marca } from './Marca';
 import { SectionSlotContext, type SectionSlot } from './section-slot';
+import { useHeightVar } from './use-height-var';
 import { useMediaQuery } from './use-media-query';
 import { ChatDock } from './live/ChatDock';
-import { CutsceneOverlay } from './live/CutsceneOverlay';
-import { DocumentOverlay } from './live/DocumentOverlay';
-import { DiceWindow } from './live/DiceWindow';
-import { MusicPlayer } from './live/MusicPlayer';
-import { GmChangeNotice } from './live/GmChangeNotice';
-import { SheetOfferNotice } from './live/SheetOfferNotice';
 import { LiveSessionIndicator } from './live/LiveSessionIndicator';
-import { RollNotice } from './live/RollNotice';
-import { ObsFeed } from '@/components/obs/ObsFeed';
-import { RollRequestNotice } from './live/RollRequestNotice';
-import { SessionNotices } from './live/SessionNotices';
+import { SessionOverlays } from './live/SessionOverlays';
 import { useLiveSession } from './live/use-live-session';
-import { UpdateNotice } from './UpdateNotice';
+import { ObsFeed } from './obs/ObsFeed';
 import { guideUrl, newIssueUrl } from '@/app/updates';
 import { openExternal } from '@/lib/open-external';
 
@@ -299,20 +290,7 @@ function BarraInferior({
   secoes: boolean;
   slot: (element: HTMLElement | null) => void;
 }) {
-  const ref = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-    const root = document.documentElement;
-    const update = () => root.style.setProperty('--barra-polegar', `${element.offsetHeight}px`);
-    const observer = new ResizeObserver(update);
-    observer.observe(element);
-    update();
-    return () => {
-      observer.disconnect();
-      root.style.removeProperty('--barra-polegar');
-    };
-  }, []);
+  const ref = useHeightVar('--barra-polegar');
   return (
     <nav
       ref={ref}
@@ -325,7 +303,7 @@ function BarraInferior({
   );
 }
 
-function Rodape({ inSession }: { inSession: boolean }) {
+export function Rodape({ inSession = false }: { inSession?: boolean }) {
   return (
     <footer
       className={cn(
@@ -426,19 +404,9 @@ export function AppShell({ children }: { children: ReactNode }) {
       {comBarra && <BarraInferior secoes={secoes} slot={setElement} />}
       {/* Avisos e o chat não saem na impressão. */}
       <div className="print:hidden">
-        <UpdateNotice />
-        <GmChangeNotice />
-        <SheetOfferNotice />
-        <FriendNotices />
         <ChatDock />
-        <CutsceneOverlay />
-        <DocumentOverlay />
-        <MusicPlayer />
-        <RollNotice />
         <ObsFeed />
-        <DiceWindow />
-        <SessionNotices />
-        <RollRequestNotice />
+        <SessionOverlays />
       </div>
     </div>
   );

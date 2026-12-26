@@ -6,6 +6,9 @@ import { toast } from 'sonner';
 import { useServices } from '@/app/services-context';
 import { systemTheme } from '@/components/use-system-accent';
 import { Button } from '@/components/ui/button';
+import { useHeightVar } from '@/components/use-height-var';
+import { isPhoneApp } from '@/lib/open-external';
+import { cn } from '@/lib/utils';
 import { SealMark, SealedTag } from './SealPanels';
 import { useLiveSession } from './use-live-session';
 
@@ -49,6 +52,8 @@ export function RollRequestNotice() {
   }, [compiled, sheet, fieldId, template]);
   const [closed, setClosed] = useState<string | null>(null);
   const [rolling, setRolling] = useState(false);
+  const card = useHeightVar('--pedido');
+  const phone = isPhoneApp();
 
   const requestId = current?.request.id;
   const label = current?.request.label;
@@ -78,8 +83,9 @@ export function RollRequestNotice() {
 
   return (
     // Embaixo, acima do botão do chat: em cima ficam os dados 3D e os avisos das rolagens.
-    <div className="pointer-events-none fixed inset-x-0 bottom-[calc(4.5rem+var(--barra-polegar,0px))] z-[44] flex justify-center px-3">
+    <div className="celular:bottom-[calc(var(--barra-polegar,0px)+var(--escrita,0px)+0.625rem)] pointer-events-none fixed inset-x-0 bottom-[calc(4.5rem+var(--barra-polegar,0px))] z-[44] flex justify-center px-3">
       <section
+        ref={card}
         aria-label={`Rolagem pedida: ${request.label}`}
         {...systemTheme(template)}
         className="mesa bg-card animate-in fade-in slide-in-from-bottom-2 pointer-events-auto relative w-full max-w-sm rounded-md border border-(--sistema-texto,var(--foreground)) p-4 shadow-2xl"
@@ -102,8 +108,13 @@ export function RollRequestNotice() {
           </div>
         ) : (
           <div className="flex flex-col gap-2.5">
-            <p className="text-muted-foreground flex items-center gap-2 pr-6 font-mono text-[10px] tracking-[0.12em] uppercase">
-              O Mestre pediu
+            <p
+              className={cn(
+                'text-muted-foreground flex items-center gap-2 pr-6',
+                phone ? 'text-sm' : 'font-mono text-[10px] tracking-[0.12em] uppercase',
+              )}
+            >
+              {phone ? `${campaign?.gmName ?? 'O Mestre'} pediu um teste` : 'O Mestre pediu'}
               {request.sealed && <SealedTag className="ml-auto" />}
             </p>
             <h2 className="font-heading text-3xl leading-none font-semibold">{request.label}</h2>

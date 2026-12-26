@@ -26,6 +26,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
+import { useHeightVar } from '@/components/use-height-var';
 import { cn } from '@/lib/utils';
 import { BonusesButton, type BonusEditor } from '../Bonuses';
 import { formatNumber } from '../format';
@@ -127,6 +128,7 @@ export function OnePieceSheet({
   menu: ReactNode;
 }) {
   const roller = useContext(RollContext);
+  const thumbBar = useHeightVar('--barra-polegar');
   const { session, ship } = useServices();
   const [side, setSide] = useState<Side>('ficha');
   const [dialog, setDialog] = useState<OpenDialog | null>(null);
@@ -1068,7 +1070,7 @@ export function OnePieceSheet({
       </div>
 
       {/* Barra do polegar no celular: os recursos e o modo da próxima rolagem. */}
-      <div role="toolbar" aria-label="Ações rápidas" className="op-polegar">
+      <div ref={thumbBar} role="toolbar" aria-label="Ações rápidas" className="op-polegar">
         {(hasFruit ? (['pv', 'pe', 'pu'] as const) : (['pv', 'pe'] as const)).map((id) => (
           <button
             key={id}

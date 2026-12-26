@@ -8,13 +8,14 @@ Como jogar com o Tabularium RPG: para quem mestra, para quem joga e para quem cr
 - [Mural](#mural)
 - [Navio do bando](#navio-do-bando)
 - [Na sessão](#na-sessão)
+- [No celular](#no-celular)
 - [Para quem cria sistemas](#para-quem-cria-sistemas)
 - [Não perder nada](#não-perder-nada)
 - [Quando a conexão não abre](#quando-a-conexão-não-abre)
 
 ## Primeiros passos
 
-Baixe o instalador do computador (Windows ou Linux) ou o APK do Android na [página de versões](https://github.com/paulo-vc/tabularium/releases). Na primeira vez, o app pergunta o que você quer fazer: mestrar, jogar ou só montar uma ficha. Se quiser só conhecer, abra a ficha de exemplo.
+Baixe o instalador do computador (Windows ou Linux) ou o APK do Android na [página de versões](https://github.com/paulo-vc/tabularium/releases). Na primeira vez, o app pergunta o que você quer fazer: mestrar, jogar ou só montar uma ficha. Se quiser só conhecer, abra a ficha de exemplo. No Android, o app é [só para jogar](#no-celular).
 
 ![Boas-vindas, com os três caminhos](imagens/boas-vindas.png)
 
@@ -23,6 +24,8 @@ A ficha calcula sozinha o que depende de outros valores (modificadores, perícia
 ![Ficha de exemplo](imagens/ficha.png)
 
 ## Para o Mestre
+
+Mestrar é no computador; os jogadores podem estar no computador ou no celular.
 
 1. Em **Campanhas**, toque em **Nova campanha**, dê um nome e escolha o sistema.
 2. Toque em **Convidar jogadores**. Quem já é seu amigo recebe o convite dentro do app. Aos outros, mande o **código curto** de 20 letras, bom para ditar ou mandar no grupo (ele funciona com a sessão aberta), ou o **convite completo**, que funciona a qualquer hora.
@@ -36,7 +39,7 @@ Na sessão, o Mestre também tem: o **combate** (ordem de turno, com criaturas o
 
 ![Combate com uma criatura](imagens/combate.png)
 
-**As partes da campanha.** **Mesa** (os jogadores e o convite), **História** (capítulos, canvas, grafo, colunas e diário), **Mural** (o quadro de investigação da mesa), **Acervo** (documentos, imagens e música), **Consulta** (bestiário, NPCs e códice) e **Ajustes** (capa, avisos no Discord, tela para o OBS, convite e excluir). No computador, elas ficam numa coluna ao lado do menu do app, e o combate e as rolagens aparecem ao lado da mesa. No celular, ficam na barra de baixo, junto com o combate e as rolagens, e o resto está em **Mais**.
+**As partes da campanha.** **Mesa** (os jogadores e o convite), **História** (capítulos, canvas, grafo, colunas e diário), **Mural** (o quadro de investigação da mesa), **Acervo** (documentos, imagens e música), **Consulta** (bestiário, NPCs e códice) e **Ajustes** (capa, avisos no Discord, tela para o OBS, convite e excluir). Elas ficam numa coluna ao lado do menu do app, e o combate e as rolagens aparecem ao lado da mesa. Com a janela estreita, vão para a barra de baixo, e o resto está em **Mais**.
 
 **Próximas sessões.** Na **Mesa**, toque em **Marcar sessão** e escolha o dia e a hora, com um recado se quiser. Dá para deixar até seis marcadas. Os jogadores respondem se vão, e os nomes aparecem embaixo de cada data. O lápis muda ou desmarca; mudar o dia ou a hora pede as respostas de novo. A data chega a quem entra na sessão e, com a mesa fechada, a quem é seu [amigo](#amigos) no app e foi convidado por lá ou já jogou nesta campanha.
 
@@ -48,7 +51,7 @@ Na sessão, o Mestre também tem: o **combate** (ordem de turno, com criaturas o
 
 **História.** É onde você prepara a campanha. São as mesmas notas, vistas de quatro jeitos:
 
-- **Escrever:** crie capítulos e ponha as cenas na ordem, arrastando (no celular, segure um instante) ou pelo menu de cada uma. Tocar no nome do capítulo mostra ele inteiro para ler. As notas fora dos capítulos ficam embaixo, por tipo (Pessoa, Lugar, Pista…). Uma nota em branco oferece modelos com perguntas.
+- **Escrever:** crie capítulos e ponha as cenas na ordem, arrastando ou pelo menu de cada uma. Tocar no nome do capítulo mostra ele inteiro para ler. As notas fora dos capítulos ficam embaixo, por tipo (Pessoa, Lugar, Pista…). Uma nota em branco oferece modelos com perguntas.
 - **Canvas:** um quadro de investigação. Toque duas vezes no fundo, ou em **Cartão**, para criar; **Trazer nota** prende uma que já existe. Arraste os cartões, e puxe um fio pelo alfinete até outro cartão (ou use **Ligar com fio** e toque nos dois). Tocar no fio deixa escrever o que liga os dois ou cortá-lo. A roda do mouse, ou a pinça, amplia.
 - **Grafo:** todas as notas como pontos ligados. Um ponto tracejado é uma nota citada que ainda não existe: toque para criar. Os botões do alto escondem um tipo ou mostram as tags.
 - **Colunas:** os cartões em etapas, para ver o que falta preparar. Mude as colunas pelo menu de cada uma.
@@ -64,7 +67,7 @@ O texto aparece formatado enquanto você escreve, pelos botões ou pelas marcas 
 | `> [!leia]`                                               | um quadro para ler em voz alta (há também `segredo`, `pista`, `perigo` e `nota`)         |
 | `**negrito**`, `*itálico*`, `==destaque==`, `~~riscado~~` | o texto com esse realce                                                                  |
 
-Um toque na ligação abre a página, ou cria a nota que falta; com o cursor em cima dela, use **Ctrl** e clique. Ao lado do texto (embaixo, no celular) ficam o **Sumário**, **Citada em** e **Mencionada sem ligação**, que mostra quem escreveu o nome desta nota sem ligar. **Ctrl+O** vai direto a uma nota pelo nome. O texto salva sozinho. Tudo isso é só seu, mesmo com a sessão aberta; para contar algo à mesa, use o **Diário** e deixe a entrada compartilhada.
+Um toque na ligação abre a página, ou cria a nota que falta; com o cursor em cima dela, use **Ctrl** e clique. Ao lado do texto ficam o **Sumário**, **Citada em** e **Mencionada sem ligação**, que mostra quem escreveu o nome desta nota sem ligar. **Ctrl+O** vai direto a uma nota pelo nome. O texto salva sozinho. Tudo isso é só seu, mesmo com a sessão aberta; para contar algo à mesa, use o **Diário** e deixe a entrada compartilhada.
 
 **Bestiário.** Em **Consulta → Bestiário**, na campanha, ficam as criaturas: as que vêm com o sistema (o D&D 5e traz algumas do SRD) e as suas, criadas ali ou copiadas do sistema para ajustar. Cada uma tem PV, iniciativa, características, recursos (mana, cargas) e habilidades, divididas em passivas, ações, reações e especiais; as que têm acerto ou dano rolam, e as que têm **Usos** acabam. As da campanha podem ter também um retrato. No combate, escolha a criatura em **Do bestiário**: nome, iniciativa e PV já vêm preenchidos. Na ordem de turno, toque no PV para dar dano ou curar, e na ficha da criatura para rolar os ataques dela (se quiser, em segredo) e gastar os recursos e usos, contados por criatura. Tocar no retrato o abre inteiro, com **Mostrar à mesa**. Os jogadores veem só se ela está ilesa, ferida, muito ferida ou caída.
 
@@ -74,7 +77,7 @@ Um toque na ligação abre a página, ou cria a nota que falta; com o cursor em 
 
 **Personagens.** Na **Mesa**, com a sessão aberta, ficam os personagens de todos: os que os jogadores trouxeram e os que você colocou. Toque num para abrir a ficha. Para dar uma ficha sua, toque em **Colocar ficha** e escolha para quem vai: qualquer jogador da mesa ou quem quiser. Quem já joga com outra recebe a oferta na hora. O jogador leva uma cópia, e a sua continua com você.
 
-**Documentos.** Em **Acervo → Documentos**, escolha o modelo (pergaminho, carta, jornal, ficha policial, e-mail ou celular) e escreva: o papel aparece ao lado ou, no celular, na aba **Ver**. O texto salva sozinho. No modelo de celular, cada mensagem tem uma seta que troca o lado dela, e **Enter** começa a próxima. **Mandar** escolhe entre todos ou um jogador: quem está na mesa vê o papel abrir em tela cheia, e quem está fora recebe ao entrar na sessão. Se você mudar o texto depois, os jogadores continuam com a versão mandada até você mandar de novo. **Tirar dos jogadores**, no mesmo menu, recolhe o documento.
+**Documentos.** Em **Acervo → Documentos**, escolha o modelo (pergaminho, carta, jornal, ficha policial, e-mail ou celular) e escreva: o papel aparece ao lado. O texto salva sozinho. No modelo de celular, cada mensagem tem uma seta que troca o lado dela, e **Enter** começa a próxima. **Mandar** escolhe entre todos ou um jogador: quem está na mesa vê o papel abrir em tela cheia, e quem está fora recebe ao entrar na sessão. Se você mudar o texto depois, os jogadores continuam com a versão mandada até você mandar de novo. **Tirar dos jogadores**, no mesmo menu, recolhe o documento.
 
 Em **Mandar → Fixar no mural**, o documento vira um cartão que toda a mesa abre quando quiser.
 
@@ -87,6 +90,8 @@ Em **Mandar → Fixar no mural**, o documento vira um cartão que toda a mesa ab
 **Códice.** Em **Consulta → Códice** ficam as páginas de consulta do sistema (habilidades, regras, itens), com busca. Os jogadores leem pelo botão **Códice do sistema** na campanha, sem as páginas marcadas como "só o Mestre". O D&D 5e já traz as regras do SRD que mais se consultam na mesa: condições, ações em combate, cobertura, cair a 0 PV, descanso e testes.
 
 ## Para o jogador
+
+Os passos abaixo são do computador. No Android, veja [No celular](#no-celular).
 
 1. Em **Campanhas → Entrar com convite**, digite o código curto ou cole o convite completo que o Mestre mandou. Se o Mestre é seu amigo no app, o convite aparece no **Início**: toque em **Entrar**.
 2. Escolha uma ficha sua ou crie uma nova, do sistema da campanha.
@@ -129,12 +134,12 @@ Com a sessão aberta, as mudanças aparecem para todos na hora. Fora dela, cada 
 
 ## Amigos
 
-Em **Amigos** (no menu do computador; no celular, o ícone no alto da tela), copie o seu código e mande a quem você quer adicionar, ou mostre o QR. Para adicionar alguém, digite o código da pessoa e toque em **Enviar pedido**; quando ela aceitar, um aparece na lista do outro.
+Em **Amigos** (no menu; no celular, o ícone no alto da lista de fichas), copie o seu código e mande a quem você quer adicionar, ou mostre o QR. Para adicionar alguém, digite o código da pessoa e toque em **Enviar pedido**; quando ela aceitar, um aparece na lista do outro.
 
 ![A página Amigos](imagens/amigos.png)
 
 - **Convidar** chama o amigo para a campanha que você mestra. Com a sessão aberta, é a da sessão; sem ela, e com mais de uma campanha, o app pergunta qual. Com o app fechado, a pessoa recebe o convite quando abrir, até uma semana depois.
-- Para **mandar uma ficha**, abra o menu dela (ou clique com o botão direito no cartão; no celular, segure o dedo) e escolha **Enviar a um amigo**. Vai uma cópia, sem as suas anotações, quando vocês dois estiverem com o app aberto. Quem recebe escolhe no **Início** se guarda.
+- Para **mandar uma ficha**, abra o menu dela (no computador, também com o botão direito no cartão) e escolha **Enviar a um amigo**. Vai uma cópia, sem as suas anotações, quando vocês dois estiverem com o app aberto. Quem recebe escolhe no **Início** se guarda.
 - No **…** de cada amigo você muda o apelido (só você vê), remove ou bloqueia.
 - A lista fica neste aparelho. Para levá-la a outro, use a cópia de segurança.
 
@@ -148,9 +153,18 @@ Em **Amigos** (no menu do computador; no celular, o ícone no alto da tela), cop
 
 ![O chat da sessão](imagens/chat.png)
 
-No celular, o app é o mesmo, com a ficha em uma coluna.
+## No celular
+
+O app do Android é para quem joga: tudo parte da sua ficha, e ele abre na última que você usou.
 
 ![A ficha no celular](imagens/celular.png)
+
+- **Entrar numa mesa:** toque em **Entrar**, digite o código do Mestre, diga o seu nome na mesa e escolha quem vai jogar: uma ficha sua, uma pronta da campanha ou uma nova.
+- **Ficha e Mesa:** numa ficha de campanha, os dois botões do alto trocam de lado. Em **Mesa** ficam **Agora** (o combate, as rolagens e a próxima sessão), **Mostrado** (imagens, documentos, o mural e o diário) e **Chat**. No celular, o mural é só para olhar.
+- **Menu da ficha (⋮):** descansar, ler o códice, enviar a um amigo, duplicar, salvar em PDF, trocar de personagem, sair da campanha ou excluir.
+- **Outra ficha:** a seta do alto leva à lista, onde ficam **Nova ficha**, os amigos e as configurações.
+
+**Você mestrava pelo celular?** A campanha continua guardada, no fim da lista de fichas. Abra-a, toque em **Salvar cópia para levar** e leve o arquivo para o computador. Lá, em **Configurações → Cópia de segurança**, restaure a cópia: você continua sendo o Mestre.
 
 ## Para quem cria sistemas
 

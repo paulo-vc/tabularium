@@ -1,8 +1,12 @@
 import { SwordsIcon, XIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
+import { useRoute } from 'wouter';
 import { useServices } from '@/app/services-context';
 import { Button } from '@/components/ui/button';
+import { useHeightVar } from '@/components/use-height-var';
+import { isPhoneApp } from '@/lib/open-external';
+import { useDiceTable } from './use-dice-table';
 import { useLiveSession } from './use-live-session';
 
 /**
@@ -47,6 +51,7 @@ export function SessionNotices() {
   }, [turnKey, round, activeName, sounds, attention]);
 
   if (!turnKey || dismissed === turnKey || !tracker) return null;
+  if (isPhoneApp()) return <PhoneTurnNotice onClose={() => setDismissed(turnKey)} />;
   return (
     <div
       role="alert"
@@ -75,6 +80,33 @@ export function SessionNotices() {
           <XIcon />
         </Button>
       </div>
+    </div>
+  );
+}
+
+/** No celular, uma faixa baixa acima da barra. Onde a ordem de turno já está à vista, não aparece. */
+function PhoneTurnNotice({ onClose }: { onClose: () => void }) {
+  const [seesOrder] = useRoute('/fichas/:id/mesa');
+  const { accent } = useDiceTable();
+  const ref = useHeightVar('--vez');
+  if (seesOrder) return null;
+  return (
+    <div
+      ref={ref}
+      role="alert"
+      data-destaque={accent}
+      className="animate-in fade-in slide-in-from-bottom-2 fixed inset-x-2.5 bottom-[calc(var(--barra-polegar,0px)+var(--escrita,0px)+var(--pedido,0px)+0.625rem)] z-[44] mx-auto flex max-w-lg items-center gap-3 rounded-sm bg-(--sistema,var(--primary)) py-1.5 pr-1.5 pl-4 text-(--sistema-tinta,var(--primary-foreground)) shadow-xl"
+    >
+      <p className="font-heading mr-auto text-2xl leading-none font-bold uppercase">É a sua vez</p>
+      <Button
+        size="icon"
+        variant="ghost"
+        className="size-11 hover:bg-black/10 hover:text-current"
+        aria-label="Fechar aviso"
+        onClick={onClose}
+      >
+        <XIcon />
+      </Button>
     </div>
   );
 }

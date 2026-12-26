@@ -43,6 +43,27 @@ function describeContents({ summary }: InspectedBackup): string {
     : `${parts.slice(0, -1).join(', ')} e ${parts.at(-1) as string}`;
 }
 
+/** Faz a cópia e a salva onde a pessoa escolher. */
+export function useCreateBackup() {
+  const { backup } = useServices();
+  const [creating, setCreating] = useState(false);
+  const create = async (media: boolean) => {
+    setCreating(true);
+    try {
+      const file = await backup.create(media);
+      if (await downloadFile(file)) {
+        toast.success('Cópia feita', { description: `Arquivo ${file.filename}.` });
+      } else toast('A cópia não foi salva');
+    } catch (error) {
+      console.error('Falha ao fazer a cópia', error);
+      toast.error('Não foi possível fazer a cópia');
+    } finally {
+      setCreating(false);
+    }
+  };
+  return { creating, create };
+}
+
 /** Cópia de segurança, nas Configurações: fazer a cópia e restaurar uma. */
 export function BackupSection() {
   const { backup } = useServices();
@@ -50,22 +71,10 @@ export function BackupSection() {
   const last = useLiveQuery(() => backup.lastBackupAt(), [backup]);
   const mediaBytes = useLiveQuery(() => backup.mediaBytes(), [backup]);
   const [media, setMedia] = useState(true);
-  const [busy, setBusy] = useState(false);
+  const { creating, create } = useCreateBackup();
+  const [restoring, setBusy] = useState(false);
+  const busy = creating || restoring;
   const [toRestore, setToRestore] = useState<InspectedBackup | null>(null);
-
-  const create = async () => {
-    setBusy(true);
-    try {
-      const file = await backup.create(media && (mediaBytes ?? 0) > 0);
-      downloadFile(file);
-      toast.success('Cópia feita', { description: `Arquivo ${file.filename}.` });
-    } catch (error) {
-      console.error('Falha ao fazer a cópia', error);
-      toast.error('Não foi possível fazer a cópia');
-    } finally {
-      setBusy(false);
-    }
-  };
 
   const choose = async () => {
     const file = await pickFile();
@@ -130,7 +139,7 @@ export function BackupSection() {
           </div>
         )}
         <div className="flex flex-wrap gap-2">
-          <Button disabled={busy} onClick={() => void create()}>
+          <Button disabled={busy} onClick={() => void create(media && (mediaBytes ?? 0) > 0)}>
             {busy ? <LoaderCircleIcon className="animate-spin" /> : <DownloadIcon />} Fazer cópia
           </Button>
           <Button variant="outline" disabled={busy} onClick={() => void choose()}>

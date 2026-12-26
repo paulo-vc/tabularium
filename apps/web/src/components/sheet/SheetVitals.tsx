@@ -22,7 +22,7 @@ import {
   TagIcon,
   TriangleAlertIcon,
 } from 'lucide-react';
-import { useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useContext, useId, useMemo, useState, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { useServices } from '@/app/services-context';
 import { useDiceSettings } from '@/components/live/use-dice-table';
@@ -32,6 +32,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { useHeightVar } from '@/components/use-height-var';
 import { NumberInput, PrimitiveInput } from './fields';
 import { formatNumber, parseNumber } from './format';
 import { Shield } from './compact';
@@ -380,12 +381,12 @@ function Tile({
   return (
     <div
       className={cn(
-        'flex min-w-16 shrink-0 flex-col items-center justify-center gap-0.5 rounded-md border px-2.5 py-1',
+        'flex min-w-16 shrink-0 flex-col items-center justify-center gap-0.5 rounded-md border px-2.5 py-1 celular:px-1',
         wide && 'col-span-2',
       )}
     >
       <span
-        className="text-muted-foreground line-clamp-2 max-w-24 text-center text-[11px] leading-tight xl:max-w-none"
+        className="text-muted-foreground celular:line-clamp-3 line-clamp-2 max-w-24 text-center text-[11px] leading-tight xl:max-w-none"
         title={label}
       >
         {label}
@@ -562,7 +563,7 @@ export function SheetVitals({
     <>
       <section
         aria-label="Resumo do personagem"
-        className="painel-ficha bg-background/95 z-[5] -mx-4 border-b px-4 py-3 backdrop-blur md:sticky md:top-0 xl:static xl:mx-0 xl:rounded-xl xl:border xl:p-4"
+        className="painel-ficha bg-background/95 z-[5] -mx-4 border-b px-4 py-3 backdrop-blur celular:md:top-(--topo-ficha,0px) md:sticky md:top-0 xl:static xl:mx-0 xl:rounded-xl xl:border xl:p-4"
       >
         <div className="flex flex-wrap items-center gap-x-4 gap-y-3 xl:flex-col xl:items-stretch">
           {bars.map((field, index) => {
@@ -579,7 +580,7 @@ export function SheetVitals({
             );
           })}
           {/* No celular, grade de 2 colunas para nenhum número sair cortado na borda. */}
-          <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap xl:grid xl:w-full xl:grid-cols-2 [&>*]:min-w-0">
+          <div className="celular:grid-cols-4 grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap xl:grid xl:w-full xl:grid-cols-2 [&>*]:min-w-0">
             {tiles.map((field) => (
               <Tile
                 key={field.id}
@@ -706,20 +707,7 @@ function ThumbBar({
   const roller = useContext(RollContext);
   const { diceTable } = useServices();
   const { enabled: dice3d } = useDiceSettings();
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const root = document.documentElement;
-    const element = ref.current;
-    if (!element) return;
-    const update = () => root.style.setProperty('--barra-polegar', `${element.offsetHeight}px`);
-    const observer = new ResizeObserver(update);
-    observer.observe(element);
-    update();
-    return () => {
-      observer.disconnect();
-      root.style.removeProperty('--barra-polegar');
-    };
-  }, []);
+  const ref = useHeightVar('--barra-polegar');
   const shown = bars.slice(0, 2);
   const active = conditions ? selected(conditions, values[conditions.id]) : [];
   const modes = roller && (supportsRollMode(roller.checkDice) || roller.stepMode === true);

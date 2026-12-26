@@ -25,8 +25,9 @@ export function OneShotPage({
   pack: OneShotPack;
   values: SheetValues;
   onChange: (fieldId: string, value: FieldValue) => void;
-  back: string;
-  backLabel: string;
+  /** Sem isto, a página não tem cabeçalho próprio (no app do celular, ele é o da ficha). */
+  back?: string;
+  backLabel?: string;
   subtitle?: string | undefined;
   /** Botões à direita do cabeçalho. */
   actions?: ReactNode;
@@ -35,16 +36,20 @@ export function OneShotPage({
   const character = chosenCharacter(pack, values);
   return (
     <div className="space-y-4">
-      <div className="flex items-center gap-2">
-        <Button variant="ghost" size="icon" asChild>
-          <Link href={back} aria-label={backLabel}>
-            <ArrowLeftIcon />
-          </Link>
-        </Button>
-        <span className="text-muted-foreground text-sm tracking-widest uppercase">{pack.nome}</span>
-        {subtitle && <Badge variant="secondary">{subtitle}</Badge>}
-        {actions && <div className="ml-auto">{actions}</div>}
-      </div>
+      {back && (
+        <div className="flex items-center gap-2">
+          <Button variant="ghost" size="icon" asChild>
+            <Link href={back} aria-label={backLabel}>
+              <ArrowLeftIcon />
+            </Link>
+          </Button>
+          <span className="text-muted-foreground text-sm tracking-widest uppercase">
+            {pack.nome}
+          </span>
+          {subtitle && <Badge variant="secondary">{subtitle}</Badge>}
+          {actions && <div className="ml-auto">{actions}</div>}
+        </div>
+      )}
       {character ? (
         <OneShotSheet character={character} values={values} onChange={onChange} />
       ) : onPick ? (

@@ -76,7 +76,7 @@ export function PinBoard<T extends BoardCard>({
   focus,
   face,
   paper,
-  openLabel,
+  openLabel = 'Abrir',
   options,
   onOpen,
   onMove,
@@ -89,7 +89,7 @@ export function PinBoard<T extends BoardCard>({
   cards: readonly T[];
   links: readonly BoardLink[];
   /** Os botões à esquerda da barra. */
-  tools: ReactNode;
+  tools?: ReactNode;
   /** O que aparece sem nenhum cartão. */
   empty: ReactNode;
   /** Há uma janela por cima: o Esc é dela. */
@@ -101,15 +101,16 @@ export function PinBoard<T extends BoardCard>({
   face: (card: T) => ReactNode;
   /** O tipo de papel do cartão. */
   paper?: (card: T) => string | undefined;
-  openLabel: string;
+  openLabel?: string;
   /** O que mais há no menu do cartão, além de abrir e ligar. */
   options?: (card: T) => ReactNode;
   onOpen: (id: string) => void;
-  onMove: (id: string, spot: Point) => void;
+  /** Sem isto, o quadro é só para ver: arrastar move a vista, e os cartões não mudam. */
+  onMove?: (id: string, spot: Point) => void;
   /** Põe ou muda o fio entre dois cartões; `null` o corta. */
-  onThread: (from: string, to: string, thread: { label?: string } | null) => void;
+  onThread?: (from: string, to: string, thread: { label?: string } | null) => void;
   /** Toque duplo num lugar vazio. */
-  onAdd: (spot: Point) => void;
+  onAdd?: (spot: Point) => void;
 }) {
   const frame = useRef<HTMLDivElement>(null);
   const gesture = useRef<Gesture | null>(null);
@@ -232,7 +233,7 @@ export function PinBoard<T extends BoardCard>({
     setLinking(null);
     if (from === to) return;
     const tied = links.some((link) => link.kind === 'fio' && joins(link, from, to));
-    if (!tied) onThread(from, to, {});
+    if (!tied) onThread?.(from, to, {});
     setSelected([from, to]);
   };
   const onCardClick = (id: string) => {
@@ -270,7 +271,7 @@ export function PinBoard<T extends BoardCard>({
     const card = byId(pin ?? handle?.dataset['cartao']);
     // Quem recebe o ponteiro é o próprio botão: assim o clique continua sendo dele.
     (handle ?? event.currentTarget).setPointerCapture?.(event.pointerId);
-    if (!card) {
+    if (!card || !onMove) {
       setSelected(null);
       gesture.current = { kind: 'fundo', view: shown, from: at };
     } else if (pin) {
@@ -301,6 +302,8 @@ export function PinBoard<T extends BoardCard>({
     const dx = at.x - current.from.x;
     const dy = at.y - current.from.y;
     if (current.kind === 'fundo') {
+      // Só para ver, o arrasto pode começar num cartão: soltar não o abre.
+      if (Math.hypot(dx, dy) >= DRAG_DISTANCE) dragged.current = true;
       setView({ ...current.view, x: current.view.x + dx, y: current.view.y + dy });
       return;
     }
@@ -333,7 +336,7 @@ export function PinBoard<T extends BoardCard>({
       setMoving(null);
       setLinking(null);
     } else if (current.kind === 'cartao') {
-      if (moving?.id === current.id) onMove(current.id, moving.spot);
+      if (moving?.id === current.id) onMove?.(current.id, moving.spot);
     } else {
       const under = document
         .elementsFromPoint(event.clientX, event.clientY)
@@ -358,15 +361,17 @@ export function PinBoard<T extends BoardCard>({
     >
       <div className="bg-card flex flex-wrap items-center gap-1.5 border-b p-2">
         {tools}
-        <Button
-          size="sm"
-          variant={linking ? 'default' : 'outline'}
-          aria-pressed={linking !== null}
-          disabled={pinned.length < 2}
-          onClick={() => setLinking(linking ? null : { from: null })}
-        >
-          <CableIcon /> Ligar com fio
-        </Button>
+        {onThread && (
+          <Button
+            size="sm"
+            variant={linking ? 'default' : 'outline'}
+            aria-pressed={linking !== null}
+            disabled={pinned.length < 2}
+            onClick={() => setLinking(linking ? null : { from: null })}
+          >
+            <CableIcon /> Ligar com fio
+          </Button>
+        )}
         <div className="ml-auto flex items-center gap-0.5">
           {/* No celular, a pinça amplia. */}
           <div className="flex items-center gap-0.5 max-sm:hidden">
@@ -377,11 +382,13 @@ export function PinBoard<T extends BoardCard>({
             <IconButton label="Aproximar" icon={ZoomInIcon} onClick={() => zoomBy(1.25)} />
           </div>
           <IconButton label="Ver tudo" icon={ScanIcon} onClick={fit} />
-          <IconButton
-            label={full ? 'Sair da tela cheia' : 'Tela cheia'}
-            icon={full ? Minimize2Icon : Maximize2Icon}
-            onClick={() => setFull(!full)}
-          />
+          {onMove && (
+            <IconButton
+              label={full ? 'Sair da tela cheia' : 'Tela cheia'}
+              icon={full ? Minimize2Icon : Maximize2Icon}
+              onClick={() => setFull(!full)}
+            />
+          )}
         </div>
       </div>
 
@@ -402,7 +409,7 @@ export function PinBoard<T extends BoardCard>({
         onDoubleClick={(event) => {
           if ((event.target as HTMLElement).closest('[data-fixo], [data-nota]')) return;
           const { x, y } = toCanvas(shown, local(event));
-          onAdd({ x: x - CARD_WIDTH / 2, y: y - 10 });
+          onAdd?.({ x: x - CARD_WIDTH / 2, y: y - 10 });
         }}
       >
         <div
@@ -418,7 +425,7 @@ export function PinBoard<T extends BoardCard>({
                 from={byId(link.from)}
                 to={byId(link.to)}
                 selected={chosen === link}
-                onSelect={() => setSelected([link.from, link.to])}
+                onSelect={() => onThread && setSelected([link.from, link.to])}
               />
             ))}
             {source && linking?.at && (
@@ -444,7 +451,7 @@ export function PinBoard<T extends BoardCard>({
                 onOpen={() => onOpen(card.id)}
                 onPin={() => onPinClick(card.id)}
                 onLink={() => setLinking({ from: card.id })}
-                onMove={(spot) => onMove(card.id, spot)}
+                onMove={onMove && ((spot) => onMove(card.id, spot))}
               >
                 {face(card)}
               </PinCard>
@@ -464,13 +471,13 @@ export function PinBoard<T extends BoardCard>({
                 tabIndex={-1}
                 className="canvas-etiqueta"
                 style={{ left: middle.x, top: middle.y }}
-                onClick={() => setSelected([link.from, link.to])}
+                onClick={() => onThread && setSelected([link.from, link.to])}
               >
                 {link.label}
               </button>
             );
           })}
-          {chosen && (
+          {chosen && onThread && (
             <ThreadEditor
               key={`${chosen.from} ${chosen.to}`}
               link={chosen}

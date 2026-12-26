@@ -60,6 +60,8 @@ import {
   type PlayerSectionId,
 } from '@/lib/campaign-path';
 import { cn } from '@/lib/utils';
+import { RECEIPT_FAILURE } from '@/components/campaign/receipt-failure';
+import { applyCharacter } from '@/oneshot/apply-character';
 import { readableParts, readingLabel } from '@/pages/SystemPage';
 
 export function CampaignPage({ id, place }: { id: string; place: CampaignPlace }) {
@@ -291,9 +293,7 @@ function PlayerView({
                         return;
                       }
                       const id = created.value.id;
-                      await sheets.setValue(id, 'personagem', character.id);
-                      await sheets.setValue(id, 'pv', { current: character.pv, max: character.pv });
-                      await sheets.setValue(id, 'pd', { current: character.pd, max: character.pd });
+                      await applyCharacter(sheets, id, character);
                       setChoosing(false);
                       navigate(`/fichas/${id}`);
                     }}
@@ -423,15 +423,6 @@ function SheetChooser({
     </div>
   );
 }
-
-const RECEIPT_FAILURE: Record<'mestre-ausente' | 'falha-de-conexao' | 'campanha-ausente', string> =
-  {
-    'mestre-ausente':
-      'O Mestre não respondeu. Peça ao Mestre para abrir a sessão da campanha e tente de novo.',
-    'falha-de-conexao':
-      'A conexão com o Mestre não abriu, nem pelo servidor de apoio. Tentem outra rede ou importe o arquivo do sistema.',
-    'campanha-ausente': 'Campanha não encontrada.',
-  };
 
 /** O sistema da campanha não está instalado: recebe do Mestre (ou importa o arquivo). */
 function MissingTemplate({ campaign, onImport }: { campaign: Campaign; onImport: () => void }) {
