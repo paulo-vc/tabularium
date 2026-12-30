@@ -1,0 +1,2552 @@
+{
+  "id": "ordem-paranormal-2-mysterium",
+  "version": "1.0.0",
+  "name": "Ordem Paranormal 2 - Mysterium",
+  "description": "Ficha de agente para Ordem Paranormal 2 - Mysterium (suplemento criado por fã): atributos em dados de passo (Físico, Mente e Emoção de d4 a d12), perícias somando Atributo + Perícia (DT padrão 7), orçamento de PV/PD e passos de perícia calculados automaticamente, perfis (Executor, Analista e Vigilante), Armadura (RD), Ascensão Cósmica (AC %), habilidades, rituais e itens anômalos, relações e vínculos. Inclui códice de referência e bestiário. Suplemento não oficial feito por fãs, sem vínculo com os detentores dos direitos.",
+  "author": "Tabularium",
+  "license": "Fan-made (não oficial)",
+  "language": "pt-BR",
+  "tags": [
+    "horror",
+    "investigação",
+    "paranormal",
+    "mysterium"
+  ],
+  "source": "community",
+  "accent": "vermelho",
+  "headingFont": "condensada",
+  "style": "sombrio",
+  "checkDice": "1d6+1d4",
+  "initiative": "percepcao",
+  "minAppVersion": "1.3.0",
+  "creatureStats": [
+    "Escala de Perigo",
+    "Elementos",
+    "Físico",
+    "Mente",
+    "Emoção",
+    "Condição de Banimento"
+  ],
+  "fields": [
+    {
+      "id": "nome",
+      "key": "nome",
+      "label": "Nome do agente",
+      "type": "text"
+    },
+    {
+      "id": "perfil",
+      "key": "perfil",
+      "label": "Perfil",
+      "description": "Como o agente resolve problemas: Executor (Ímpeto), Analista (Avaliação) ou Vigilante (Prontidão).",
+      "type": "select",
+      "options": [
+        {
+          "value": "executor",
+          "label": "Executor (Ímpeto)",
+          "number": 1
+        },
+        {
+          "value": "analista",
+          "label": "Analista (Avaliação)",
+          "number": 2
+        },
+        {
+          "value": "vigilante",
+          "label": "Vigilante (Prontidão)",
+          "number": 3
+        }
+      ],
+      "default": "executor"
+    },
+    {
+      "id": "vocacao",
+      "key": "vocacao",
+      "label": "Vocação",
+      "description": "O talento do personagem: concede 1 Habilidade Ativa, 1 Passiva e itens iniciais.",
+      "type": "text"
+    },
+    {
+      "id": "nivel",
+      "key": "nivel",
+      "label": "Nível",
+      "description": "Experiência geral (1 a 10). Define o teto de dado das perícias e o orçamento de PV+PD.",
+      "type": "number",
+      "default": 2,
+      "min": 1,
+      "max": 10,
+      "integer": true
+    },
+    {
+      "id": "ac",
+      "key": "ac",
+      "label": "AC (%)",
+      "description": "Ascensão Cósmica (0 a 100%).",
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "integer": true
+    },
+    {
+      "id": "fisico",
+      "key": "fisico",
+      "label": "Físico",
+      "description": "Começa em d6. Na criação, distribua 2 passos entre os três atributos (Equilibrado: dois d8 e um d6; Focado: um d10 e dois d6).",
+      "type": "select",
+      "display": "dado",
+      "rollsDice": true,
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        }
+      ],
+      "default": "d6"
+    },
+    {
+      "id": "mente",
+      "key": "mente",
+      "label": "Mente",
+      "description": "Começa em d6. Também define o orçamento de passos de perícia (Mente + 2 × Nível).",
+      "type": "select",
+      "display": "dado",
+      "rollsDice": true,
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        }
+      ],
+      "default": "d6"
+    },
+    {
+      "id": "emocao",
+      "key": "emocao",
+      "label": "Emoção",
+      "description": "Começa em d6. Entra junto de Físico no orçamento de PV + PD.",
+      "type": "select",
+      "display": "dado",
+      "rollsDice": true,
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        }
+      ],
+      "default": "d6"
+    },
+    {
+      "id": "pv",
+      "key": "pv",
+      "label": "PV · Vida",
+      "description": "Clique no valor para ajustar o máximo. O orçamento total de PV + PD é Físico + Emoção + 6 × Nível.",
+      "type": "resource",
+      "default": 12,
+      "color": "vermelho",
+      "recover": {
+        "rest": "longo",
+        "amount": "tudo"
+      }
+    },
+    {
+      "id": "pd",
+      "key": "pd",
+      "label": "PD · Esforço",
+      "description": "Usado para habilidades, rituais e dano mental. Clique no valor para ajustar o máximo dentro do orçamento PV + PD.",
+      "type": "resource",
+      "default": 12,
+      "color": "cobalto",
+      "recover": {
+        "rest": "longo",
+        "amount": "tudo"
+      }
+    },
+    {
+      "id": "armadura",
+      "key": "armadura",
+      "label": "Armadura · RD",
+      "description": "Redução de Dano físico fixa (não reduz PD, paranormal, veneno ou asfixia). Leve: RD 1–2 · Pesada: RD 3–4 (−1d6 em Acrobacia e Furtividade).",
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 30,
+      "integer": true,
+      "emblem": "escudo"
+    },
+    {
+      "id": "recurso_perfil",
+      "key": "recurso_perfil",
+      "label": "Recurso do perfil",
+      "description": "Espaços de Ímpeto (Executor, até 3), marcadores de Avaliação (Analista, até 2) ou Prontidão (Vigilante, até 3).",
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 3,
+      "integer": true,
+      "display": "marcadores",
+      "recover": {
+        "rest": "curto",
+        "amount": "tudo"
+      }
+    },
+    {
+      "id": "condicoes",
+      "key": "condicoes",
+      "label": "Condições",
+      "type": "select",
+      "multiple": true,
+      "options": [
+        {
+          "value": "morrendo",
+          "label": "Morrendo"
+        },
+        {
+          "value": "inconsciente",
+          "label": "Inconsciente"
+        },
+        {
+          "value": "enlouquecendo",
+          "label": "Enlouquecendo"
+        },
+        {
+          "value": "abalado",
+          "label": "Abalado"
+        },
+        {
+          "value": "agarrado",
+          "label": "Agarrado"
+        },
+        {
+          "value": "atordoado",
+          "label": "Atordoado"
+        },
+        {
+          "value": "caido",
+          "label": "Caído"
+        },
+        {
+          "value": "cego",
+          "label": "Cego"
+        },
+        {
+          "value": "desprevenido",
+          "label": "Desprevenido"
+        },
+        {
+          "value": "exausto",
+          "label": "Exausto"
+        },
+        {
+          "value": "ferido",
+          "label": "Ferido"
+        },
+        {
+          "value": "invisivel",
+          "label": "Invisível"
+        },
+        {
+          "value": "paralisado",
+          "label": "Paralisado"
+        },
+        {
+          "value": "sangrando",
+          "label": "Sangrando"
+        }
+      ],
+      "default": []
+    },
+    {
+      "id": "orcamento_pv_pd",
+      "key": "orcamento_pv_pd",
+      "label": "Orçamento PV + PD",
+      "description": "Físico (faces) + Emoção (faces) + 6 × Nível. Distribua livremente entre PV máx e PD máx.",
+      "type": "computed",
+      "formula": "@fisico + @emocao + 6 * @nivel"
+    },
+    {
+      "id": "pv_pd_usados",
+      "key": "pv_pd_usados",
+      "label": "Distribuído (PV + PD)",
+      "type": "computed",
+      "formula": "@pv.max + @pd.max"
+    },
+    {
+      "id": "pv_pd_saldo",
+      "key": "pv_pd_saldo",
+      "label": "Falta distribuir",
+      "description": "0 indica que o orçamento de PV + PD está fechado.",
+      "type": "computed",
+      "formula": "@orcamento_pv_pd - @pv_pd_usados"
+    },
+    {
+      "id": "passos_usados",
+      "key": "passos_usados",
+      "label": "Passos gastos",
+      "description": "d4 = 0, d6 = 1, d8 = 2, d10 = 3, d12 = 4 (soma as 20 perícias e as extras).",
+      "type": "computed",
+      "formula": "(@acrobacia_dado + @atletismo_dado + @crime_dado + @furtividade_dado + @luta_dado + @pontaria_dado + @vigor_dado + @aptidao_dado + @ocultismo_dado + @inspecionar_dado + @medicina_dado + @tecnologia_dado + @percepcao_dado + @sobrevivencia_dado + @animais_dado + @disciplina_dado + @enganacao_dado + @intimidar_dado + @intuicao_dado + @persuasao_dado - 80) / 2 + sum((@pericias_extras.dado - 4) / 2)"
+    },
+    {
+      "id": "passos_limite",
+      "key": "passos_limite",
+      "label": "Orçamento de passos",
+      "description": "Mente (faces) + 2 × Nível.",
+      "type": "computed",
+      "formula": "@mente + 2 * @nivel"
+    },
+    {
+      "id": "passo_teto",
+      "key": "passo_teto",
+      "label": "Teto do nível (d)",
+      "description": "Nível 1–4: máx. d8 · Nível 5–7: máx. d10 · Nível 8–10: máx. d12.",
+      "type": "computed",
+      "formula": "if(@nivel <= 4, 8, if(@nivel <= 7, 10, 12))"
+    },
+    {
+      "id": "acrobacia_dado",
+      "key": "acrobacia_dado",
+      "label": "Acrobacia — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "acrobacia",
+      "key": "acrobacia",
+      "label": "Acrobacia",
+      "description": "Ginástica, parkour, equilíbrio, saltos e manobras acrobáticas. Armadura Pesada (RD 3–4): −1d6.",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": [
+        "fisico",
+        "acrobacia_dado"
+      ]
+    },
+    {
+      "id": "atletismo_dado",
+      "key": "atletismo_dado",
+      "label": "Atletismo — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "atletismo",
+      "key": "atletismo",
+      "label": "Atletismo",
+      "description": "Correr, saltar, escalar muros, nadar, forçar portas e levantar peso.",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": [
+        "fisico",
+        "atletismo_dado"
+      ]
+    },
+    {
+      "id": "crime_dado",
+      "key": "crime_dado",
+      "label": "Crime — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "crime",
+      "key": "crime",
+      "label": "Crime",
+      "description": "Furtar objetos, abrir fechaduras, arrombar trancas e falsificar documentos.",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": [
+        "fisico",
+        "crime_dado"
+      ]
+    },
+    {
+      "id": "furtividade_dado",
+      "key": "furtividade_dado",
+      "label": "Furtividade — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "furtividade",
+      "key": "furtividade",
+      "label": "Furtividade",
+      "description": "Esconder-se nas sombras e mover-se sem ser visto ou ouvido. Armadura Pesada (RD 3–4): −1d6.",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": [
+        "fisico",
+        "furtividade_dado"
+      ]
+    },
+    {
+      "id": "luta_dado",
+      "key": "luta_dado",
+      "label": "Luta — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "luta",
+      "key": "luta",
+      "label": "Luta",
+      "description": "Atacar desarmado ou com armas corpo a corpo (facas, bastões, bokken).",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": [
+        "fisico",
+        "luta_dado"
+      ]
+    },
+    {
+      "id": "pontaria_dado",
+      "key": "pontaria_dado",
+      "label": "Pontaria — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "pontaria",
+      "key": "pontaria",
+      "label": "Pontaria",
+      "description": "Armas de arremesso ou disparo (arco, estilingue, armas de fogo).",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": [
+        "fisico",
+        "pontaria_dado"
+      ]
+    },
+    {
+      "id": "vigor_dado",
+      "key": "vigor_dado",
+      "label": "Vigor — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "vigor",
+      "key": "vigor",
+      "label": "Vigor",
+      "description": "Fôlego, resistir a venenos, cansaço e suportar ferimentos.",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": [
+        "fisico",
+        "vigor_dado"
+      ]
+    },
+    {
+      "id": "aptidao_dado",
+      "key": "aptidao_dado",
+      "label": "Aptidão — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "aptidao",
+      "key": "aptidao",
+      "label": "Aptidão",
+      "description": "Conhecimento aprofundado num campo (Artes, Erudição, Folclore, Guerra, Sociedade, Religião). Campos adicionais vão na lista de Aptidões abaixo.",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": [
+        "mente",
+        "aptidao_dado"
+      ]
+    },
+    {
+      "id": "ocultismo_dado",
+      "key": "ocultismo_dado",
+      "label": "Ocultismo — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "ocultismo",
+      "key": "ocultismo",
+      "label": "Ocultismo",
+      "description": "O paranormal: maldições, entidades e manifestações do Outro Lado.",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": [
+        "mente",
+        "ocultismo_dado"
+      ]
+    },
+    {
+      "id": "inspecionar_dado",
+      "key": "inspecionar_dado",
+      "label": "Inspecionar — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "inspecionar",
+      "key": "inspecionar",
+      "label": "Inspecionar",
+      "description": "Pesquisar documentos, arquivos e registros; analisar pistas (Investigação).",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": [
+        "mente",
+        "inspecionar_dado"
+      ]
+    },
+    {
+      "id": "medicina_dado",
+      "key": "medicina_dado",
+      "label": "Medicina — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "medicina",
+      "key": "medicina",
+      "label": "Medicina",
+      "description": "Primeiros socorros, tratamentos, estabilizar feridos e preparar remédios.",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": [
+        "mente",
+        "medicina_dado"
+      ]
+    },
+    {
+      "id": "tecnologia_dado",
+      "key": "tecnologia_dado",
+      "label": "Tecnologia — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "tecnologia",
+      "key": "tecnologia",
+      "label": "Tecnologia",
+      "description": "Operar aparelhos; consertar ou improvisar itens e ferramentas (Ofício).",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": [
+        "mente",
+        "tecnologia_dado"
+      ]
+    },
+    {
+      "id": "percepcao_dado",
+      "key": "percepcao_dado",
+      "label": "Percepção — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "percepcao",
+      "key": "percepcao",
+      "label": "Percepção",
+      "description": "Notar detalhes pela visão, audição e olfato; vigiar e revistar.",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": [
+        "mente",
+        "percepcao_dado"
+      ]
+    },
+    {
+      "id": "sobrevivencia_dado",
+      "key": "sobrevivencia_dado",
+      "label": "Sobrevivência — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "sobrevivencia",
+      "key": "sobrevivencia",
+      "label": "Sobrevivência",
+      "description": "Orientar-se sem mapa, rastrear e lidar com ambientes hostis.",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": [
+        "mente",
+        "sobrevivencia_dado"
+      ]
+    },
+    {
+      "id": "animais_dado",
+      "key": "animais_dado",
+      "label": "Animais — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "animais",
+      "key": "animais",
+      "label": "Animais",
+      "description": "Manejar e acalmar animais; lidar com cães, cavalos e feras (Adestramento).",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": [
+        "emocao",
+        "animais_dado"
+      ]
+    },
+    {
+      "id": "disciplina_dado",
+      "key": "disciplina_dado",
+      "label": "Disciplina — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "disciplina",
+      "key": "disciplina",
+      "label": "Disciplina",
+      "description": "Concentrar, meditar, manter a calma e resistir a traumas e sustos (Vontade).",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": [
+        "emocao",
+        "disciplina_dado"
+      ]
+    },
+    {
+      "id": "enganacao_dado",
+      "key": "enganacao_dado",
+      "label": "Enganação — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "enganacao",
+      "key": "enganacao",
+      "label": "Enganação",
+      "description": "Mentir, blefar, disfarçar-se, atuar e seduzir.",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": [
+        "emocao",
+        "enganacao_dado"
+      ]
+    },
+    {
+      "id": "intimidar_dado",
+      "key": "intimidar_dado",
+      "label": "Intimidar — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "intimidar",
+      "key": "intimidar",
+      "label": "Intimidar",
+      "description": "Assustar, impor respeito ou coagir.",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": [
+        "emocao",
+        "intimidar_dado"
+      ]
+    },
+    {
+      "id": "intuicao_dado",
+      "key": "intuicao_dado",
+      "label": "Intuição — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "intuicao",
+      "key": "intuicao",
+      "label": "Intuição",
+      "description": "Sexto sentido para intenções, mentiras e o clima do ambiente.",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": [
+        "emocao",
+        "intuicao_dado"
+      ]
+    },
+    {
+      "id": "persuasao_dado",
+      "key": "persuasao_dado",
+      "label": "Persuasão — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "persuasao",
+      "key": "persuasao",
+      "label": "Persuasão",
+      "description": "Convencer com argumentos, educação e lábia (Diplomacia).",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": [
+        "emocao",
+        "persuasao_dado"
+      ]
+    },
+    {
+      "id": "pericias_extras",
+      "key": "pericias_extras",
+      "label": "Aptidões e perícias extras",
+      "description": "Adicione campos de Aptidão (Artes, Erudição, Folclore, Guerra, Sociedade, Religião) ou perícias do catálogo (Reflexos, Ciências, Investigação).",
+      "type": "list",
+      "itemFields": [
+        {
+          "id": "nome",
+          "key": "nome",
+          "label": "Perícia / Aptidão",
+          "type": "text"
+        },
+        {
+          "id": "base",
+          "key": "base",
+          "label": "Atributo",
+          "type": "select",
+          "options": [
+            {
+              "value": "fisico",
+              "label": "Físico"
+            },
+            {
+              "value": "mente",
+              "label": "Mente"
+            },
+            {
+              "value": "emocao",
+              "label": "Emoção"
+            }
+          ],
+          "default": "mente"
+        },
+        {
+          "id": "dado",
+          "key": "dado",
+          "label": "Dado",
+          "type": "select",
+          "display": "dado",
+          "options": [
+            {
+              "value": "d4",
+              "label": "d4",
+              "number": 4
+            },
+            {
+              "value": "d6",
+              "label": "d6",
+              "number": 6
+            },
+            {
+              "value": "d8",
+              "label": "d8",
+              "number": 8
+            },
+            {
+              "value": "d10",
+              "label": "d10",
+              "number": 10
+            },
+            {
+              "value": "d12",
+              "label": "d12",
+              "number": 12
+            }
+          ],
+          "default": "d4"
+        },
+        {
+          "id": "teste",
+          "key": "teste",
+          "label": "Rolagem",
+          "type": "dice",
+          "default": "1d6+1d4"
+        }
+      ]
+    },
+    {
+      "id": "ataques",
+      "key": "ataques",
+      "label": "Ataques e armas",
+      "type": "list",
+      "attack": {
+        "roll": "teste",
+        "damage": "dano"
+      },
+      "itemFields": [
+        {
+          "id": "nome",
+          "key": "nome",
+          "label": "Arma / Ataque",
+          "type": "text"
+        },
+        {
+          "id": "teste",
+          "key": "teste",
+          "label": "Teste",
+          "type": "dice",
+          "default": "1d6+1d4"
+        },
+        {
+          "id": "dano",
+          "key": "dano",
+          "label": "Dano",
+          "type": "dice",
+          "default": "1d6"
+        },
+        {
+          "id": "critico",
+          "key": "critico",
+          "label": "Crítico",
+          "type": "text"
+        },
+        {
+          "id": "foto",
+          "key": "foto",
+          "label": "Imagem",
+          "type": "text"
+        },
+        {
+          "id": "descricao",
+          "key": "descricao",
+          "label": "Tipo, alcance, cargas e notas",
+          "type": "longtext"
+        }
+      ]
+    },
+    {
+      "id": "habilidades",
+      "key": "habilidades",
+      "label": "Habilidades",
+      "type": "list",
+      "display": "cartoes",
+      "itemFields": [
+        {
+          "id": "nome",
+          "key": "nome",
+          "label": "Habilidade",
+          "type": "text"
+        },
+        {
+          "id": "custo",
+          "key": "custo",
+          "label": "Custo",
+          "type": "text"
+        },
+        {
+          "id": "caixas",
+          "key": "caixas",
+          "label": "Usos",
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "max": 10,
+          "integer": true,
+          "display": "marcadores"
+        },
+        {
+          "id": "elemento",
+          "key": "elemento",
+          "label": "Elemento",
+          "type": "select",
+          "options": [
+            {
+              "value": "nenhum",
+              "label": "Nenhum"
+            },
+            {
+              "value": "hemogeia",
+              "label": "Hemogeia"
+            },
+            {
+              "value": "talasso",
+              "label": "Talasso"
+            },
+            {
+              "value": "entropia",
+              "label": "Entropia"
+            },
+            {
+              "value": "abscondito",
+              "label": "Abscôndito"
+            },
+            {
+              "value": "cataclise",
+              "label": "Catáclise"
+            },
+            {
+              "value": "vetor",
+              "label": "Vetor"
+            },
+            {
+              "value": "parallax",
+              "label": "Parallax"
+            }
+          ],
+          "default": "nenhum"
+        },
+        {
+          "id": "descricao",
+          "key": "descricao",
+          "label": "Descrição",
+          "type": "longtext"
+        }
+      ]
+    },
+    {
+      "id": "rituais",
+      "key": "rituais",
+      "label": "Rituais e itens anômalos",
+      "type": "list",
+      "display": "cartoes",
+      "itemFields": [
+        {
+          "id": "nome",
+          "key": "nome",
+          "label": "Nome",
+          "type": "text"
+        },
+        {
+          "id": "tipo",
+          "key": "tipo",
+          "label": "Tipo",
+          "type": "text"
+        },
+        {
+          "id": "custo",
+          "key": "custo",
+          "label": "Custo",
+          "type": "text"
+        },
+        {
+          "id": "elemento",
+          "key": "elemento",
+          "label": "Elemento",
+          "type": "select",
+          "options": [
+            {
+              "value": "nenhum",
+              "label": "Nenhum"
+            },
+            {
+              "value": "hemogeia",
+              "label": "Hemogeia"
+            },
+            {
+              "value": "talasso",
+              "label": "Talasso"
+            },
+            {
+              "value": "entropia",
+              "label": "Entropia"
+            },
+            {
+              "value": "abscondito",
+              "label": "Abscôndito"
+            },
+            {
+              "value": "cataclise",
+              "label": "Catáclise"
+            },
+            {
+              "value": "vetor",
+              "label": "Vetor"
+            },
+            {
+              "value": "parallax",
+              "label": "Parallax"
+            }
+          ],
+          "default": "nenhum"
+        },
+        {
+          "id": "foto",
+          "key": "foto",
+          "label": "Imagem",
+          "type": "text"
+        },
+        {
+          "id": "descricao",
+          "key": "descricao",
+          "label": "Descrição",
+          "type": "longtext"
+        }
+      ]
+    },
+    {
+      "id": "equipamentos",
+      "key": "equipamentos",
+      "label": "Equipamentos",
+      "type": "list",
+      "itemFields": [
+        {
+          "id": "nome",
+          "key": "nome",
+          "label": "Item",
+          "type": "text"
+        },
+        {
+          "id": "categoria",
+          "key": "categoria",
+          "label": "Categoria",
+          "type": "text"
+        },
+        {
+          "id": "alcance",
+          "key": "alcance",
+          "label": "Alcance / Doses",
+          "type": "text"
+        },
+        {
+          "id": "cargas",
+          "key": "cargas",
+          "label": "Cargas",
+          "type": "number",
+          "min": 0,
+          "integer": true
+        },
+        {
+          "id": "foto",
+          "key": "foto",
+          "label": "Imagem",
+          "type": "text"
+        },
+        {
+          "id": "descricao",
+          "key": "descricao",
+          "label": "Descrição",
+          "type": "longtext"
+        }
+      ]
+    },
+    {
+      "id": "relacoes",
+      "key": "relacoes",
+      "label": "Pontos de Relação",
+      "description": "O que você pensa dos outros.",
+      "type": "list",
+      "itemFields": [
+        {
+          "id": "nome",
+          "key": "nome",
+          "label": "Personagem",
+          "type": "text"
+        },
+        {
+          "id": "grau",
+          "key": "grau",
+          "label": "Grau",
+          "type": "select",
+          "options": [
+            {
+              "value": "devocao",
+              "label": "+3 · Devoção (+1d12 · 2d6 PD · ação extra)",
+              "number": 3
+            },
+            {
+              "value": "vinculo",
+              "label": "+2 · Vínculo (+1d8 · 2d4 PD)",
+              "number": 2
+            },
+            {
+              "value": "afinidade",
+              "label": "+1 · Afinidade (+1d6)",
+              "number": 1
+            },
+            {
+              "value": "neutro",
+              "label": "0 · Neutro",
+              "number": 0
+            },
+            {
+              "value": "desconfianca",
+              "label": "−1 · Desconfiança (−1 ao cooperar)",
+              "number": -1
+            },
+            {
+              "value": "rancor",
+              "label": "−2 · Rancor (−2 ao cooperar)",
+              "number": -2
+            },
+            {
+              "value": "inimizade",
+              "label": "−3 · Inimizade (−1 passo ao cooperar)",
+              "number": -3
+            }
+          ],
+          "default": "afinidade"
+        },
+        {
+          "id": "foto",
+          "key": "foto",
+          "label": "Foto",
+          "type": "text"
+        },
+        {
+          "id": "nota",
+          "key": "nota",
+          "label": "Nota",
+          "type": "longtext"
+        }
+      ]
+    },
+    {
+      "id": "vinculos",
+      "key": "vinculos",
+      "label": "Vínculos Conquistados",
+      "description": "O que os outros pensam de você.",
+      "type": "list",
+      "itemFields": [
+        {
+          "id": "nome",
+          "key": "nome",
+          "label": "Personagem",
+          "type": "text"
+        },
+        {
+          "id": "grau",
+          "key": "grau",
+          "label": "Grau",
+          "type": "select",
+          "options": [
+            {
+              "value": "devocao",
+              "label": "+3 · Devoção (+1d12 · 2d6 PD · ação extra)",
+              "number": 3
+            },
+            {
+              "value": "vinculo",
+              "label": "+2 · Vínculo (+1d8 · 2d4 PD)",
+              "number": 2
+            },
+            {
+              "value": "afinidade",
+              "label": "+1 · Afinidade (+1d6)",
+              "number": 1
+            },
+            {
+              "value": "neutro",
+              "label": "0 · Neutro",
+              "number": 0
+            },
+            {
+              "value": "desconfianca",
+              "label": "−1 · Desconfiança (−1 ao cooperar)",
+              "number": -1
+            },
+            {
+              "value": "rancor",
+              "label": "−2 · Rancor (−2 ao cooperar)",
+              "number": -2
+            },
+            {
+              "value": "inimizade",
+              "label": "−3 · Inimizade (−1 passo ao cooperar)",
+              "number": -3
+            }
+          ],
+          "default": "afinidade"
+        },
+        {
+          "id": "foto",
+          "key": "foto",
+          "label": "Foto",
+          "type": "text"
+        },
+        {
+          "id": "nota",
+          "key": "nota",
+          "label": "Nota",
+          "type": "longtext"
+        }
+      ]
+    },
+    {
+      "id": "historia",
+      "key": "historia",
+      "label": "História",
+      "type": "longtext"
+    },
+    {
+      "id": "tema",
+      "key": "tema",
+      "label": "Tema visual",
+      "type": "select",
+      "options": [
+        {
+          "value": "hemogeia",
+          "label": "Hemogeia (vermelho)"
+        },
+        {
+          "value": "talasso",
+          "label": "Talasso (azul)"
+        },
+        {
+          "value": "entropia",
+          "label": "Entropia (roxo)"
+        },
+        {
+          "value": "abscondito",
+          "label": "Abscôndito (dourado)"
+        },
+        {
+          "value": "cataclise",
+          "label": "Catáclise (rosa)"
+        },
+        {
+          "value": "vetor",
+          "label": "Vetor (verde)"
+        },
+        {
+          "value": "parallax",
+          "label": "Parallax (musgo)"
+        },
+        {
+          "value": "higan",
+          "label": "Higan (nipônico)"
+        },
+        {
+          "value": "vigilia",
+          "label": "Espectral"
+        },
+        {
+          "value": "abismo",
+          "label": "Abismo (Cthulhu)"
+        },
+        {
+          "value": "arquivox",
+          "label": "Arquivo X"
+        },
+        {
+          "value": "executor",
+          "label": "Executor (vermelho)"
+        },
+        {
+          "value": "analista",
+          "label": "Analista (azul)"
+        },
+        {
+          "value": "vigilante",
+          "label": "Vigilante (verde)"
+        },
+        {
+          "value": "classico",
+          "label": "Clássico (sépia)"
+        },
+        {
+          "value": "noir",
+          "label": "Noir (cinza)"
+        }
+      ],
+      "default": "hemogeia"
+    },
+    {
+      "id": "cor_tema",
+      "key": "cor_tema",
+      "label": "Cor personalizada",
+      "description": "Hex opcional (ex.: #d10f1f). Deixe em branco para usar a cor do tema.",
+      "type": "text"
+    },
+    {
+      "id": "estilo_faixa",
+      "key": "estilo_faixa",
+      "label": "Estilo das faixas",
+      "type": "select",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Automático (do tema)"
+        },
+        {
+          "value": "skew",
+          "label": "Inclinada"
+        },
+        {
+          "value": "reta",
+          "label": "Reta"
+        },
+        {
+          "value": "ornada",
+          "label": "Ornamentada (filetes + losangos)"
+        },
+        {
+          "value": "pincel",
+          "label": "Pincelada (rasgada)"
+        },
+        {
+          "value": "etiqueta",
+          "label": "Etiqueta [ ... ] (arquivo)"
+        },
+        {
+          "value": "tech",
+          "label": "Tech (canto cortado)"
+        },
+        {
+          "value": "glitch",
+          "label": "Glitch (chromatic)"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "id": "moldura",
+      "key": "moldura",
+      "label": "Moldura",
+      "type": "select",
+      "options": [
+        {
+          "value": "dupla",
+          "label": "Dupla"
+        },
+        {
+          "value": "simples",
+          "label": "Simples"
+        },
+        {
+          "value": "nenhuma",
+          "label": "Sem moldura"
+        }
+      ],
+      "default": "dupla"
+    },
+    {
+      "id": "estilo_retrato",
+      "key": "estilo_retrato",
+      "label": "Estilo do retrato",
+      "type": "select",
+      "options": [
+        {
+          "value": "moldura",
+          "label": "Com moldura (quadro)"
+        },
+        {
+          "value": "livre",
+          "label": "Sem moldura (PNG recortado)"
+        }
+      ],
+      "default": "moldura"
+    },
+    {
+      "id": "acabamento_dado",
+      "key": "acabamento_dado",
+      "label": "Acabamento dos dados",
+      "type": "select",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Automático (do tema)"
+        },
+        {
+          "value": "gema",
+          "label": "Gema (facetado)"
+        },
+        {
+          "value": "metal",
+          "label": "Metal (polido)"
+        },
+        {
+          "value": "neon",
+          "label": "Neon (brilho)"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "id": "retrato_zoom",
+      "key": "retrato_zoom",
+      "label": "Zoom do retrato",
+      "type": "number",
+      "default": 1,
+      "min": 1,
+      "max": 3.5
+    },
+    {
+      "id": "retrato_x",
+      "key": "retrato_x",
+      "label": "Enquadramento horizontal do retrato",
+      "type": "number",
+      "default": 50,
+      "min": 0,
+      "max": 100
+    },
+    {
+      "id": "retrato_y",
+      "key": "retrato_y",
+      "label": "Enquadramento vertical do retrato",
+      "type": "number",
+      "default": 20,
+      "min": 0,
+      "max": 100
+    },
+    {
+      "id": "retrato_flip_h",
+      "key": "retrato_flip_h",
+      "label": "Inverter retrato na horizontal",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "retrato_flip_v",
+      "key": "retrato_flip_v",
+      "label": "Inverter retrato na vertical",
+      "type": "boolean",
+      "default": false
+    }
+  ],
+  "layouts": {
+    "full": [
+      {
+        "kind": "section",
+        "title": "Atributos",
+        "display": "compacto",
+        "columns": 3,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "fisico"
+          },
+          {
+            "kind": "field",
+            "fieldId": "mente"
+          },
+          {
+            "kind": "field",
+            "fieldId": "emocao"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Ataques e armas",
+        "tab": "Combate",
+        "columns": 1,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "ataques"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Habilidades",
+        "columns": 1,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "habilidades"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Passos de perícia",
+        "tab": "Perícias",
+        "display": "compacto",
+        "columns": 3,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "passos_usados"
+          },
+          {
+            "kind": "field",
+            "fieldId": "passos_limite"
+          },
+          {
+            "kind": "field",
+            "fieldId": "passo_teto"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Perícias — Físico",
+        "display": "linhas",
+        "columns": 2,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "acrobacia_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "acrobacia"
+          },
+          {
+            "kind": "field",
+            "fieldId": "atletismo_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "atletismo"
+          },
+          {
+            "kind": "field",
+            "fieldId": "crime_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "crime"
+          },
+          {
+            "kind": "field",
+            "fieldId": "furtividade_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "furtividade"
+          },
+          {
+            "kind": "field",
+            "fieldId": "luta_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "luta"
+          },
+          {
+            "kind": "field",
+            "fieldId": "pontaria_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "pontaria"
+          },
+          {
+            "kind": "field",
+            "fieldId": "vigor_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "vigor"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Perícias — Mente",
+        "display": "linhas",
+        "columns": 2,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "aptidao_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "aptidao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "ocultismo_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "ocultismo"
+          },
+          {
+            "kind": "field",
+            "fieldId": "inspecionar_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "inspecionar"
+          },
+          {
+            "kind": "field",
+            "fieldId": "medicina_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "medicina"
+          },
+          {
+            "kind": "field",
+            "fieldId": "tecnologia_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "tecnologia"
+          },
+          {
+            "kind": "field",
+            "fieldId": "percepcao_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "percepcao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "sobrevivencia_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "sobrevivencia"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Perícias — Emoção",
+        "display": "linhas",
+        "columns": 2,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "animais_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "animais"
+          },
+          {
+            "kind": "field",
+            "fieldId": "disciplina_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "disciplina"
+          },
+          {
+            "kind": "field",
+            "fieldId": "enganacao_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "enganacao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "intimidar_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "intimidar"
+          },
+          {
+            "kind": "field",
+            "fieldId": "intuicao_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "intuicao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "persuasao_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "persuasao"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Aptidões e perícias extras",
+        "columns": 1,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "pericias_extras"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Rituais e itens anômalos",
+        "tab": "Rituais e itens",
+        "columns": 1,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "rituais"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Equipamentos",
+        "columns": 1,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "equipamentos"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Pontos de Relação",
+        "tab": "Relações",
+        "width": "metade",
+        "columns": 1,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "relacoes"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Vínculos Conquistados",
+        "width": "metade",
+        "columns": 1,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "vinculos"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Identidade",
+        "tab": "Agente",
+        "columns": 4,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "nome",
+            "span": 2
+          },
+          {
+            "kind": "field",
+            "fieldId": "perfil"
+          },
+          {
+            "kind": "field",
+            "fieldId": "nivel"
+          },
+          {
+            "kind": "field",
+            "fieldId": "vocacao",
+            "span": 4
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Orçamento de PV e PD",
+        "display": "compacto",
+        "columns": 3,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "orcamento_pv_pd"
+          },
+          {
+            "kind": "field",
+            "fieldId": "pv_pd_usados"
+          },
+          {
+            "kind": "field",
+            "fieldId": "pv_pd_saldo"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Recursos",
+        "columns": 2,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "pv"
+          },
+          {
+            "kind": "field",
+            "fieldId": "pd"
+          },
+          {
+            "kind": "field",
+            "fieldId": "armadura"
+          },
+          {
+            "kind": "field",
+            "fieldId": "recurso_perfil"
+          },
+          {
+            "kind": "field",
+            "fieldId": "ac"
+          },
+          {
+            "kind": "field",
+            "fieldId": "condicoes",
+            "span": 2
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "História",
+        "columns": 1,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "historia"
+          }
+        ]
+      }
+    ],
+    "gmSummary": [
+      "pv",
+      "pd",
+      "armadura",
+      "recurso_perfil",
+      "ac",
+      "condicoes"
+    ],
+    "side": [
+      "Atributos"
+    ]
+  },
+  "codex": [
+    {
+      "id": "regras-teste",
+      "title": "Como rolar testes",
+      "category": "Regras",
+      "body": "## O Teste\n\nRole o dado do **Atributo** + o dado da **Perícia** e some os dois resultados. Igual ou acima da **DT** (padrão **7**) = sucesso.\n\n- **Dados de passo:** `d4` → `d6` → `d8` → `d10` → `d12`.\n- **Passos temporários:** use **+1 passo** ou **−1 passo** na barra da ficha para alterar o dado principal na próxima rolagem.\n- **Crítico:** dados iguais acima do limiar da arma (ex.: `dados iguais > 6` ou `> 7`).\n- **Dano com RA:** armas corpo a corpo costumam somar a **RA** (ex.: `1d6 + RA`).\n\n## Testes de Morte\n\nQuando seus **PV chegam a 0**, você fica [[Morrendo]]. Com habilidades como *Tenacidade*, continua agindo no turno em que cai a 0 PV e só rola teste de morte se sofrer dano novamente."
+    },
+    {
+      "id": "guia-criacao",
+      "title": "Guia de criação",
+      "category": "Regras",
+      "body": "## Passo a passo (Nível 2 padrão)\n\n1. **Nome e Perfil:** escolha **Executor** (Ímpeto), **Analista** (Avaliação) ou **Vigilante** (Prontidão). Concede a **Habilidade Base** e, no Nível 2, mais **1 Secundária**.\n2. **Vocação:** o talento do personagem (não a profissão). Concede **1 Habilidade Ativa**, **1 Passiva** e define os **itens iniciais**.\n3. **Nível:** experiência geral de **1 a 10**.\n4. **Atributos:** Físico, Mente e Emoção começam em **d6**. Você recebe **2 passos**:\n   - **Equilibrado:** dois `d8` e um `d6`.\n   - **Focado:** um `d10` e dois `d6`.\n5. **Perícias:** as 20 perícias começam em **d4**. Você tem **Mente + 2 × Nível** passos (ex.: Nível 2 com Mente `d6` = 10 passos; `d8` = 12 passos).\n   - **Teto por nível:** Nível 1–4 = `d8` · Nível 5–7 = `d10` · Nível 8–10 = `d12`.\n6. **PV e PD:** some **Físico (faces) + Emoção (faces) + 6 × Nível** e distribua livremente entre PV máximos e PD máximos.\n7. **Habilidades:** reúna na aba **Combate** as habilidades do Perfil (Base + Secundária) e da Vocação (Ativa + Passiva)."
+    },
+    {
+      "id": "regras-armadura",
+      "title": "Armadura e Redução de Dano",
+      "category": "Regras",
+      "body": "A armadura funciona como **RD fixa**: subtraia o valor direto do **dano físico** sofrido.\n\n- Não altera a dificuldade de acerto e não se desgasta.\n- **Não reduz** dano mental (**PD**), paranormal, veneno ou asfixia.\n\n| Tipo | RD | Penalidade |\n| --- | --- | --- |\n| Leve | 1–2 | Nenhuma |\n| Pesada | 3–4 | `−1d6` em Acrobacia e Furtividade |"
+    },
+    {
+      "id": "regras-relacoes",
+      "title": "Relações e Vínculos",
+      "category": "Regras",
+      "body": "## Pontos de Relação (o que você pensa dos outros) e Vínculos Conquistados (o que pensam de você)\n\n| Grau | Nome | Efeito |\n| --- | --- | --- |\n| **+3** | Devoção | `+1d12` · `2d6 PD` · ação extra |\n| **+2** | Vínculo | `+1d8` · `2d4 PD` |\n| **+1** | Afinidade | `+1d6` |\n| **0** | Neutro | Sem modificador |\n| **−1** | Desconfiança | `−1` ao cooperar |\n| **−2** | Rancor | `−2` ao cooperar |\n| **−3** | Inimizade | `−1 passo` ao cooperar |"
+    },
+    {
+      "id": "perfil-executor",
+      "title": "Executor (Ímpeto)",
+      "category": "Perfis",
+      "body": "## Habilidade Base — Ímpeto\n\n**Barra de Ímpeto com 3 espaços.** Sempre que você **falha** em um teste, preenche 1 espaço. No seu turno, apague espaços preenchidos para impulsionar suas ações:\n\n- **1 espaço:** soma `+1d4` em um teste.\n- **2 espaços:** soma `+1d8` em um teste (ou **+1 passo** num atributo até o fim da cena).\n- **3 espaços:** realiza uma **ação adicional** completa no turno.\n\n## Habilidades Secundárias\n\n- **Carregar Ímpeto** (`2 PD`): uma vez por rodada, gaste `2 PD` para preencher **1 espaço** de Ímpeto por conta própria, sem precisar falhar antes. *(Aprimorada: sem limite por rodada.)*\n- **Tenacidade** (*Passiva*): recebe `+1d4` em **testes de morte** e continua agindo normalmente no turno em que sua vida chega a **0 PV** — só rola teste de morte se sofrer dano novamente.\n- **Resoluto** (*Passiva*): concede `+1d4` em testes de **Disciplina** para resistir a medo, pânico ou paralisia.\n- **Ataque Impulsivo** (`1 Espaço`): sempre que apagar ao menos 1 espaço de Ímpeto para turbinar um ataque, soma o **dado bônus** diretamente no **dano** do golpe.\n- **Arrancada Sob Pressão** (`2 PD · Reação`): quando uma ameaça surge ou tenta fugir, gaste `2 PD` para se deslocar até ela (ou para longe) antes que os outros reajam, ganhando `+1d4` no próximo **teste físico**."
+    },
+    {
+      "id": "perfil-analista",
+      "title": "Analista (Avaliação)",
+      "category": "Perfis",
+      "body": "## Habilidade Base — Avaliação (`2 PD · ação`)\n\nGaste **uma ação** e `2 PD` para observar um ser ou ambiente. Você recebe `2d4` para usar em testes relativos a ele — como quiser: `+1d4` + `+1d4` num teste, ou `+1d4` em dois testes. Não acumula mais que **dois dados bônus** por esta habilidade.\n\n## Habilidades Secundárias\n\n- **Leitura de Combate** (*Passiva*): sempre que gasta uma ação para **se defender** ou **esquivar** em combate, ganha **+1 marcador** de Avaliação (`1d4`) automaticamente contra o inimigo.\n- **Amor pela Descoberta** (*Passiva*): recupera **1 PD** sempre que examina um ponto de interesse relevante e descobre uma **pista nova**. *(Aprimorada: recupera 2 PD.)*\n- **Olhar Infalível** (`2 PD`): em um teste de **Inspecionar** ou **Percepção**, gaste `2 PD` para **rolar novamente** um dos dados. *(Aprimorada: de graça uma vez por teste.)*\n- **Apontar Brecha** (`1 Marcador · Livre`): quando um aliado em alcance curto testar ou atacar um alvo que você já **avaliou**, gaste **1 marcador** para passar o dado bônus (`+1d4`) ao teste dele.\n- **Mente Fria** (`2 PD · Reação`): ao precisar de um teste de **Disciplina** para resistir ao medo ou à presença de um monstro, gaste `2 PD` para usar **Mente** no lugar de **Emoção**."
+    },
+    {
+      "id": "perfil-vigilante",
+      "title": "Vigilante (Prontidão)",
+      "category": "Perfis",
+      "body": "## Habilidade Base — Prontidão (`2 PD`)\n\nGaste `2 PD` para ativar um efeito:\n\n- **Agir na Brecha:** interrompe a ordem da rodada e age imediatamente, fora do seu turno.\n- **Segunda Chance:** você ou um aliado próximo **rerrola um dado** (desde que o original não tenha sido `1`).\n\n## Habilidades Secundárias\n\n- **Guardião** (`2 PD · Reação`): quando um aliado em alcance curto for alvo de ataque ou efeito nocivo, gaste `2 PD` para entrar na frente e **receber o dano** no lugar dele (aplicando suas próprias reduções).\n- **Casca Grossa** (`3 PD · Reação`): ao sofrer dano físico, fecha a guarda e **reduz o dano** sofrido em `1d8 + 2`.\n- **Inquebrável** (*Passiva*): **Redução de Dano 3** constante contra qualquer dano físico mundano.\n- **Esquiva** (`2 PD · Reação`): ao ser alvo de ataque, queda ou armadilha, gaste `2 PD` para somar `+1d6` em **Reflexos** ou **Acrobacia**.\n- **Dedicado** (`2 PD`): uma vez por cena, ao falhar num teste de perícia ligado à sua **especialidade**, gaste `2 PD` para **rolar novamente**.\n- **Sentinela** (*Passiva*): nunca é pego desprevenido no início de uma cena de perigo e recebe `+1d4` em **Percepção** ou **Reflexos** para agir primeiro.\n- **Tiro de Cobertura** (`2 PD · Reação`): quando um aliado em alcance curto for atacado e você empunhar arma à distância, gaste `2 PD` para impor **−1 passo** no ataque da ameaça.\n- **Passo Recuado** (`2 PD · Reação`): quando um inimigo terminar o movimento perto de você, gaste `2 PD` para se afastar (deslocamento curto) sem provocar ataques de oportunidade e ganhar `+1d4` em Furtividade até o próximo turno.\n- **Aviso Rápido** (`1 PD`): ao passar em **Percepção** ou **Intuição** para notar armadilha, mentira ou ameaça escondida, gaste `1 PD` para dar `+1d4` a todos os aliados no primeiro teste de reação."
+    },
+    {
+      "id": "ref-pericias",
+      "title": "Referência de Perícias",
+      "category": "Perícias",
+      "body": "## Físico\n- **Acrobacia:** ginástica, parkour, equilíbrio, saltos e manobras acrobáticas.\n- **Atletismo:** correr, saltar, escalar muros, nadar, forçar portas e levantar peso.\n- **Crime:** furtar objetos, abrir fechaduras, arrombar trancas e falsificar documentos.\n- **Furtividade:** esconder-se nas sombras e mover-se sem ser visto ou ouvido.\n- **Luta:** atacar desarmado ou com armas corpo a corpo.\n- **Pontaria:** armas de arremesso ou disparo.\n- **Reflexos** *(extra)*: reagir rápido, esquivar e defender-se de surpresas e emboscadas.\n- **Vigor:** fôlego, resistir a venenos, cansaço e suportar ferimentos.\n\n## Mente\n- **Aptidão:** conhecimento aprofundado num campo (**Artes, Erudição, Folclore, Guerra, Sociedade, Religião** — cada campo conta como 1 perícia à parte).\n- **Ciências** *(extra)*: química, física, biologia e conhecimentos científicos.\n- **Inspecionar:** pesquisar documentos, arquivos e registros; analisar pistas.\n- **Investigação** *(extra)*: examinar cenas, deduzir, cruzar informações e seguir rastros.\n- **Medicina:** primeiros socorros, tratamentos, estabilizar feridos e preparar remédios.\n- **Ocultismo:** o paranormal: maldições, entidades e manifestações do Outro Lado.\n- **Percepção:** notar detalhes pela visão, audição e olfato; vigiar e revistar.\n- **Sobrevivência:** orientar-se sem mapa, rastrear e lidar com ambientes hostis.\n- **Tecnologia:** operar aparelhos; consertar ou improvisar itens e ferramentas (Ofício).\n\n## Emoção\n- **Animais / Adestramento:** manejar e acalmar animais; lidar com cães, cavalos e feras.\n- **Artes** *(extra)*: música, dança, escrita, pintura, caligrafia e atuação.\n- **Disciplina:** concentrar, meditar, manter a calma e resistir a traumas e sustos (Vontade).\n- **Enganação:** mentir, blefar, disfarçar-se, atuar e seduzir.\n- **Intimidar:** assustar, impor respeito ou coagir.\n- **Intuição:** sexto sentido para intenções, mentiras e o clima do ambiente.\n- **Persuasão:** convencer com argumentos, educação e lábia (Diplomacia).\n- **Religião** *(extra)*: ritos, crenças, teologia, cerimônias e tradições religiosas."
+    },
+    {
+      "id": "elementos-umbral",
+      "title": "Elementos do Umbral",
+      "category": "Umbral",
+      "body": "Os sete elementos do Umbral em **Ordem Paranormal 2 - Mysterium**:\n\n- **Hemogeia** — circulação, coágulo, sanguinário, hemóvoro.\n- **Talasso** — abissal, anfíbio, maré, profundo.\n- **Entropia** — corrosão, cinza, decadência, ruína.\n- **Abscôndito** — vulto, sussurro, oculto, véu.\n- **Catáclise** — ruptura, ígneo, impacto, tempestade.\n- **Vetor** — cinético, enxame, pulso, condutor.\n- **Parallax** — distorção, espelho, paradoxo, anomalia."
+    },
+    {
+      "id": "escala-perigo",
+      "title": "Escala de Perigo (Criaturas)",
+      "category": "Umbral",
+      "body": "Criaturas do Umbral não usam **PD** — o ritmo delas vem do ciclo de rodadas e da **Condição de Banimento / Exorcismo**.\n\n| Grau | Nome | Nível sugerido | Descrição |\n| --- | --- | --- | --- |\n| **I** | Incidente | 1–4 | Manifestação básica do Umbral; perigosa, mas enfrentável de frente. |\n| **II** | Ameaça | 5–8 | O Umbral age de forma ativa: caça, manipula, contamina e domina territórios. |\n| **III** | Colapso | 9–12 | A realidade ao redor começa a falhar; a criatura deforma regiões inteiras. |\n| **IV** | Ruína | 13–16 | Deixa de ser ameaça e vira fenômeno; sobreviver já é vitória. |\n| **V** | Cataclismo | 17–19 | Manifestação absoluta de um elemento; distorções globais. |\n| **VI** | Apocalipse | 20+ | O mundo não sobrevive à presença dela — é reescrito. |"
+    },
+    {
+      "id": "itens-exemplo",
+      "title": "Itens de exemplo",
+      "category": "Equipamentos",
+      "body": "| Item | Tipo | Dano / Detalhe | Crítico / Alcance | Efeito |\n| --- | --- | --- | --- | --- |\n| **Bokken de Carvalho** | Arma corpo a corpo | `1d6 + RA` | dados iguais > 6 · Curto | Espada de madeira de treino. |\n| **Arco Desmontável** | Arma à distância | `1d8` | dados iguais > 7 · Longo | Dobra em três partes (1 ação para montar/desmontar). |\n| **Kit de Primeiros Socorros** | Consumível | 3 Doses | — | 1 dose + 1 ação: cura `1d6+2 PV` em aliado adjacente. |\n| **Lanterna Tática** | Utensílio | Médio | — | Ilumina um cone à frente; `+1d4` em Percepção no escuro. |\n| **Colete de Kevlar** | Vestimenta | RD 2 | — | Reduz dano físico recebido em 2. Pesado: −1 em Furtividade. |\n| **Sal Grosso Bento** | Consumível | 5 Doses | — | Linha de sal barra criaturas do Outro Lado por 1 rodada. |"
+    },
+    {
+      "id": "cond-morrendo",
+      "title": "Morrendo",
+      "category": "Condições",
+      "body": "Ao chegar a **0 PV**, o agente fica em risco de morte. Com habilidades como *Tenacidade*, pode agir no turno em que cai a 0 PV e só rola teste de morte se sofrer dano novamente."
+    }
+  ],
+  "bestiary": [
+    {
+      "id": "afogado",
+      "name": "Afogado",
+      "kind": "Morto-vivo / Água · Capanga · Nível 2",
+      "hp": 10,
+      "initiative": "1d8+1d4",
+      "stats": [
+        {
+          "label": "Escala de Perigo",
+          "value": "I — Incidente"
+        },
+        {
+          "label": "Elementos",
+          "value": "Talasso"
+        },
+        {
+          "label": "Físico",
+          "value": "d8"
+        },
+        {
+          "label": "Mente",
+          "value": "d4"
+        },
+        {
+          "label": "Emoção",
+          "value": "d4"
+        },
+        {
+          "label": "Condição de Banimento",
+          "value": "Afastar da água ou destruir o corpo"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "garras",
+          "name": "Garras",
+          "roll": "1d8+1d6",
+          "damage": "1d6+1",
+          "notes": "Corpo a corpo · RA+1 — golpe rasgando com as mãos encharcadas de lodo."
+        },
+        {
+          "id": "afogar",
+          "name": "Afogar",
+          "roll": "1d8+1d6",
+          "notes": "Corpo a corpo · agarra e empurra a vítima contra a água (perde 6 PV/rodada)."
+        }
+      ],
+      "text": "Uma forma rastejante coberta de lama e vegetação, com a pele tão encharcada que se desfaz — da boca e dos olhos abertos verte água e lodo.\n\n## Estratégia\nPerto de água, avança na pessoa mais próxima: tenta feri-la (**Garras**) e afogá-la (**Afogar**). Longe de água, simplesmente espanca até a morte.\n\n## Poderes\n- **Afogar:** agarra e empurra a vítima contra a água. Enquanto agarrada, a vítima só pode tentar escapar e perde `6 PV` no fim de cada rodada. **Escapar:** na fase de ataque, teste de Acrobacia ou Luta oposto à Luta do Afogado com **−1 passo**.\n- **Anfíbio (Passiva):** só pode usar Afogar perto de um corpo d'água. Enquanto agarra uma vítima, não pode fazer outras ações."
+    }
+  ]
+}

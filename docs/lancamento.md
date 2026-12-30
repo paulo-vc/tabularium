@@ -1,25 +1,18 @@
 # Lançamento da v0.1
 
-Roteiro dos passos fora do código. A ordem importa: o repositório da comunidade e a versão web precisam existir antes de anunciar.
+Roteiro dos passos fora do código. A ordem importa: o catálogo da comunidade e a versão web precisam existir antes de anunciar.
 
-## 1. Repositório da comunidade (`paulo-vc/tabula-templates`)
+## 1. Catálogo da comunidade
 
-O nome está fixo no app (`apps/web/src/app/registry.ts`).
+Fica na pasta [`catalogo/`](../catalogo/) desde a 1.5.0 (ADR 0015); antes, era o repositório `tabula-templates`, criado neste passo. O formulário de publicação precisa da etiqueta e da permissão para abrir PRs:
 
 ```bash
-gh repo create paulo-vc/tabula-templates --public --description "Sistemas da comunidade para o Tabula RPG"
-gh repo clone paulo-vc/tabula-templates ../tabula-templates
-pnpm --filter @tabula/registry export ../tabula-templates
-cd ../tabula-templates
-node scripts/tabula-registry.mjs add ../tabularium/packages/templates/community/dualidade.json paulo-vc
-node scripts/tabula-registry.mjs index
-git add -A && git commit -m "Esqueleto do repositório e Dualidade" && git push
 gh label create publicar --color 5319e7 --description "Pedido de publicação de sistema"
-gh api -X PUT repos/paulo-vc/tabula-templates/actions/permissions/workflow \
-  -f default_workflow_permissions=write -F can_approve_pull_request_reviews=true
+gh api -X PUT repos/paulo-vc/tabularium/actions/permissions/workflow \
+  -f default_workflow_permissions=read -F can_approve_pull_request_reviews=true
 ```
 
-Conferir: `https://cdn.jsdelivr.net/gh/paulo-vc/tabula-templates@main/index.json` mostra a Dualidade, e "Explorar comunidade" no app a lista.
+Conferir: `https://cdn.jsdelivr.net/gh/paulo-vc/tabularium@main/catalogo/index.json` mostra os sistemas, e "Explorar comunidade" no app os lista.
 
 ## 2. Tornar o repositório do app público
 
@@ -307,5 +300,6 @@ Mesmo roteiro (PR da versão, tag `v1.5.0`, só Windows e Android, conferir o ra
 - [ ] No Android: o app abre na última ficha; entrar com o código, jogar um combate e usar o chat com o teclado aberto (o campo fica acima dele).
 - [ ] No Android: **Fazer cópia** pergunta onde salvar e o arquivo abre no computador; **Salvar em PDF** abre a impressão. Uma campanha mestrada no celular na 1.4 continua lá e vai para o computador pela cópia.
 - [ ] No Android: bloquear a tela por alguns minutos no meio da sessão e voltar à mesa.
+- [ ] Catálogo: na 1.5.0, **Explorar comunidade** lista e instala sistemas da pasta `catalogo/`; na 1.4.4, continua instalando do `tabula-templates`.
 - [ ] Notas da release: o trecho da v1.5.0 do CHANGELOG.
 - [ ] Publicada a versão, responder e fechar as issues #141, #142 e #143.

@@ -1,0 +1,1927 @@
+{
+  "id": "one-piece-op-rpg-fan",
+  "version": "1.0.0",
+  "name": "One Piece (OP RPG)",
+  "description": "Ficha de pirata para o OP RPG, sistema d20 criado por fãs: habilidades, perícias, estilos de combate, técnicas, Akuma no Mi, Haki, profissão e equipamentos, com as contas feitas pela ficha. Não traz o texto do livro: é preciso ter o Livro do Jogador. Material de fã, sem vínculo com os autores do OP RPG nem com os detentores dos direitos de One Piece.",
+  "author": "Tabularium",
+  "license": "Fan-made (não oficial)",
+  "language": "pt-BR",
+  "tags": [
+    "d20",
+    "piratas",
+    "aventura",
+    "anime"
+  ],
+  "source": "community",
+  "accent": "vermelho",
+  "style": "medieval",
+  "checkDice": "1d20",
+  "initiative": "iniciativa",
+  "bonusTab": "Combate",
+  "minAppVersion": "1.3.0",
+  "creatureStats": [
+    "CR",
+    "Deslocamento",
+    "FOR",
+    "DES",
+    "CON",
+    "SAB",
+    "ESP",
+    "ND"
+  ],
+  "codex": [
+    {
+      "id": "testes",
+      "title": "Testes e resistências",
+      "category": "Regras",
+      "body": "Role `1d20`, some o modificador da habilidade e, se for proficiente, o bônus de proficiência.\n\n- **Vantagem:** dois d20, fica o maior.\n- **Desvantagem:** dois d20, fica o menor.\n- **CD de técnicas, Akuma no Mi e Haki:** 8 + proficiência + modificador. As técnicas usam a habilidade do estilo; a fruta e o Haki usam Espírito."
+    },
+    {
+      "id": "descanso",
+      "title": "Descanso",
+      "category": "Regras",
+      "body": "## Curto (1 hora)\n\nGaste dados de vida: cada um cura o dado do seu estilo mais o modificador de Constituição.\n\n## Longo (8 horas)\n\n- PV e Pontos de Usuário voltam ao máximo.\n- Pontos de Energia: volta metade do nível, ou um quarto se começou com exaustão.\n- Dados de vida: volta metade do total.\n- Exaustão: cai 1 nível, se comeu e bebeu."
+    },
+    {
+      "id": "exaustao",
+      "title": "Exaustão",
+      "category": "Regras",
+      "body": "Os efeitos se somam.\n\n| Nível | Efeito |\n| --- | --- |\n| 1 | Desvantagem em testes de habilidade |\n| 2 | Deslocamento pela metade |\n| 3 | Desvantagem em ataques e resistências |\n| 4 | PV máximo pela metade |\n| 5 | Deslocamento 0 |\n| 6 | Desmaio |"
+    },
+    {
+      "id": "akuma",
+      "title": "Akuma no Mi",
+      "category": "Poderes",
+      "body": "Quem comeu a fruta tem Pontos de Usuário iguais ao dobro do nível.\n\n- **Um alvo:** até `1d12` de dano por ponto gasto.\n- **Vários alvos ou área:** até `1d6` por ponto gasto.\n- **Teto por técnica:** 2 pontos no 1º grau, 6 no 2º, 9 no 3º, 12 no 4º e 15 no 5º.\n- **Fraqueza:** água do mar e kairoseki deixam o usuário Enfraquecido."
+    },
+    {
+      "id": "haki",
+      "title": "Haki",
+      "category": "Poderes",
+      "body": "Costuma despertar no 12º nível, com 2 Pontos de Ambição por nível a partir daí. O Mestre pode adiantar.\n\nCada ponto posto em um tipo libera a característica seguinte dele. O Haki do Rei só entra na ficha com a liberação do Mestre."
+    },
+    {
+      "id": "profissao",
+      "title": "Graus da profissão",
+      "category": "Regras",
+      "body": "| Grau | Nível | O que muda nas perícias da profissão |\n| --- | --- | --- |\n| Amador | 1 | Pode usá-las |\n| Profissional | 4 | Soma a proficiência |\n| Especialista | 7 | Vantagem 3 vezes por dia |\n| Mestre | 10 | Um d20 abaixo de 10 vale 10 |\n| Grão-Mestre | 15 | Troca uma falha por sucesso, 3 usos |"
+    }
+  ],
+  "fields": [
+    {
+      "id": "epiteto",
+      "key": "epiteto",
+      "label": "Epíteto",
+      "type": "text"
+    },
+    {
+      "id": "recompensa",
+      "key": "recompensa",
+      "label": "Recompensa (฿)",
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "integer": true
+    },
+    {
+      "id": "bando",
+      "key": "bando",
+      "label": "Bando",
+      "type": "text"
+    },
+    {
+      "id": "funcao",
+      "key": "funcao",
+      "label": "Função no bando",
+      "type": "text"
+    },
+    {
+      "id": "nivel",
+      "key": "nivel",
+      "label": "Nível",
+      "type": "number",
+      "default": 1,
+      "integer": true,
+      "min": 1,
+      "max": 20
+    },
+    {
+      "id": "xp",
+      "key": "xp",
+      "label": "Experiência",
+      "type": "number",
+      "default": 0,
+      "integer": true,
+      "min": 0
+    },
+    {
+      "id": "xp_proximo",
+      "key": "xp_proximo",
+      "label": "Experiência do próximo nível",
+      "type": "computed",
+      "formula": "300 + 600*(@nivel>1) + 1800*(@nivel>2) + 3800*(@nivel>3) + 7500*(@nivel>4) + 9000*(@nivel>5) + 11000*(@nivel>6) + 14000*(@nivel>7) + 16000*(@nivel>8) + 21000*(@nivel>9) + 15000*(@nivel>10) + 20000*(@nivel>11) + 20000*(@nivel>12) + 25000*(@nivel>13) + 30000*(@nivel>14) + 30000*(@nivel>15) + 40000*(@nivel>16) + 40000*(@nivel>17) + 50000*(@nivel>18)"
+    },
+    {
+      "id": "raca",
+      "key": "raca",
+      "label": "Raça",
+      "type": "select",
+      "options": [
+        {
+          "value": "anao",
+          "label": "Anão"
+        },
+        {
+          "value": "celestial",
+          "label": "Celestial"
+        },
+        {
+          "value": "gigante",
+          "label": "Gigante"
+        },
+        {
+          "value": "homem_peixe",
+          "label": "Homem-Peixe"
+        },
+        {
+          "value": "humano",
+          "label": "Humano"
+        },
+        {
+          "value": "kuja",
+          "label": "Kuja"
+        },
+        {
+          "value": "lunariano",
+          "label": "Lunariano"
+        },
+        {
+          "value": "meio_homem_peixe",
+          "label": "Meio Homem-Peixe"
+        },
+        {
+          "value": "mink",
+          "label": "Mink"
+        },
+        {
+          "value": "sireno",
+          "label": "Sireno"
+        }
+      ]
+    },
+    {
+      "id": "estilo",
+      "key": "estilo",
+      "label": "Estilo de combate",
+      "type": "select",
+      "description": "Define o dado de vida.",
+      "options": [
+        {
+          "value": "atirador",
+          "label": "Atirador",
+          "number": 8
+        },
+        {
+          "value": "carateca",
+          "label": "Carateca Homem-Peixe",
+          "number": 12
+        },
+        {
+          "value": "ciborgue",
+          "label": "Ciborgue",
+          "number": 12
+        },
+        {
+          "value": "espadachim",
+          "label": "Espadachim",
+          "number": 10
+        },
+        {
+          "value": "guerreiro_oni",
+          "label": "Guerreiro-Oni",
+          "number": 12
+        },
+        {
+          "value": "guerrilheiro",
+          "label": "Guerrilheiro",
+          "number": 10
+        },
+        {
+          "value": "lutador",
+          "label": "Lutador",
+          "number": 12
+        },
+        {
+          "value": "ninja",
+          "label": "Ninja",
+          "number": 8
+        },
+        {
+          "value": "okama",
+          "label": "Okama Kenpo",
+          "number": 10
+        },
+        {
+          "value": "rokushiki",
+          "label": "Usuário de Rokushiki",
+          "number": 10
+        }
+      ]
+    },
+    {
+      "id": "profissao",
+      "key": "profissao",
+      "label": "Profissão",
+      "type": "select",
+      "options": [
+        {
+          "value": "adestrador",
+          "label": "Adestrador"
+        },
+        {
+          "value": "arqueologo",
+          "label": "Arqueólogo"
+        },
+        {
+          "value": "cacador",
+          "label": "Caçador de Recompensas"
+        },
+        {
+          "value": "carpinteiro",
+          "label": "Carpinteiro"
+        },
+        {
+          "value": "cientista",
+          "label": "Cientista"
+        },
+        {
+          "value": "combatente",
+          "label": "Combatente"
+        },
+        {
+          "value": "cozinheiro",
+          "label": "Cozinheiro"
+        },
+        {
+          "value": "medico",
+          "label": "Médico"
+        },
+        {
+          "value": "musico",
+          "label": "Músico"
+        },
+        {
+          "value": "navegador",
+          "label": "Navegador"
+        },
+        {
+          "value": "timoneiro",
+          "label": "Timoneiro"
+        }
+      ]
+    },
+    {
+      "id": "proficiencia",
+      "key": "proficiencia",
+      "label": "Bônus de proficiência",
+      "type": "computed",
+      "formula": "ceil(@nivel / 4) + 1",
+      "signed": true
+    },
+    {
+      "id": "for",
+      "key": "for",
+      "label": "Força",
+      "type": "number",
+      "default": 10,
+      "integer": true,
+      "min": 1,
+      "max": 30
+    },
+    {
+      "id": "for_mod",
+      "key": "for_mod",
+      "label": "Mod. Força",
+      "type": "computed",
+      "formula": "floor((@for - 10) / 2)",
+      "signed": true
+    },
+    {
+      "id": "des",
+      "key": "des",
+      "label": "Destreza",
+      "type": "number",
+      "default": 10,
+      "integer": true,
+      "min": 1,
+      "max": 30
+    },
+    {
+      "id": "des_mod",
+      "key": "des_mod",
+      "label": "Mod. Destreza",
+      "type": "computed",
+      "formula": "floor((@des - 10) / 2)",
+      "signed": true
+    },
+    {
+      "id": "con",
+      "key": "con",
+      "label": "Constituição",
+      "type": "number",
+      "default": 10,
+      "integer": true,
+      "min": 1,
+      "max": 30
+    },
+    {
+      "id": "con_mod",
+      "key": "con_mod",
+      "label": "Mod. Constituição",
+      "type": "computed",
+      "formula": "floor((@con - 10) / 2)",
+      "signed": true
+    },
+    {
+      "id": "sab",
+      "key": "sab",
+      "label": "Sabedoria",
+      "type": "number",
+      "default": 10,
+      "integer": true,
+      "min": 1,
+      "max": 30
+    },
+    {
+      "id": "sab_mod",
+      "key": "sab_mod",
+      "label": "Mod. Sabedoria",
+      "type": "computed",
+      "formula": "floor((@sab - 10) / 2)",
+      "signed": true
+    },
+    {
+      "id": "esp",
+      "key": "esp",
+      "label": "Espírito",
+      "type": "number",
+      "default": 10,
+      "integer": true,
+      "min": 1,
+      "max": 30
+    },
+    {
+      "id": "esp_mod",
+      "key": "esp_mod",
+      "label": "Mod. Espírito",
+      "type": "computed",
+      "formula": "floor((@esp - 10) / 2)",
+      "signed": true
+    },
+    {
+      "id": "prof_res_for",
+      "key": "prof_res_for",
+      "label": "Proficiente em resistência de Força",
+      "type": "boolean"
+    },
+    {
+      "id": "res_for",
+      "key": "res_for",
+      "label": "Resistência de Força",
+      "type": "computed",
+      "formula": "@for_mod + if(@prof_res_for, @proficiencia, 0)",
+      "signed": true
+    },
+    {
+      "id": "prof_res_des",
+      "key": "prof_res_des",
+      "label": "Proficiente em resistência de Destreza",
+      "type": "boolean"
+    },
+    {
+      "id": "res_des",
+      "key": "res_des",
+      "label": "Resistência de Destreza",
+      "type": "computed",
+      "formula": "@des_mod + if(@prof_res_des, @proficiencia, 0)",
+      "signed": true
+    },
+    {
+      "id": "prof_res_con",
+      "key": "prof_res_con",
+      "label": "Proficiente em resistência de Constituição",
+      "type": "boolean"
+    },
+    {
+      "id": "res_con",
+      "key": "res_con",
+      "label": "Resistência de Constituição",
+      "type": "computed",
+      "formula": "@con_mod + if(@prof_res_con, @proficiencia, 0)",
+      "signed": true
+    },
+    {
+      "id": "prof_res_sab",
+      "key": "prof_res_sab",
+      "label": "Proficiente em resistência de Sabedoria",
+      "type": "boolean"
+    },
+    {
+      "id": "res_sab",
+      "key": "res_sab",
+      "label": "Resistência de Sabedoria",
+      "type": "computed",
+      "formula": "@sab_mod + if(@prof_res_sab, @proficiencia, 0)",
+      "signed": true
+    },
+    {
+      "id": "prof_res_esp",
+      "key": "prof_res_esp",
+      "label": "Proficiente em resistência de Espírito",
+      "type": "boolean"
+    },
+    {
+      "id": "res_esp",
+      "key": "res_esp",
+      "label": "Resistência de Espírito",
+      "type": "computed",
+      "formula": "@esp_mod + if(@prof_res_esp, @proficiencia, 0)",
+      "signed": true
+    },
+    {
+      "id": "prof_acrobacia",
+      "key": "prof_acrobacia",
+      "label": "Proficiente em Acrobacia",
+      "type": "boolean"
+    },
+    {
+      "id": "acrobacia",
+      "key": "acrobacia",
+      "label": "Acrobacia",
+      "type": "computed",
+      "formula": "@des_mod + if(@prof_acrobacia, @proficiencia, 0)",
+      "signed": true
+    },
+    {
+      "id": "prof_atletismo",
+      "key": "prof_atletismo",
+      "label": "Proficiente em Atletismo",
+      "type": "boolean"
+    },
+    {
+      "id": "atletismo",
+      "key": "atletismo",
+      "label": "Atletismo",
+      "type": "computed",
+      "formula": "@for_mod + if(@prof_atletismo, @proficiencia, 0)",
+      "signed": true
+    },
+    {
+      "id": "prof_atuacao",
+      "key": "prof_atuacao",
+      "label": "Proficiente em Atuação",
+      "type": "boolean"
+    },
+    {
+      "id": "atuacao",
+      "key": "atuacao",
+      "label": "Atuação",
+      "type": "computed",
+      "formula": "@esp_mod + if(@prof_atuacao, @proficiencia, 0)",
+      "signed": true
+    },
+    {
+      "id": "prof_enganacao",
+      "key": "prof_enganacao",
+      "label": "Proficiente em Enganação",
+      "type": "boolean"
+    },
+    {
+      "id": "enganacao",
+      "key": "enganacao",
+      "label": "Enganação",
+      "type": "computed",
+      "formula": "@esp_mod + if(@prof_enganacao, @proficiencia, 0)",
+      "signed": true
+    },
+    {
+      "id": "prof_furtividade",
+      "key": "prof_furtividade",
+      "label": "Proficiente em Furtividade",
+      "type": "boolean"
+    },
+    {
+      "id": "furtividade",
+      "key": "furtividade",
+      "label": "Furtividade",
+      "type": "computed",
+      "formula": "@des_mod + if(@prof_furtividade, @proficiencia, 0)",
+      "signed": true
+    },
+    {
+      "id": "prof_historia",
+      "key": "prof_historia",
+      "label": "Proficiente em História",
+      "type": "boolean"
+    },
+    {
+      "id": "historia",
+      "key": "historia",
+      "label": "História",
+      "type": "computed",
+      "formula": "@sab_mod + if(@prof_historia, @proficiencia, 0)",
+      "signed": true
+    },
+    {
+      "id": "prof_intimidacao",
+      "key": "prof_intimidacao",
+      "label": "Proficiente em Intimidação",
+      "type": "boolean"
+    },
+    {
+      "id": "intimidacao",
+      "key": "intimidacao",
+      "label": "Intimidação",
+      "type": "computed",
+      "formula": "@esp_mod + if(@prof_intimidacao, @proficiencia, 0)",
+      "signed": true
+    },
+    {
+      "id": "prof_intuicao",
+      "key": "prof_intuicao",
+      "label": "Proficiente em Intuição",
+      "type": "boolean"
+    },
+    {
+      "id": "intuicao",
+      "key": "intuicao",
+      "label": "Intuição",
+      "type": "computed",
+      "formula": "@esp_mod + if(@prof_intuicao, @proficiencia, 0)",
+      "signed": true
+    },
+    {
+      "id": "prof_investigacao",
+      "key": "prof_investigacao",
+      "label": "Proficiente em Investigação",
+      "type": "boolean"
+    },
+    {
+      "id": "investigacao",
+      "key": "investigacao",
+      "label": "Investigação",
+      "type": "computed",
+      "formula": "@sab_mod + if(@prof_investigacao, @proficiencia, 0)",
+      "signed": true
+    },
+    {
+      "id": "prof_percepcao",
+      "key": "prof_percepcao",
+      "label": "Proficiente em Percepção",
+      "type": "boolean"
+    },
+    {
+      "id": "percepcao",
+      "key": "percepcao",
+      "label": "Percepção",
+      "type": "computed",
+      "formula": "@esp_mod + if(@prof_percepcao, @proficiencia, 0)",
+      "signed": true
+    },
+    {
+      "id": "prof_persuasao",
+      "key": "prof_persuasao",
+      "label": "Proficiente em Persuasão",
+      "type": "boolean"
+    },
+    {
+      "id": "persuasao",
+      "key": "persuasao",
+      "label": "Persuasão",
+      "type": "computed",
+      "formula": "@esp_mod + if(@prof_persuasao, @proficiencia, 0)",
+      "signed": true
+    },
+    {
+      "id": "prof_prestidigitacao",
+      "key": "prof_prestidigitacao",
+      "label": "Proficiente em Prestidigitação",
+      "type": "boolean"
+    },
+    {
+      "id": "prestidigitacao",
+      "key": "prestidigitacao",
+      "label": "Prestidigitação",
+      "type": "computed",
+      "formula": "@des_mod + if(@prof_prestidigitacao, @proficiencia, 0)",
+      "signed": true
+    },
+    {
+      "id": "prof_provocacao",
+      "key": "prof_provocacao",
+      "label": "Proficiente em Provocação",
+      "type": "boolean"
+    },
+    {
+      "id": "provocacao",
+      "key": "provocacao",
+      "label": "Provocação",
+      "type": "computed",
+      "formula": "@sab_mod + if(@prof_provocacao, @proficiencia, 0)",
+      "signed": true
+    },
+    {
+      "id": "prof_sobrevivencia",
+      "key": "prof_sobrevivencia",
+      "label": "Proficiente em Sobrevivência",
+      "type": "boolean"
+    },
+    {
+      "id": "sobrevivencia",
+      "key": "sobrevivencia",
+      "label": "Sobrevivência",
+      "type": "computed",
+      "formula": "@sab_mod + if(@prof_sobrevivencia, @proficiencia, 0)",
+      "signed": true
+    },
+    {
+      "id": "percepcao_passiva",
+      "key": "percepcao_passiva",
+      "label": "Percepção passiva",
+      "type": "computed",
+      "formula": "10 + @percepcao"
+    },
+    {
+      "id": "pv",
+      "key": "pv",
+      "label": "Pontos de Vida",
+      "type": "resource",
+      "default": 10,
+      "color": "vermelho",
+      "recover": {
+        "rest": "longo"
+      },
+      "description": "O máximo é digitado: soma a raça, o estilo e o que foi rolado a cada nível."
+    },
+    {
+      "id": "pe_bonus",
+      "key": "pe_bonus",
+      "label": "Pontos de Energia extras",
+      "type": "number",
+      "default": 0,
+      "integer": true
+    },
+    {
+      "id": "pe",
+      "key": "pe",
+      "label": "Pontos de Energia",
+      "type": "resource",
+      "max": "2 * @nivel + @pe_bonus",
+      "default": 2,
+      "color": "ambar",
+      "description": "O descanso longo devolve metade do nível, ou um quarto com exaustão."
+    },
+    {
+      "id": "akuma_tipo",
+      "key": "akuma_tipo",
+      "label": "Tipo de Akuma no Mi",
+      "type": "select",
+      "default": "nenhuma",
+      "options": [
+        {
+          "value": "nenhuma",
+          "label": "Nenhuma",
+          "number": 0
+        },
+        {
+          "value": "paramecia",
+          "label": "Paramecia",
+          "number": 1
+        },
+        {
+          "value": "logia",
+          "label": "Logia",
+          "number": 1
+        },
+        {
+          "value": "zoan",
+          "label": "Zoan",
+          "number": 1
+        },
+        {
+          "value": "zoan_ancestral",
+          "label": "Zoan Ancestral",
+          "number": 1
+        },
+        {
+          "value": "zoan_mitica",
+          "label": "Zoan Mítica",
+          "number": 1
+        }
+      ]
+    },
+    {
+      "id": "pu_bonus",
+      "key": "pu_bonus",
+      "label": "Pontos de Usuário extras",
+      "type": "number",
+      "default": 0,
+      "integer": true
+    },
+    {
+      "id": "pu",
+      "key": "pu",
+      "label": "Pontos de Usuário",
+      "type": "resource",
+      "max": "@akuma_tipo * 2 * @nivel + @pu_bonus",
+      "default": 0,
+      "color": "violeta",
+      "recover": {
+        "rest": "longo"
+      }
+    },
+    {
+      "id": "dados_vida",
+      "key": "dados_vida",
+      "label": "Dados de vida",
+      "type": "resource",
+      "max": "@nivel",
+      "default": 1,
+      "color": "verde",
+      "recover": {
+        "rest": "longo",
+        "amount": "metade"
+      }
+    },
+    {
+      "id": "cr_bonus",
+      "key": "cr_bonus",
+      "label": "Bônus de CR",
+      "type": "number",
+      "default": 0,
+      "integer": true,
+      "description": "Estilo de combate, escudo e outros efeitos."
+    },
+    {
+      "id": "cr",
+      "key": "cr",
+      "label": "Classe de Resistência",
+      "type": "computed",
+      "formula": "10 + @des_mod + @cr_bonus",
+      "emblem": "escudo"
+    },
+    {
+      "id": "iniciativa_bonus",
+      "key": "iniciativa_bonus",
+      "label": "Bônus de iniciativa",
+      "type": "number",
+      "default": 0,
+      "integer": true
+    },
+    {
+      "id": "iniciativa",
+      "key": "iniciativa",
+      "label": "Iniciativa",
+      "type": "computed",
+      "formula": "@des_mod + @iniciativa_bonus",
+      "signed": true
+    },
+    {
+      "id": "deslocamento",
+      "key": "deslocamento",
+      "label": "Deslocamento (m)",
+      "type": "number",
+      "default": 9,
+      "min": 0
+    },
+    {
+      "id": "exaustao",
+      "key": "exaustao",
+      "label": "Exaustão",
+      "type": "number",
+      "default": 0,
+      "integer": true,
+      "min": 0,
+      "max": 6,
+      "display": "marcadores",
+      "recover": {
+        "rest": "longo",
+        "amount": -1
+      }
+    },
+    {
+      "id": "condicoes",
+      "key": "condicoes",
+      "label": "Condições",
+      "type": "select",
+      "multiple": true,
+      "options": [
+        {
+          "value": "amedrontado",
+          "label": "Amedrontado"
+        },
+        {
+          "value": "atordoado",
+          "label": "Atordoado"
+        },
+        {
+          "value": "caido",
+          "label": "Caído"
+        },
+        {
+          "value": "cego",
+          "label": "Cego"
+        },
+        {
+          "value": "doente",
+          "label": "Doente"
+        },
+        {
+          "value": "enfraquecido",
+          "label": "Enfraquecido"
+        },
+        {
+          "value": "incapacitado",
+          "label": "Incapacitado"
+        },
+        {
+          "value": "inconsciente",
+          "label": "Inconsciente"
+        },
+        {
+          "value": "paralisado",
+          "label": "Paralisado"
+        },
+        {
+          "value": "queimado",
+          "label": "Queimado"
+        },
+        {
+          "value": "sangramento",
+          "label": "Sangramento"
+        },
+        {
+          "value": "sonolento",
+          "label": "Sonolento"
+        },
+        {
+          "value": "sufocado",
+          "label": "Sufocado"
+        },
+        {
+          "value": "surdo",
+          "label": "Surdo"
+        }
+      ]
+    },
+    {
+      "id": "ataques",
+      "key": "ataques",
+      "label": "Ataques",
+      "type": "list",
+      "maxItems": 30,
+      "attack": {
+        "bonus": "bonus",
+        "damage": "dano"
+      },
+      "itemFields": [
+        {
+          "id": "nome",
+          "key": "nome",
+          "label": "Nome",
+          "type": "text"
+        },
+        {
+          "id": "detalhe",
+          "key": "detalhe",
+          "label": "Tipo e alcance",
+          "type": "text"
+        },
+        {
+          "id": "bonus",
+          "key": "bonus",
+          "label": "Acerto",
+          "type": "number",
+          "default": 0,
+          "integer": true
+        },
+        {
+          "id": "dano",
+          "key": "dano",
+          "label": "Dano",
+          "type": "dice"
+        }
+      ]
+    },
+    {
+      "id": "atributo_tecnica",
+      "key": "atributo_tecnica",
+      "label": "Habilidade das técnicas",
+      "type": "select",
+      "default": "for",
+      "options": [
+        {
+          "value": "for",
+          "label": "Força"
+        },
+        {
+          "value": "des",
+          "label": "Destreza"
+        },
+        {
+          "value": "sab",
+          "label": "Sabedoria"
+        },
+        {
+          "value": "esp",
+          "label": "Espírito"
+        }
+      ]
+    },
+    {
+      "id": "ataque_tecnica",
+      "key": "ataque_tecnica",
+      "label": "Ataque das técnicas",
+      "type": "computed",
+      "formula": "@proficiencia + is(@atributo_tecnica, \"for\") * @for_mod + is(@atributo_tecnica, \"des\") * @des_mod + is(@atributo_tecnica, \"sab\") * @sab_mod + is(@atributo_tecnica, \"esp\") * @esp_mod",
+      "signed": true
+    },
+    {
+      "id": "cd_tecnica",
+      "key": "cd_tecnica",
+      "label": "CD das técnicas",
+      "type": "computed",
+      "formula": "8 + @ataque_tecnica"
+    },
+    {
+      "id": "akuma_nome",
+      "key": "akuma_nome",
+      "label": "Akuma no Mi",
+      "type": "text"
+    },
+    {
+      "id": "akuma_descricao",
+      "key": "akuma_descricao",
+      "label": "O que a fruta faz",
+      "type": "longtext"
+    },
+    {
+      "id": "ataque_usuario",
+      "key": "ataque_usuario",
+      "label": "Ataque da Akuma no Mi",
+      "type": "computed",
+      "formula": "@proficiencia + @esp_mod",
+      "signed": true
+    },
+    {
+      "id": "cd_usuario",
+      "key": "cd_usuario",
+      "label": "CD da Akuma no Mi",
+      "type": "computed",
+      "formula": "8 + @proficiencia + @esp_mod"
+    },
+    {
+      "id": "tecnicas",
+      "key": "tecnicas",
+      "label": "Técnicas",
+      "type": "list",
+      "maxItems": 80,
+      "display": "cartoes",
+      "itemFields": [
+        {
+          "id": "nome",
+          "key": "nome",
+          "label": "Nome",
+          "type": "text"
+        },
+        {
+          "id": "fonte",
+          "key": "fonte",
+          "label": "Origem",
+          "type": "select",
+          "default": "estilo",
+          "options": [
+            {
+              "value": "estilo",
+              "label": "Estilo de combate"
+            },
+            {
+              "value": "fruta",
+              "label": "Akuma no Mi"
+            }
+          ]
+        },
+        {
+          "id": "grau",
+          "key": "grau",
+          "label": "Grau",
+          "type": "select",
+          "default": "1",
+          "options": [
+            {
+              "value": "aux",
+              "label": "Auxiliar",
+              "number": 0
+            },
+            {
+              "value": "1",
+              "label": "1º grau",
+              "number": 1
+            },
+            {
+              "value": "2",
+              "label": "2º grau",
+              "number": 2
+            },
+            {
+              "value": "3",
+              "label": "3º grau",
+              "number": 3
+            },
+            {
+              "value": "4",
+              "label": "4º grau",
+              "number": 4
+            },
+            {
+              "value": "5",
+              "label": "5º grau",
+              "number": 5
+            },
+            {
+              "value": "6",
+              "label": "6º grau",
+              "number": 6
+            }
+          ]
+        },
+        {
+          "id": "custo",
+          "key": "custo",
+          "label": "Custo",
+          "type": "number",
+          "default": 0,
+          "min": 0,
+          "integer": true
+        },
+        {
+          "id": "uso",
+          "key": "uso",
+          "label": "Ação e alcance",
+          "type": "text"
+        },
+        {
+          "id": "ataque",
+          "key": "ataque",
+          "label": "Faz jogada de ataque",
+          "type": "boolean"
+        },
+        {
+          "id": "dados",
+          "key": "dados",
+          "label": "Dados",
+          "type": "dice"
+        },
+        {
+          "id": "descricao",
+          "key": "descricao",
+          "label": "Efeito",
+          "type": "longtext"
+        }
+      ]
+    },
+    {
+      "id": "haki_armamento",
+      "key": "haki_armamento",
+      "label": "Haki do Armamento",
+      "type": "number",
+      "default": 0,
+      "integer": true,
+      "min": 0,
+      "max": 10,
+      "display": "marcadores"
+    },
+    {
+      "id": "haki_observacao",
+      "key": "haki_observacao",
+      "label": "Haki da Observação",
+      "type": "number",
+      "default": 0,
+      "integer": true,
+      "min": 0,
+      "max": 10,
+      "display": "marcadores"
+    },
+    {
+      "id": "haki_rei_desperto",
+      "key": "haki_rei_desperto",
+      "label": "Tem o Haki do Rei",
+      "type": "boolean",
+      "description": "Só com a liberação do Mestre."
+    },
+    {
+      "id": "haki_rei",
+      "key": "haki_rei",
+      "label": "Haki do Rei",
+      "type": "number",
+      "default": 0,
+      "integer": true,
+      "min": 0,
+      "max": 6,
+      "display": "marcadores",
+      "visibleWhen": {
+        "field": "haki_rei_desperto",
+        "value": true
+      }
+    },
+    {
+      "id": "cd_haki",
+      "key": "cd_haki",
+      "label": "CD do Haki",
+      "type": "computed",
+      "formula": "8 + @proficiencia + @esp_mod"
+    },
+    {
+      "id": "caracteristicas",
+      "key": "caracteristicas",
+      "label": "Características de combate",
+      "type": "list",
+      "maxItems": 60,
+      "display": "cartoes",
+      "itemFields": [
+        {
+          "id": "nome",
+          "key": "nome",
+          "label": "Nome",
+          "type": "text"
+        },
+        {
+          "id": "descricao",
+          "key": "descricao",
+          "label": "Efeito",
+          "type": "longtext"
+        }
+      ]
+    },
+    {
+      "id": "sonho",
+      "key": "sonho",
+      "label": "Sonho",
+      "type": "text"
+    },
+    {
+      "id": "caminho",
+      "key": "caminho",
+      "label": "Caminho",
+      "type": "text"
+    },
+    {
+      "id": "codigo_honra",
+      "key": "codigo_honra",
+      "label": "Código de honra",
+      "type": "text"
+    },
+    {
+      "id": "pericias_especiais",
+      "key": "pericias_especiais",
+      "label": "Perícias da profissão",
+      "type": "list",
+      "maxItems": 12,
+      "itemFields": [
+        {
+          "id": "nome",
+          "key": "nome",
+          "label": "Perícia",
+          "type": "text"
+        },
+        {
+          "id": "habilidade",
+          "key": "habilidade",
+          "label": "Habilidade",
+          "type": "select",
+          "default": "sab",
+          "options": [
+            {
+              "value": "for",
+              "label": "Força"
+            },
+            {
+              "value": "des",
+              "label": "Destreza"
+            },
+            {
+              "value": "con",
+              "label": "Constituição"
+            },
+            {
+              "value": "sab",
+              "label": "Sabedoria"
+            },
+            {
+              "value": "esp",
+              "label": "Espírito"
+            }
+          ]
+        },
+        {
+          "id": "bonus",
+          "key": "bonus",
+          "label": "Bônus extra",
+          "type": "number",
+          "default": 0,
+          "integer": true
+        },
+        {
+          "id": "descricao",
+          "key": "descricao",
+          "label": "Uso",
+          "type": "longtext"
+        }
+      ]
+    },
+    {
+      "id": "individualidades",
+      "key": "individualidades",
+      "label": "Individualidades",
+      "type": "list",
+      "maxItems": 30,
+      "itemFields": [
+        {
+          "id": "nome",
+          "key": "nome",
+          "label": "Nome",
+          "type": "text"
+        },
+        {
+          "id": "descricao",
+          "key": "descricao",
+          "label": "Efeito",
+          "type": "longtext"
+        }
+      ]
+    },
+    {
+      "id": "defeitos",
+      "key": "defeitos",
+      "label": "Defeitos",
+      "type": "list",
+      "maxItems": 30,
+      "itemFields": [
+        {
+          "id": "nome",
+          "key": "nome",
+          "label": "Nome",
+          "type": "text"
+        },
+        {
+          "id": "descricao",
+          "key": "descricao",
+          "label": "Efeito",
+          "type": "longtext"
+        }
+      ]
+    },
+    {
+      "id": "treinamentos",
+      "key": "treinamentos",
+      "label": "Treinamentos",
+      "type": "list",
+      "maxItems": 30,
+      "itemFields": [
+        {
+          "id": "nome",
+          "key": "nome",
+          "label": "Nome",
+          "type": "text"
+        },
+        {
+          "id": "descricao",
+          "key": "descricao",
+          "label": "Efeito",
+          "type": "longtext"
+        }
+      ]
+    },
+    {
+      "id": "maestria",
+      "key": "maestria",
+      "label": "Maestria especial",
+      "type": "text"
+    },
+    {
+      "id": "dinheiro",
+      "key": "dinheiro",
+      "label": "Bellys (฿)",
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "integer": true
+    },
+    {
+      "id": "equipamentos",
+      "key": "equipamentos",
+      "label": "Equipamentos",
+      "type": "list",
+      "maxItems": 150,
+      "itemFields": [
+        {
+          "id": "nome",
+          "key": "nome",
+          "label": "Item",
+          "type": "text"
+        },
+        {
+          "id": "qtd",
+          "key": "qtd",
+          "label": "Qtd.",
+          "type": "number",
+          "default": 1,
+          "min": 0,
+          "integer": true
+        },
+        {
+          "id": "peso",
+          "key": "peso",
+          "label": "Peso (kg)",
+          "type": "number",
+          "default": 0,
+          "min": 0
+        },
+        {
+          "id": "descricao",
+          "key": "descricao",
+          "label": "Notas",
+          "type": "longtext"
+        }
+      ]
+    },
+    {
+      "id": "carga",
+      "key": "carga",
+      "label": "Carga (kg)",
+      "type": "computed",
+      "formula": "sum(@equipamentos.peso * @equipamentos.qtd)"
+    },
+    {
+      "id": "carga_maxima",
+      "key": "carga_maxima",
+      "label": "Carga máxima (kg)",
+      "type": "computed",
+      "formula": "10 * @for"
+    },
+    {
+      "id": "tema",
+      "key": "tema",
+      "label": "Tema da ficha",
+      "type": "select",
+      "default": "mar",
+      "options": [
+        {
+          "value": "mar",
+          "label": "Mar aberto"
+        },
+        {
+          "value": "carmesim",
+          "label": "Carmesim"
+        },
+        {
+          "value": "marinha",
+          "label": "Marinha"
+        },
+        {
+          "value": "nanquim",
+          "label": "Nanquim"
+        }
+      ]
+    }
+  ],
+  "layouts": {
+    "full": [
+      {
+        "kind": "section",
+        "title": "Habilidades",
+        "columns": 3,
+        "tab": "Principal",
+        "display": "compacto",
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "for_mod",
+            "secondary": "for"
+          },
+          {
+            "kind": "field",
+            "fieldId": "des_mod",
+            "secondary": "des"
+          },
+          {
+            "kind": "field",
+            "fieldId": "con_mod",
+            "secondary": "con"
+          },
+          {
+            "kind": "field",
+            "fieldId": "sab_mod",
+            "secondary": "sab"
+          },
+          {
+            "kind": "field",
+            "fieldId": "esp_mod",
+            "secondary": "esp"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Testes de resistência",
+        "columns": 2,
+        "display": "linhas",
+        "width": "metade",
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "prof_res_for"
+          },
+          {
+            "kind": "field",
+            "fieldId": "res_for"
+          },
+          {
+            "kind": "field",
+            "fieldId": "prof_res_des"
+          },
+          {
+            "kind": "field",
+            "fieldId": "res_des"
+          },
+          {
+            "kind": "field",
+            "fieldId": "prof_res_con"
+          },
+          {
+            "kind": "field",
+            "fieldId": "res_con"
+          },
+          {
+            "kind": "field",
+            "fieldId": "prof_res_sab"
+          },
+          {
+            "kind": "field",
+            "fieldId": "res_sab"
+          },
+          {
+            "kind": "field",
+            "fieldId": "prof_res_esp"
+          },
+          {
+            "kind": "field",
+            "fieldId": "res_esp"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Perícias",
+        "columns": 2,
+        "display": "linhas",
+        "width": "metade",
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "prof_acrobacia"
+          },
+          {
+            "kind": "field",
+            "fieldId": "acrobacia"
+          },
+          {
+            "kind": "field",
+            "fieldId": "prof_atletismo"
+          },
+          {
+            "kind": "field",
+            "fieldId": "atletismo"
+          },
+          {
+            "kind": "field",
+            "fieldId": "prof_atuacao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "atuacao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "prof_enganacao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "enganacao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "prof_furtividade"
+          },
+          {
+            "kind": "field",
+            "fieldId": "furtividade"
+          },
+          {
+            "kind": "field",
+            "fieldId": "prof_historia"
+          },
+          {
+            "kind": "field",
+            "fieldId": "historia"
+          },
+          {
+            "kind": "field",
+            "fieldId": "prof_intimidacao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "intimidacao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "prof_intuicao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "intuicao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "prof_investigacao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "investigacao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "prof_percepcao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "percepcao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "prof_persuasao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "persuasao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "prof_prestidigitacao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "prestidigitacao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "prof_provocacao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "provocacao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "prof_sobrevivencia"
+          },
+          {
+            "kind": "field",
+            "fieldId": "sobrevivencia"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Personagem",
+        "columns": 3,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "epiteto"
+          },
+          {
+            "kind": "field",
+            "fieldId": "recompensa"
+          },
+          {
+            "kind": "field",
+            "fieldId": "bando"
+          },
+          {
+            "kind": "field",
+            "fieldId": "funcao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "raca"
+          },
+          {
+            "kind": "field",
+            "fieldId": "estilo"
+          },
+          {
+            "kind": "field",
+            "fieldId": "profissao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "nivel"
+          },
+          {
+            "kind": "field",
+            "fieldId": "xp"
+          },
+          {
+            "kind": "field",
+            "fieldId": "xp_proximo"
+          },
+          {
+            "kind": "field",
+            "fieldId": "proficiencia"
+          },
+          {
+            "kind": "field",
+            "fieldId": "percepcao_passiva"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Combate",
+        "columns": 2,
+        "tab": "Combate",
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "pv"
+          },
+          {
+            "kind": "field",
+            "fieldId": "pe"
+          },
+          {
+            "kind": "field",
+            "fieldId": "pu"
+          },
+          {
+            "kind": "field",
+            "fieldId": "dados_vida"
+          },
+          {
+            "kind": "field",
+            "fieldId": "cr"
+          },
+          {
+            "kind": "field",
+            "fieldId": "cr_bonus"
+          },
+          {
+            "kind": "field",
+            "fieldId": "iniciativa"
+          },
+          {
+            "kind": "field",
+            "fieldId": "iniciativa_bonus"
+          },
+          {
+            "kind": "field",
+            "fieldId": "deslocamento"
+          },
+          {
+            "kind": "field",
+            "fieldId": "exaustao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "condicoes"
+          },
+          {
+            "kind": "field",
+            "fieldId": "pe_bonus"
+          },
+          {
+            "kind": "field",
+            "fieldId": "pu_bonus"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Ataques",
+        "columns": 1,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "ataques"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Técnicas",
+        "columns": 3,
+        "tab": "Poderes",
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "atributo_tecnica"
+          },
+          {
+            "kind": "field",
+            "fieldId": "ataque_tecnica"
+          },
+          {
+            "kind": "field",
+            "fieldId": "cd_tecnica"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Akuma no Mi",
+        "columns": 2,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "akuma_nome"
+          },
+          {
+            "kind": "field",
+            "fieldId": "akuma_tipo"
+          },
+          {
+            "kind": "field",
+            "fieldId": "ataque_usuario"
+          },
+          {
+            "kind": "field",
+            "fieldId": "cd_usuario"
+          },
+          {
+            "kind": "field",
+            "fieldId": "akuma_descricao"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Lista de técnicas",
+        "columns": 1,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "tecnicas"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Haki",
+        "columns": 2,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "haki_armamento"
+          },
+          {
+            "kind": "field",
+            "fieldId": "haki_observacao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "haki_rei_desperto"
+          },
+          {
+            "kind": "field",
+            "fieldId": "haki_rei"
+          },
+          {
+            "kind": "field",
+            "fieldId": "cd_haki"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Características",
+        "columns": 1,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "caracteristicas"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Vida de pirata",
+        "columns": 2,
+        "tab": "Pirata",
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "sonho"
+          },
+          {
+            "kind": "field",
+            "fieldId": "caminho"
+          },
+          {
+            "kind": "field",
+            "fieldId": "codigo_honra"
+          },
+          {
+            "kind": "field",
+            "fieldId": "maestria"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Profissão",
+        "columns": 1,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "pericias_especiais"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Personalidade",
+        "columns": 1,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "individualidades"
+          },
+          {
+            "kind": "field",
+            "fieldId": "defeitos"
+          },
+          {
+            "kind": "field",
+            "fieldId": "treinamentos"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Equipamentos",
+        "columns": 3,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "dinheiro"
+          },
+          {
+            "kind": "field",
+            "fieldId": "carga"
+          },
+          {
+            "kind": "field",
+            "fieldId": "carga_maxima"
+          },
+          {
+            "kind": "field",
+            "fieldId": "equipamentos"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Aparência",
+        "columns": 1,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "tema"
+          }
+        ]
+      }
+    ],
+    "gmSummary": [
+      "pv",
+      "pe",
+      "pu",
+      "cr",
+      "exaustao",
+      "condicoes"
+    ],
+    "side": [
+      "Habilidades"
+    ]
+  }
+}

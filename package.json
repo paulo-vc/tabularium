@@ -19,6 +19,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "depcheck": "depcruise packages apps/web/src --config .dependency-cruiser.cjs",
+    "catalogo": "pnpm --silent --filter @tabula/registry catalogo",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm depcheck && pnpm test",
     "desktop:dev": "pnpm --filter @tabula/desktop tauri dev",
     "desktop:build": "pnpm --filter @tabula/desktop tauri build",

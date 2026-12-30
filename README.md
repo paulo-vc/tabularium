@@ -41,7 +41,7 @@ Os participantes se conectam **diretamente** (WebRTC); serviços públicos ajuda
 
 - **D&D 5ª Edição (SRD 5.1):** inclui material do System Reference Document 5.1 da Wizards of the Coast LLC, sob a [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/legalcode).
 
-As fichas do catálogo da comunidade ([`tabula-templates`](https://github.com/paulo-vc/tabula-templates)) são feitas por fãs e não são oficiais; cada uma traz a licença e os avisos do seu sistema.
+As fichas do catálogo da comunidade (pasta [`catalogo`](catalogo/)) são feitas por fãs e não são oficiais; cada uma traz a licença e os avisos do seu sistema.
 
 O Tabularium RPG não é afiliado, patrocinado nem endossado por nenhuma dessas empresas.
 

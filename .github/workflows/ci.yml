@@ -20,6 +20,18 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+        with:
+          # Num PR, o commit anterior é a main: serve para comparar o catálogo.
+          fetch-depth: 2
+      - name: Versões publicadas no catálogo não mudam
+        if: github.event_name == 'pull_request'
+        run: |
+          mudou=$(git diff --name-only --no-renames --diff-filter=MD HEAD^1 HEAD -- 'catalogo/templates/*/*.json' | grep -v '/registro\.json$' || true)
+          if [ -n "$mudou" ]; then
+            echo "::error::Versões publicadas não podem ser alteradas nem removidas. Publique uma versão nova."
+            echo "$mudou"
+            exit 1
+          fi
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:

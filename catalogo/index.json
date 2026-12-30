@@ -1,0 +1,337 @@
+{
+  "formatVersion": 1,
+  "updatedAt": "2026-12-19T22:30:00.000Z",
+  "templates": [
+    {
+      "id": "chamado-cthulhu-7e-fan",
+      "name": "Chamado de Cthulhu 7e (fã)",
+      "description": "Ficha de investigador para Call of Cthulhu 7ª edição: características com metade e quinto, PV, PM, Sanidade (limitada pelos Mitos), Sorte, Movimento e Corpo calculados, perícias com os valores-base. Os testes são em 1d100: role igual ou abaixo do valor. Ficha não oficial feita por fãs, sem vínculo com os detentores dos direitos. Use com o livro de regras.",
+      "author": "Tabularium",
+      "license": "Fan-made (não oficial)",
+      "language": "pt-BR",
+      "tags": [
+        "horror",
+        "investigação",
+        "d100",
+        "lovecraft"
+      ],
+      "owner": "paulo-vc",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "7771bdb69f1033af5d9f4db266d892781ab98fd4f5fdcd2d80a0dcf46240321c",
+          "size": 35301,
+          "publishedAt": "2026-10-28T20:11:55.182Z",
+          "minAppVersion": "0.2.0"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "e0180c5439a198e6b28fa9af1bc3ef70dcb9b9be7b3d6e8f251bf2ee7794b16b",
+          "size": 35251,
+          "publishedAt": "2026-11-10T01:24:02.000Z",
+          "minAppVersion": "0.2.0"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "35d8e35d710281ec98d66bc907ce1de90796bb7eed685554c2fbb291a5c15eca",
+          "size": 35402,
+          "publishedAt": "2026-11-11T19:42:12.000Z",
+          "minAppVersion": "0.2.0"
+        },
+        {
+          "version": "1.3.0",
+          "sha256": "588fecf61db7fb26912066f717c774197787eb517f68f059af4f672686d39a7a",
+          "size": 35470,
+          "publishedAt": "2026-11-13T00:21:04.000Z",
+          "minAppVersion": "0.2.0"
+        },
+        {
+          "version": "1.4.0",
+          "sha256": "c5bacf6755e71aeabe31a9fc4ded9690c3a6a6189ce7b2742c45c9accd27f4b0",
+          "size": 35520,
+          "publishedAt": "2026-11-14T13:45:22.000Z",
+          "minAppVersion": "0.2.0"
+        }
+      ]
+    },
+    {
+      "id": "dualidade",
+      "name": "Dualidade",
+      "description": "Ficha compatível com o sistema Daggerheart™: traços, Evasão, limiares de dano, Esperança, Estresse, armas e cartas de domínio. Ficha não oficial da comunidade. This product includes materials from the Daggerheart System Reference Document 1.0, © Critical Role, LLC, under the terms of the Darrington Press Community Gaming License. More information at www.daggerheart.com. Darrington Press™ and the Darrington Press authorized work logo are trademarks of Critical Role, LLC and used with permission.",
+      "author": "Tabularium",
+      "license": "DPCGL",
+      "language": "pt-BR",
+      "tags": [
+        "fantasia",
+        "narrativo",
+        "compatível com Daggerheart"
+      ],
+      "owner": "paulo-vc",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "ad325185ce0526fa9c7ee7d0c9f3038f306406f8154b990cd84ecd63928ffec5",
+          "size": 21645,
+          "publishedAt": "2026-10-08T17:43:22.881Z"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "a1e7f049be29c20e9737a47636cfffda4545d942e26d63184dffbb969f30dc33",
+          "size": 21838,
+          "publishedAt": "2026-10-11T20:32:30.416Z",
+          "minAppVersion": "0.2.0"
+        },
+        {
+          "version": "1.3.0",
+          "sha256": "2ce59f21514573a7df20e6ffcc7c81005250527110a3f048d7e56f2450f1d2e5",
+          "size": 24092,
+          "publishedAt": "2026-11-05T17:21:32.921Z",
+          "minAppVersion": "1.0.0"
+        },
+        {
+          "version": "1.4.0",
+          "sha256": "6d5b8f92de60e5ac64fbf830e9e9bab5092e1c6828889725711b9d3ebfb09de4",
+          "size": 24082,
+          "publishedAt": "2026-11-10T01:24:02.000Z",
+          "minAppVersion": "1.0.0"
+        },
+        {
+          "version": "1.5.0",
+          "sha256": "e0a41ad232d69fc1595b977d2e2a64ecead8adc9d2255611b267ad93891dc2c4",
+          "size": 25085,
+          "publishedAt": "2026-11-11T19:42:12.000Z",
+          "minAppVersion": "1.0.0"
+        },
+        {
+          "version": "1.6.0",
+          "sha256": "2c38b037397dfdf547d53a375efa8aa36317807ac66cf95bf0372a092bd6b698",
+          "size": 25173,
+          "publishedAt": "2026-11-13T00:21:04.000Z",
+          "minAppVersion": "1.0.0"
+        },
+        {
+          "version": "1.7.0",
+          "sha256": "01e72bbff2cf83c11e9f0449420cda9e885b6a5bf397c782374981dce3110e35",
+          "size": 25173,
+          "publishedAt": "2026-11-14T13:45:22.000Z",
+          "minAppVersion": "1.0.0"
+        }
+      ]
+    },
+    {
+      "id": "lendas-d20-orc",
+      "name": "Pathfinder 2e (fã)",
+      "description": "Ficha de personagem para Pathfinder 2ª edição (Remaster): atributos como modificadores, graus de proficiência (destreinado a lendário) que somam o nível, salvaguardas, Percepção, CA com limite de Destreza e escudo, PV por ancestralidade e classe, magia, condições e Volume. Ficha não oficial feita por fãs. Use com o livro de regras. Pathfinder 2e (fã) uses trademarks and/or copyrights owned by Paizo Inc., used under Paizo's Community Use Policy (paizo.com/licenses/communityuse). We are expressly prohibited from charging you to use or access this content. Pathfinder 2e (fã) is not published, endorsed, or specifically approved by Paizo. For more information about Paizo Inc. and Paizo products, visit paizo.com. ORC Notice: This product is licensed under the ORC License held in the Library of Congress at TX 9-307-067 and available online at various locations including www.azoralaw.com/orclicense, www.gencon.com/orclicense and others. All warranties are disclaimed as set forth therein. Attribution: This product is based on the following Licensed Material: Player Core © 2023 Paizo Inc., Designed by Logan Bonner, Jason Bulmahn, Stephen Radney-MacFarland, and Mark Seifter. Expressed Material: esta ficha (layout e textos) não é material licenciado.",
+      "author": "Tabularium",
+      "license": "Fan-made (não oficial): Paizo Community Use Policy e ORC",
+      "language": "pt-BR",
+      "tags": [
+        "fantasia",
+        "d20",
+        "pathfinder"
+      ],
+      "owner": "paulo-vc",
+      "versions": [
+        {
+          "version": "1.6.0",
+          "sha256": "e31cb962eba50c4aa70da41eebd55e53a8b4488bfd37e0b2a1f624b0e908655c",
+          "size": 52943,
+          "publishedAt": "2026-11-05T17:21:32.785Z",
+          "minAppVersion": "1.0.0"
+        },
+        {
+          "version": "1.7.0",
+          "sha256": "90eb501a938c2e4e798944526afbe6d0439dd344f531696cc3f71b165173fb60",
+          "size": 52877,
+          "publishedAt": "2026-11-10T01:24:02.000Z",
+          "minAppVersion": "1.0.0"
+        },
+        {
+          "version": "1.8.0",
+          "sha256": "03266ad9a05a34f617376c78edfb2cb94ef4f8d3befcfe6d9d8ba6fd78b35c82",
+          "size": 53079,
+          "publishedAt": "2026-11-11T19:42:12.000Z",
+          "minAppVersion": "1.0.0"
+        },
+        {
+          "version": "1.9.0",
+          "sha256": "d02ba38db3e4878eb9be5e7fa99719ee27cea1edc87b8eefe72ba5604307a53d",
+          "size": 53197,
+          "publishedAt": "2026-11-13T00:21:04.000Z",
+          "minAppVersion": "1.0.0"
+        },
+        {
+          "version": "1.10.0",
+          "sha256": "29272eb399d7136fd2f3c0ef15a487d71e62ee0f9916fa0faf87da3a2db5d469",
+          "size": 53244,
+          "publishedAt": "2026-11-14T13:45:22.000Z",
+          "minAppVersion": "1.0.0"
+        }
+      ]
+    },
+    {
+      "id": "one-piece-op-rpg-fan",
+      "name": "One Piece (OP RPG)",
+      "description": "Ficha de pirata para o OP RPG, sistema d20 criado por fãs: habilidades, perícias, estilos de combate, técnicas, Akuma no Mi, Haki, profissão e equipamentos, com as contas feitas pela ficha. Não traz o texto do livro: é preciso ter o Livro do Jogador. Material de fã, sem vínculo com os autores do OP RPG nem com os detentores dos direitos de One Piece.",
+      "author": "Tabularium",
+      "license": "Fan-made (não oficial)",
+      "language": "pt-BR",
+      "tags": [
+        "d20",
+        "piratas",
+        "aventura",
+        "anime"
+      ],
+      "owner": "paulo-vc",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "3620ec3acb0c88018f87914f77fc124c150cc789a7ac1c4ca29455024d5beaf2",
+          "size": 44967,
+          "publishedAt": "2026-12-19T22:30:00.000Z",
+          "minAppVersion": "1.3.0"
+        }
+      ]
+    },
+    {
+      "id": "ordem-paranormal-2-mysterium",
+      "name": "Ordem Paranormal 2 - Mysterium",
+      "description": "Ficha de agente para Ordem Paranormal 2 - Mysterium (suplemento criado por fã): atributos em dados de passo (Físico, Mente e Emoção de d4 a d12), perícias somando Atributo + Perícia (DT padrão 7), orçamento de PV/PD e passos de perícia calculados automaticamente, perfis (Executor, Analista e Vigilante), Armadura (RD), Ascensão Cósmica (AC %), habilidades, rituais e itens anômalos, relações e vínculos. Inclui códice de referência e bestiário. Suplemento não oficial feito por fãs, sem vínculo com os detentores dos direitos.",
+      "author": "Tabularium",
+      "license": "Fan-made (não oficial)",
+      "language": "pt-BR",
+      "tags": [
+        "horror",
+        "investigação",
+        "paranormal",
+        "mysterium"
+      ],
+      "owner": "paulo-vc",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "689b16d7aa6f5f1b0192132dc9789fdcc828988e00f87e73c91374062ced28e4",
+          "size": 69964,
+          "publishedAt": "2026-12-19T15:06:00.000Z",
+          "minAppVersion": "1.3.0"
+        }
+      ]
+    },
+    {
+      "id": "ordem-paranormal-fan",
+      "name": "Ordem Paranormal (fã)",
+      "description": "Ficha de agente para Ordem Paranormal RPG: NEX, atributos de 0 a 5, PV/PE/Sanidade calculados pela classe, perícias com grau de treinamento (os testes rolam tantos d20 quanto o atributo e ficam com o maior), rituais e inventário. Inclui o suplemento Sobrevivendo ao Horror: classe Sobrevivente (estágios) e a regra opcional de Pontos de Determinação. Ficha não oficial feita por fãs, sem vínculo com os detentores dos direitos. Use com o livro de regras.",
+      "author": "Tabularium",
+      "license": "Fan-made (não oficial)",
+      "language": "pt-BR",
+      "tags": [
+        "horror",
+        "investigação",
+        "paranormal"
+      ],
+      "owner": "paulo-vc",
+      "versions": [
+        {
+          "version": "1.1.0",
+          "sha256": "5f291b1542e826844a878cfc791a0b67fc36cbb2b4c738114779d80540babd47",
+          "size": 60323,
+          "publishedAt": "2026-10-28T20:11:55.075Z",
+          "minAppVersion": "0.2.0"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "f441f16c9709b8f045ca53a725ad5797089bbcb2dc9da71cef1085e4f7e3a118",
+          "size": 60994,
+          "publishedAt": "2026-11-07T13:00:40.000Z",
+          "minAppVersion": "0.2.0"
+        },
+        {
+          "version": "1.3.0",
+          "sha256": "e4859ee917158fdbecf9c314b192bdf0e71bab8e2711f5fd83909543af577976",
+          "size": 61901,
+          "publishedAt": "2026-11-10T01:13:15.000Z",
+          "minAppVersion": "0.2.0"
+        },
+        {
+          "version": "1.4.0",
+          "sha256": "228ae8013fe490b61fa1de5a07953419e66b2f5dc85678341e21b108fefaea04",
+          "size": 65032,
+          "publishedAt": "2026-11-11T19:42:12.000Z",
+          "minAppVersion": "0.2.0"
+        },
+        {
+          "version": "1.5.0",
+          "sha256": "33df2959a892b7e03c0e31bbff6031e13c7029a4bd6a2757a968d9a933668446",
+          "size": 65150,
+          "publishedAt": "2026-11-13T00:21:04.000Z",
+          "minAppVersion": "0.2.0"
+        },
+        {
+          "version": "1.6.0",
+          "sha256": "26b8bacb7da99132300bc6edc3d8035281abd29995596beb85ff4355107fffb4",
+          "size": 65197,
+          "publishedAt": "2026-11-14T13:45:22.000Z",
+          "minAppVersion": "0.2.0"
+        },
+        {
+          "version": "1.6.1",
+          "sha256": "98ba283c6c76b8385e8cbbf0b149610c20fc9d5874edb2b756e7239de49058f6",
+          "size": 65169,
+          "publishedAt": "2026-12-17T17:57:16.981Z",
+          "minAppVersion": "0.2.0"
+        }
+      ]
+    },
+    {
+      "id": "tormenta20-fan",
+      "name": "Tormenta20 (fã)",
+      "description": "Ficha para Tormenta20: atributos somados direto, perícias com metade do nível e treinamento (+2/+4/+6), PV e PM pela classe, Defesa, ataques, magias e poderes. Ficha não oficial feita por fãs, sem vínculo com os detentores dos direitos. Use com o livro de regras.",
+      "author": "Tabularium",
+      "license": "Fan-made (não oficial)",
+      "language": "pt-BR",
+      "tags": [
+        "fantasia",
+        "d20",
+        "arton"
+      ],
+      "owner": "paulo-vc",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "sha256": "1a8bbd078f1833aeed23cab9ec55b7ecf8ed85edc0eb2f0cb7842bd0586f2865",
+          "size": 46147,
+          "publishedAt": "2026-10-28T20:11:55.299Z",
+          "minAppVersion": "0.2.0"
+        },
+        {
+          "version": "1.1.0",
+          "sha256": "0a386f542a348ad06a5fa934dfa69b8fbaeb2d410a9a21dea85c4b320e2d1c9d",
+          "size": 46105,
+          "publishedAt": "2026-11-10T01:24:02.000Z",
+          "minAppVersion": "0.2.0"
+        },
+        {
+          "version": "1.2.0",
+          "sha256": "5f61817379abdf253456dec7a695edb32c44263d710a99c8f6618a602cb6f210",
+          "size": 47837,
+          "publishedAt": "2026-11-11T19:42:12.000Z",
+          "minAppVersion": "0.2.0"
+        },
+        {
+          "version": "1.3.0",
+          "sha256": "93cca388266a59de85e22487a46e9a15eabed892a041848a4a4b6d7c79a3a787",
+          "size": 47955,
+          "publishedAt": "2026-11-13T00:21:04.000Z",
+          "minAppVersion": "0.2.0"
+        },
+        {
+          "version": "1.4.0",
+          "sha256": "04fd1387ebb12488451e2f09536cbd2566dc830a28227b8955290524c93c5d2f",
+          "size": 48006,
+          "publishedAt": "2026-11-14T13:45:22.000Z",
+          "minAppVersion": "0.2.0"
+        }
+      ]
+    }
+  ]
+}

@@ -11,8 +11,8 @@ export class HttpRegistrySource implements RegistrySource {
 
   constructor(repo = REGISTRY_REPO) {
     this.mirrors = [
-      `https://cdn.jsdelivr.net/gh/${repo.owner}/${repo.name}@${repo.branch}/`,
-      `https://raw.githubusercontent.com/${repo.owner}/${repo.name}/${repo.branch}/`,
+      `https://cdn.jsdelivr.net/gh/${repo.owner}/${repo.name}@${repo.branch}/${repo.folder}/`,
+      `https://raw.githubusercontent.com/${repo.owner}/${repo.name}/${repo.branch}/${repo.folder}/`,
     ];
   }
 

@@ -1,9 +1,9 @@
 import { templatePath, type SystemTemplate } from '@tabula/domain';
 import { TabulaDatabase } from '@tabula/storage';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRegistrySource, nodeSha256 } from '@/testing/memory-registry';
 import { RegistryError, REGISTRY_REPO } from './registry';
-import { webSha256 } from './registry-http';
+import { HttpRegistrySource, webSha256 } from './registry-http';
 import { createServices, type Services } from './services';
 
 let db: TabulaDatabase;
@@ -155,6 +155,23 @@ describe('RegistryService', () => {
     expect(ids('INVESTIGACAO')).toEqual(['ordem']);
     expect(ids('joao rapida')).toEqual(['mesa']);
     expect(ids('dragão')).toEqual([]);
+  });
+
+  it('lê a pasta do catálogo: primeiro a CDN e, se ela falhar, o GitHub direto', async () => {
+    const asked: string[] = [];
+    vi.stubGlobal('fetch', async (url: string) => {
+      asked.push(url);
+      return asked.length === 1 ? new Response(null, { status: 503 }) : new Response('{}');
+    });
+    try {
+      await new HttpRegistrySource().fetch('index.json', 100);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+    expect(asked).toEqual([
+      'https://cdn.jsdelivr.net/gh/paulo-vc/tabularium@main/catalogo/index.json',
+      'https://raw.githubusercontent.com/paulo-vc/tabularium/main/catalogo/index.json',
+    ]);
   });
 
   it('o link de publicação abre o formulário com título e autor preenchidos', () => {

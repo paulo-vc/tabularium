@@ -1,17 +1,34 @@
 import { appendFile, readFile, writeFile } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
 import { serializeIndex, type Issue } from '@tabula/domain';
 import { BUILTIN_TEMPLATES } from '@tabula/templates';
 import { ingest, publish, report } from './ingest';
 import { applyWrites, buildIndex, readRepo } from './repo';
 
 /**
- * CLI usada pelos workflows do repositório da comunidade. Roda na raiz do repositório.
+ * CLI do catálogo de sistemas, a pasta `catalogo/` do repositório. Uso: `pnpm catalogo <comando>`.
  *
  *   ingest <relatorio.md>   lê a issue do evento, grava os arquivos e escreve o relatório
  *   index                   regenera o index.json
- *   check                   verifica todos os arquivos (pedidos de inclusão feitos à mão)
+ *   check                   verifica todos os arquivos e se o index.json está em dia
  *   add <arquivo> <dono>    moderação: inclui um sistema direto (sem issue), em nome de <dono>
  */
+
+/** De `src` ou de `dist`, a mesma pasta. */
+const ROOT = join(import.meta.dirname, '../../../catalogo');
+/** O pnpm troca a pasta atual; os caminhos valem a partir de onde o comando foi digitado. */
+const fromCaller = (path: string) => resolve(process.env.INIT_CWD ?? process.cwd(), path);
+
+/** Regenera o catálogo. Com arquivo inválido, mostra os problemas e não grava. */
+async function writeIndex(): Promise<boolean> {
+  const index = buildIndex(await readRepo(ROOT));
+  if (!index.ok) {
+    printIssues(index.error);
+    return false;
+  }
+  await writeFile(join(ROOT, 'index.json'), serializeIndex(index.value));
+  return true;
+}
 
 /**
  * Baixa um anexo da issue. O endereço já foi conferido (`github.com/user-attachments`);
@@ -38,7 +55,6 @@ const printIssues = (issues: Issue[]) => {
 
 async function main(): Promise<number> {
   const [command, arg] = process.argv.slice(2);
-  const root = process.cwd();
 
   switch (command) {
     case 'ingest': {
@@ -51,13 +67,14 @@ async function main(): Promise<number> {
         body: event.issue.body ?? '',
         submitter: event.issue.user.login,
         now: new Date().toISOString(),
-        repo: await readRepo(root),
+        repo: await readRepo(ROOT),
         builtinIds: BUILTIN_TEMPLATES.map((template) => template.id),
         download,
       });
-      await writeFile(arg, report(result));
+      await writeFile(fromCaller(arg), report(result));
       if (result.ok) {
-        await applyWrites(root, result.value.writes);
+        await applyWrites(ROOT, result.value.writes);
+        if (!(await writeIndex())) return 1;
         const { id, version } = result.value.template;
         await setOutputs({ ok: 'true', id, version });
       } else {
@@ -69,30 +86,35 @@ async function main(): Promise<number> {
     case 'add': {
       const [, file, owner] = process.argv.slice(2);
       if (!file || !owner) throw new Error('Uso: add <arquivo.json> <usuário do GitHub>');
-      const result = publish(await readFile(file, 'utf-8'), {
+      const result = publish(await readFile(fromCaller(file), 'utf-8'), {
         submitter: owner,
         now: new Date().toISOString(),
-        repo: await readRepo(root),
+        repo: await readRepo(ROOT),
         builtinIds: BUILTIN_TEMPLATES.map((template) => template.id),
       });
       if (!result.ok) {
         printIssues(result.error);
         return 1;
       }
-      await applyWrites(root, result.value.writes);
+      await applyWrites(ROOT, result.value.writes);
+      if (!(await writeIndex())) return 1;
       const { id, version } = result.value.template;
-      console.log(`${id} ${version} incluído. Rode "index" e faça o commit.`);
+      console.log(`${id} ${version} incluído no catálogo. Falta o commit.`);
       return 0;
     }
     case 'index':
     case 'check': {
-      const index = buildIndex(await readRepo(root));
+      if (command === 'index' && !(await writeIndex())) return 1;
+      const index = buildIndex(await readRepo(ROOT));
       if (!index.ok) {
-        console.error('Repositório com problemas:');
+        console.error('Catálogo com problemas:');
         printIssues(index.error);
         return 1;
       }
-      if (command === 'index') await writeFile('index.json', serializeIndex(index.value));
+      if ((await readFile(join(ROOT, 'index.json'), 'utf-8')) !== serializeIndex(index.value)) {
+        console.error('O index.json está desatualizado. Rode: pnpm catalogo index');
+        return 1;
+      }
       console.log(`${index.value.templates.length} sistema(s) verificados.`);
       return 0;
     }

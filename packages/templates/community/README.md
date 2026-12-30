@@ -1,6 +1,6 @@
 # Sistemas para o repositório da comunidade
 
-Arquivos prontos para publicar no repositório `tabula-templates`. Eles **não** vêm embutidos
+Arquivos em preparo para o catálogo (a pasta `catalogo/`, na raiz). Eles **não** vêm embutidos
 no app, porque a licença do sistema não cobre claramente apps de ficha. No repositório da
 comunidade, cada pessoa decide instalar.
 

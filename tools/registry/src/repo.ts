@@ -18,14 +18,14 @@ import {
 import { z } from 'zod';
 
 /**
- * Conteúdo do repositório da comunidade:
+ * Conteúdo do catálogo (a pasta `catalogo/`):
  *
  *   templates/<id>/<versão>.json   arquivo publicado (nunca muda depois de publicado)
  *   templates/<id>/registro.json   dona do sistema e data de cada versão
  *   index.json                     catálogo, gerado a partir dos anteriores
  *
- * Os pedidos de inclusão não tocam no `index.json` (que geraria conflitos entre pedidos
- * simultâneos): ele é regenerado quando um pedido entra na `main`.
+ * O `index.json` entra no mesmo pedido que o sistema, porque a `main` só muda por PR. Se dois
+ * pedidos correrem juntos, o segundo o gera de novo (`pnpm catalogo index`); um teste confere.
  */
 export const RecordSchema = z.object({
   owner: GitHubLoginSchema,
@@ -63,7 +63,7 @@ export async function readRepo(root: string): Promise<RepoState> {
   try {
     entries = await readdir(join(root, 'templates'), { withFileTypes: true });
   } catch {
-    return state; // repositório ainda vazio
+    return state; // catálogo ainda vazio
   }
   // Arquivos ocultos (.gitkeep, que mantém a pasta no Git) não são sistemas.
   const visible = (name: string) => !name.startsWith('.');

@@ -12,12 +12,20 @@ import {
 import type { TemplateCatalog } from './catalog';
 import type { FileService, ImportResult } from './files';
 
-/** Repositório público com os sistemas da comunidade (ver ADR 0006). */
-export const REGISTRY_REPO = { owner: 'paulo-vc', name: 'tabula-templates', branch: 'main' };
+/**
+ * Onde ficam os sistemas da comunidade: uma pasta do repositório do app (ver ADR 0015).
+ * Até a 1.4, o app lia o `tabula-templates`, que continua no ar para quem não atualizou.
+ */
+export const REGISTRY_REPO = {
+  owner: 'paulo-vc',
+  name: 'tabularium',
+  branch: 'main',
+  folder: 'catalogo',
+};
 
-/** Acesso de leitura aos arquivos do repositório (CDN no app; memória nos testes). */
+/** Acesso de leitura aos arquivos do catálogo (CDN no app; memória nos testes). */
 export interface RegistrySource {
-  /** Baixa um arquivo do repositório. Falha se passar de `maxBytes`. */
+  /** Baixa um arquivo do catálogo. Falha se passar de `maxBytes`. */
   fetch(path: string, maxBytes: number): Promise<Uint8Array>;
 }
 

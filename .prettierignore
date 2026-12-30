@@ -3,6 +3,8 @@ dist/
 coverage/
 apps/desktop/src-tauri/
 LICENSE
+catalogo/templates/
+catalogo/index.json
 dist-e2e/
 test-results/
 playwright-report/

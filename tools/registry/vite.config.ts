@@ -1,8 +1,8 @@
 import { defineConfig } from 'vitest/config';
 
 /**
- * Empacota a CLI num único `.mjs` sem dependências: o repositório da comunidade só
- * precisa do Node para rodá-la, sem instalar pacotes.
+ * Empacota a CLI num único `.mjs`: os pacotes do monorepo são TypeScript, que o Node não
+ * roda sozinho a partir de `node_modules`.
  */
 export default defineConfig({
   build: {

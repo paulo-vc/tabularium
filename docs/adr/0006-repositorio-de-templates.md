@@ -1,6 +1,6 @@
 # 0006 — Repositório de templates estilo plugins do Obsidian
 
-- **Status:** Aceita, implementada na Fase 5 (as fórmulas avançadas vieram antes, para estabilizar a linguagem)
+- **Status:** Aceita, implementada na Fase 5 (as fórmulas avançadas vieram antes, para estabilizar a linguagem). O lugar dos arquivos mudou na [0015](0015-catalogo-no-repositorio.md)
 - **Data:** 2026-10-04
 
 ## Contexto

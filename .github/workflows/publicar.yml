@@ -3,6 +3,8 @@ name: Publicar sistema
 # Uma issue do formulário "Publicar sistema" é verificada e, se estiver tudo certo, vira
 # um pedido de inclusão (PR) para revisão. O conteúdo da issue nunca é interpolado em
 # comandos: a CLI lê o evento direto do arquivo.
+#
+# O GitHub não roda o CI num PR aberto por este robô: para liberar o merge, feche e reabra o PR.
 on:
   issues:
     types: [opened, edited, labeled]
@@ -20,16 +22,19 @@ jobs:
   publicar:
     if: github.event.issue.state == 'open' && contains(github.event.issue.labels.*.name, 'publicar')
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --ignore-scripts
 
       - name: Verificar o sistema
         id: verificar
-        run: node scripts/tabula-registry.mjs ingest "$RUNNER_TEMP/relatorio.md"
+        run: pnpm catalogo ingest "$RUNNER_TEMP/relatorio.md"
 
       - name: Abrir pedido de inclusão
         if: steps.verificar.outputs.ok == 'true'
@@ -44,7 +49,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git add templates
+          git add catalogo
           git commit -m "Publicar $ID $VERSAO" -m "Pedido de @$AUTOR em #$ISSUE"
           git push --force origin "$branch"
           if ! gh pr view "$branch" > /dev/null 2>&1; then
