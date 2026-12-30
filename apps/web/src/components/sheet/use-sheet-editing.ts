@@ -10,6 +10,11 @@ import { toast } from 'sonner';
 
 /** Pausa (ms) antes de gravar: digitar "16" grava uma vez, não duas. */
 const SAVE_DELAY = 400;
+/** Se o valor gravado não voltar igual (ex.: foi ajustado), o da tela sai depois disto (ms). */
+const SETTLE_DELAY = 1000;
+
+const same = (a: FieldValue | undefined, b: FieldValue | undefined) =>
+  a === b || JSON.stringify(a) === JSON.stringify(b);
 
 /**
  * Edição otimista de uma ficha: o valor aparece e os cálculos se atualizam na hora; a
@@ -28,6 +33,14 @@ export function useSheetEditing(
   bonuses?: readonly Bonus[],
 ) {
   const [pending, setPending] = useState<Record<string, FieldValue>>({});
+  // O valor da tela só dá lugar ao gravado quando ele chega: a consulta se atualiza um pouco
+  // depois da gravação, e largar antes mostraria o valor antigo por um instante.
+  const [seen, setSeen] = useState(stored);
+  if (seen !== stored) {
+    setSeen(stored);
+    const waiting = Object.entries(pending).filter(([id, value]) => !same(value, stored?.[id]));
+    if (waiting.length < Object.keys(pending).length) setPending(Object.fromEntries(waiting));
+  }
   const values = useMemo(() => ({ ...stored, ...pending }), [stored, pending]);
   const derived = useMemo(
     () => computeDerived(compiled, values, bonuses),
@@ -45,12 +58,15 @@ export function useSheetEditing(
       const value = queue.current.get(fieldId) as FieldValue;
       queue.current.delete(fieldId);
       persist(fieldId, value).then(
-        () =>
-          setPending((current) => {
-            if (current[fieldId] !== value) return current; // já há um valor mais novo
-            const { [fieldId]: _saved, ...rest } = current;
-            return rest;
-          }),
+        () => {
+          setTimeout(() => {
+            setPending((current) => {
+              if (current[fieldId] !== value) return current; // já há um valor mais novo
+              const { [fieldId]: _saved, ...rest } = current;
+              return rest;
+            });
+          }, SETTLE_DELAY);
+        },
         (error: unknown) => {
           toast.error('Não foi possível salvar', {
             description: error instanceof Error ? error.message : String(error),

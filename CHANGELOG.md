@@ -2,6 +2,11 @@
 
 As mudanças de cada versão, para quem usa o Tabularium RPG. Detalhes técnicos ficam nos PRs e em [`docs/`](docs/).
 
+## Próxima versão
+
+- **Tirar da mesa:** quem volta por outro aparelho, por outro navegador ou numa janela anônima nova entra como outra pessoa, e o lugar antigo ficava na mesa do Mestre para sempre. Agora o cartão de um jogador offline tem **Tirar da mesa**. Se a pessoa entrar de novo, volta com a ficha dela.
+- **Escolhas que não piscam:** ao mudar um campo, a ficha voltava ao valor antigo por um instante, na hora de gravar. Vale para todas as fichas, também as que o Mestre abre na sessão.
+
 ## v1.5.0
 
 O app do **Android ficou simples e é só para jogar**: abre na ficha, e a mesa é o outro lado dela. A campanha ganha **calendário de sessões**, com a resposta de cada jogador, e uma agenda com todas as mesas. O Mestre pode usar **NPCs com ficha inteira** no combate e ver em **Personagens** as fichas da mesa toda, e as **imagens mostradas** ficam guardadas para rever. A sessão volta a preferir a **conexão direta** entre os aparelhos.

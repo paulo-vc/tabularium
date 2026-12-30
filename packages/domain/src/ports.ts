@@ -129,6 +129,7 @@ export interface SessionStateRecord {
 export interface SessionStateRepository {
   list(campaignId: string): Promise<SessionStateRecord[]>;
   save(records: SessionStateRecord[]): Promise<void>;
+  delete(campaignId: string, keys: readonly string[]): Promise<void>;
   deleteCampaign(campaignId: string): Promise<void>;
 }
 

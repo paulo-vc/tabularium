@@ -309,6 +309,23 @@ export class SessionHost {
     });
   }
 
+  /**
+   * Tira da mesa quem está offline, com as fichas que ele já usou (ex.: voltou por outro aparelho,
+   * e o lugar antigo ficou vazio). Se a pessoa entrar de novo, volta com a ficha dela.
+   * @returns as fichas tiradas; nenhuma, se ela está conectada ou não está na mesa.
+   */
+  removePlayer(userId: string): string[] {
+    const theirs = [...this.entries].filter(([, entry]) => entry.userId === userId);
+    if (this.stopped || theirs.some(([, entry]) => entry.peerId !== null)) return [];
+    this.seats.delete(userId);
+    for (const [sheetId, entry] of theirs) {
+      this.entries.delete(sheetId);
+      entry.doc.destroy();
+    }
+    if (theirs.length > 0) this.notify();
+    return theirs.map(([sheetId]) => sheetId);
+  }
+
   /** Quem está com a campanha aberta e ainda não tem ficha. */
   waiting(): { userId: string; displayName: string }[] {
     const people = new Map([...this.waitingPeers.values()].map((p) => [p.userId, p]));

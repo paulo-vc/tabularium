@@ -133,6 +133,25 @@ describe('sessão ao vivo', () => {
     expect(gmPlayers()).toMatchObject([{ sheetId: other.value.id, online: false }]);
   });
 
+  it('tirar da mesa quem está offline vale também depois de reabrir', async () => {
+    const { campaign } = await setUpTable();
+    await gm.session.startAsGameMaster(campaign.id);
+    await player.session.joinAsPlayer(campaign.id);
+    await eventually(() => expect(gmPlayers()[0]?.online).toBe(true));
+    const userId = gmPlayers()[0]?.userId ?? '';
+    expect((await gm.session.removePlayer(campaign.id, userId)).ok).toBe(false);
+
+    await player.session.stop();
+    await eventually(() => expect(gmPlayers()[0]?.online).toBe(false));
+    // Com a mesa já gravada uma vez.
+    await gm.session.stop();
+    await gm.session.startAsGameMaster(campaign.id);
+    expect((await gm.session.removePlayer(campaign.id, userId)).ok).toBe(true);
+    await gm.session.stop();
+    await gm.session.startAsGameMaster(campaign.id);
+    expect(gmPlayers()).toEqual([]);
+  });
+
   it('ao encerrar, o estado é salvo e o Mestre reabre vendo a última ficha', async () => {
     const { campaign, sheet } = await setUpTable();
     await gm.session.startAsGameMaster(campaign.id);

@@ -354,6 +354,30 @@ describe('um jogador, uma posição na mesa', () => {
     expect(startHost(network, saved).host.players()).toMatchObject(seat);
   });
 
+  it('o Mestre tira da mesa quem está offline, e a pessoa pode voltar', async () => {
+    const network = new MemoryNetwork();
+    const { host } = startHost(network);
+    const sheet = newSheet('s1', 'ana');
+    const { client } = startPlayer(network, 'ana', sheet);
+    startPlayer(network, 'bruno', newSheet('s2', 'bruno'));
+    await network.settle();
+    expect(host.removePlayer('ana')).toEqual([]);
+    const saved = client.exportState();
+    await client.stop();
+    await network.settle();
+    expect(host.removePlayer('ana')).toEqual(['s1']);
+    expect(host.players()).toMatchObject([{ userId: 'bruno', online: true }]);
+    expect([...host.exportState().keys()]).toEqual(['s2']);
+
+    startPlayer(network, 'ana', withValue(sheet, 'forca', 15), saved);
+    await network.settle();
+    expect(host.players()).toHaveLength(2);
+    expect(playerSheet(host, 's1')).toMatchObject({
+      online: true,
+      sheet: { values: { forca: 15 } },
+    });
+  });
+
   it('mesas salvas antes, com o jogador repetido, mostram uma posição só', async () => {
     const network = new MemoryNetwork();
     const { host } = startHost(network);

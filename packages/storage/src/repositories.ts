@@ -239,6 +239,10 @@ export class DexieSessionStateRepository implements SessionStateRepository {
     await this.db.sessionStates.bulkPut(records);
   }
 
+  async delete(campaignId: string, keys: readonly string[]): Promise<void> {
+    await this.db.sessionStates.bulkDelete(keys.map((key) => [campaignId, key]));
+  }
+
   async deleteCampaign(campaignId: string): Promise<void> {
     await this.db.sessionStates.where('campaignId').equals(campaignId).delete();
   }

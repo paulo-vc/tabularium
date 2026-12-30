@@ -231,6 +231,8 @@ export class LiveSessionManager {
     setPlayerValues?: (sheetId: string, values: Record<string, FieldValue>) => boolean;
     /** Só na sessão do Mestre: troca os bônus da ficha de um jogador. */
     setPlayerBonuses?: (sheetId: string, bonuses: Bonus[]) => boolean;
+    /** Só na sessão do Mestre: tira da mesa quem está offline. */
+    removePlayer?: (userId: string) => Promise<boolean>;
     campaignId: string;
     /** Quem rola nesta sessão (nome exibido no registro). */
     author: { id: string; name: string };
@@ -556,6 +558,14 @@ export class LiveSessionManager {
       },
       setPlayerValues: (sheetId, values) => host.setValues(sheetId, values),
       setPlayerBonuses: (sheetId, bonuses) => host.setBonuses(sheetId, bonuses),
+      removePlayer: async (userId) => {
+        const sheets = host.removePlayer(userId);
+        await this.states.delete(
+          campaignId,
+          sheets.map((sheetId) => `mestre:${sheetId}`),
+        );
+        return sheets.length > 0;
+      },
       campaignId,
       author: { id: campaign.gmId, name: campaign.gmName },
       shareRoll: (entry) => host.roll(entry),
@@ -1178,6 +1188,17 @@ export class LiveSessionManager {
     }
     if (!this.active?.setPlayerBonuses?.(sheetId, acceptedBonuses(compiled, bonuses))) {
       return failure('ficha-ausente', 'Esta ficha não faz parte da sessão.');
+    }
+    return ok(undefined);
+  }
+
+  /** O Mestre tira da mesa um jogador offline. Se ele voltar, entra de novo com a ficha dele. */
+  async removePlayer(campaignId: string, userId: string): Promise<Result<void, Issue>> {
+    if (this.snapshot.kind !== 'mestre' || this.snapshot.campaignId !== campaignId) {
+      return failure('sem-sessao', 'Abra a sessão para tirar alguém da mesa.');
+    }
+    if (!(await this.active?.removePlayer?.(userId))) {
+      return failure('jogador-conectado', 'Este jogador está conectado à sessão.');
     }
     return ok(undefined);
   }

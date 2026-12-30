@@ -11,9 +11,21 @@ import {
   type SheetValues,
 } from '@tabula/domain';
 import type { ConnectionInfo, HostPlayer } from '@tabula/sync';
+import { UserMinusIcon } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'wouter';
 import { cn } from '@/lib/utils';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { formatNumber } from '@/components/sheet/format';
@@ -124,6 +136,33 @@ function usePulseOnChange(value: unknown): boolean {
 }
 
 /** Card de um jogador no painel do Mestre, atualizado em tempo real. */
+function RemovePlayer({ player, onRemove }: { player: HostPlayer; onRemove: () => void }) {
+  return (
+    <AlertDialog>
+      <AlertDialogTrigger asChild>
+        <Button variant="ghost" size="sm">
+          <UserMinusIcon /> Tirar da mesa
+        </Button>
+      </AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>
+            Tirar {player.sheet?.name ?? player.displayName} da mesa?
+          </AlertDialogTitle>
+          <AlertDialogDescription>
+            O lugar de {player.displayName} sai da sua mesa. A ficha continua no aparelho de quem
+            joga com ela, e volta se essa pessoa entrar de novo.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancelar</AlertDialogCancel>
+          <AlertDialogAction onClick={onRemove}>Tirar da mesa</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+}
+
 export function PlayerCard({
   player,
   compiled,
@@ -131,6 +170,7 @@ export function PlayerCard({
   connection,
   actions,
   footer,
+  onRemove,
 }: {
   player: HostPlayer;
   /** Caminho e latência da conexão com o jogador (quando online e medida). */
@@ -142,6 +182,8 @@ export function PlayerCard({
   actions?: ReactNode;
   /** Embaixo do card (ex.: os lacres deste jogador). */
   footer?: ReactNode;
+  /** Tira da mesa. Só aparece com o jogador offline. */
+  onRemove?: (() => void) | undefined;
 }) {
   const values = player.sheet?.values;
   const bonuses = player.sheet?.bonuses;
@@ -237,6 +279,11 @@ export function PlayerCard({
             </div>
           )}
           {footer && <div className="mt-3">{footer}</div>}
+        </CardContent>
+      )}
+      {onRemove && !player.online && (
+        <CardContent>
+          <RemovePlayer player={player} onRemove={onRemove} />
         </CardContent>
       )}
     </Card>

@@ -130,7 +130,7 @@ export function GameMasterPlayers({
   /** Pede uma rolagem a um jogador (abre o "Pedir rolagem" com ele marcado). */
   onRequestRoll?: (userId: string) => void;
 }) {
-  const { catalog } = useServices();
+  const { catalog, session } = useServices();
   const live = useLiveSession();
   const active = live.kind === 'mestre' && live.campaignId === campaign.id;
   const template = useLiveQuery(
@@ -161,6 +161,12 @@ export function GameMasterPlayers({
   }
   const marks = seatMarks(live.seals, players, compiled?.template.lowerIsBetter === true);
   const cardExtras = (player: (typeof players)[number]) => ({
+    onRemove: () =>
+      void session.removePlayer(campaign.id, player.userId).then((result) => {
+        if (!result.ok) {
+          toast.error('Não foi possível tirar da mesa', { description: result.error.message });
+        }
+      }),
     actions: onRequestRoll && (
       <Button variant="outline" size="sm" onClick={() => onRequestRoll(player.userId)}>
         <DicesIcon /> Pedir rolagem
