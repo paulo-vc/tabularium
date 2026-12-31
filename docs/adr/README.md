@@ -17,6 +17,7 @@ Cada decisão estrutural do projeto é registrada aqui, com contexto, alternativ
 | [0011](0011-amigos-por-relays-nostr.md)        | Amigos por caixas cifradas em relays Nostr          | Aceita                           |
 | [0012](0012-relay-cifrado.md)                  | Relay cifrado quando a conexão direta falha         | Aceita                           |
 | [0013](0013-celular-so-para-jogar.md)          | O app do Android é só para jogar                    | Aceita                           |
+| [0014](0014-rodada-em-fases.md)                | Rodada em fases, para sistemas sem iniciativa       | Proposta                         |
 | [0015](0015-catalogo-no-repositorio.md)        | Catálogo de sistemas no repositório do app          | Aceita                           |
 
 ## Como criar uma ADR
