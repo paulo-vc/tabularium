@@ -36,6 +36,8 @@ export const BonusSchema = z.object({
     )
     .min(1)
     .max(BONUS_TARGET_LIMIT),
+  /** É de um aliado do personagem: quem ele é, e o campo que ele ajuda (vazio, nenhum). */
+  ally: z.object({ text: z.string().max(600), gives: z.string().max(60) }).optional(),
 });
 export type Bonus = z.infer<typeof BonusSchema>;
 

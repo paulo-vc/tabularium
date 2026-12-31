@@ -1,0 +1,2601 @@
+{
+  "classes": [
+    {
+      "id": "alquimista",
+      "nome": "Alquimista",
+      "en": "Alchemist",
+      "traco": "alquimista",
+      "chave": ["int"],
+      "pv": 8,
+      "pericias": 3,
+      "treinadas": ["manufatura"],
+      "prof": {
+        "percepcao": [
+          [1, 1],
+          [9, 2]
+        ],
+        "fortitude": [
+          [1, 2],
+          [11, 3]
+        ],
+        "reflexos": [
+          [1, 2],
+          [15, 3]
+        ],
+        "vontade": [
+          [1, 1],
+          [7, 2]
+        ],
+        "simples": [
+          [1, 1],
+          [7, 2],
+          [15, 3]
+        ],
+        "desarmado": [
+          [1, 1],
+          [7, 2],
+          [15, 3]
+        ],
+        "sem": [
+          [1, 1],
+          [13, 2],
+          [19, 3]
+        ],
+        "leve": [
+          [1, 1],
+          [13, 2],
+          [19, 3]
+        ],
+        "media": [
+          [1, 1],
+          [13, 2],
+          [19, 3]
+        ],
+        "classe": [
+          [1, 1],
+          [9, 2],
+          [17, 3]
+        ]
+      },
+      "especializacao": [13, 99],
+      "talentos": [1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "talentosPericia": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "aumentos": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "ganhos": [
+        [1, "Alquimia"],
+        [1, "Campo de Pesquisa"],
+        [5, "Descoberta de Campo"],
+        [5, "Alquimia Poderosa"],
+        [7, "Vontade de Especialista"],
+        [7, "Especialista em Armas Alquímicas"],
+        [9, "Percepção de Especialista"],
+        [9, "Preparo Duplo"],
+        [9, "Especialista em Alquimia"],
+        [11, "Robustez Química"],
+        [11, "Frascos Avançados"],
+        [13, "Especialista em Armadura Média"],
+        [13, "Especialização em Armas"],
+        [13, "Descoberta de Campo Maior"],
+        [15, "Maestria em Armas Alquímicas"],
+        [15, "Esquiva de Explosões"],
+        [17, "Frascos Abundantes"],
+        [17, "Maestria em Alquimia"],
+        [19, "Maestria em Armadura Média"]
+      ],
+      "subclasse": {
+        "rotulo": "Campo de Pesquisa",
+        "opcoes": ["Bombardeiro", "Cirurgião", "Mutagenista", "Toxicologista"]
+      }
+    },
+    {
+      "id": "animista",
+      "nome": "Animista",
+      "en": "Animist",
+      "traco": "animista",
+      "chave": ["sab"],
+      "pv": 8,
+      "pericias": 2,
+      "treinadas": ["religiao"],
+      "prof": {
+        "percepcao": [
+          [1, 1],
+          [9, 2]
+        ],
+        "fortitude": [
+          [1, 1],
+          [3, 2]
+        ],
+        "reflexos": [
+          [1, 1],
+          [11, 2]
+        ],
+        "vontade": [
+          [1, 2],
+          [13, 3]
+        ],
+        "simples": [
+          [1, 1],
+          [11, 2]
+        ],
+        "desarmado": [
+          [1, 1],
+          [11, 2]
+        ],
+        "sem": [
+          [1, 1],
+          [11, 2]
+        ],
+        "leve": [
+          [1, 1],
+          [11, 2]
+        ],
+        "media": [
+          [1, 1],
+          [11, 2]
+        ],
+        "magia": [
+          [1, 1],
+          [7, 2],
+          [15, 3],
+          [19, 4]
+        ],
+        "classe": [[1, 1]]
+      },
+      "especializacao": [13, 99],
+      "talentos": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "talentosPericia": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "aumentos": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "ganhos": [
+        [1, "Sintonia com Aparições"],
+        [1, "Prática Animista"],
+        [1, "Magias de Animista e de Aparição"],
+        [3, "Fortitude de Especialista"],
+        [7, "Terceira Aparição"],
+        [7, "Conjurador Especialista"],
+        [9, "Percepção de Especialista"],
+        [11, "Especialista em Proteções"],
+        [11, "Especialista em Armas Simples"],
+        [13, "Mestre da Mente e do Espírito"],
+        [13, "Especialização em Armas"],
+        [15, "Quarta Aparição"],
+        [15, "Conjurador Mestre"],
+        [19, "Encarnação Suprema"],
+        [19, "Conjurador Lendário"]
+      ],
+      "magia": { "atributo": "sab", "espacos": 3, "tradicao": "divina", "espontanea": false },
+      "subclasse": { "rotulo": "Prática", "opcoes": ["Liturgista", "Médium", "Vidente", "Xamã"] }
+    },
+    {
+      "id": "bardo",
+      "nome": "Bardo",
+      "en": "Bard",
+      "traco": "bardo",
+      "chave": ["car"],
+      "pv": 8,
+      "pericias": 4,
+      "treinadas": ["ocultismo", "performance"],
+      "prof": {
+        "percepcao": [
+          [1, 2],
+          [11, 3]
+        ],
+        "fortitude": [
+          [1, 1],
+          [9, 2]
+        ],
+        "reflexos": [
+          [1, 1],
+          [3, 2]
+        ],
+        "vontade": [
+          [1, 2],
+          [9, 3],
+          [17, 4]
+        ],
+        "simples": [
+          [1, 1],
+          [11, 2]
+        ],
+        "marcial": [
+          [1, 1],
+          [11, 2]
+        ],
+        "desarmado": [
+          [1, 1],
+          [11, 2]
+        ],
+        "sem": [
+          [1, 1],
+          [13, 2]
+        ],
+        "leve": [
+          [1, 1],
+          [13, 2]
+        ],
+        "magia": [
+          [1, 1],
+          [7, 2],
+          [15, 3],
+          [19, 4]
+        ],
+        "classe": [[1, 1]]
+      },
+      "especializacao": [13, 99],
+      "talentos": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "talentosPericia": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "aumentos": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "ganhos": [
+        [1, "Repertório de Magias"],
+        [1, "Magias de Composição"],
+        [1, "Musas"],
+        [1, "Magias de Bardo"],
+        [3, "Reflexos de Especialista"],
+        [3, "Magias Assinatura"],
+        [7, "Conjurador Especialista"],
+        [9, "Coração de Artista"],
+        [9, "Fortitude de Especialista"],
+        [11, "Maestria em Percepção"],
+        [11, "Especialista em Armas do Bardo"],
+        [13, "Especialização em Armas"],
+        [13, "Especialista em Armadura Leve"],
+        [15, "Conjurador Mestre"],
+        [17, "Coração de Artista Maior"],
+        [19, "Obra-prima"],
+        [19, "Conjurador Lendário"]
+      ],
+      "magia": { "atributo": "car", "espacos": 3, "tradicao": "ocultista", "espontanea": true },
+      "subclasse": { "rotulo": "Musa", "opcoes": ["Enigma", "Maestro", "Polímata", "Guerreiro"] }
+    },
+    {
+      "id": "barbaro",
+      "nome": "Bárbaro",
+      "en": "Barbarian",
+      "traco": "bárbaro",
+      "chave": ["for"],
+      "pv": 12,
+      "pericias": 3,
+      "treinadas": ["atletismo"],
+      "prof": {
+        "percepcao": [
+          [1, 2],
+          [17, 3]
+        ],
+        "fortitude": [
+          [1, 2],
+          [7, 3],
+          [13, 4]
+        ],
+        "reflexos": [
+          [1, 1],
+          [9, 2]
+        ],
+        "vontade": [
+          [1, 2],
+          [15, 3]
+        ],
+        "simples": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "marcial": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "desarmado": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "sem": [
+          [1, 1],
+          [13, 2],
+          [19, 3]
+        ],
+        "leve": [
+          [1, 1],
+          [13, 2],
+          [19, 3]
+        ],
+        "media": [
+          [1, 1],
+          [13, 2],
+          [19, 3]
+        ],
+        "classe": [
+          [1, 1],
+          [11, 2],
+          [19, 3]
+        ]
+      },
+      "especializacao": [7, 15],
+      "talentos": [1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "talentosPericia": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "aumentos": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "ganhos": [
+        [1, "Instinto"],
+        [1, "Fúria"],
+        [1, "Pavio Curto"],
+        [3, "Passos Furiosos"],
+        [5, "Brutalidade"],
+        [7, "Colosso"],
+        [7, "Especialização em Armas"],
+        [9, "Reflexos de Especialista"],
+        [9, "Resistência Furiosa"],
+        [11, "Fúria Poderosa"],
+        [13, "Colosso Maior"],
+        [13, "Especialista em Armadura Média"],
+        [13, "Maestria em Armas"],
+        [15, "Vontade Indomável"],
+        [15, "Especialização em Armas Maior (Bárbaro)"],
+        [17, "Maestria em Percepção"],
+        [17, "Fúria Revitalizante"],
+        [19, "Devastador"],
+        [19, "Maestria em Armaduras"]
+      ],
+      "subclasse": {
+        "rotulo": "Instinto",
+        "opcoes": ["Animal", "Dragão", "Fúria", "Gigante", "Espírito", "Superstição"]
+      }
+    },
+    {
+      "id": "bruxa",
+      "nome": "Bruxa",
+      "en": "Witch",
+      "traco": "bruxa",
+      "chave": ["int"],
+      "pv": 6,
+      "pericias": 3,
+      "treinadas": [],
+      "prof": {
+        "percepcao": [
+          [1, 1],
+          [11, 2]
+        ],
+        "fortitude": [
+          [1, 1],
+          [5, 2]
+        ],
+        "reflexos": [
+          [1, 1],
+          [9, 2]
+        ],
+        "vontade": [
+          [1, 2],
+          [17, 3]
+        ],
+        "simples": [
+          [1, 1],
+          [11, 2]
+        ],
+        "desarmado": [
+          [1, 1],
+          [11, 2]
+        ],
+        "sem": [
+          [1, 1],
+          [13, 2]
+        ],
+        "magia": [
+          [1, 1],
+          [7, 2],
+          [15, 3],
+          [19, 4]
+        ],
+        "classe": [[1, 1]]
+      },
+      "especializacao": [13, 99],
+      "talentos": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "talentosPericia": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "aumentos": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "ganhos": [
+        [1, "Magias de Bruxa"],
+        [1, "Familiar (Bruxa)"],
+        [1, "Feitiços"],
+        [1, "Patrono"],
+        [5, "Fortitude Mágica"],
+        [7, "Conjurador Especialista"],
+        [9, "Reflexos de Especialista"],
+        [11, "Especialista em Armas"],
+        [11, "Percepção de Especialista"],
+        [13, "Vestes Defensivas"],
+        [13, "Especialização em Armas"],
+        [15, "Conjurador Mestre"],
+        [17, "Vontade do Pupilo"],
+        [19, "Conjurador Lendário"],
+        [19, "Presente do Patrono"]
+      ],
+      "magia": { "atributo": "int", "espacos": 3, "espontanea": false },
+      "subclasse": {
+        "rotulo": "Patrono",
+        "opcoes": [
+          "Guardião da Chama da Fé",
+          "O Inscrito",
+          "O Ressentimento",
+          "Silêncio na Neve",
+          "Fiandeira de Fios",
+          "Sombra Sem Estrelas",
+          "Guardiã Selvagem"
+        ]
+      }
+    },
+    {
+      "id": "campeao",
+      "nome": "Campeão",
+      "en": "Champion",
+      "traco": "campeão",
+      "chave": ["for", "des"],
+      "pv": 10,
+      "pericias": 2,
+      "treinadas": ["religiao"],
+      "prof": {
+        "percepcao": [
+          [1, 1],
+          [11, 2]
+        ],
+        "fortitude": [
+          [1, 2],
+          [9, 3]
+        ],
+        "reflexos": [
+          [1, 1],
+          [9, 2]
+        ],
+        "vontade": [
+          [1, 2],
+          [11, 3]
+        ],
+        "simples": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "marcial": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "desarmado": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "sem": [
+          [1, 1],
+          [7, 2],
+          [13, 3],
+          [17, 4]
+        ],
+        "leve": [
+          [1, 1],
+          [7, 2],
+          [13, 3],
+          [17, 4]
+        ],
+        "media": [
+          [1, 1],
+          [7, 2],
+          [13, 3],
+          [17, 4]
+        ],
+        "pesada": [
+          [1, 1],
+          [7, 2],
+          [13, 3],
+          [17, 4]
+        ],
+        "magia": [
+          [1, 1],
+          [9, 2],
+          [17, 3]
+        ],
+        "classe": [
+          [1, 1],
+          [9, 2],
+          [17, 3]
+        ]
+      },
+      "especializacao": [7, 15],
+      "talentos": [1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "talentosPericia": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "aumentos": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "ganhos": [
+        [1, "Divindade (Campeão)"],
+        [1, "Causa"],
+        [1, "Magias de Devoção"],
+        [1, "Bloqueio com Escudo"],
+        [3, "Bênção do Devoto"],
+        [5, "Especialista em Armas"],
+        [7, "Especialista em Armaduras"],
+        [7, "Especialização em Armas"],
+        [9, "Especialista Campeão"],
+        [9, "Reflexos de Especialista"],
+        [9, "Reação Implacável"],
+        [9, "Corpo Sagrado"],
+        [11, "Reação Exaltada"],
+        [11, "Vontade Divina"],
+        [11, "Percepção de Especialista"],
+        [13, "Maestria em Armaduras"],
+        [13, "Maestria em Armas"],
+        [15, "Especialização Maior em Armas"],
+        [17, "Maestria do Campeão"],
+        [17, "Armadura Lendária"],
+        [19, "Desafio do Herói"]
+      ],
+      "subclasse": {
+        "rotulo": "Causa",
+        "opcoes": ["Grandeza", "Justiça", "Libertação", "Obediência", "Profanação", "Iniquidade"]
+      }
+    },
+    {
+      "id": "cineticista",
+      "nome": "Cineticista",
+      "en": "Kineticist",
+      "traco": "cineticista",
+      "chave": ["con"],
+      "pv": 8,
+      "pericias": 3,
+      "treinadas": ["natureza"],
+      "prof": {
+        "percepcao": [
+          [1, 1],
+          [9, 2]
+        ],
+        "fortitude": [
+          [1, 2],
+          [7, 3],
+          [15, 4]
+        ],
+        "reflexos": [
+          [1, 2],
+          [11, 3]
+        ],
+        "vontade": [
+          [1, 1],
+          [3, 2]
+        ],
+        "simples": [
+          [1, 1],
+          [11, 2]
+        ],
+        "desarmado": [
+          [1, 1],
+          [11, 2]
+        ],
+        "sem": [
+          [1, 1],
+          [13, 2],
+          [19, 3]
+        ],
+        "leve": [
+          [1, 1],
+          [13, 2],
+          [19, 3]
+        ],
+        "classe": [
+          [1, 1],
+          [7, 2],
+          [15, 3],
+          [19, 4]
+        ]
+      },
+      "especializacao": [13, 99],
+      "talentos": [1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "talentosPericia": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "aumentos": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "ganhos": [
+        [1, "Aura Cinética"],
+        [1, "Portal Cinético"],
+        [1, "Impulsos"],
+        [3, "Vontade de Especialista"],
+        [3, "Extrair Elemento"],
+        [5, "Limiar do Portal"],
+        [7, "Durabilidade Cinética"],
+        [7, "Especialista Cinético"],
+        [9, "Segundo Limiar do Portal"],
+        [9, "Percepção de Especialista"],
+        [11, "Refluir Elementos"],
+        [11, "Rapidez Cinética"],
+        [11, "Especialista em Armas"],
+        [13, "Especialista em Armadura Leve"],
+        [13, "Terceiro Limiar do Portal"],
+        [13, "Especialização em Armas"],
+        [15, "Maestria Cinética"],
+        [15, "Durabilidade Cinética Maior"],
+        [17, "Quarto Limiar do Portal"],
+        [17, "Refluxo Duplo"],
+        [19, "Maestria em Armadura Leve"],
+        [19, "Lenda Cinética"],
+        [19, "Portal Final"]
+      ],
+      "subclasse": {
+        "rotulo": "Portal Elemental",
+        "opcoes": [
+          "Ar",
+          "Terra",
+          "Fogo",
+          "Metal",
+          "Água",
+          "Madeira",
+          "Ar e Terra",
+          "Ar e Fogo",
+          "Ar e Metal",
+          "Ar e Água",
+          "Ar e Madeira",
+          "Terra e Fogo",
+          "Terra e Metal",
+          "Terra e Água",
+          "Terra e Madeira",
+          "Fogo e Metal",
+          "Fogo e Água",
+          "Fogo e Madeira",
+          "Metal e Água",
+          "Metal e Madeira",
+          "Água e Madeira"
+        ]
+      }
+    },
+    {
+      "id": "clerigo",
+      "nome": "Clérigo",
+      "en": "Cleric",
+      "traco": "clérigo",
+      "chave": ["sab"],
+      "pv": 8,
+      "pericias": 2,
+      "treinadas": ["religiao"],
+      "prof": {
+        "percepcao": [
+          [1, 1],
+          [5, 2]
+        ],
+        "fortitude": [
+          [1, 1],
+          [3, 2]
+        ],
+        "reflexos": [
+          [1, 1],
+          [11, 2]
+        ],
+        "vontade": [
+          [1, 2],
+          [9, 3]
+        ],
+        "simples": [
+          [1, 1],
+          [11, 2]
+        ],
+        "desarmado": [
+          [1, 1],
+          [11, 2]
+        ],
+        "sem": [
+          [1, 1],
+          [13, 2]
+        ],
+        "magia": [
+          [1, 1],
+          [7, 2],
+          [15, 3],
+          [19, 4]
+        ],
+        "classe": [[1, 1]]
+      },
+      "especializacao": [13, 99],
+      "talentos": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "talentosPericia": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "aumentos": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "ganhos": [
+        [1, "Divindade"],
+        [1, "Magias de Clérigo"],
+        [1, "Doutrina"],
+        [1, "Primeira Doutrina"],
+        [1, "Fonte Divina"],
+        [3, "Segunda Doutrina"],
+        [5, "Percepção de Especialista"],
+        [7, "Terceira Doutrina"],
+        [9, "Fé Resoluta"],
+        [11, "Reflexos de Especialista"],
+        [11, "Quarta Doutrina"],
+        [13, "Defesa Divina"],
+        [13, "Especialização em Armas"],
+        [15, "Quinta Doutrina"],
+        [19, "Doutrina Final"],
+        [19, "Magia Milagrosa"]
+      ],
+      "magia": { "atributo": "sab", "espacos": 3, "tradicao": "divina", "espontanea": false },
+      "subclasse": { "rotulo": "Doutrina", "opcoes": ["Clérigo Recluso", "Sacerdote Guerreiro"] }
+    },
+    {
+      "id": "comandante",
+      "nome": "Comandante",
+      "en": "Commander",
+      "traco": "comandante",
+      "chave": ["int"],
+      "pv": 10,
+      "pericias": 2,
+      "treinadas": ["sociedade"],
+      "prof": {
+        "percepcao": [
+          [1, 2],
+          [13, 3]
+        ],
+        "fortitude": [
+          [1, 1],
+          [9, 2]
+        ],
+        "reflexos": [
+          [1, 2],
+          [15, 3]
+        ],
+        "vontade": [
+          [1, 2],
+          [11, 3]
+        ],
+        "simples": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "marcial": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "desarmado": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "sem": [
+          [1, 1],
+          [11, 2],
+          [17, 3]
+        ],
+        "leve": [
+          [1, 1],
+          [11, 2],
+          [17, 3]
+        ],
+        "media": [
+          [1, 1],
+          [11, 2],
+          [17, 3]
+        ],
+        "pesada": [
+          [1, 1],
+          [11, 2],
+          [17, 3]
+        ],
+        "classe": [
+          [1, 1],
+          [7, 2],
+          [15, 3],
+          [19, 4]
+        ]
+      },
+      "especializacao": [7, 15],
+      "talentos": [1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "talentosPericia": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "aumentos": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "ganhos": [
+        [1, "Estandarte do Comandante"],
+        [1, "Táticas"],
+        [1, "Reações Treinadas"],
+        [1, "Bloqueio com Escudo"],
+        [3, "Especialista em Guerra"],
+        [5, "Especialista Militar"],
+        [7, "Tático Especialista"],
+        [7, "Especialização em Armas"],
+        [9, "Fortitude de Especialista"],
+        [11, "Vontade de Comando"],
+        [11, "Especialista em Armaduras"],
+        [13, "Maestria em Armas"],
+        [13, "Maestria em Percepção"],
+        [15, "Mestre Tático"],
+        [15, "Especialização Maior em Armas"],
+        [15, "Intuição do Campo de Batalha"],
+        [17, "Maestria em Armaduras"],
+        [19, "Tático Lendário"]
+      ]
+    },
+    {
+      "id": "druida",
+      "nome": "Druida",
+      "en": "Druid",
+      "traco": "druida",
+      "chave": ["sab"],
+      "pv": 8,
+      "pericias": 2,
+      "treinadas": ["natureza"],
+      "prof": {
+        "percepcao": [
+          [1, 1],
+          [3, 2]
+        ],
+        "fortitude": [
+          [1, 1],
+          [3, 2]
+        ],
+        "reflexos": [
+          [1, 1],
+          [5, 2]
+        ],
+        "vontade": [
+          [1, 2],
+          [11, 3]
+        ],
+        "simples": [
+          [1, 1],
+          [11, 2]
+        ],
+        "desarmado": [
+          [1, 1],
+          [11, 2]
+        ],
+        "sem": [
+          [1, 1],
+          [13, 2]
+        ],
+        "leve": [
+          [1, 1],
+          [13, 2]
+        ],
+        "media": [
+          [1, 1],
+          [13, 2]
+        ],
+        "magia": [
+          [1, 1],
+          [7, 2],
+          [15, 3],
+          [19, 4]
+        ],
+        "classe": [[1, 1]]
+      },
+      "especializacao": [13, 99],
+      "talentos": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "talentosPericia": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "aumentos": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "ganhos": [
+        [1, "Anátema (Druida)"],
+        [1, "Magias de Druida"],
+        [1, "Ordem Druídica"],
+        [1, "Canto Selvagem"],
+        [1, "Bloqueio com Escudo"],
+        [1, "Voz da Natureza"],
+        [3, "Percepção de Especialista"],
+        [3, "Fortitude de Especialista"],
+        [5, "Reflexos de Especialista"],
+        [7, "Conjurador Especialista"],
+        [11, "Vontade Selvagem"],
+        [11, "Especialista em Armas"],
+        [13, "Especialista em Armadura Média"],
+        [13, "Especialização em Armas"],
+        [15, "Conjurador Mestre"],
+        [19, "Conjurador Lendário"],
+        [19, "Hierofante Primal"]
+      ],
+      "magia": { "atributo": "sab", "espacos": 3, "tradicao": "primal", "espontanea": false },
+      "subclasse": {
+        "rotulo": "Ordem Druídica",
+        "opcoes": ["Animal", "Chama", "Folha", "Pedra", "Tempestade", "Onda", "Indomável"]
+      }
+    },
+    {
+      "id": "runasculptor",
+      "nome": "Escultor de Runas",
+      "en": "Runesmith",
+      "traco": "escultor de runas",
+      "chave": ["int"],
+      "pv": 8,
+      "pericias": 2,
+      "treinadas": ["manufatura"],
+      "prof": {
+        "percepcao": [
+          [1, 1],
+          [13, 2]
+        ],
+        "fortitude": [
+          [1, 2],
+          [11, 3]
+        ],
+        "reflexos": [
+          [1, 1],
+          [7, 2]
+        ],
+        "vontade": [[1, 2]],
+        "simples": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "marcial": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "desarmado": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "sem": [
+          [1, 1],
+          [13, 2],
+          [19, 3]
+        ],
+        "leve": [
+          [1, 1],
+          [13, 2],
+          [19, 3]
+        ],
+        "media": [
+          [1, 1],
+          [13, 2],
+          [19, 3]
+        ],
+        "classe": [
+          [1, 1],
+          [7, 2],
+          [15, 3],
+          [19, 4]
+        ]
+      },
+      "especializacao": [99, 99],
+      "talentos": [1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "talentosPericia": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "aumentos": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "ganhos": [
+        [1, "Repertório Rúnico"],
+        [1, "Runas"],
+        [1, "Bloqueio com Escudo"],
+        [2, "Artífice Rúnico"],
+        [5, "Especialista em Armas"],
+        [7, "Reflexos de Especialista"],
+        [7, "Otimização Rúnica"],
+        [7, "Runas de Especialista"],
+        [9, "Artífice Rúnico Seguro"],
+        [11, "Resistência Forjada"],
+        [13, "Percepção de Especialista"],
+        [13, "Especialista em Armadura Média"],
+        [13, "Maestria em Armas"],
+        [15, "Runas de Mestre"],
+        [15, "Otimização Rúnica Maior"],
+        [19, "Runas Lendárias"],
+        [19, "Maestria em Armadura Média"]
+      ]
+    },
+    {
+      "id": "batedor",
+      "nome": "Espadachim",
+      "en": "Swashbuckler",
+      "traco": "espadachim",
+      "chave": ["des"],
+      "pv": 10,
+      "pericias": 4,
+      "treinadas": ["acrobatismo"],
+      "prof": {
+        "percepcao": [
+          [1, 2],
+          [11, 3]
+        ],
+        "fortitude": [
+          [1, 1],
+          [3, 2]
+        ],
+        "reflexos": [
+          [1, 2],
+          [7, 3],
+          [13, 4]
+        ],
+        "vontade": [
+          [1, 2],
+          [17, 3]
+        ],
+        "simples": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "marcial": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "desarmado": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "sem": [
+          [1, 1],
+          [13, 2],
+          [19, 3]
+        ],
+        "leve": [
+          [1, 1],
+          [13, 2],
+          [19, 3]
+        ],
+        "classe": [
+          [1, 1],
+          [9, 2],
+          [19, 3]
+        ]
+      },
+      "especializacao": [7, 15],
+      "talentos": [1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "talentosPericia": [2, 3, 4, 6, 7, 8, 10, 12, 14, 15, 16, 18, 20],
+      "aumentos": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "ganhos": [
+        [1, "Garbo"],
+        [1, "Golpe Preciso"],
+        [1, "Finalização Confiante"],
+        [1, "Estilo do Espadachim"],
+        [1, "Combatente Estiloso"],
+        [3, "Velocidade Vivaz"],
+        [3, "Truques Estilosos"],
+        [3, "Riposte Oportuno"],
+        [3, "Fortitude de Especialista"],
+        [5, "Especialista em Armas"],
+        [7, "Especialização em Armas"],
+        [7, "Evasão Confiante"],
+        [9, "Finalização Exemplar"],
+        [9, "Especialista em Esgrima"],
+        [11, "Sentidos Vigilantes"],
+        [11, "Estilo Contínuo"],
+        [13, "Evasão Garantida"],
+        [13, "Especialista em Armadura Leve"],
+        [13, "Maestria em Armas"],
+        [15, "Especialização Maior em Armas"],
+        [15, "Estilo Afiado"],
+        [17, "Ego Reforçado"],
+        [19, "Confiança Eterna"],
+        [19, "Maestria em Armadura Leve"]
+      ],
+      "subclasse": {
+        "rotulo": "Estilo",
+        "opcoes": [
+          "Dançarino de Batalha",
+          "Fanfarrão",
+          "Esgrimista",
+          "Ginasta",
+          "Malandro",
+          "Espirituoso"
+        ]
+      }
+    },
+    {
+      "id": "exemplar",
+      "nome": "Exemplar",
+      "en": "Exemplar",
+      "traco": "exemplar",
+      "chave": ["car"],
+      "pv": 10,
+      "pericias": 3,
+      "treinadas": ["religiao"],
+      "prof": {
+        "percepcao": [
+          [1, 1],
+          [9, 2],
+          [17, 3]
+        ],
+        "fortitude": [
+          [1, 2],
+          [15, 3]
+        ],
+        "reflexos": [
+          [1, 1],
+          [9, 2]
+        ],
+        "vontade": [
+          [1, 2],
+          [7, 3],
+          [13, 4]
+        ],
+        "simples": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "marcial": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "desarmado": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "sem": [
+          [1, 1],
+          [13, 2],
+          [19, 3]
+        ],
+        "leve": [
+          [1, 1],
+          [13, 2],
+          [19, 3]
+        ],
+        "media": [
+          [1, 1],
+          [13, 2],
+          [19, 3]
+        ],
+        "classe": [
+          [1, 1],
+          [9, 2],
+          [17, 3]
+        ]
+      },
+      "especializacao": [99, 99],
+      "talentos": [1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "talentosPericia": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "aumentos": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "ganhos": [
+        [1, "Bloqueio com Escudo"],
+        [1, "Golpes Humildes"],
+        [1, "Centelha Divina e Ícones"],
+        [3, "Epíteto da Raiz"],
+        [5, "Especialista em Armas"],
+        [7, "Golpe Espiritual"],
+        [7, "Alma Inatacável"],
+        [7, "Epíteto do Domínio"],
+        [9, "Percepção de Especialista"],
+        [9, "Premonição Divina"],
+        [9, "Especialista Divino"],
+        [13, "Alma Inatacável Maior"],
+        [13, "Maestria em Armas Divinas"],
+        [13, "Especialista em Armadura Polida"],
+        [15, "Epíteto da Soberania"],
+        [15, "Golpe Espiritual Maior"],
+        [15, "Mortalidade Reforjada"],
+        [17, "Maestria Deífica"],
+        [17, "Maestria em Percepção"],
+        [19, "Maestria em Armadura Polida"]
+      ]
+    },
+    {
+      "id": "feiticeiro",
+      "nome": "Feiticeiro",
+      "en": "Sorcerer",
+      "traco": "feiticeiro",
+      "chave": ["car"],
+      "pv": 6,
+      "pericias": 2,
+      "treinadas": [],
+      "prof": {
+        "percepcao": [
+          [1, 1],
+          [11, 2]
+        ],
+        "fortitude": [
+          [1, 1],
+          [5, 2]
+        ],
+        "reflexos": [
+          [1, 1],
+          [9, 2]
+        ],
+        "vontade": [
+          [1, 2],
+          [17, 3]
+        ],
+        "simples": [
+          [1, 1],
+          [11, 2]
+        ],
+        "desarmado": [
+          [1, 1],
+          [11, 2]
+        ],
+        "sem": [
+          [1, 1],
+          [13, 2]
+        ],
+        "magia": [
+          [1, 1],
+          [7, 2],
+          [15, 3],
+          [19, 4]
+        ],
+        "classe": [[1, 1]]
+      },
+      "especializacao": [13, 99],
+      "talentos": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "talentosPericia": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "aumentos": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "ganhos": [
+        [1, "Repertório de Magias"],
+        [1, "Potência Feiticeira"],
+        [1, "Magias de Feiticeiro"],
+        [1, "Linhagem"],
+        [1, "Magias de Linhagem"],
+        [3, "Magias Assinatura"],
+        [5, "Fortitude Mágica"],
+        [7, "Conjurador Especialista"],
+        [9, "Reflexos de Especialista"],
+        [11, "Percepção de Especialista"],
+        [11, "Especialista em Armas"],
+        [13, "Especialização em Armas"],
+        [13, "Vestes Defensivas"],
+        [15, "Conjurador Mestre"],
+        [17, "Vontade Majestosa"],
+        [19, "Modelo da Linhagem"],
+        [19, "Conjurador Lendário"]
+      ],
+      "magia": { "atributo": "car", "espacos": 4, "espontanea": true },
+      "subclasse": {
+        "rotulo": "Linhagem",
+        "opcoes": [
+          "Aberrante",
+          "Angelical",
+          "Demoníaca",
+          "Diabólica",
+          "Dracônica",
+          "Elemental",
+          "Estriga",
+          "Feérica",
+          "Fênix",
+          "Hemomancia",
+          "Imperial",
+          "Morto-vivo"
+        ]
+      }
+    },
+    {
+      "id": "guardiao",
+      "nome": "Guardião",
+      "en": "Guardian",
+      "traco": "guardião",
+      "chave": ["for", "des"],
+      "pv": 12,
+      "pericias": 3,
+      "treinadas": ["atletismo"],
+      "prof": {
+        "percepcao": [
+          [1, 1],
+          [7, 2]
+        ],
+        "fortitude": [
+          [1, 2],
+          [9, 3]
+        ],
+        "reflexos": [
+          [1, 1],
+          [7, 2]
+        ],
+        "vontade": [
+          [1, 2],
+          [17, 3]
+        ],
+        "simples": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "marcial": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "desarmado": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "sem": [
+          [1, 1],
+          [11, 2],
+          [15, 3]
+        ],
+        "leve": [
+          [1, 1],
+          [11, 2],
+          [15, 3]
+        ],
+        "media": [
+          [1, 1],
+          [5, 2],
+          [11, 3],
+          [15, 4]
+        ],
+        "pesada": [
+          [1, 1],
+          [5, 2],
+          [11, 3],
+          [15, 4]
+        ],
+        "classe": [
+          [1, 1],
+          [9, 2],
+          [19, 3]
+        ]
+      },
+      "especializacao": [11, 17],
+      "talentos": [1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "talentosPericia": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "aumentos": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "ganhos": [
+        [1, "Provocação"],
+        [1, "Técnicas do Guardião"],
+        [1, "Bloqueio com Escudo"],
+        [1, "Armadura do Guardião"],
+        [3, "Difícil de Matar"],
+        [5, "Especialista Inquebrável"],
+        [5, "Especialista em Armas"],
+        [7, "Tempo de Reação"],
+        [7, "Reflexos de Especialista"],
+        [9, "Calejado em Batalha"],
+        [9, "Especialista Guardião"],
+        [11, "Maestria Inquebrável"],
+        [11, "Especialização em Armas"],
+        [13, "Maestria em Armas"],
+        [15, "Lenda Inquebrável"],
+        [17, "Resolução Inflexível"],
+        [17, "Especialização Maior em Armas"],
+        [19, "Maestria do Guardião"]
+      ]
+    },
+    {
+      "id": "guerreiro",
+      "nome": "Guerreiro",
+      "en": "Fighter",
+      "traco": "guerreiro",
+      "chave": ["for", "des"],
+      "pv": 10,
+      "pericias": 3,
+      "treinadas": [],
+      "prof": {
+        "percepcao": [
+          [1, 2],
+          [7, 3]
+        ],
+        "fortitude": [
+          [1, 2],
+          [9, 3]
+        ],
+        "reflexos": [
+          [1, 2],
+          [15, 3]
+        ],
+        "vontade": [
+          [1, 1],
+          [3, 2]
+        ],
+        "simples": [
+          [1, 2],
+          [13, 3],
+          [19, 4]
+        ],
+        "marcial": [
+          [1, 2],
+          [13, 3],
+          [19, 4]
+        ],
+        "avancada": [
+          [1, 1],
+          [13, 2],
+          [19, 3]
+        ],
+        "desarmado": [
+          [1, 2],
+          [13, 3],
+          [19, 4]
+        ],
+        "sem": [
+          [1, 1],
+          [11, 2],
+          [17, 3]
+        ],
+        "leve": [
+          [1, 1],
+          [11, 2],
+          [17, 3]
+        ],
+        "media": [
+          [1, 1],
+          [11, 2],
+          [17, 3]
+        ],
+        "pesada": [
+          [1, 1],
+          [11, 2],
+          [17, 3]
+        ],
+        "classe": [
+          [1, 1],
+          [11, 2],
+          [19, 3]
+        ]
+      },
+      "especializacao": [7, 15],
+      "talentos": [1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "talentosPericia": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "aumentos": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "ganhos": [
+        [1, "Golpe Reativo"],
+        [1, "Bloqueio com Escudo"],
+        [3, "Bravura"],
+        [5, "Maestria em Armas do Guerreiro"],
+        [7, "Vigia do Campo de Batalha"],
+        [7, "Especialização em Armas"],
+        [9, "Calejado em Batalha"],
+        [9, "Flexibilidade em Combate"],
+        [11, "Especialista Guerreiro"],
+        [11, "Especialista em Armaduras"],
+        [13, "Lenda das Armas"],
+        [15, "Reflexos Temperados"],
+        [15, "Flexibilidade Aprimorada"],
+        [15, "Especialização Maior em Armas"],
+        [17, "Maestria em Armaduras"],
+        [19, "Lenda Versátil"]
+      ]
+    },
+    {
+      "id": "inventor",
+      "nome": "Inventor",
+      "en": "Inventor",
+      "traco": "inventor",
+      "chave": ["int"],
+      "pv": 8,
+      "pericias": 3,
+      "treinadas": ["manufatura"],
+      "prof": {
+        "percepcao": [
+          [1, 1],
+          [13, 2]
+        ],
+        "fortitude": [
+          [1, 2],
+          [17, 3]
+        ],
+        "reflexos": [
+          [1, 1],
+          [7, 2]
+        ],
+        "vontade": [
+          [1, 2],
+          [11, 3]
+        ],
+        "simples": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "marcial": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "desarmado": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "sem": [
+          [1, 1],
+          [11, 2],
+          [19, 3]
+        ],
+        "leve": [
+          [1, 1],
+          [11, 2],
+          [19, 3]
+        ],
+        "media": [
+          [1, 1],
+          [11, 2],
+          [19, 3]
+        ],
+        "classe": [
+          [1, 1],
+          [9, 2],
+          [17, 3]
+        ]
+      },
+      "especializacao": [7, 15],
+      "talentos": [1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "talentosPericia": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "aumentos": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "ganhos": [
+        [1, "Inventor Inigualável"],
+        [1, "Bloqueio com Escudo"],
+        [1, "Explodir"],
+        [1, "Sobrecarga"],
+        [1, "Inovação"],
+        [3, "Reconfigurar"],
+        [3, "Sobrecarga de Especialista"],
+        [5, "Especialista em Armas de Inventor"],
+        [7, "Sobrecarga de Mestre"],
+        [7, "Reflexos de Especialista"],
+        [7, "Especialização em Armas"],
+        [7, "Inovação Avançada"],
+        [9, "Impulso Ofensivo"],
+        [9, "Especialista em Invenção"],
+        [11, "Especialista em Armadura Média"],
+        [11, "Mente Agitada"],
+        [13, "Percepção de Especialista"],
+        [13, "Reconfiguração Completa"],
+        [13, "Maestria em Armas de Inventor"],
+        [15, "Especialização Maior em Armas"],
+        [15, "Inovação Revolucionária"],
+        [15, "Sobrecarga Lendária"],
+        [17, "Dureza da Bigorna"],
+        [17, "Maestria Inventiva"],
+        [19, "Maestria em Armadura Média"],
+        [19, "Invenção Infinita"]
+      ],
+      "subclasse": { "rotulo": "Inovação", "opcoes": ["Armadura", "Construto", "Arma"] }
+    },
+    {
+      "id": "investigador",
+      "nome": "Investigador",
+      "en": "Investigator",
+      "traco": "investigador",
+      "chave": ["int"],
+      "pv": 8,
+      "pericias": 4,
+      "treinadas": ["sociedade"],
+      "prof": {
+        "percepcao": [
+          [1, 2],
+          [7, 3],
+          [13, 4]
+        ],
+        "fortitude": [
+          [1, 1],
+          [9, 2]
+        ],
+        "reflexos": [
+          [1, 2],
+          [15, 3]
+        ],
+        "vontade": [
+          [1, 2],
+          [11, 3],
+          [17, 4]
+        ],
+        "simples": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "marcial": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "desarmado": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "sem": [
+          [1, 1],
+          [13, 2],
+          [19, 3]
+        ],
+        "leve": [
+          [1, 1],
+          [13, 2],
+          [19, 3]
+        ],
+        "classe": [
+          [1, 1],
+          [9, 2],
+          [19, 3]
+        ]
+      },
+      "especializacao": [7, 15],
+      "talentos": [1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "talentosPericia": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+      "aumentos": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+      "ganhos": [
+        [1, "No Rastro do Caso"],
+        [1, "Metodologia"],
+        [1, "Bolar um Estratagema"],
+        [1, "Golpe Estratégico"],
+        [3, "Memória Afiada"],
+        [3, "Lições Hábeis"],
+        [5, "Especialista em Armas"],
+        [7, "Sentidos Vigilantes"],
+        [7, "Especialização em Armas"],
+        [9, "Fortitude de Especialista"],
+        [9, "Especialista Investigador"],
+        [11, "Improviso Dedutivo"],
+        [11, "Vontade Obstinada"],
+        [13, "Sentidos Incríveis"],
+        [13, "Maestria em Armas"],
+        [13, "Especialista em Armadura Leve"],
+        [15, "Reflexos Espertos"],
+        [15, "Especialização Maior em Armas"],
+        [17, "Vontade Obstinada Maior"],
+        [19, "Maestria em Armadura Leve"],
+        [19, "Mestre Detetive"]
+      ],
+      "subclasse": {
+        "rotulo": "Metodologia",
+        "opcoes": ["Alquímica", "Empiricismo", "Interrogação", "Ciência Forense"]
+      }
+    },
+    {
+      "id": "invocador",
+      "nome": "Invocador",
+      "en": "Summoner",
+      "traco": "invocador",
+      "chave": ["car"],
+      "pv": 8,
+      "pericias": 3,
+      "treinadas": [],
+      "prof": {
+        "percepcao": [
+          [1, 1],
+          [3, 2]
+        ],
+        "fortitude": [
+          [1, 2],
+          [11, 3]
+        ],
+        "reflexos": [
+          [1, 1],
+          [9, 2]
+        ],
+        "vontade": [
+          [1, 2],
+          [15, 3]
+        ],
+        "simples": [
+          [1, 1],
+          [11, 2]
+        ],
+        "desarmado": [
+          [1, 1],
+          [11, 2]
+        ],
+        "sem": [
+          [1, 1],
+          [13, 2]
+        ],
+        "magia": [
+          [1, 1],
+          [9, 2],
+          [17, 3]
+        ],
+        "classe": [[1, 1]]
+      },
+      "especializacao": [13, 99],
+      "talentos": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "talentosPericia": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "aumentos": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "ganhos": [
+        [1, "Eidolon"],
+        [1, "Talento de Evolução"],
+        [1, "Magias de Invocador"],
+        [1, "Repertório de Magias"],
+        [1, "Magias de Vínculo"],
+        [3, "Vigilância Compartilhada"],
+        [3, "Magias Assinatura"],
+        [5, "Especialista Desarmado do Eidolon"],
+        [7, "Simbiose com o Eidolon"],
+        [7, "Especialização em Armas do Eidolon"],
+        [9, "Conjurador Especialista"],
+        [9, "Reflexos Compartilhados"],
+        [11, "Especialista em Defesa do Eidolon"],
+        [11, "Colossos Gêmeos"],
+        [11, "Especialista em Armas Simples"],
+        [13, "Especialização em Armas"],
+        [13, "Maestria Desarmada do Eidolon"],
+        [13, "Vestes Defensivas"],
+        [15, "Determinação Compartilhada"],
+        [15, "Especialização Maior do Eidolon"],
+        [17, "Conjurador Mestre"],
+        [17, "Transcendência do Eidolon"],
+        [19, "Manifestação Instantânea"],
+        [19, "Maestria em Defesa do Eidolon"]
+      ],
+      "magia": { "atributo": "car", "espacos": 2, "dois": true, "espontanea": true },
+      "subclasse": {
+        "rotulo": "Eidolon",
+        "opcoes": ["Anjo", "Dragão", "Fada", "Fera", "Planta", "Morto-vivo"]
+      }
+    },
+    {
+      "id": "ladino",
+      "nome": "Ladino",
+      "en": "Rogue",
+      "traco": "ladino",
+      "chave": ["des", "for", "int", "car"],
+      "pv": 8,
+      "pericias": 7,
+      "treinadas": ["furtividade"],
+      "prof": {
+        "percepcao": [
+          [1, 2],
+          [7, 3],
+          [13, 4]
+        ],
+        "fortitude": [
+          [1, 1],
+          [9, 2]
+        ],
+        "reflexos": [
+          [1, 2],
+          [7, 3],
+          [13, 4]
+        ],
+        "vontade": [
+          [1, 2],
+          [17, 3]
+        ],
+        "simples": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "marcial": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "desarmado": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "sem": [
+          [1, 1],
+          [13, 2],
+          [19, 3]
+        ],
+        "leve": [
+          [1, 1],
+          [13, 2],
+          [19, 3]
+        ],
+        "classe": [
+          [1, 1],
+          [11, 2],
+          [19, 3]
+        ]
+      },
+      "especializacao": [7, 15],
+      "talentos": [1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "talentosPericia": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+      "aumentos": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
+      "ganhos": [
+        [1, "Esquema do Ladino"],
+        [1, "Ataque Furtivo"],
+        [1, "Ataque Surpresa"],
+        [3, "Negar Vantagem"],
+        [5, "Truques com Armas"],
+        [7, "Especialização em Armas"],
+        [7, "Maestria em Percepção"],
+        [7, "Reflexos Evasivos"],
+        [9, "Resiliência do Ladino"],
+        [9, "Golpes Debilitantes"],
+        [11, "Especialista Ladino"],
+        [13, "Truques de Mestre"],
+        [13, "Especialista em Armadura Leve"],
+        [13, "Reflexos Maiores do Ladino"],
+        [13, "Percepção Lendária"],
+        [15, "Especialização Maior em Armas"],
+        [15, "Debilitação Dupla"],
+        [17, "Mente Ágil"],
+        [19, "Maestria em Armadura Leve"],
+        [19, "Golpe Magistral"]
+      ],
+      "subclasse": {
+        "rotulo": "Golpe de Ladino",
+        "opcoes": ["Ladrão", "Rufião", "Malandro", "Mentor", "Vingador", "Trapaceiro Místico"]
+      }
+    },
+    {
+      "id": "mago",
+      "nome": "Mago",
+      "en": "Wizard",
+      "traco": "mago",
+      "chave": ["int"],
+      "pv": 6,
+      "pericias": 2,
+      "treinadas": ["arcanismo"],
+      "prof": {
+        "percepcao": [
+          [1, 1],
+          [11, 2]
+        ],
+        "fortitude": [
+          [1, 1],
+          [9, 2]
+        ],
+        "reflexos": [
+          [1, 1],
+          [5, 2]
+        ],
+        "vontade": [
+          [1, 2],
+          [17, 3]
+        ],
+        "simples": [
+          [1, 1],
+          [11, 2]
+        ],
+        "desarmado": [
+          [1, 1],
+          [11, 2]
+        ],
+        "sem": [
+          [1, 1],
+          [13, 2]
+        ],
+        "magia": [
+          [1, 1],
+          [7, 2],
+          [15, 3],
+          [19, 4]
+        ],
+        "classe": [[1, 1]]
+      },
+      "especializacao": [13, 99],
+      "talentos": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "talentosPericia": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "aumentos": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "ganhos": [
+        [1, "Magias de Mago"],
+        [1, "Escola Arcana"],
+        [1, "Vínculo Arcano"],
+        [1, "Tese Arcana"],
+        [5, "Reflexos de Especialista"],
+        [7, "Conjurador Especialista"],
+        [9, "Fortitude Mágica"],
+        [11, "Percepção de Especialista"],
+        [11, "Especialista em Armas"],
+        [13, "Especialização em Armas"],
+        [13, "Vestes Defensivas"],
+        [15, "Conjurador Mestre"],
+        [17, "Vontade Prodigiosa"],
+        [19, "Conjurador Lendário"],
+        [19, "Magia do Arquimago"]
+      ],
+      "magia": {
+        "atributo": "int",
+        "espacos": 3,
+        "tradicao": "arcana",
+        "extra": 1,
+        "espontanea": false
+      },
+      "subclasse": {
+        "rotulo": "Escola Arcana",
+        "opcoes": [
+          "Ars Grammatica",
+          "Magia de Batalha",
+          "Magia Cívica",
+          "Mentalismo",
+          "Forma Proteica",
+          "Fronteira",
+          "Teoria Unificada"
+        ]
+      }
+    },
+    {
+      "id": "mago-guerra",
+      "nome": "Magus",
+      "en": "Magus",
+      "traco": "magus",
+      "chave": ["for"],
+      "pv": 10,
+      "pericias": 2,
+      "treinadas": ["arcanismo"],
+      "prof": {
+        "percepcao": [
+          [1, 1],
+          [9, 2]
+        ],
+        "fortitude": [
+          [1, 2],
+          [15, 3]
+        ],
+        "reflexos": [
+          [1, 1],
+          [5, 2]
+        ],
+        "vontade": [
+          [1, 2],
+          [9, 3]
+        ],
+        "simples": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "marcial": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "desarmado": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "sem": [
+          [1, 1],
+          [11, 2],
+          [17, 3]
+        ],
+        "leve": [
+          [1, 1],
+          [11, 2],
+          [17, 3]
+        ],
+        "media": [
+          [1, 1],
+          [11, 2],
+          [17, 3]
+        ],
+        "magia": [
+          [1, 1],
+          [9, 2],
+          [17, 3]
+        ],
+        "classe": [[1, 1]]
+      },
+      "especializacao": [7, 15],
+      "talentos": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "talentosPericia": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "aumentos": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "ganhos": [
+        [1, "Cascata Arcana"],
+        [1, "Golpe Mágico"],
+        [1, "Magias de Magus"],
+        [1, "Estudo Híbrido"],
+        [1, "Magias do Confluxo"],
+        [5, "Especialista em Armas"],
+        [5, "Reflexos de Especialista"],
+        [7, "Magias Estudiosos"],
+        [7, "Especialização em Armas"],
+        [9, "Percepção de Especialista"],
+        [9, "Vontade Dupla"],
+        [9, "Conjurador Especialista"],
+        [11, "Especialista em Armadura Média"],
+        [13, "Maestria em Armas"],
+        [15, "Especialização Maior em Armas"],
+        [15, "Corpo Temperado por Magias"],
+        [17, "Maestria em Armadura Média"],
+        [17, "Conjurador Mestre"],
+        [19, "Golpe Mágico Duplo"]
+      ],
+      "magia": {
+        "atributo": "int",
+        "espacos": 2,
+        "tradicao": "arcana",
+        "dois": true,
+        "espontanea": false
+      },
+      "subclasse": {
+        "rotulo": "Síntese Híbrida",
+        "opcoes": [
+          "Inexorável Ferro",
+          "Lâmina Laminar",
+          "Estrela Cadente",
+          "Escudo Inspirado",
+          "Golpe Sustentado"
+        ]
+      }
+    },
+    {
+      "id": "monge",
+      "nome": "Monge",
+      "en": "Monk",
+      "traco": "monge",
+      "chave": ["for", "des"],
+      "pv": 10,
+      "pericias": 4,
+      "treinadas": [],
+      "prof": {
+        "percepcao": [
+          [1, 1],
+          [5, 2]
+        ],
+        "fortitude": [[1, 2]],
+        "reflexos": [[1, 2]],
+        "vontade": [[1, 2]],
+        "simples": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "desarmado": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "sem": [
+          [1, 2],
+          [13, 3],
+          [17, 4]
+        ],
+        "classe": [
+          [1, 1],
+          [9, 2],
+          [17, 3]
+        ]
+      },
+      "especializacao": [7, 15],
+      "talentos": [1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "talentosPericia": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "aumentos": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "ganhos": [
+        [1, "Rajada de Golpes"],
+        [1, "Punho Poderoso"],
+        [3, "Golpes Místicos"],
+        [3, "Movimento Incrível"],
+        [5, "Golpes de Especialista"],
+        [5, "Percepção de Especialista"],
+        [7, "Especialização em Armas"],
+        [7, "Caminho da Perfeição"],
+        [9, "Especialista Monge"],
+        [9, "Golpes de Metal"],
+        [11, "Segundo Caminho da Perfeição"],
+        [13, "Maestria Graciosa"],
+        [13, "Golpes de Mestre"],
+        [15, "Especialização Maior em Armas"],
+        [15, "Terceiro Caminho da Perfeição"],
+        [17, "Lenda Graciosa"],
+        [17, "Golpes de Adamante"],
+        [19, "Forma Aperfeiçoada"]
+      ]
+    },
+    {
+      "id": "necromante",
+      "nome": "Necromante",
+      "en": "Necromancer",
+      "traco": "necromante",
+      "chave": ["int"],
+      "pv": 6,
+      "pericias": 2,
+      "treinadas": ["ocultismo"],
+      "prof": {
+        "percepcao": [
+          [1, 1],
+          [7, 2]
+        ],
+        "fortitude": [
+          [1, 2],
+          [11, 3],
+          [17, 4]
+        ],
+        "reflexos": [
+          [1, 1],
+          [5, 2]
+        ],
+        "vontade": [
+          [1, 1],
+          [3, 2]
+        ],
+        "simples": [
+          [1, 1],
+          [11, 2]
+        ],
+        "desarmado": [
+          [1, 1],
+          [11, 2]
+        ],
+        "sem": [
+          [1, 1],
+          [13, 2]
+        ],
+        "leve": [
+          [1, 1],
+          [13, 2]
+        ],
+        "magia": [
+          [1, 1],
+          [7, 2],
+          [15, 3],
+          [19, 4]
+        ],
+        "classe": [[1, 1]]
+      },
+      "especializacao": [13, 99],
+      "talentos": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "talentosPericia": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "aumentos": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "ganhos": [
+        [1, "Método Fatal"],
+        [1, "Magias de Necromante"],
+        [1, "Magias do Túmulo"],
+        [1, "Saber dos Mortos-vivos"],
+        [1, "Maestria da Vida e da Morte"],
+        [1, "Fascínio Sombrio"],
+        [3, "Retorno Inevitável"],
+        [3, "Proteções Mentais"],
+        [5, "Reflexos de Especialista"],
+        [7, "Percepção de Especialista"],
+        [7, "Necromancia de Especialista"],
+        [11, "Especialista em Armas"],
+        [11, "Fortitude Antinatural"],
+        [13, "Especialização em Armas"],
+        [13, "Especialista em Armadura Leve"],
+        [15, "Necromancia de Mestre"],
+        [17, "Resiliência Imortal"],
+        [19, "Epitáfio"],
+        [19, "Necromancia Lendária"]
+      ],
+      "magia": { "atributo": "int", "espacos": 2, "tradicao": "ocultista", "espontanea": false }
+    },
+    {
+      "id": "oraculo",
+      "nome": "Oráculo",
+      "en": "Oracle",
+      "traco": "oráculo",
+      "chave": ["car"],
+      "pv": 8,
+      "pericias": 3,
+      "treinadas": ["religiao"],
+      "prof": {
+        "percepcao": [
+          [1, 1],
+          [11, 2]
+        ],
+        "fortitude": [
+          [1, 1],
+          [9, 2]
+        ],
+        "reflexos": [
+          [1, 1],
+          [13, 2]
+        ],
+        "vontade": [
+          [1, 2],
+          [7, 3],
+          [17, 4]
+        ],
+        "simples": [
+          [1, 1],
+          [11, 2]
+        ],
+        "desarmado": [
+          [1, 1],
+          [11, 2]
+        ],
+        "sem": [
+          [1, 1],
+          [13, 2]
+        ],
+        "leve": [
+          [1, 1],
+          [13, 2]
+        ],
+        "magia": [
+          [1, 1],
+          [7, 2],
+          [15, 3],
+          [19, 4]
+        ],
+        "classe": [[1, 1]]
+      },
+      "especializacao": [13, 99],
+      "talentos": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "talentosPericia": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "aumentos": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "ganhos": [
+        [1, "Magias de Oráculo"],
+        [1, "Mistério"],
+        [1, "Maldição Oracular"],
+        [1, "Magias de Revelação"],
+        [1, "Repertório de Magias"],
+        [3, "Magias Assinatura"],
+        [7, "Determinação Misteriosa"],
+        [7, "Conjurador Especialista"],
+        [9, "Fortitude Mágica"],
+        [11, "Especialista em Armas"],
+        [11, "Maldição Superior"],
+        [11, "Acesso Divino"],
+        [11, "Sentidos Oraculares"],
+        [13, "Especialização em Armas"],
+        [13, "Reflexos Premonitórios"],
+        [13, "Especialista em Armadura Leve"],
+        [15, "Conjurador Mestre"],
+        [17, "Determinação Misteriosa Maior"],
+        [17, "Maldição Extrema"],
+        [19, "Conjurador Lendário"],
+        [19, "Clareza Oracular"]
+      ],
+      "magia": { "atributo": "car", "espacos": 4, "tradicao": "divina", "espontanea": true },
+      "subclasse": {
+        "rotulo": "Mistério",
+        "opcoes": [
+          "Ancestrais",
+          "Batalha",
+          "Ossos",
+          "Cosmos",
+          "Chamas",
+          "Vida",
+          "Saber",
+          "Tempestade"
+        ]
+      }
+    },
+    {
+      "id": "patrulheiro",
+      "nome": "Patrulheiro",
+      "en": "Ranger",
+      "traco": "patrulheiro",
+      "chave": ["for", "des"],
+      "pv": 10,
+      "pericias": 4,
+      "treinadas": ["sobrevivencia"],
+      "prof": {
+        "percepcao": [
+          [1, 2],
+          [7, 3],
+          [15, 4]
+        ],
+        "fortitude": [
+          [1, 2],
+          [11, 3]
+        ],
+        "reflexos": [
+          [1, 2],
+          [7, 3],
+          [15, 4]
+        ],
+        "vontade": [
+          [1, 1],
+          [3, 2]
+        ],
+        "simples": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "marcial": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "desarmado": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "sem": [
+          [1, 1],
+          [11, 2],
+          [19, 3]
+        ],
+        "leve": [
+          [1, 1],
+          [11, 2],
+          [19, 3]
+        ],
+        "media": [
+          [1, 1],
+          [11, 2],
+          [19, 3]
+        ],
+        "classe": [
+          [1, 1],
+          [9, 2],
+          [17, 3]
+        ]
+      },
+      "especializacao": [7, 15],
+      "talentos": [1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "talentosPericia": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "aumentos": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "ganhos": [
+        [1, "Vantagem do Caçador"],
+        [1, "Caçar Presa"],
+        [3, "Vontade de Especialista"],
+        [5, "Jornada sem Rastros"],
+        [5, "Especialista em Armas do Patrulheiro"],
+        [7, "Especialização em Armas"],
+        [7, "Reflexos Naturais"],
+        [7, "Maestria em Percepção"],
+        [9, "Vantagem da Natureza"],
+        [9, "Especialista Patrulheiro"],
+        [11, "Especialista em Armadura Média"],
+        [11, "Resistência do Guardião"],
+        [11, "Jornada Desimpedida"],
+        [13, "Maestria em Armas"],
+        [15, "Reflexos Naturais Maiores"],
+        [15, "Especialização Maior em Armas"],
+        [15, "Percepção Lendária"],
+        [17, "Caçador Magistral"],
+        [19, "Maestria em Armadura Média"],
+        [19, "Presa Rápida"]
+      ],
+      "subclasse": { "rotulo": "Vantagem do Caçador", "opcoes": ["Rajada", "Precisão", "Astúcia"] }
+    },
+    {
+      "id": "pistoleiro",
+      "nome": "Pistoleiro",
+      "en": "Gunslinger",
+      "traco": "pistoleiro",
+      "chave": ["des"],
+      "pv": 8,
+      "pericias": 3,
+      "treinadas": [],
+      "prof": {
+        "percepcao": [
+          [1, 2],
+          [7, 3],
+          [19, 4]
+        ],
+        "fortitude": [
+          [1, 2],
+          [17, 3]
+        ],
+        "reflexos": [
+          [1, 2],
+          [11, 3]
+        ],
+        "vontade": [
+          [1, 1],
+          [3, 2]
+        ],
+        "simples": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "marcial": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "desarmado": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "sem": [
+          [1, 1],
+          [13, 2],
+          [19, 3]
+        ],
+        "leve": [
+          [1, 1],
+          [13, 2],
+          [19, 3]
+        ],
+        "media": [
+          [1, 1],
+          [13, 2],
+          [19, 3]
+        ],
+        "classe": [
+          [1, 1],
+          [9, 2],
+          [17, 3]
+        ]
+      },
+      "especializacao": [7, 15],
+      "talentos": [1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "talentosPericia": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "aumentos": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "ganhos": [
+        [1, "Caminho do Pistoleiro"],
+        [1, "Precisão do Pistoleiro"],
+        [3, "Teimosia"],
+        [5, "Maestria em Armas de Pistoleiro"],
+        [7, "Especialização em Armas"],
+        [7, "Maestria em Percepção"],
+        [9, "Especialista Pistoleiro"],
+        [9, "Proeza Avançada"],
+        [11, "Esquiva da Explosão"],
+        [13, "Especialista em Armadura Média"],
+        [13, "Lenda do Gatilho"],
+        [15, "Proeza Maior"],
+        [15, "Especialização Maior em Armas"],
+        [17, "Vantagem do Atirador"],
+        [17, "Constituição de Chumbo"],
+        [19, "Percepção Lendária"],
+        [19, "Maestria em Armadura Média"]
+      ],
+      "subclasse": {
+        "rotulo": "Caminho",
+        "opcoes": [
+          "Duelista",
+          "Atirador de Elite",
+          "Vanguarda",
+          "Andarilho",
+          "Pistoleiro",
+          "Gatilho Rúnico"
+        ]
+      }
+    },
+    {
+      "id": "psiquico",
+      "nome": "Psíquico",
+      "en": "Psychic",
+      "traco": "psíquico",
+      "chave": ["car"],
+      "pv": 6,
+      "pericias": 3,
+      "treinadas": ["ocultismo"],
+      "prof": {
+        "percepcao": [
+          [1, 1],
+          [11, 2]
+        ],
+        "fortitude": [
+          [1, 1],
+          [9, 2]
+        ],
+        "reflexos": [
+          [1, 1],
+          [5, 2]
+        ],
+        "vontade": [
+          [1, 2],
+          [11, 3],
+          [17, 4]
+        ],
+        "simples": [
+          [1, 1],
+          [11, 2]
+        ],
+        "desarmado": [
+          [1, 1],
+          [11, 2]
+        ],
+        "sem": [
+          [1, 1],
+          [13, 2]
+        ],
+        "magia": [
+          [1, 1],
+          [7, 2],
+          [15, 3],
+          [19, 4]
+        ],
+        "classe": [[1, 1]]
+      },
+      "especializacao": [13, 99],
+      "talentos": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "talentosPericia": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "aumentos": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "ganhos": [
+        [1, "Magias de Psíquico"],
+        [1, "Truques Psi e Amplificações"],
+        [1, "Libertar a Psique"],
+        [1, "Mente Subconsciente"],
+        [1, "Mente Consciente"],
+        [1, "Repertório de Magias"],
+        [3, "Magias Assinatura"],
+        [5, "Clareza do Foco"],
+        [5, "Reflexos Precognitivos"],
+        [7, "Conjurador Especialista"],
+        [9, "Fortitude de Especialista"],
+        [11, "Especialista em Armas"],
+        [11, "Percepção Extrassensorial"],
+        [11, "Muralhas da Vontade"],
+        [13, "Barreira Pessoal"],
+        [13, "Especialização em Armas Psíquicas"],
+        [15, "Conjurador Mestre"],
+        [17, "Fortaleza da Vontade"],
+        [19, "Mente Infinita"],
+        [19, "Conjurador Lendário"]
+      ],
+      "magia": { "atributo": "int", "espacos": 2, "tradicao": "ocultista", "espontanea": true },
+      "subclasse": {
+        "rotulo": "Mente Consciente",
+        "opcoes": ["Mente Distante", "Mente Infinita", "Mente Ilimitada", "Mente Silenciosa"]
+      }
+    },
+    {
+      "id": "taumaturgo",
+      "nome": "Taumaturgo",
+      "en": "Thaumaturge",
+      "traco": "taumaturgo",
+      "chave": ["car"],
+      "pv": 8,
+      "pericias": 3,
+      "treinadas": ["arcanismo", "natureza", "ocultismo", "religiao"],
+      "prof": {
+        "percepcao": [
+          [1, 2],
+          [9, 3]
+        ],
+        "fortitude": [
+          [1, 2],
+          [15, 3]
+        ],
+        "reflexos": [
+          [1, 1],
+          [3, 2]
+        ],
+        "vontade": [
+          [1, 2],
+          [7, 3],
+          [13, 4]
+        ],
+        "simples": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "marcial": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "desarmado": [
+          [1, 1],
+          [5, 2],
+          [13, 3]
+        ],
+        "sem": [
+          [1, 1],
+          [11, 2],
+          [19, 3]
+        ],
+        "leve": [
+          [1, 1],
+          [11, 2],
+          [19, 3]
+        ],
+        "media": [
+          [1, 1],
+          [11, 2],
+          [19, 3]
+        ],
+        "classe": [
+          [1, 1],
+          [9, 2],
+          [17, 3]
+        ]
+      },
+      "especializacao": [7, 15],
+      "talentos": [1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "talentosPericia": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20],
+      "aumentos": [3, 5, 7, 9, 11, 13, 15, 17, 19],
+      "ganhos": [
+        [1, "Primeiro Implemento e Esotéricos"],
+        [1, "Saber Esotérico"],
+        [1, "Fortalecimento do Implemento"],
+        [1, "Explorar Vulnerabilidade"],
+        [3, "Reflexos de Especialista"],
+        [5, "Especialista em Armas"],
+        [5, "Segundo Implemento"],
+        [7, "Adepto do Implemento"],
+        [7, "Especialização em Armas"],
+        [7, "Mente Disciplinada"],
+        [9, "Intensificar a Vulnerabilidade"],
+        [9, "Especialista Taumatúrgico"],
+        [9, "Maestria em Percepção"],
+        [11, "Especialista em Armadura Média"],
+        [11, "Segundo Adepto"],
+        [13, "Maestria em Armas"],
+        [13, "Mente Aperfeiçoada"],
+        [15, "Especialização Maior em Armas"],
+        [15, "Terceiro Implemento"],
+        [15, "Resiliência Merecida"],
+        [17, "Exemplo do Implemento"],
+        [17, "Maestria Taumatúrgica"],
+        [19, "Esotéricos Ilimitados"],
+        [19, "Maestria em Armadura Média"]
+      ],
+      "subclasse": {
+        "rotulo": "Primeiro Implemento",
+        "opcoes": [
+          "Amuleto",
+          "Sino",
+          "Cálice",
+          "Lanterna",
+          "Espelho",
+          "Regalia",
+          "Tomo",
+          "Varinha",
+          "Arma"
+        ]
+      }
+    }
+  ]
+}

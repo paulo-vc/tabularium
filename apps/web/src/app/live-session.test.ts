@@ -487,6 +487,16 @@ describe('rolagens (Fase 7b)', () => {
     });
   });
 
+  it('o que a folha já rolou é o que conta; um valor impossível é rolado de novo', async () => {
+    await setUpTable();
+    expect(
+      await player.session.roll({ label: 'Luta', expression: '1d8+1d10', rolled: [8, 3] }),
+    ).toMatchObject({ ok: true, value: { result: { total: 11 } } });
+    const wrong = await player.session.roll({ label: 'x', expression: '1d6', rolled: [40] });
+    if (!wrong.ok) throw new Error(wrong.error.message);
+    expect(wrong.value.result.total).toBeLessThanOrEqual(6);
+  });
+
   it('o registro sai junto com a campanha', async () => {
     const { campaign } = await liveTable();
     await gm.session.roll({ label: 'x', expression: '1d4' });

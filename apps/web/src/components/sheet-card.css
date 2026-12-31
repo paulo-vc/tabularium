@@ -126,6 +126,54 @@ a:hover .cartao-figura :is(.op-cena, .m-cena) * {
   padding: 0;
 }
 
+/* Pathfinder: o emblema da classe no lugar do retrato que falta */
+.cartao-ficha.pf-cores {
+  background: var(--panel);
+}
+.cartao-ficha.pf-cores .cartao-figura {
+  background: radial-gradient(var(--side), var(--bg));
+}
+.cartao-ficha.pf-cores h3 {
+  color: var(--accent);
+  font-family: var(--font-display);
+}
+.cartao-ficha.pf-cores .cartao-retrato > .carta {
+  width: 100%;
+  height: 100%;
+}
+
+/* D&D: a cor do tema e o desenho da classe */
+.cartao-ficha.dnd-cores {
+  background: var(--pan);
+  color: var(--ink);
+}
+.cartao-ficha.dnd-cores .cartao-figura {
+  background: radial-gradient(var(--bg2), var(--bg));
+}
+.cartao-ficha.dnd-cores h3 {
+  font-family: Cinzel, var(--font-display);
+}
+.cartao-ficha.dnd-cores .cartao-retrato > svg {
+  margin: auto;
+  color: var(--ac);
+}
+
+/* Sacramento: a madeira escura e a cor do tema */
+.cartao-ficha.sac-cores {
+  background: #1a100a;
+  color: #fbf0d8;
+}
+.cartao-ficha.sac-cores .cartao-figura {
+  background: radial-gradient(#5a3a22, #1a100a);
+}
+.cartao-ficha.sac-cores h3 {
+  color: var(--av);
+}
+.cartao-ficha.sac-cores .cartao-retrato > svg {
+  margin: auto;
+  color: #c9ac7c;
+}
+
 /* Ordem Paranormal 2: o corte e o círculo ritual */
 .cartao-ordem,
 .cartao-ordem .cartao-figura {
@@ -149,6 +197,75 @@ a:hover .cartao-figura :is(.op-cena, .m-cena) * {
 .cartao-ordem .m-emblema {
   width: 8rem;
   animation: none;
+}
+
+/* Segunda Ordem: a cor, a letra e o cenário da folha do personagem */
+.cartao-segunda,
+.cartao-segunda .cartao-figura {
+  background: #0d0c0c;
+}
+.cartao-segunda h3 {
+  color: var(--so-cor);
+  /* Uma cor escura demais clareia, para o nome continuar legível. */
+  color: oklch(from var(--so-cor) max(l, 0.62) c h);
+  font-family: var(--so-letra), var(--font-heading);
+  font-weight: var(--so-peso);
+  text-transform: uppercase;
+}
+.cartao-segunda .cartao-cena {
+  position: absolute;
+  inset: 0;
+  background: center / cover;
+}
+.cartao-segunda .cartao-cena[data-tinge] {
+  background-color: var(--so-cor);
+  background-blend-mode: luminosity;
+}
+/* Um clarão na cor do personagem atrás dele, e a sombra embaixo que leva ao nome. */
+.cartao-segunda .cartao-cena::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(transparent 62%, #0d0c0c),
+    radial-gradient(
+      circle at 50% 42%,
+      color-mix(in srgb, var(--so-cor) 55%, transparent),
+      transparent 68%
+    );
+}
+.cartao-segunda .cartao-retrato > img {
+  filter: drop-shadow(0 0 0.6rem color-mix(in srgb, var(--so-cor) 60%, transparent));
+}
+.cartao-segunda .cartao-inicial {
+  background: var(--so-cor);
+}
+
+/* Chamado de Cthulhu e Oblívio: a cor, a letra e o fundo da época ou do tema do personagem */
+.cartao-epoca {
+  background: hsl(var(--ct-h) var(--ct-s) 7%);
+}
+.cartao-epoca .cartao-figura {
+  background: radial-gradient(
+    110% 85% at 50% 0,
+    hsl(var(--ct-h) var(--ct-s) 20%),
+    hsl(var(--ct-h) var(--ct-s) 7%) 85%
+  );
+}
+.cartao-epoca .cartao-cena {
+  position: absolute;
+  inset: 0;
+}
+.cartao-ficha.cartao-epoca h3 {
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--ct-cor);
+  font-family: var(--ct-letra), var(--font-heading);
+  font-weight: 400;
+}
+.cartao-epoca .cartao-inicial {
+  background: var(--ct-cor);
+  font-family: var(--ct-letra), var(--font-heading);
 }
 
 /* No celular, mais baixo: cabem mais fichas na tela. */

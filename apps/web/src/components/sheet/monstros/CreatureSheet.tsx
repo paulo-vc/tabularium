@@ -3,9 +3,12 @@ import { CameraIcon } from 'lucide-react';
 import { useEffect, useMemo, useRef, type Ref } from 'react';
 import { usePortraitUrl } from '@/components/bestiary/CreaturePortrait';
 import { Glyph } from './parts';
+import { glyphOfTrade, splitPerson } from './person';
+import { PersonSheet } from './PersonSheet';
 import type { MonsterSystem } from './system';
 
 export const glyphOf = (system: MonsterSystem, creature: Creature) =>
+  (system.people && glyphOfTrade(system.people, creature)) ??
   system.glyphOf?.(creature) ??
   system.kinds.find(([kind]) => kind === system.kindOf(creature))?.[1] ??
   'hidra';
@@ -27,7 +30,9 @@ export function CreatureSheet({
   onPhoto?: ((file: File | undefined) => void) | undefined;
   ref?: Ref<HTMLElement>;
 }) {
-  const { subtitle, tags } = system.heading(creature);
+  // Onde a área já é de NPCs, a ficha do jogo cuida de tudo.
+  const { person, rest } = system.people ? splitPerson(creature) : { person: null, rest: creature };
+  const { subtitle, tags } = system.heading(rest);
   const saved = usePortraitUrl(campaignId, creature.portrait);
   const url = useFileUrl(file) ?? saved;
   const picker = usePhotoPicker(onPhoto);
@@ -59,13 +64,14 @@ export function CreatureSheet({
       <h2 className="fd text-[1.65rem] leading-tight">{creature.name}</h2>
       <p className="fc ac text-[1.02rem]">{subtitle}</p>
       <p className="mt-1.5">
-        {tags.map((tag) => (
+        {[...(person ? [person.trade] : []), ...tags].map((tag) => (
           <span key={tag} className="tq">
             {tag}
           </span>
         ))}
       </p>
-      <system.Sheet creature={creature} />
+      <system.Sheet creature={rest} />
+      {person && <PersonSheet person={person} />}
     </article>
   );
 }

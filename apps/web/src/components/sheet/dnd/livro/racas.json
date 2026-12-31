@@ -1,0 +1,205 @@
+[
+  {
+    "id": "anao",
+    "name": "Anão",
+    "english": "Dwarf",
+    "text": "Baixo, teimoso e difícil de derrubar.",
+    "abilities": { "con": 2 },
+    "speed": 7.5,
+    "languages": ["Comum", "Anão"],
+    "traits": [
+      ["Resiliência Anã", "Vantagem em resistências contra veneno e resistência a dano de veneno."],
+      [
+        "Treinamento de Combate Anão",
+        "Proficiência com machado de batalha, machadinha, martelo leve e martelo de guerra."
+      ],
+      [
+        "Ferramentas",
+        "Proficiência numa entre ferramentas de ferreiro, suprimentos de cervejeiro ou ferramentas de pedreiro."
+      ],
+      [
+        "Conhecimento de Pedra",
+        "Em História sobre trabalho em pedra, você é proficiente e soma a proficiência em dobro."
+      ],
+      ["Passo Firme", "Armadura pesada não reduz seu deslocamento."]
+    ],
+    "darkvision": 18,
+    "subraces": [
+      {
+        "id": "colina",
+        "name": "Anão da Colina",
+        "abilities": { "sab": 1 },
+        "traits": [["Tenacidade Anã", "Seu máximo de PV sobe 1 por nível."]]
+      }
+    ]
+  },
+  {
+    "id": "elfo",
+    "name": "Elfo",
+    "english": "Elf",
+    "text": "Gracioso, antigo e ligado à magia.",
+    "abilities": { "des": 2 },
+    "speed": 9,
+    "languages": ["Comum", "Élfico"],
+    "traits": [
+      ["Sentidos Aguçados", "Proficiência em Percepção."],
+      ["Ancestral Feérico", "Vantagem contra enfeitiçar, e magia não faz você dormir."],
+      ["Transe", "Você medita 4 horas em vez de dormir 8."]
+    ],
+    "darkvision": 18,
+    "subraces": [
+      {
+        "id": "alto",
+        "name": "Alto Elfo",
+        "abilities": { "int": 1 },
+        "traits": [
+          [
+            "Armas Élficas",
+            "Proficiência com espada longa, espada curta, arco curto e arco longo."
+          ],
+          ["Truque", "Um truque de mago, com Inteligência."],
+          ["Língua", "Mais uma língua."]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "halfling",
+    "name": "Halfling",
+    "english": "Halfling",
+    "text": "Pequeno, sortudo e corajoso.",
+    "abilities": { "des": 2 },
+    "speed": 7.5,
+    "languages": ["Comum", "Halfling"],
+    "traits": [
+      ["Sortudo", "Se tirar 1 no d20 de ataque, teste ou resistência, role de novo e use o novo."],
+      ["Corajoso", "Vantagem contra ficar amedrontado."],
+      ["Agilidade", "Passa pelo espaço de criaturas maiores que você."]
+    ],
+    "size": "Pequeno",
+    "subraces": [
+      {
+        "id": "pes-leves",
+        "name": "Pés Leves",
+        "abilities": { "car": 1 },
+        "traits": [["Furtivo por Natureza", "Pode se esconder atrás de alguém maior que você."]]
+      }
+    ]
+  },
+  {
+    "id": "humano",
+    "name": "Humano",
+    "english": "Human",
+    "text": "Versátil e ambicioso.",
+    "abilities": { "for": 1, "des": 1, "con": 1, "int": 1, "sab": 1, "car": 1 },
+    "speed": 9,
+    "languages": ["Comum", "uma à escolha"],
+    "traits": [],
+    "subraces": [{ "id": "padrao", "name": "Padrão", "abilities": {}, "traits": [] }]
+  },
+  {
+    "id": "draconato",
+    "name": "Draconato",
+    "english": "Dragonborn",
+    "text": "Sangue de dragão, com sopro e tudo.",
+    "abilities": { "for": 2, "car": 1 },
+    "speed": 9,
+    "languages": ["Comum", "Dracônico"],
+    "traits": [
+      ["Ancestral Dracônico", "O dragão escolhido define seu sopro e sua resistência."],
+      [
+        "Sopro",
+        "Com uma ação: 2d6 em área, metade se passar. CD 8 + proficiência + Constituição. São 3d6 no 6º nível, 4d6 no 11º e 5d6 no 16º. Uma vez por descanso curto ou longo."
+      ],
+      ["Resistência a Dano", "Resistência ao tipo de dano do seu dragão."]
+    ],
+    "subraces": []
+  },
+  {
+    "id": "gnomo",
+    "name": "Gnomo",
+    "english": "Gnome",
+    "text": "Pequeno, curioso e inventivo.",
+    "abilities": { "int": 2 },
+    "speed": 7.5,
+    "languages": ["Comum", "Gnômico"],
+    "traits": [
+      [
+        "Esperteza Gnômica",
+        "Vantagem em resistências de Inteligência, Sabedoria e Carisma contra magia."
+      ]
+    ],
+    "darkvision": 18,
+    "size": "Pequeno",
+    "subraces": [
+      {
+        "id": "rochas",
+        "name": "Gnomo das Rochas",
+        "abilities": { "con": 1 },
+        "traits": [
+          [
+            "Conhecimento de Artífice",
+            "Em História sobre itens mágicos, alquímicos ou mecânicos, soma a proficiência em dobro."
+          ],
+          [
+            "Engenhoqueiro",
+            "Com ferramentas de funileiro, 1 hora e 10 PO, faz um brinquedo, isqueiro ou caixa de música. Até 3 ativos, por 24 horas."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "meio-elfo",
+    "name": "Meio-elfo",
+    "english": "Half-Elf",
+    "text": "Entre dois mundos, à vontade em ambos.",
+    "abilities": { "car": 2 },
+    "speed": 9,
+    "languages": ["Comum", "Élfico", "uma à escolha"],
+    "traits": [
+      ["Ancestral Feérico", "Vantagem contra enfeitiçar, e magia não faz você dormir."],
+      ["Versatilidade", "Proficiência em duas perícias."]
+    ],
+    "choose": 2,
+    "darkvision": 18,
+    "subraces": []
+  },
+  {
+    "id": "meio-orc",
+    "name": "Meio-orc",
+    "english": "Half-Orc",
+    "text": "Força bruta que se recusa a cair.",
+    "abilities": { "for": 2, "con": 1 },
+    "speed": 9,
+    "languages": ["Comum", "Orc"],
+    "traits": [
+      ["Ameaçador", "Proficiência em Intimidação."],
+      [
+        "Resistência Implacável",
+        "Ao cair a 0 PV sem morrer, fique com 1. Uma vez por descanso longo."
+      ],
+      ["Ataques Selvagens", "Crítico corpo a corpo rola mais um dado de dano da arma."]
+    ],
+    "darkvision": 18,
+    "subraces": []
+  },
+  {
+    "id": "tiefling",
+    "name": "Tiefling",
+    "english": "Tiefling",
+    "text": "Herança infernal estampada no corpo.",
+    "abilities": { "int": 1, "car": 2 },
+    "speed": 9,
+    "languages": ["Comum", "Infernal"],
+    "traits": [
+      ["Resistência Infernal", "Resistência a dano de fogo."],
+      [
+        "Legado Infernal",
+        "Truque Taumaturgia. No 3º nível, Repreensão Infernal de 2º círculo; no 5º, Escuridão. Uma vez cada por descanso longo, com Carisma."
+      ]
+    ],
+    "darkvision": 18,
+    "subraces": []
+  }
+]

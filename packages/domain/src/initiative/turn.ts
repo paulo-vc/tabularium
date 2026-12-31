@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { CardSchema } from '../duel/duel';
 
 /** Ações por turno que um sistema pode ter. */
 export const TURN_SLOTS = 8;
@@ -41,9 +42,11 @@ export const toggleAction = (turn: TurnSpent, slot: number): TurnSpent => ({
     : [...turn.spent, slot],
 });
 
-/** O que o jogador manda ao Mestre no combate: as ações dele, ou que terminou a vez. */
+/** O que o jogador manda ao Mestre no combate: as ações dele, a carta, ou que terminou a vez. */
 export const TurnActionSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('gasto'), turn: TurnSpentSchema }),
+  /** A carta da iniciativa; `spent`, gasta por um bônus. */
+  z.object({ kind: z.literal('carta'), card: CardSchema, spent: z.boolean() }),
   z.object({ kind: z.literal('passar'), round: z.number().int().min(1) }),
 ]);
 export type TurnAction = z.infer<typeof TurnActionSchema>;

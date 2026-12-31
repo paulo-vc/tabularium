@@ -8,7 +8,7 @@ import {
   type PrimitiveValue,
   type SheetValues,
 } from '@tabula/domain';
-import { useState, type ReactNode } from 'react';
+import { useContext, useState, type ReactNode } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -17,6 +17,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
+import { BonusContext } from '../Bonuses';
 import { PrimitiveInput } from '../fields';
 import { formatNumber } from '../format';
 import { PANIC, PLACES, SESSION_QUESTIONS, TALENTS } from './catalog';
@@ -162,6 +163,7 @@ export function TestDialog({
   onClose: () => void;
 }) {
   const [target, setTarget] = useState(request.target);
+  const effects = useContext(BonusContext);
   const [difficulty, setDifficulty] = useState(0);
   const [adjust, setAdjust] = useState(0);
   const [chosen, setChosen] = useState<readonly string[]>([]);
@@ -177,6 +179,7 @@ export function TestDialog({
   const parts = [
     { name: attributeName(attribute), value: computedOf(derived, `${attribute}_total`) },
     ...(skill ? [{ name: skillName(skill), value: numberOf(values, skill) }] : []),
+    ...(skill ? (effects.get(skill)?.sources ?? []) : []),
     ...(weapon ? [{ name: itemText(weapon, 'nome'), value: itemNumber(weapon, 'bonus') }] : []),
     ...(request.extra ? [request.extra] : []),
     ...(burst ? [{ name: 'Rajada', value: 2 }] : []),
@@ -211,7 +214,10 @@ export function TestDialog({
                   </option>
                   {SKILLS.filter(([, , owner]) => owner === id).map(([option, optionName]) => (
                     <option key={option} value={option}>
-                      {optionName}, {computedOf(derived, `${id}_total`) + numberOf(values, option)}
+                      {optionName},{' '}
+                      {computedOf(derived, `${id}_total`) +
+                        numberOf(values, option) +
+                        (effects.get(option)?.total ?? 0)}
                     </option>
                   ))}
                 </optgroup>

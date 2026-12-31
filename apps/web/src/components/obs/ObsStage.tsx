@@ -76,7 +76,9 @@ export function ObsStage({ scene, className }: { scene: ObsScene; className?: st
               )}
             >
               <span className="min-w-0 truncate">{turn.name}</span>
-              <span className="font-mono">{turn.initiative}</span>
+              <span className="font-mono">
+                {turn.card ? `${turn.card}\uFE0E` : turn.initiative}
+              </span>
             </li>
           ))}
         </ol>

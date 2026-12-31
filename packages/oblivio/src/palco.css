@@ -1,0 +1,1494 @@
+/* O palco, o escudo e o catálogo. */
+@layer base {
+  .obl .palco {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    margin: 12px 0;
+    background: #08070a;
+    border: 2px solid var(--line);
+    color: #e9e0cb;
+  }
+  .obl .palco.cheio {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    margin: 0;
+    border: none;
+  }
+  .obl .palco .alto {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    padding: 8px 10px;
+    background: linear-gradient(#17131a, #0b090d);
+    border-bottom: 1px solid #0008;
+  }
+  .obl .palco .alto > .linha {
+    margin: 0 0 0 auto;
+  }
+  .obl .palco .rodada {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    color: #f0d9a0;
+    border: 2px solid #8a6a2c;
+    border-radius: 50%;
+    background: #1c1510;
+    font:
+      400 26px/1 'VT323',
+      monospace;
+  }
+  .obl .palco .ordem {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .obl .palco .vezde {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 2px;
+    overflow: hidden;
+    color: var(--gc);
+    background: #000a;
+    border: 1px solid color-mix(in srgb, var(--gc) 55%, #000);
+  }
+  .obl .palco .vezde.l0 {
+    border-radius: 50%;
+  }
+  .obl .palco .vezde img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .obl .palco .vezde.vez {
+    border: 2px solid #ffd36a;
+    box-shadow: 0 0 12px #ffb52e99;
+  }
+  .obl .palco .vezde.caiu {
+    opacity: 0.35;
+    filter: grayscale(1);
+  }
+  .obl .palco .vao {
+    position: relative;
+    overflow: hidden;
+  }
+  .obl .palco.cheio .vao {
+    flex: 1;
+    min-height: 220px;
+  }
+  .obl .palco .chao {
+    position: relative;
+    height: clamp(290px, 44cqw, 540px);
+    background: radial-gradient(ellipse at 50% 30%, #2b2230, #0a080c 72%);
+    isolation: isolate;
+  }
+  .obl .palco.cheio .chao {
+    height: 100%;
+  }
+  .obl .palco .cenario {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    filter: brightness(0.62) saturate(0.85);
+  }
+  .obl .palco .cenario.claro {
+    object-position: 50% 100%;
+    filter: none;
+  }
+  .obl .palco .chao::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(#0000 45%, #000b 82%, #000e),
+      linear-gradient(90deg, #000a, #0000 18% 82%, #000a);
+    pointer-events: none;
+  }
+  /* Quatro lugares de cada lado, 4 3 2 1 | 1 2 3 4. A largura de cada um vem do corpo da figura. */
+  .obl .palco :is(.figurante, .marca) {
+    position: absolute;
+    bottom: 0;
+    left: calc(var(--x) * 1%);
+    width: calc(var(--w) * 1%);
+    height: 100%;
+    min-width: 0;
+  }
+  /* A altura que cabe: a do palco, sem a placa, ou a que deixa todos lado a lado. */
+  .obl .palco .chao {
+    container-type: size;
+  }
+  .obl .palco .l0 {
+    --alto: min(100cqh - 104px, var(--cabe0) * 1cqw);
+    --teto: calc(100cqh - 98px);
+  }
+  .obl .palco .l1 {
+    --alto: min((100cqh - 104px) * 0.9, var(--cabe1) * 1cqw);
+    --teto: calc(100cqh - 98px);
+  }
+  .obl .palco .marca {
+    display: grid;
+    align-items: end;
+    justify-items: center;
+    padding-bottom: 6px;
+    color: #fff3;
+    font:
+      400 20px/1 'VT323',
+      monospace;
+  }
+  .obl .palco .vaga {
+    align-content: end;
+    gap: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  .obl .palco .vaga b {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: #f0d9a0;
+    background: #0008;
+    border: 1px dashed #f0d9a080;
+    border-radius: 50%;
+    font-size: 30px;
+    font-weight: 400;
+  }
+  .obl .palco .vaga:is(:hover, :focus-visible) b {
+    color: #14100a;
+    background: #ffd36a;
+  }
+  /* O toque é do lugar, e não da figura, que passa por cima do vizinho. */
+  .obl .palco .imagem,
+  .obl .palco .imagem img {
+    pointer-events: none;
+  }
+  .obl .palco.levando .marca {
+    background: linear-gradient(#0000 40%, #ffd36a2e);
+    outline: 1px dashed #ffd36a66;
+    outline-offset: -4px;
+  }
+  .obl .palco .figurante {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    box-shadow: none;
+    justify-content: flex-end;
+    gap: 2px;
+    padding: 6px 2px 8px;
+    background: none;
+    border: none;
+    font-family: inherit;
+    transition:
+      left 0.45s cubic-bezier(0.3, 0.9, 0.3, 1),
+      width 0.45s cubic-bezier(0.3, 0.9, 0.3, 1);
+  }
+  .obl .palco .imagem {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    transform-origin: 50% 100%;
+    animation: obl-respira 4s ease-in-out infinite;
+  }
+  /* Quem voa: a sombra fica no chão. */
+  .obl .palco .figurante .imagem {
+    bottom: calc(var(--sobe, 0) * 1cqh);
+  }
+  .obl .palco .figurante .imagem::after {
+    bottom: calc(-7px - var(--sobe, 0) * 1cqh);
+  }
+  .obl .palco .figurante:nth-child(2n) .imagem {
+    animation-delay: -2s;
+  }
+  .obl .palco .imagem::after {
+    content: '';
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: -7px;
+    height: 16px;
+    border-radius: 50%;
+    background: radial-gradient(#000d, #0000 70%);
+    z-index: -1;
+  }
+  .obl .palco .imagem img.corpo {
+    max-width: 150%;
+    max-height: 100%;
+    margin: 0 -25%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 7px #000);
+  }
+  .obl .palco .imagem img.arte {
+    height: 88%;
+    max-width: 215%;
+    margin: 0 -57%;
+    object-position: 50% 100%;
+  }
+  /* Cada lado do mesmo tamanho, e as Personas maiores. */
+  .obl .palco .figurante .imagem img:is(.arte, .corpo) {
+    flex: none;
+    width: auto;
+    height: min(var(--alto) * var(--tam, 1), var(--teto));
+    max-width: none;
+    max-height: none;
+    margin: 0 -100%;
+    object-position: 50% 100%;
+    translate: calc(var(--meio) * 100%);
+  }
+  .obl .palco .figurante .imagem img.corpo:not(.arte) {
+    max-width: 100%;
+    margin: 0;
+  }
+  /* As artes e as fotos são desenho, e não pixel. O fio claro solta a figura do fundo escuro. */
+  .obl :is(.palco .imagem, .palco .rosto, .palco .vezde, .foto) img,
+  .obl :is(.cenario, .previaDoPalco, .arteDoPapel, .arteDoRetrato, .portrait),
+  .obl .cenarios img {
+    image-rendering: auto;
+  }
+  .obl .palco .imagem img.arte {
+    filter: brightness(1.12) drop-shadow(0 0 1px #d9c9a88c) drop-shadow(0 0 7px #000);
+  }
+  .obl .cenarios {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+  }
+  .obl .cenarios button {
+    display: grid;
+    gap: 5px;
+    padding: 5px;
+    color: var(--bone);
+    background: var(--ink);
+    border: 1px solid var(--line);
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .obl .cenarios button:is(.on, :hover) {
+    border-color: var(--moth);
+  }
+  .obl .cenarios :is(img, span) {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: radial-gradient(ellipse at 50% 30%, #2b2230, #0a080c 72%);
+  }
+  .obl .previaDoPalco {
+    width: 190px;
+    max-width: 40%;
+    max-height: 260px;
+    object-fit: contain;
+    align-self: center;
+  }
+  .obl .palco .imagem img.inteira {
+    max-width: 100%;
+    max-height: 84%;
+    margin: 0;
+    border: 2px solid #0009;
+    mask-image: linear-gradient(#000 88%, #0000);
+  }
+  .obl .palco .imagem img.moldura {
+    width: 88%;
+    max-width: 150px;
+    aspect-ratio: 3 / 4;
+    max-height: 74%;
+    object-fit: cover;
+    border: 3px solid var(--gc);
+    outline: 2px solid #000;
+    box-shadow: 0 6px 18px #000c;
+  }
+  .obl .palco .vira {
+    scale: -1 1;
+  }
+  .obl .palco .vulto {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: calc(var(--alto, 300px) * var(--tam, 1) * 0.75);
+    color: color-mix(in srgb, var(--gc) 62%, #0c0a0e);
+    filter: drop-shadow(0 0 1px var(--gc)) drop-shadow(0 0 10px #000);
+  }
+  .obl .palco .vulto svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: calc(var(--alto, 300px) * var(--tam, 1));
+  }
+  .obl .palco .vulto.gente {
+    max-width: calc(var(--alto, 300px) * 0.5);
+  }
+  .obl .palco .vulto.gente img {
+    position: absolute;
+    left: 26%;
+    top: 37%;
+    width: 48%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    image-rendering: pixelated;
+  }
+  .obl .palco .figurante.vez .imagem::before {
+    content: '';
+    position: absolute;
+    left: -4%;
+    right: -4%;
+    bottom: -10px;
+    height: 22px;
+    border-radius: 50%;
+    background: radial-gradient(#ffc84a99, #0000 68%);
+    z-index: -1;
+  }
+  .obl .palco .figurante.vez .quem {
+    color: #ffd36a;
+  }
+  /* As cantoneiras de quem está escolhido, e de quem pode ser alvo. */
+  .obl .palco .figurante:is(.sel, .alvo) .placa::before {
+    content: '';
+    position: absolute;
+    inset: -3px -1px 0;
+    pointer-events: none;
+    --canto: #ffd36a;
+    --l: linear-gradient(var(--canto) 0 0);
+    background:
+      var(--l) 0 0 / 14px 3px,
+      var(--l) 0 0 / 3px 14px,
+      var(--l) 100% 0 / 14px 3px,
+      var(--l) 100% 0 / 3px 14px,
+      var(--l) 0 100% / 14px 3px,
+      var(--l) 0 100% / 3px 14px,
+      var(--l) 100% 100% / 14px 3px,
+      var(--l) 100% 100% / 3px 14px;
+    background-repeat: no-repeat;
+  }
+  .obl .palco .figurante.alvo .placa::before {
+    --canto: #ff4a38;
+    animation: obl-mira 0.9s ease-in-out infinite;
+  }
+  .obl .palco .figurante.caiu .imagem {
+    animation: none;
+    transform-origin: 50% 78%;
+    transform: translateY(14%) rotate(-82deg) scale(0.62);
+    filter: grayscale(1) brightness(0.5);
+  }
+  .obl .palco .figurante.l1.caiu .imagem {
+    transform: translateY(14%) rotate(82deg) scale(0.62);
+  }
+  .obl .palco .figurante.caiu.deitado .imagem {
+    transform: none;
+    filter: none;
+    animation: obl-tomba 0.5s ease-in;
+  }
+  .obl .palco .imagem img.caida {
+    flex: none;
+    width: 112%;
+    max-width: calc(var(--alto) * var(--tam, 1) * 1.1);
+    max-height: calc(var(--alto) * 0.7);
+    object-fit: contain;
+    object-position: 50% 100%;
+    margin: 0 -10% -6px;
+    filter: brightness(1.3) drop-shadow(0 0 1px #d9c9a870) drop-shadow(0 0 5px #000);
+  }
+  .obl .palco .figurante.longe {
+    opacity: 0.35;
+  }
+  .obl .palco .figurante.alvo .imagem {
+    filter: drop-shadow(0 0 8px #ff4a38);
+  }
+  .obl .palco .placa {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: 3px;
+    padding: 5px 4px;
+    background: linear-gradient(#0000, #0009 30%);
+    text-shadow: 0 1px 3px #000;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.05;
+    min-height: 78px;
+    align-content: start;
+  }
+  .obl .palco .quem {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 400;
+    font-size: 16px;
+  }
+  .obl .palco .fita {
+    position: relative;
+    display: block;
+    height: 15px;
+    background: #000c;
+    border: 1px solid #5d2620;
+  }
+  .obl .palco .fita i {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: linear-gradient(#d2402f, #7d1a12);
+    transition: width 0.35s;
+  }
+  .obl .palco .fita.perto {
+    border-color: #ff6a4d;
+    box-shadow: 0 0 7px #ff4a38aa;
+  }
+  .obl .palco .fita b {
+    position: relative;
+    display: block;
+    color: #fff3de;
+    text-shadow:
+      1px 1px 0 #000,
+      -1px 0 0 #000;
+    font:
+      400 17px/13px 'VT323',
+      monospace;
+  }
+  .obl .palco .miudos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 2px 7px;
+    color: #cbbfa6;
+  }
+  .obl .palco .miudos img {
+    width: 14px;
+    height: 14px;
+    vertical-align: -2px;
+    object-fit: contain;
+  }
+  .obl .palco .pas {
+    display: inline-flex;
+    gap: 2px;
+  }
+  .obl .palco .pas i {
+    width: 7px;
+    height: 7px;
+    border: 1px solid #c79a3a;
+    transform: rotate(45deg);
+  }
+  .obl .palco .pas i.on {
+    background: #f1c232;
+  }
+  .obl .palco .males {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1px;
+  }
+  .obl .palco .males img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+  }
+  .obl .palco .ninguem {
+    position: absolute;
+    inset: 40% 0 auto;
+    text-align: center;
+    color: #cbbfa6;
+  }
+  .obl .palco .sobe {
+    position: absolute;
+    left: 50%;
+    top: 28%;
+    z-index: 5;
+    white-space: nowrap;
+    pointer-events: none;
+    color: #ff5b45;
+    text-shadow:
+      2px 2px 0 #000,
+      -1px -1px 0 #000,
+      0 0 12px #000;
+    font:
+      400 38px/1 'VT323',
+      monospace;
+    transform: translate(-50%, 0);
+    opacity: 0;
+    animation: obl-sobe 1.9s ease-out;
+  }
+  .obl .palco .sobe.protecao {
+    color: #a9c6ee;
+    font-size: 28px;
+  }
+  .obl .palco .sobe.nada {
+    color: #cbbfa6;
+    font-size: 26px;
+  }
+  .obl .palco .sobe.cura {
+    color: #7fd47a;
+  }
+  .obl .palco .l0.ataca0 {
+    animation: obl-vai0 0.5s ease-in-out;
+  }
+  .obl .palco .l0.ataca1 {
+    animation: obl-vai1 0.5s ease-in-out;
+  }
+  .obl .palco .l1.ataca0 {
+    animation: obl-vem0 0.5s ease-in-out;
+  }
+  .obl .palco .l1.ataca1 {
+    animation: obl-vem1 0.5s ease-in-out;
+  }
+  .obl .palco .treme0 {
+    animation: obl-treme0 0.45s 0.18s linear;
+  }
+  .obl .palco .treme1 {
+    animation: obl-treme1 0.45s 0.18s linear;
+  }
+  .obl .palco .duelo {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    overflow: hidden;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 60%, #1a0705a6, #000000e8 75%);
+    visibility: hidden;
+    animation: obl-duelo 1.7s ease-out;
+  }
+  .obl .palco .duelo.dano::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 55%, #ff3a2499, #0000 60%);
+    opacity: 0;
+    animation: obl-clarao 1.7s linear;
+  }
+  .obl .palco .lutador {
+    position: absolute;
+    bottom: 3%;
+    width: 34%;
+    height: 94%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .obl .palco .lutador.l0 {
+    --vao: 0;
+    --rumo: 1;
+    left: 15%;
+  }
+  .obl .palco .lutador.l1 {
+    --vao: 0;
+    --rumo: -1;
+    right: 15%;
+  }
+  .obl .palco .lutador.bate {
+    z-index: 2;
+    animation: obl-bate 1.7s cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  .obl .palco .lutador.leva {
+    animation: obl-leva 1.7s ease-out;
+  }
+  .obl .palco .lutador .imagem {
+    animation: none;
+  }
+  .obl .palco .lutador .imagem img.arte {
+    height: 100%;
+  }
+  .obl .palco .lutador .vulto,
+  .obl .palco .lutador .moldura {
+    max-width: min(88%, 300px);
+  }
+  .obl .palco .lutador .vulto svg {
+    max-height: 38cqw;
+  }
+  .obl .palco .lutador > b {
+    position: absolute;
+    left: 50%;
+    top: 14%;
+    white-space: nowrap;
+    color: #ff5b45;
+    text-shadow:
+      3px 3px 0 #000,
+      -2px -2px 0 #000,
+      0 0 18px #000;
+    font:
+      400 clamp(40px, 7cqw, 78px)/1 'VT323',
+      monospace;
+    translate: -50% 0;
+    animation: obl-numero 1.7s ease-out;
+  }
+  .obl .palco .golpeDe {
+    position: absolute;
+    left: 50%;
+    top: 5%;
+    z-index: 3;
+    max-width: 80%;
+    padding: 5px 26px;
+    translate: -50% 0;
+    color: #f0d9a0;
+    text-align: center;
+    font-size: clamp(18px, 2.6cqw, 28px);
+    background: linear-gradient(90deg, #0000, #000d 20% 80%, #0000);
+  }
+  .obl .palco .duelo.protecao b {
+    color: #a9c6ee;
+  }
+  .obl .palco .duelo.nada b {
+    color: #cbbfa6;
+  }
+  .obl .casas {
+    display: inline-flex;
+    gap: 3px;
+    margin-left: 5px;
+    vertical-align: 1px;
+  }
+  .obl .casas i {
+    width: 9px;
+    height: 9px;
+    border: 1px solid #8d8577;
+    border-radius: 50%;
+  }
+  .obl .casas i.on {
+    background: #e0402f;
+    border-color: #ff8a72;
+  }
+  .obl .palco .rosto {
+    flex: none;
+    display: grid;
+    place-items: start center;
+    width: 58px;
+    height: 58px;
+    overflow: hidden;
+    background: #0a080c;
+    border: 2px solid;
+  }
+  .obl .palco .rosto :is(img, .vulto, .vulto svg) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+  .obl .palco .rosto img.arte {
+    width: 150%;
+    height: 200%;
+    object-fit: contain;
+  }
+  .obl .palco .reserva {
+    margin: 0;
+    padding: 7px 10px;
+    background: #0008;
+  }
+  .obl .deFora {
+    margin: 0 0 8px;
+  }
+  .obl .ajuste {
+    display: grid;
+    grid-template-columns: auto minmax(90px, 1fr) 46px;
+    align-items: center;
+    gap: 4px 10px;
+    margin: 8px 0;
+  }
+  .obl .ajuste input {
+    width: 100%;
+    accent-color: var(--moth);
+  }
+  .obl .palco .miraDe {
+    margin: 0;
+    padding: 7px 10px;
+    color: #ffd9d2;
+    background: #5e160eb3;
+  }
+  .obl .palco .painel {
+    padding: 10px 12px;
+    color: var(--bone);
+    background: var(--panel);
+    border-top: 2px solid var(--line);
+  }
+  .obl .palco.cheio .painel {
+    max-height: 44dvh;
+    overflow-y: auto;
+  }
+  .obl .palco .painel > :last-child {
+    margin-bottom: 0;
+  }
+  .obl .palco .passo {
+    margin: 0 0 8px;
+    font-size: 17px;
+    color: var(--moth);
+  }
+  .obl .arrisca > .linha {
+    margin: 0;
+  }
+  .obl .ficante {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 20px;
+  }
+  .obl .tit {
+    font-weight: 400;
+    font-size: 21px;
+    line-height: 1.1;
+  }
+  .obl .golpe {
+    display: grid;
+    gap: 2px;
+    max-width: 250px;
+    padding: 6px 10px;
+    text-align: left;
+    font-family: inherit;
+    font-size: 14px;
+    background: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .obl .golpe b {
+    font-weight: 400;
+    font-size: 17px;
+  }
+  .obl .golpe span {
+    color: var(--dim);
+  }
+  .obl button.golpe:hover:enabled {
+    border-color: var(--moth);
+  }
+  .obl .golpe.on {
+    border-color: #ff4a38;
+    background: color-mix(in srgb, #ff4a38 20%, var(--ink));
+  }
+  .obl .golpe.passiva {
+    border-style: dashed;
+  }
+  .obl .recebe {
+    margin-bottom: 8px;
+    padding: 9px 11px;
+    background: var(--ink);
+    border: 1px solid #ff4a38;
+  }
+  .obl .nacena.linha {
+    gap: 8px;
+    padding: 3px 8px;
+    margin-bottom: 4px;
+  }
+  .obl button.nomeNaCena {
+    padding: 4px 0;
+    background: none;
+    border: none;
+    text-align: left;
+    font-family: inherit;
+  }
+
+  @container (max-width: 760px) {
+    /* Numa fila só, com as placas mais juntas. */
+    .obl .palco .marca:not(.vaga) {
+      color: #0000;
+    }
+    .obl .palco .miudos {
+      flex-wrap: wrap;
+      gap: 2px 4px;
+    }
+    .obl .palco .pas i {
+      width: 5px;
+      height: 5px;
+    }
+    .obl .palco .vaga b {
+      width: 26px;
+      height: 26px;
+      font-size: 20px;
+    }
+  }
+  @container (max-width: 460px) {
+    /* Estreito: as Ameaças em cima e as Personas embaixo, com a frente à esquerda. */
+    .obl .palco .chao {
+      height: 500px;
+    }
+    .obl .palco .chao::before {
+      background: linear-gradient(#0003 20%, #000b 48%, #0004 54%, #000d);
+    }
+    .obl .palco :is(.figurante, .marca) {
+      left: calc(var(--xe) * 1%);
+      width: calc(var(--we) * 1%);
+      height: 50%;
+    }
+    .obl .palco .l0 {
+      --alto: min(50cqh - 84px, var(--cabee0) * 1cqw);
+      --teto: calc(50cqh - 80px);
+    }
+    .obl .palco .l1 {
+      --alto: min((50cqh - 84px) * 0.78, var(--cabee1) * 1cqw);
+      --teto: calc(50cqh - 80px);
+    }
+    .obl .palco .l1 {
+      bottom: 50%;
+    }
+    .obl .palco .placa {
+      min-height: 72px;
+    }
+    .obl .palco .miudos {
+      flex-wrap: nowrap;
+      gap: 4px;
+    }
+    .obl .palco .pas i {
+      width: 5px;
+      height: 5px;
+    }
+    .obl .palco .sobe {
+      font-size: 30px;
+    }
+    .obl .palco .alto > .linha {
+      margin-left: 0;
+    }
+    .obl .palco .ficante {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* O limite de Estresse, bem à vista. */
+  .obl .limite {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 8px;
+    font-size: 15px;
+  }
+  .obl .limite .linha {
+    margin: 0;
+  }
+  .obl .limite .total {
+    position: relative;
+    height: 46px;
+    overflow: hidden;
+    background: #0a0607;
+    border: 2px solid var(--gore, #a3271b);
+  }
+  .obl .limite .total i {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: linear-gradient(#c93a2a, #6d150d);
+    transition: width 0.25s;
+  }
+  .obl .limite .total span {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 9px;
+    height: 100%;
+    color: #f4e7cd;
+    font-size: 18px;
+    line-height: 42px;
+    text-shadow:
+      2px 2px 0 #000,
+      -1px 0 0 #000;
+  }
+  .obl.obl .limite .total b {
+    color: #fff3de;
+    font:
+      400 38px/42px 'VT323',
+      monospace !important;
+  }
+  .obl .limite .total.perto {
+    border-color: #ff6a4d;
+    box-shadow: 0 0 14px #ff4a3899;
+  }
+
+  .obl .vv .mx {
+    width: 1.7em;
+    min-width: 28px;
+    height: 24px;
+    padding: 0;
+    font-size: 19px;
+    line-height: 24px;
+    color: var(--bone);
+  }
+  .obl .vv .fixo {
+    min-width: 28px;
+    text-align: center;
+  }
+  .obl:is([data-theme='diario'], [data-theme='dossie']) .phsel:not(.on) .nm {
+    color: var(--bone) !important;
+  }
+  .obl .usos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 6px 0 2px;
+    font-size: 14px;
+  }
+  .obl .companhia {
+    display: grid;
+    gap: 6px;
+    margin-top: 7px;
+  }
+  .obl .companhia .linha {
+    margin: 0;
+  }
+  .obl .qual {
+    width: 100%;
+    margin-top: 5px;
+  }
+  .obl .qual.falta {
+    border-color: var(--moth);
+  }
+  .obl .habcard .qual {
+    width: 100%;
+    margin-top: 5px;
+  }
+  .obl .evolucoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+    margin: 8px 0;
+  }
+  .obl .evolucoes .nome {
+    margin: 0;
+  }
+  .obl .evolucoes .tbtn {
+    flex: 1;
+  }
+  .obl .evos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+    gap: 9px;
+    margin: 9px 0;
+  }
+  .obl .evo {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px 12px;
+    font-size: 15px;
+    background: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .obl .evo.on {
+    border-left: 3px solid var(--moth);
+  }
+  .obl .evo b {
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.1;
+  }
+  .obl .evo p {
+    margin: 0;
+    color: var(--dim);
+  }
+  .obl .evo .linha {
+    margin: auto 0 0;
+    justify-content: flex-end;
+  }
+  .obl .evo select {
+    min-width: 0;
+  }
+  .obl .invmbox .fload {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .obl .amparo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0;
+    padding: 7px 9px;
+    background: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .obl .amparo select {
+    flex: 1 1 170px;
+    min-width: 0;
+  }
+  .obl .attr > .linha {
+    flex: none;
+    margin: 0;
+  }
+  .obl .attr:has(> .linha) {
+    flex-wrap: wrap;
+  }
+  .obl .attr:has(> .linha) .nm {
+    flex: 1 1 110px;
+  }
+  .obl .evoluir > .cresce {
+    flex: 1 1 260px;
+  }
+
+  .obl .abreCatalogo {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    font-size: 17px;
+  }
+  .obl .cat {
+    font-size: 16px;
+  }
+  .obl .catTopo {
+    position: sticky;
+    top: -14px;
+    z-index: 3;
+    padding: 10px 0;
+    background: var(--panel);
+  }
+  .obl .guia .catTopo {
+    position: static;
+  }
+  .obl .catTopo input {
+    flex: 1 1 220px;
+    padding: 9px 11px;
+    font-size: 17px;
+  }
+  .obl .catTopo .linha {
+    margin: 0;
+    flex-basis: 100%;
+  }
+  .obl .catGrupo {
+    margin: 14px 0 8px;
+    padding-bottom: 4px;
+    font-weight: 400;
+    font-size: 20px;
+    color: var(--moth);
+    border-bottom: 1px solid var(--line);
+  }
+  .obl .catGrupo small {
+    margin-left: 6px;
+    font-size: 14px;
+    color: var(--dim);
+  }
+  .obl .catGrade {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+    gap: 10px;
+  }
+  .obl .catItem {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 4px 13px;
+    align-content: start;
+    padding: 11px;
+    background: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .obl .catItem > img {
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+    background: #0005;
+  }
+  .obl .catItem b {
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 1.1;
+  }
+  .obl .catItem p {
+    margin: 0;
+    line-height: 1.35;
+  }
+  .obl .catItem > .tbtn {
+    grid-column: 1 / -1;
+    margin-top: auto;
+    justify-self: end;
+  }
+  .obl .catNumeros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 6px 0;
+  }
+  .obl .catNumeros span {
+    padding: 1px 7px;
+    font-size: 14px;
+    border: 1px solid var(--line);
+    color: var(--dim);
+  }
+  .obl .catNumeros .dano {
+    color: #ff7a63;
+    border-color: #ff7a6388;
+  }
+
+  .obl .gerado {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 16px;
+    margin-top: 10px;
+    padding: 12px;
+    background: var(--ink);
+    border-left: 4px solid var(--gc);
+  }
+  .obl .gerado .foto {
+    width: 150px;
+    height: 150px;
+  }
+  .obl .gerado .foto img {
+    object-fit: contain;
+    padding: 12px;
+  }
+  .obl .gerado .grau {
+    margin: 2px 0 6px;
+  }
+
+  .obl .escTopo {
+    margin-bottom: 12px;
+  }
+  .obl .escTopo input[type='search'] {
+    flex: 1 1 230px;
+    padding: 8px 10px;
+  }
+  .obl .escTopo form {
+    margin: 0;
+  }
+  .obl .curtinho.formula {
+    width: 88px;
+  }
+  .obl .sorteado {
+    margin: 4px 0 0;
+    padding: 10px 14px;
+    font-size: 18px;
+    background: var(--ink);
+    border: 1px solid var(--moth);
+  }
+  .obl .sorteado b {
+    margin-right: 8px;
+    font-weight: 400;
+    color: var(--moth);
+  }
+  .obl .escGrade {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+    gap: 12px;
+    align-items: start;
+  }
+  .obl .escBloco {
+    padding: 11px 14px;
+    font-size: 16px;
+    line-height: 1.35;
+    background: var(--ink);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--moth);
+  }
+  .obl .escBloco.largo {
+    grid-column: 1 / -1;
+    overflow-x: auto;
+  }
+  .obl .escBloco h3 {
+    margin: 0 0 7px;
+    font-size: 25px;
+    line-height: 1.1;
+  }
+  .obl .escBloco p {
+    margin: 0 0 7px;
+  }
+  .obl .escBloco :is(p, li) b {
+    font-weight: 400;
+    color: var(--moth);
+  }
+  .obl .escBloco ol {
+    display: grid;
+    gap: 5px;
+    margin: 0;
+    padding-left: 20px;
+    list-style: decimal;
+  }
+  .obl .escBloco .ztab {
+    margin-bottom: 7px;
+  }
+  .obl .escBloco .ztab :is(th, td) {
+    padding: 4px 7px;
+    text-align: left;
+    font-weight: 400;
+  }
+  .obl .escItens {
+    columns: 3 300px;
+    column-gap: 22px;
+  }
+  .obl .escItens > * {
+    break-inside: avoid;
+  }
+  .obl .escItem {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 7px;
+  }
+  .obl .escItem img {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+  }
+
+  @media (max-width: 760px) {
+    .obl .gerado {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .obl .gerado .foto {
+      width: 100px;
+      height: 100px;
+    }
+  }
+
+  @keyframes obl-mira {
+    50% {
+      opacity: 0.45;
+    }
+  }
+  @keyframes obl-duelo {
+    0% {
+      visibility: visible;
+      opacity: 0;
+    }
+    9%,
+    84% {
+      opacity: 1;
+    }
+    100% {
+      visibility: visible;
+      opacity: 0;
+    }
+  }
+  @keyframes obl-clarao {
+    18% {
+      opacity: 0;
+    }
+    22% {
+      opacity: 1;
+    }
+    40% {
+      opacity: 0;
+    }
+  }
+  @keyframes obl-bate {
+    0% {
+      transform: translateX(calc(var(--rumo) * -55%)) scale(0.8);
+    }
+    20% {
+      transform: translateX(calc(var(--rumo) * 26%)) scale(1.1);
+    }
+    100% {
+      transform: translateX(calc(var(--rumo) * 34%)) scale(1.13);
+    }
+  }
+  @keyframes obl-leva {
+    0% {
+      transform: scale(0.8);
+    }
+    16% {
+      transform: none;
+      filter: none;
+    }
+    20% {
+      transform: translateX(calc(var(--rumo) * -14%)) rotate(calc(var(--rumo) * -5deg));
+      filter: brightness(2.2);
+    }
+    30% {
+      filter: none;
+    }
+    100% {
+      transform: translateX(calc(var(--rumo) * -20%)) rotate(calc(var(--rumo) * -4deg));
+    }
+  }
+  @keyframes obl-numero {
+    0%,
+    18% {
+      opacity: 0;
+      scale: 0.4;
+    }
+    26% {
+      opacity: 1;
+      scale: 1.25;
+    }
+    34%,
+    100% {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+  @keyframes obl-respira {
+    50% {
+      transform: scaleY(1.018);
+    }
+  }
+  @keyframes obl-tomba {
+    0% {
+      opacity: 0;
+      transform: translateY(-34%) rotate(24deg);
+    }
+    70% {
+      opacity: 1;
+      transform: translateY(2%) scaleY(0.94);
+    }
+  }
+  @keyframes obl-sobe {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, 30px) scale(0.6);
+    }
+    15% {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1.15);
+    }
+    70% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, -70px);
+    }
+  }
+  @keyframes obl-vai0 {
+    40% {
+      transform: translateX(45%) scale(1.06);
+    }
+  }
+  @keyframes obl-vai1 {
+    40% {
+      transform: translateX(45%) scale(1.06);
+    }
+  }
+  @keyframes obl-vem0 {
+    40% {
+      transform: translateX(-45%) scale(1.06);
+    }
+  }
+  @keyframes obl-vem1 {
+    40% {
+      transform: translateX(-45%) scale(1.06);
+    }
+  }
+  @keyframes obl-treme0 {
+    20%,
+    60% {
+      transform: translateX(-9px);
+      filter: brightness(1.9);
+    }
+    40%,
+    80% {
+      transform: translateX(9px);
+    }
+  }
+  @keyframes obl-treme1 {
+    20%,
+    60% {
+      transform: translateX(-9px);
+      filter: brightness(1.9);
+    }
+    40%,
+    80% {
+      transform: translateX(9px);
+    }
+  }
+}
+/* O resultado dos dados não cobre o painel de quem age. */
+.obl:has(.palco) .saida {
+  top: 64px;
+  bottom: auto;
+}
+/* O palco em tela cheia fica na frente do app, e o que ele abre fica na frente dele. */
+.obl:has(.palco.cheio) {
+  position: relative;
+  z-index: 60;
+}
+.obl:has(.palco.cheio) :is(.invmodal, .saida, .aviso) {
+  z-index: 95;
+}
+aside:has(.obl .palco.cheio),
+aside:has(.obl .invmodal.on) {
+  z-index: 60;
+}
+.obl .soDeitado {
+  display: none;
+}
+/*
+ * Tela cheia no celular: o palco deitado, com as duas fileiras lado a lado. De pé, ele gira, mesmo
+ * com a rotação do aparelho travada, e as janelas que ele abre giram junto.
+ */
+@media (max-width: 640px), (max-height: 480px) {
+  .obl .palco.cheio {
+    overflow: hidden;
+  }
+  .obl .palco.cheio .alto {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 4px 8px;
+    scrollbar-width: none;
+  }
+  .obl .palco.cheio .alto :is(.ordem, .linha) {
+    flex-wrap: nowrap;
+  }
+  .obl .palco.cheio .alto > * {
+    flex: none;
+  }
+  .obl .palco.cheio .alto .tbtn {
+    white-space: nowrap;
+    min-height: 34px;
+  }
+  .obl .palco.cheio .soDeitado {
+    display: inline-flex;
+    order: -1;
+  }
+  .obl .palco.cheio .vao {
+    min-height: 0;
+  }
+  .obl .palco.cheio .painel {
+    position: absolute;
+    inset: 44px 0 0 auto;
+    z-index: 8;
+    display: none;
+    width: min(370px, 56%);
+    max-height: none;
+    overflow-y: auto;
+    padding: 10px 12px 24px;
+    background: #0b090df5;
+    border-left: 2px solid var(--line);
+  }
+  .obl .palco.cheio.comPainel:not(.mirando) .painel {
+    display: block;
+  }
+  .obl .palco.cheio .ficante {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .obl .palco.cheio .miraDe {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 8;
+    margin: 0;
+    background: #000c;
+  }
+}
+@media (max-width: 640px) and (orientation: portrait) {
+  .obl .palco.cheio,
+  .obl:has(.palco.cheio) .invmodal {
+    inset: 0 auto auto 0;
+    width: calc(100dvh / var(--tam, 1));
+    height: calc(100dvw / var(--tam, 1));
+    transform: translateX(calc(100dvw / var(--tam, 1))) rotate(90deg);
+    transform-origin: 0 0;
+  }
+  .obl:has(.palco.cheio) .invmbox {
+    max-height: 94%;
+    overflow-y: auto;
+  }
+  .obl:has(.palco.cheio) .saida {
+    top: 50%;
+    bottom: auto;
+    max-height: 86dvw;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+  .obl:has(.palco.cheio) .aviso {
+    top: 50%;
+    right: auto;
+    bottom: auto;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .obl .palco .duelo {
+    display: none;
+  }
+  .obl .palco * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+  }
+}

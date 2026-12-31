@@ -1,0 +1,18 @@
+[
+  "Armadura Acolchoada|Padded Armor|leve|1|3|||0|||0.1|2 PP",
+  "Armadura de Couro|Leather Armor|leve|1|4|-1||0|||1|2 PO",
+  "Armadura de Placas Completa|Full Plate|pesada|6|0|-3|3|4|||4|30 PO",
+  "Broquel|Buckler|escudo|1|||||3|6|0.1|1 PO",
+  "Camisão de Malha|Chain Shirt|leve|2|3|-1||1|||1|5 PO",
+  "Cota de Escamas|Scale Mail|media|3|2|-2|1.5|2|||2|4 PO",
+  "Cota de Malha|Chain Mail|media|4|1|-2|1.5|3|||2|6 PO",
+  "Cota de Talas|Splint Mail|pesada|5|1|-3|3|3|||3|13 PO",
+  "Couro Batido|Studded Leather Armor|leve|2|3|-1||1|||1|3 PO",
+  "Escudo de Aço|Steel Shield|escudo|2|||||5|20|1|2 PO",
+  "Escudo de Corpo|Tower Shield|escudo|2|||||5|20|4|10 PO",
+  "Escudo de Madeira|Wooden Shield|escudo|2|||||3|12|1|1 PO",
+  "Gibão de Peles|Hide Armor|media|3|2|-2|1.5|2|||2|2 PO",
+  "Meia Armadura de Placas|Half Plate|pesada|5|1|-3|3|3|||3|18 PO",
+  "Peitoral de Aço|Breastplate|media|4|1|-2|1.5|3|||2|8 PO",
+  "Roupas de Explorador|Explorer's Clothing|sem|0|5||||||0.1|1 PP"
+]

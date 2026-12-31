@@ -1,25 +1,10 @@
-import { boardShip, type CompiledTemplate, type SheetValues } from '@tabula/domain';
-import { useEffect } from 'react';
-import { useServices } from '@/app/services-context';
+import type { CompiledTemplate, SheetValues } from '@tabula/domain';
 import { CrewDetector } from './Detector';
 import type { Look } from './look';
 import { listOf, textOf } from './rules';
 import { ShipDeck } from './ShipDeck';
 import { isShipField, useCrewShip } from './use-crew-ship';
 import type { TestRequest } from './VacuoDialogs';
-
-/** Põe o personagem a bordo da nave da campanha, com o nome e a carreira de agora. */
-export function useBoarding(campaignId: string | undefined, name: string, role: string) {
-  const { ship } = useServices();
-  useEffect(() => {
-    if (!campaignId) return;
-    void ship
-      .change(campaignId, (current, actor) =>
-        boardShip(current, actor, { name, role: role.slice(0, 100), spirit: 0 }),
-      )
-      .catch((error: unknown) => console.error('Falha ao subir na nave', error));
-  }, [ship, campaignId, name, role]);
-}
 
 /** A nave da campanha dentro da ficha de um jogador. */
 export function CrewShip({

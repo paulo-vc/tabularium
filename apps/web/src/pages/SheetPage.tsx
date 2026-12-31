@@ -71,6 +71,18 @@ import { PortraitPicker } from '@/components/sheet/Portrait';
 import { MysteriumSheet } from '@/components/sheet/mysterium/MysteriumSheet';
 import { OnePieceSheet } from '@/components/sheet/one-piece/OnePieceSheet';
 import { ONE_PIECE_TEMPLATE_ID } from '@/components/sheet/one-piece/rules';
+import { DndSheet } from '@/components/sheet/dnd/lazy';
+import { DND_TEMPLATE_ID } from '@/components/sheet/dnd/template-id';
+import { PathfinderSheet } from '@/components/sheet/pathfinder/lazy';
+import { PATHFINDER_TEMPLATE_ID } from '@/components/sheet/pathfinder/rules';
+import { ChamadoDeCthulhuSheet } from '@/components/sheet/chamado-de-cthulhu/lazy';
+import { CTHULHU_TEMPLATE_ID } from '@/components/sheet/chamado-de-cthulhu/template-id';
+import { OblivioSheet } from '@/components/sheet/oblivio/lazy';
+import { OBLIVIO_TEMPLATE_ID } from '@/components/sheet/oblivio/template-id';
+import { SacramentoSheet } from '@/components/sheet/sacramento/lazy';
+import { SACRAMENTO_TEMPLATE_ID } from '@/components/sheet/sacramento/template-id';
+import { SegundaOrdemSheet } from '@/components/sheet/segunda-ordem/lazy';
+import { SEGUNDA_ORDEM_TEMPLATE_ID } from '@/components/sheet/segunda-ordem/template-id';
 import { VACUO_TEMPLATE_ID } from '@/components/sheet/vacuo/rules';
 import { VacuoSheet } from '@/components/sheet/vacuo/VacuoSheet';
 
@@ -239,13 +251,11 @@ function SheetEditor({
     [compiled],
   );
 
-  const name = useDraft(
-    sheet?.name ?? '',
-    (next: string) => {
-      if (next.trim()) void services.sheets.rename(id, next);
-    },
-    400,
-  );
+  /** Um nome em branco não troca o de antes. */
+  const rename = (next: string) => {
+    if (next.trim()) void services.sheets.rename(id, next);
+  };
+  const name = useDraft(sheet?.name ?? '', rename, 400);
 
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [sending, setSending] = useState(false);
@@ -300,7 +310,22 @@ function SheetEditor({
   const isOnePiece = template.id === ONE_PIECE_TEMPLATE_ID;
   // Fichas próprias: o nome e o retrato ficam na folha.
   const isVacuo = template.id === VACUO_TEMPLATE_ID;
-  const ownSheet = isMysterium || isOnePiece || isVacuo;
+  const isPathfinder = template.id === PATHFINDER_TEMPLATE_ID;
+  const isDnd = template.id === DND_TEMPLATE_ID;
+  const isSacramento = template.id === SACRAMENTO_TEMPLATE_ID;
+  const isSegundaOrdem = template.id === SEGUNDA_ORDEM_TEMPLATE_ID;
+  const isCthulhu = template.id === CTHULHU_TEMPLATE_ID;
+  const isOblivio = template.id === OBLIVIO_TEMPLATE_ID;
+  const ownSheet =
+    isMysterium ||
+    isOnePiece ||
+    isVacuo ||
+    isPathfinder ||
+    isDnd ||
+    isSacramento ||
+    isSegundaOrdem ||
+    isCthulhu ||
+    isOblivio;
 
   // Com outra moldura, voltar, descansar e o menu ficam nela.
   const back = Frame ? null : (
@@ -317,8 +342,14 @@ function SheetEditor({
   const tools = (
     <>
       <DiceButton className="max-md:hidden" />
-      {/* Sem aba própria no sistema, os bônus ficam neste botão. */}
-      {!template.bonusTab && !Frame && <BonusesButton editor={bonusEditor} />}
+      {/* Sem aba própria no sistema, os bônus ficam neste botão. As de D&D e de Sacramento têm os ajustes delas. */}
+      {!template.bonusTab &&
+        !Frame &&
+        !isDnd &&
+        !isSacramento &&
+        !isSegundaOrdem &&
+        !isCthulhu &&
+        !isOblivio && <BonusesButton editor={bonusEditor} />}
     </>
   );
   const menu = Frame ? null : (
@@ -400,7 +431,7 @@ function SheetEditor({
                 rest={rest}
                 sheetId={id}
                 sheetName={sheet.name}
-                onRename={(next) => void services.sheets.rename(id, next)}
+                onRename={rename}
                 portrait={sheet.portrait}
                 compiled={compiled}
                 values={values}
@@ -423,7 +454,7 @@ function SheetEditor({
                 menu={menu}
                 sheetId={id}
                 sheetName={sheet.name}
-                onRename={(next) => void services.sheets.rename(id, next)}
+                onRename={rename}
                 portrait={sheet.portrait}
                 compiled={compiled}
                 values={values}
@@ -456,13 +487,155 @@ function SheetEditor({
                 menu={menu}
                 sheetId={id}
                 sheetName={sheet.name}
-                onRename={(next) => void services.sheets.rename(id, next)}
+                onRename={rename}
                 portrait={sheet.portrait}
                 compiled={compiled}
                 values={values}
                 derived={derived}
                 onChange={onChange}
                 campaignId={playerCampaign?.id}
+                newItemId={() => crypto.randomUUID()}
+                notes={
+                  <SheetNotes
+                    sheetId={id}
+                    notes={sheet.notes ?? []}
+                    codex={codex}
+                    campaignId={playerCampaign?.id}
+                  />
+                }
+              />
+            ) : isPathfinder ? (
+              <PathfinderSheet
+                back={back}
+                tools={tools}
+                menu={menu}
+                sheetId={id}
+                sheetName={sheet.name}
+                onRename={rename}
+                portrait={sheet.portrait}
+                compiled={compiled}
+                values={values}
+                derived={derived}
+                onChange={onChange}
+                newItemId={() => crypto.randomUUID()}
+                notes={
+                  <SheetNotes
+                    sheetId={id}
+                    notes={sheet.notes ?? []}
+                    codex={codex}
+                    campaignId={playerCampaign?.id}
+                  />
+                }
+              />
+            ) : isDnd ? (
+              <DndSheet
+                back={back}
+                tools={tools}
+                menu={menu}
+                sheetId={id}
+                sheetName={sheet.name}
+                onRename={rename}
+                portrait={sheet.portrait}
+                compiled={compiled}
+                values={values}
+                derived={derived}
+                onChange={onChange}
+                newItemId={() => crypto.randomUUID()}
+                notes={
+                  <SheetNotes
+                    sheetId={id}
+                    notes={sheet.notes ?? []}
+                    codex={codex}
+                    campaignId={playerCampaign?.id}
+                  />
+                }
+              />
+            ) : isSegundaOrdem ? (
+              <SegundaOrdemSheet
+                campaignId={playerCampaign?.id}
+                back={back}
+                tools={tools}
+                menu={menu}
+                sheetId={id}
+                sheetName={sheet.name}
+                onRename={rename}
+                portrait={sheet.portrait}
+                compiled={compiled}
+                values={values}
+                derived={derived}
+                onChange={onChange}
+                newItemId={() => crypto.randomUUID()}
+                notes={
+                  <SheetNotes
+                    sheetId={id}
+                    notes={sheet.notes ?? []}
+                    codex={codex}
+                    campaignId={playerCampaign?.id}
+                  />
+                }
+              />
+            ) : isCthulhu ? (
+              <ChamadoDeCthulhuSheet
+                campaignId={playerCampaign?.id}
+                back={back}
+                tools={tools}
+                menu={menu}
+                sheetId={id}
+                sheetName={sheet.name}
+                onRename={rename}
+                portrait={sheet.portrait}
+                compiled={compiled}
+                values={values}
+                derived={derived}
+                onChange={onChange}
+                newItemId={() => crypto.randomUUID()}
+                notes={
+                  <SheetNotes
+                    sheetId={id}
+                    notes={sheet.notes ?? []}
+                    codex={codex}
+                    campaignId={playerCampaign?.id}
+                  />
+                }
+              />
+            ) : isOblivio ? (
+              <OblivioSheet
+                campaignId={playerCampaign?.id}
+                back={back}
+                tools={tools}
+                menu={menu}
+                sheetId={id}
+                sheetName={sheet.name}
+                onRename={rename}
+                portrait={sheet.portrait}
+                compiled={compiled}
+                values={values}
+                derived={derived}
+                onChange={onChange}
+                newItemId={() => crypto.randomUUID()}
+                notes={
+                  <SheetNotes
+                    sheetId={id}
+                    notes={sheet.notes ?? []}
+                    codex={codex}
+                    campaignId={playerCampaign?.id}
+                  />
+                }
+              />
+            ) : isSacramento ? (
+              <SacramentoSheet
+                campaignId={playerCampaign?.id}
+                back={back}
+                tools={tools}
+                menu={menu}
+                sheetId={id}
+                sheetName={sheet.name}
+                onRename={rename}
+                portrait={sheet.portrait}
+                compiled={compiled}
+                values={values}
+                derived={derived}
+                onChange={onChange}
                 newItemId={() => crypto.randomUUID()}
                 notes={
                   <SheetNotes

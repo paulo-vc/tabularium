@@ -1,0 +1,2053 @@
+[
+  {
+    "id": "m-adamantine-armor",
+    "name": "Armadura de Adamante",
+    "english": "Adamantine Armor",
+    "text": "Acertos críticos contra você viram acertos normais.",
+    "rarity": "Incomum",
+    "group": "Armadura"
+  },
+  {
+    "id": "m-ammunition",
+    "name": "Munição Mágica",
+    "english": "Ammunition, +1, +2, or +3",
+    "text": "Bônus no ataque e no dano conforme a raridade: +1, +2 ou +3. Perde a magia depois de acertar.",
+    "rarity": "Varia",
+    "group": "Munição"
+  },
+  {
+    "id": "m-amulet-of-health",
+    "name": "Amuleto da Saúde",
+    "english": "Amulet of Health",
+    "text": "Sua Constituição passa a ser 19, se era menor.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso",
+    "attunement": true,
+    "effect": { "set": { "con": 19 } }
+  },
+  {
+    "id": "m-amulet-of-proof-against-detection-and-location",
+    "name": "Amuleto Contra Detecção e Localização",
+    "english": "Amulet of Proof against Detection and Location",
+    "text": "Adivinhação e sensores mágicos não acham você.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-amulet-of-the-planes",
+    "name": "Amuleto dos Planos",
+    "english": "Amulet of the Planes",
+    "text": "Com uma ação, tente Viagem Planar para um lugar que conhece: Inteligência CD 15. Se falhar, vai parar num lugar ao acaso.",
+    "rarity": "Muito raro",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-animated-shield",
+    "name": "Escudo Animado",
+    "english": "Animated Shield",
+    "text": "Ação bônus: ele flutua e protege você por 1 minuto, com as mãos livres.",
+    "rarity": "Muito raro",
+    "group": "Armadura",
+    "attunement": true
+  },
+  {
+    "id": "m-apparatus-of-the-crab",
+    "name": "Aparato do Caranguejo",
+    "english": "Apparatus of the Crab",
+    "text": "Um barril de ferro que vira um veículo em forma de lagosta, com alavancas. Leva duas pessoas até no fundo do mar.",
+    "rarity": "Lendário",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-armor",
+    "name": "Armadura Mágica",
+    "english": "Armor, +1, +2, or +3",
+    "text": "Bônus na CA conforme a raridade: +1, +2 ou +3.",
+    "rarity": "Varia",
+    "group": "Armadura"
+  },
+  {
+    "id": "m-armor-of-invulnerability",
+    "name": "Armadura da Invulnerabilidade",
+    "english": "Armor of Invulnerability",
+    "text": "Resistência a dano não mágico. Com uma ação, imunidade a ele por 10 minutos, uma vez por dia.",
+    "rarity": "Lendário",
+    "group": "Armadura",
+    "attunement": true
+  },
+  {
+    "id": "m-armor-of-resistance",
+    "name": "Armadura da Resistência",
+    "english": "Armor of Resistance",
+    "text": "Resistência a um tipo de dano, definido pelo mestre.",
+    "rarity": "Raro",
+    "group": "Armadura",
+    "attunement": true
+  },
+  {
+    "id": "m-armor-of-vulnerability",
+    "name": "Armadura da Vulnerabilidade",
+    "english": "Armor of Vulnerability",
+    "text": "Amaldiçoada: resistência a um dos danos contundente, cortante ou perfurante e vulnerabilidade aos outros dois.",
+    "rarity": "Raro",
+    "group": "Armadura",
+    "attunement": true
+  },
+  {
+    "id": "m-arrow-catching-shield",
+    "name": "Escudo Apanhador de Flechas",
+    "english": "Arrow-Catching Shield",
+    "text": "+2 na CA contra ataques à distância, além do bônus do escudo. Com reação, vire o alvo de um tiro contra alguém a até 1,5 m.",
+    "rarity": "Raro",
+    "group": "Armadura",
+    "attunement": true
+  },
+  {
+    "id": "m-arrow-of-slaying",
+    "name": "Flecha Matadora",
+    "english": "Arrow of Slaying",
+    "text": "Feita para um tipo de criatura: além do dano, 6d10 perfurante, metade com Constituição CD 17. Gasta depois disso.",
+    "rarity": "Muito raro",
+    "group": "Munição"
+  },
+  {
+    "id": "m-bag-of-beans",
+    "name": "Saco de Feijões",
+    "english": "Bag of Beans",
+    "text": "3d4 feijões mágicos. Plantados, cada um causa um efeito sorteado. Despejar todos explode: 5d4 de fogo em 3 m, Destreza CD 15.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-bag-of-devouring",
+    "name": "Bolsa Devoradora",
+    "english": "Bag of Devouring",
+    "text": "Parece uma Bolsa de Carga, mas é a boca de um monstro que come o que entra.",
+    "rarity": "Muito raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-bag-of-holding",
+    "name": "Bolsa de Carga",
+    "english": "Bag of Holding",
+    "text": "Guarda até 250 kg ou 1,8 m³ e pesa sempre 7,5 kg. Pegar algo dela é uma ação.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-bag-of-tricks",
+    "name": "Bolsa de Truques",
+    "english": "Bag of Tricks",
+    "text": "Com uma ação, jogue uma bolinha de pelo que vira uma besta amiga sorteada. Três por dia.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-bead-of-force",
+    "name": "Conta de Força",
+    "english": "Bead of Force",
+    "text": "Jogue a até 18 m: 5d4 de força em 3 m, Destreza CD 15. Quem falhar fica preso numa esfera por 1 minuto.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-belt-of-dwarvenkind",
+    "name": "Cinto dos Anões",
+    "english": "Belt of Dwarvenkind",
+    "text": "+2 em Constituição (máximo 20), vantagem em Persuasão com anões. Se não for anão, ganha visão no escuro, a língua e resistência a veneno.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso",
+    "attunement": true,
+    "effect": { "add": { "con": 2 } }
+  },
+  {
+    "id": "m-belt-of-giant-strength",
+    "name": "Cinto de Força do Gigante",
+    "english": "Belt of Giant Strength",
+    "text": "Sua Força vira 21 a 29, conforme o gigante, se era menor.",
+    "rarity": "Varia",
+    "group": "Item maravilhoso",
+    "attunement": true,
+    "effect": { "set": { "for": 21 } }
+  },
+  {
+    "id": "m-berserker-axe",
+    "name": "Machado do Berserker",
+    "english": "Berserker Axe",
+    "text": "+1 e mais PV máximos por nível. Amaldiçoado: ao sofrer dano, Sabedoria CD 15 ou ataca quem estiver mais perto.",
+    "rarity": "Raro",
+    "group": "Arma",
+    "attunement": true
+  },
+  {
+    "id": "m-boots-of-elvenkind",
+    "name": "Botas Élficas",
+    "english": "Boots of Elvenkind",
+    "text": "Seus passos não fazem som. Vantagem em Furtividade para andar em silêncio.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-boots-of-levitation",
+    "name": "Botas de Levitação",
+    "english": "Boots of Levitation",
+    "text": "Levitação em você à vontade.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-boots-of-speed",
+    "name": "Botas da Velocidade",
+    "english": "Boots of Speed",
+    "text": "Ação bônus: dobra o deslocamento, e ataques de oportunidade contra você têm desvantagem. Até 10 minutos por dia.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-boots-of-striding-and-springing",
+    "name": "Botas de Caminhar e Saltar",
+    "english": "Boots of Striding and Springing",
+    "text": "Deslocamento de 9 m, que peso e armadura não reduzem, e salto três vezes maior.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-boots-of-the-winterlands",
+    "name": "Botas do Inverno",
+    "english": "Boots of the Winterlands",
+    "text": "Resistência a frio, conforto até -45 °C, e gelo e neve não atrasam.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-bowl-of-commanding-water-elementals",
+    "name": "Tigela dos Elementais da Água",
+    "english": "Bowl of Commanding Water Elementals",
+    "text": "Cheia de água, conjura Conjurar Elemental para um da água, uma vez por dia.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-bracers-of-archery",
+    "name": "Braçadeiras de Arqueiro",
+    "english": "Bracers of Archery",
+    "text": "Proficiência com arcos e +2 de dano com eles.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso",
+    "attunement": true,
+    "effect": { "bows": 2 }
+  },
+  {
+    "id": "m-bracers-of-defense",
+    "name": "Braçadeiras de Defesa",
+    "english": "Bracers of Defense",
+    "text": "+2 na CA sem armadura nem escudo.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso",
+    "attunement": true,
+    "effect": { "unarmored": 2 }
+  },
+  {
+    "id": "m-brazier-of-commanding-fire-elementals",
+    "name": "Braseiro dos Elementais do Fogo",
+    "english": "Brazier of Commanding Fire Elementals",
+    "text": "Aceso, conjura Conjurar Elemental para um do fogo, uma vez por dia.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-brooch-of-shielding",
+    "name": "Broche de Proteção",
+    "english": "Brooch of Shielding",
+    "text": "Resistência a dano de força e imunidade a Mísseis Mágicos.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-broom-of-flying",
+    "name": "Vassoura Voadora",
+    "english": "Broom of Flying",
+    "text": "Voo de 15 m com até 200 kg, ou 9 m acima de 100 kg. Vai e volta sozinha até 1,5 km.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-candle-of-invocation",
+    "name": "Vela da Invocação",
+    "english": "Candle of Invocation",
+    "text": "Ligada a um alinhamento. Acesa, dá vantagem a quem o tem e magias de 1º círculo sem espaço, ou abre um Portal.",
+    "rarity": "Muito raro",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-cape-of-the-mountebank",
+    "name": "Capa do Charlatão",
+    "english": "Cape of the Mountebank",
+    "text": "Porta Dimensional uma vez por dia, com uma nuvem de fumaça.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-carpet-of-flying",
+    "name": "Tapete Voador",
+    "english": "Carpet of Flying",
+    "text": "Voa à sua ordem, de 9 a 24 m, conforme o tamanho.",
+    "rarity": "Muito raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-censer-of-controlling-air-elementals",
+    "name": "Incensário dos Elementais do Ar",
+    "english": "Censer of Controlling Air Elementals",
+    "text": "Aceso, conjura Conjurar Elemental para um do ar, uma vez por dia.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-chime-of-opening",
+    "name": "Sino da Abertura",
+    "english": "Chime of Opening",
+    "text": "Aponte e toque: abre uma fechadura, tranca ou tampa. Quebra depois de 10 usos.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-circlet-of-blasting",
+    "name": "Tiara da Explosão",
+    "english": "Circlet of Blasting",
+    "text": "Raio Ardente com +5 no ataque, uma vez por dia.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-cloak-of-arachnida",
+    "name": "Manto Aracnídeo",
+    "english": "Cloak of Arachnida",
+    "text": "Resistência a veneno, escala como aranha, não se prende em teia, e Teia uma vez por dia, CD 13.",
+    "rarity": "Muito raro",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-cloak-of-displacement",
+    "name": "Manto do Deslocamento",
+    "english": "Cloak of Displacement",
+    "text": "Ataques contra você têm desvantagem, até sofrer dano no turno.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-cloak-of-elvenkind",
+    "name": "Manto Élfico",
+    "english": "Cloak of Elvenkind",
+    "text": "Com o capuz, desvantagem para ver você e vantagem em Furtividade para se esconder.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-cloak-of-protection",
+    "name": "Manto de Proteção",
+    "english": "Cloak of Protection",
+    "text": "+1 na CA e nas resistências.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso",
+    "attunement": true,
+    "effect": { "ca": 1, "saves": 1 }
+  },
+  {
+    "id": "m-cloak-of-the-bat",
+    "name": "Manto do Morcego",
+    "english": "Cloak of the Bat",
+    "text": "Vantagem em Furtividade. No escuro, voo de 12 m, e pode virar morcego uma vez por dia.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-cloak-of-the-manta-ray",
+    "name": "Manto da Arraia",
+    "english": "Cloak of the Manta Ray",
+    "text": "Com o capuz, respira na água e nada 18 m.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-crystal-ball",
+    "name": "Bola de Cristal",
+    "english": "Crystal Ball",
+    "text": "Vidência, CD 17. Versões raras também leem mentes, falam por telepatia ou dão visão verdadeira.",
+    "rarity": "Muito raro",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-cube-of-force",
+    "name": "Cubo de Força",
+    "english": "Cube of Force",
+    "text": "36 cargas: uma barreira de 4,5 m que barra gás, matéria, seres vivos, magia ou tudo.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-cubic-gate",
+    "name": "Portal Cúbico",
+    "english": "Cubic Gate",
+    "text": "3 cargas: cada lado leva a um plano, com Portal ou Viagem Planar.",
+    "rarity": "Lendário",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-dagger-of-venom",
+    "name": "Adaga do Veneno",
+    "english": "Dagger of Venom",
+    "text": "+1. Uma vez por dia, cobre-se de veneno: Constituição CD 15 ou 2d10 e envenenado por 1 minuto.",
+    "rarity": "Raro",
+    "group": "Arma"
+  },
+  {
+    "id": "m-dancing-sword",
+    "name": "Espada Dançarina",
+    "english": "Dancing Sword",
+    "text": "Ação bônus: ela voa e luta sozinha por até quatro ataques.",
+    "rarity": "Muito raro",
+    "group": "Arma",
+    "attunement": true
+  },
+  {
+    "id": "m-decanter-of-endless-water",
+    "name": "Jarro da Água Infinita",
+    "english": "Decanter of Endless Water",
+    "text": "Verte de 4 a 110 litros de água doce ou salgada, e o jato derruba.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-deck-of-illusions",
+    "name": "Baralho das Ilusões",
+    "english": "Deck of Illusions",
+    "text": "Jogue uma carta: surge a ilusão de uma criatura.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-deck-of-many-things",
+    "name": "Baralho das Surpresas",
+    "english": "Deck of Many Things",
+    "text": "Diga quantas cartas vai tirar e tire. Cada uma traz grande sorte ou desgraça.",
+    "rarity": "Lendário",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-defender",
+    "name": "Defensora",
+    "english": "Defender",
+    "text": "+3. Em cada turno, passe parte do bônus do ataque para a CA.",
+    "rarity": "Lendário",
+    "group": "Arma",
+    "attunement": true
+  },
+  {
+    "id": "m-demon-armor",
+    "name": "Armadura Demoníaca",
+    "english": "Demon Armor",
+    "text": "+1 na CA, fala abissal, e as manoplas batem com 1d8. Amaldiçoada: não sai sem magia, e atrapalha contra demônios.",
+    "rarity": "Muito raro",
+    "group": "Armadura",
+    "attunement": true
+  },
+  {
+    "id": "m-dimensional-shackles",
+    "name": "Algemas Dimensionais",
+    "english": "Dimensional Shackles",
+    "text": "Prendem uma criatura e barram qualquer teleporte ou viagem entre planos.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-dragon-scale-mail",
+    "name": "Cota de Escamas de Dragão",
+    "english": "Dragon Scale Mail",
+    "text": "+1 na CA, vantagem contra o medo e o sopro de dragões, resistência ao dano dele, e sente dragões do tipo.",
+    "rarity": "Muito raro",
+    "group": "Armadura",
+    "attunement": true
+  },
+  {
+    "id": "m-dragon-slayer",
+    "name": "Matadora de Dragões",
+    "english": "Dragon Slayer",
+    "text": "+1. Dragões sofrem mais 3d6.",
+    "rarity": "Raro",
+    "group": "Arma"
+  },
+  {
+    "id": "m-dust-of-disappearance",
+    "name": "Pó do Desaparecimento",
+    "english": "Dust of Disappearance",
+    "text": "Todos a até 3 m ficam invisíveis por 2d4 minutos ou até atacar ou conjurar.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-dust-of-dryness",
+    "name": "Pó da Secura",
+    "english": "Dust of Dryness",
+    "text": "Uma pitada vira 4,5 m³ de água numa bolinha. Elemental de água sofre 10d6, Constituição CD 13.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-dust-of-sneezing-and-choking",
+    "name": "Pó de Espirrar e Sufocar",
+    "english": "Dust of Sneezing and Choking",
+    "text": "Parece Pó do Desaparecimento. Todos a até 9 m: Constituição CD 15 ou espirram, incapacitados e sem ar.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-dwarven-plate",
+    "name": "Placas dos Anões",
+    "english": "Dwarven Plate",
+    "text": "+2 na CA. Reação: seja empurrado até 3 m a menos.",
+    "rarity": "Muito raro",
+    "group": "Armadura"
+  },
+  {
+    "id": "m-dwarven-thrower",
+    "name": "Martelo do Arremesso Anão",
+    "english": "Dwarven Thrower",
+    "text": "+3, arremesso 6/18 m, mais 1d8 à distância (2d8 em gigantes), e volta à mão. Só para anões.",
+    "rarity": "Muito raro",
+    "group": "Arma",
+    "attunement": true
+  },
+  {
+    "id": "m-efficient-quiver",
+    "name": "Aljava Eficiente",
+    "english": "Efficient Quiver",
+    "text": "Três bolsos: 60 flechas, 18 azagaias e 6 armas longas. Pesa sempre 1 kg.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-efreeti-bottle",
+    "name": "Garrafa do Ifriti",
+    "english": "Efreeti Bottle",
+    "text": "Aberta, solta um ifriti: pode atacar, servir por 1 hora ou conceder desejos.",
+    "rarity": "Muito raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-elemental-gem",
+    "name": "Gema Elemental",
+    "english": "Elemental Gem",
+    "text": "Quebre-a: conjura um elemental do tipo da pedra.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-elven-chain",
+    "name": "Cota Élfica",
+    "english": "Elven Chain",
+    "text": "+1 na CA. Você é proficiente nela mesmo sem saber armadura média.",
+    "rarity": "Raro",
+    "group": "Armadura"
+  },
+  {
+    "id": "m-eversmoking-bottle",
+    "name": "Garrafa de Fumaça Eterna",
+    "english": "Eversmoking Bottle",
+    "text": "Aberta, solta fumaça que escurece 18 m e cresce até 36 m.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-eyes-of-charming",
+    "name": "Olhos Enfeitiçadores",
+    "english": "Eyes of Charming",
+    "text": "3 cargas: Enfeitiçar Pessoa com o olhar, CD 13.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-eyes-of-minute-seeing",
+    "name": "Olhos da Visão Minuciosa",
+    "english": "Eyes of Minute Seeing",
+    "text": "Vantagem em Investigação visual a até 30 cm.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-eyes-of-the-eagle",
+    "name": "Olhos da Águia",
+    "english": "Eyes of the Eagle",
+    "text": "Vantagem em Percepção pela visão.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-feather-token",
+    "name": "Pena Mágica",
+    "english": "Feather Token",
+    "text": "Cada tipo faz algo uma vez: âncora, pássaro, leque, barco, árvore ou chicote.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-figurine-of-wondrous-power",
+    "name": "Estatueta Maravilhosa",
+    "english": "Figurine of Wondrous Power",
+    "text": "Vira um animal que obedece, por um tempo, e depois precisa descansar.",
+    "rarity": "Varia",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-flame-tongue",
+    "name": "Língua de Fogo",
+    "english": "Flame Tongue",
+    "text": "Ação bônus: chamas que iluminam 12 m e causam mais 2d6 de fogo.",
+    "rarity": "Raro",
+    "group": "Arma",
+    "attunement": true
+  },
+  {
+    "id": "m-folding-boat",
+    "name": "Barco Dobrável",
+    "english": "Folding Boat",
+    "text": "Uma caixa que vira bote para 4 ou barco para 15, com palavras de comando.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-frost-brand",
+    "name": "Marca Gélida",
+    "english": "Frost Brand",
+    "text": "Mais 1d6 de frio, resistência a fogo e apaga chamas ao ser sacada.",
+    "rarity": "Muito raro",
+    "group": "Arma",
+    "attunement": true
+  },
+  {
+    "id": "m-gauntlets-of-ogre-power",
+    "name": "Manoplas da Força do Ogro",
+    "english": "Gauntlets of Ogre Power",
+    "text": "Sua Força passa a ser 19, se era menor.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso",
+    "attunement": true,
+    "effect": { "set": { "for": 19 } }
+  },
+  {
+    "id": "m-gem-of-brightness",
+    "name": "Gema do Brilho",
+    "english": "Gem of Brightness",
+    "text": "50 cargas: luz, raio que cega ou clarão em cone de 9 m, Constituição CD 15.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-gem-of-seeing",
+    "name": "Gema da Visão",
+    "english": "Gem of Seeing",
+    "text": "3 cargas: visão verdadeira até 36 m por 10 minutos.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-giant-slayer",
+    "name": "Matadora de Gigantes",
+    "english": "Giant Slayer",
+    "text": "+1. Gigantes sofrem mais 2d6 e fazem Força CD 15 ou caem.",
+    "rarity": "Raro",
+    "group": "Arma"
+  },
+  {
+    "id": "m-glamoured-studded-leather-armor",
+    "name": "Couro Batido Ilusório",
+    "english": "Glamoured Studded Leather Armor",
+    "text": "+1 na CA. Ação bônus: parece qualquer roupa ou armadura.",
+    "rarity": "Raro",
+    "group": "Armadura"
+  },
+  {
+    "id": "m-gloves-of-missile-snaring",
+    "name": "Luvas de Apanhar Projéteis",
+    "english": "Gloves of Missile Snaring",
+    "text": "Reação: reduz o dano de um tiro em 1d10 + Destreza, e pega o projétil se zerar.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-gloves-of-swimming-and-climbing",
+    "name": "Luvas de Nadar e Escalar",
+    "english": "Gloves of Swimming and Climbing",
+    "text": "Nadar e escalar sem custo extra, e +5 em Atletismo para isso.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-goggles-of-night",
+    "name": "Óculos Noturnos",
+    "english": "Goggles of Night",
+    "text": "Visão no escuro de 18 m, ou mais 18 m se já tem.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-hammer-of-thunderbolts",
+    "name": "Martelo dos Trovões",
+    "english": "Hammer of Thunderbolts",
+    "text": "+1. Com cinto e manoplas de gigante, +4 de Força e mata gigantes com 20. Arremesso atordoante com 5 cargas.",
+    "rarity": "Lendário",
+    "group": "Arma"
+  },
+  {
+    "id": "m-handy-haversack",
+    "name": "Mochila Prática",
+    "english": "Handy Haversack",
+    "text": "Três bolsos mágicos levam 60 kg, pesa 2,5 kg, e o que você quer fica sempre no topo.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-hat-of-disguise",
+    "name": "Chapéu do Disfarce",
+    "english": "Hat of Disguise",
+    "text": "Disfarçar-se à vontade.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-headband-of-intellect",
+    "name": "Faixa do Intelecto",
+    "english": "Headband of Intellect",
+    "text": "Sua Inteligência passa a ser 19, se era menor.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso",
+    "attunement": true,
+    "effect": { "set": { "int": 19 } }
+  },
+  {
+    "id": "m-helm-of-brilliance",
+    "name": "Elmo do Brilho",
+    "english": "Helm of Brilliance",
+    "text": "Gemas que lançam Luz do Dia, Bola de Fogo, Rajada Prismática ou Muralha de Fogo. Resistência a fogo.",
+    "rarity": "Muito raro",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-helm-of-comprehending-languages",
+    "name": "Elmo de Compreender Idiomas",
+    "english": "Helm of Comprehending Languages",
+    "text": "Compreender Idiomas à vontade.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-helm-of-telepathy",
+    "name": "Elmo da Telepatia",
+    "english": "Helm of Telepathy",
+    "text": "Detectar Pensamentos à vontade, telepatia com o alvo, e Sugestão uma vez por dia, CD 13.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-helm-of-teleportation",
+    "name": "Elmo do Teletransporte",
+    "english": "Helm of Teleportation",
+    "text": "3 cargas para Teletransporte. Volta 1d3 por dia.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-holy-avenger",
+    "name": "Vingadora Sagrada",
+    "english": "Holy Avenger",
+    "text": "+3. Ínferos e mortos-vivos sofrem mais 2d10 radiante. Aura de 3 m: vantagem em resistências contra magia. Só para paladinos.",
+    "rarity": "Lendário",
+    "group": "Arma",
+    "attunement": true
+  },
+  {
+    "id": "m-horn-of-blasting",
+    "name": "Trompa da Explosão",
+    "english": "Horn of Blasting",
+    "text": "Cone de 9 m: 5d6 trovejante e surdo, Constituição CD 15. Pode explodir na sua mão.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-horn-of-valhalla",
+    "name": "Trompa do Valhalla",
+    "english": "Horn of Valhalla",
+    "text": "Chama guerreiros espirituais que lutam por 1 hora. Uma vez a cada 7 dias.",
+    "rarity": "Varia",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-horseshoes-of-a-zephyr",
+    "name": "Ferraduras do Zéfiro",
+    "english": "Horseshoes of a Zephyr",
+    "text": "O cavalo anda a 10 cm do chão, sem deixar rastro, até sobre água.",
+    "rarity": "Muito raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-horseshoes-of-speed",
+    "name": "Ferraduras da Velocidade",
+    "english": "Horseshoes of Speed",
+    "text": "O cavalo ganha 9 m de deslocamento.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-immovable-rod",
+    "name": "Bastão Imóvel",
+    "english": "Immovable Rod",
+    "text": "Aperte o botão: ele trava no ar e segura até 4 toneladas.",
+    "rarity": "Incomum",
+    "group": "Bastão"
+  },
+  {
+    "id": "m-instant-fortress",
+    "name": "Fortaleza Instantânea",
+    "english": "Instant Fortress",
+    "text": "Um cubo que vira torre de adamante de 6 por 9 m.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-ioun-stone",
+    "name": "Pedra Ioun",
+    "english": "Ioun Stone",
+    "text": "Gira em volta da sua cabeça e dá um benefício, conforme o tipo.",
+    "rarity": "Varia",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-iron-bands-of-binding",
+    "name": "Faixas de Ferro",
+    "english": "Iron Bands of Binding",
+    "text": "Jogue a até 18 m: ataque com Destreza + proficiência; se acertar, contém quem é Enorme ou menor. Força CD 20 escapa.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-iron-flask",
+    "name": "Frasco de Ferro",
+    "english": "Iron Flask",
+    "text": "Prende alguém de outro plano: Sabedoria CD 17. Depois, ele obedece por 1 hora.",
+    "rarity": "Lendário",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-javelin-of-lightning",
+    "name": "Azagaia do Relâmpago",
+    "english": "Javelin of Lightning",
+    "text": "Vira um raio de 1,5 por 36 m: 4d6 elétrico, Destreza CD 13, e o alvo sofre o ataque mais 4d6. Uma vez por dia.",
+    "rarity": "Incomum",
+    "group": "Arma"
+  },
+  {
+    "id": "m-lantern-of-revealing",
+    "name": "Lanterna da Revelação",
+    "english": "Lantern of Revealing",
+    "text": "Acesa, mostra o invisível a até 9 m.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-luck-blade",
+    "name": "Lâmina da Sorte",
+    "english": "Luck Blade",
+    "text": "+1 e +1 nas resistências. Uma vez por dia, repita uma rolagem. Pode guardar Desejos.",
+    "rarity": "Lendário",
+    "group": "Arma",
+    "attunement": true,
+    "effect": { "saves": 1 }
+  },
+  {
+    "id": "m-mace-of-disruption",
+    "name": "Maça da Ruptura",
+    "english": "Mace of Disruption",
+    "text": "Ínferos e mortos-vivos sofrem mais 2d6 radiante; com 25 PV ou menos, Sabedoria CD 15 ou são destruídos.",
+    "rarity": "Raro",
+    "group": "Arma",
+    "attunement": true
+  },
+  {
+    "id": "m-mace-of-smiting",
+    "name": "Maça do Golpe",
+    "english": "Mace of Smiting",
+    "text": "+1, ou +3 contra constructos, e o 20 causa mais dano.",
+    "rarity": "Raro",
+    "group": "Arma"
+  },
+  {
+    "id": "m-mace-of-terror",
+    "name": "Maça do Terror",
+    "english": "Mace of Terror",
+    "text": "3 cargas: amedronta a até 9 m, Sabedoria CD 15.",
+    "rarity": "Raro",
+    "group": "Arma",
+    "attunement": true
+  },
+  {
+    "id": "m-mantle-of-spell-resistance",
+    "name": "Manto da Resistência à Magia",
+    "english": "Mantle of Spell Resistance",
+    "text": "Vantagem em resistências contra magias.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-manual-of-bodily-health",
+    "name": "Manual da Saúde Corporal",
+    "english": "Manual of Bodily Health",
+    "text": "48 horas de leitura: +2 em Constituição e no máximo. Volta a funcionar em 100 anos.",
+    "rarity": "Muito raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-manual-of-gainful-exercise",
+    "name": "Manual do Exercício",
+    "english": "Manual of Gainful Exercise",
+    "text": "48 horas de leitura: +2 em Força e no máximo. Volta a funcionar em 100 anos.",
+    "rarity": "Muito raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-manual-of-golems",
+    "name": "Manual de Golems",
+    "english": "Manual of Golems",
+    "text": "Ensina a construir um golem, com tempo e muito ouro.",
+    "rarity": "Muito raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-manual-of-quickness-of-action",
+    "name": "Manual da Rapidez",
+    "english": "Manual of Quickness of Action",
+    "text": "48 horas de leitura: +2 em Destreza e no máximo. Volta a funcionar em 100 anos.",
+    "rarity": "Muito raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-marvelous-pigments",
+    "name": "Pigmentos Maravilhosos",
+    "english": "Marvelous Pigments",
+    "text": "O que você pinta fica real, até 25 PO de valor por objeto.",
+    "rarity": "Muito raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-medallion-of-thoughts",
+    "name": "Medalhão dos Pensamentos",
+    "english": "Medallion of Thoughts",
+    "text": "3 cargas: Detectar Pensamentos, CD 13.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-mirror-of-life-trapping",
+    "name": "Espelho Aprisionador",
+    "english": "Mirror of Life Trapping",
+    "text": "Quem vê o próprio reflexo: Carisma CD 15 ou fica preso numa das 12 celas.",
+    "rarity": "Muito raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-mithral-armor",
+    "name": "Armadura de Mitral",
+    "english": "Mithral Armor",
+    "text": "Sem desvantagem em Furtividade nem Força mínima.",
+    "rarity": "Incomum",
+    "group": "Armadura"
+  },
+  {
+    "id": "m-necklace-of-adaptation",
+    "name": "Colar da Adaptação",
+    "english": "Necklace of Adaptation",
+    "text": "Respira em qualquer lugar e tem vantagem contra gases.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-necklace-of-fireballs",
+    "name": "Colar de Bolas de Fogo",
+    "english": "Necklace of Fireballs",
+    "text": "1d6 + 3 contas. Jogue a até 18 m: Bola de Fogo CD 15. Várias juntas aumentam o círculo.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-necklace-of-prayer-beads",
+    "name": "Colar de Contas de Oração",
+    "english": "Necklace of Prayer Beads",
+    "text": "Contas que conjuram bênçãos e curas, com sua CD, uma vez por dia cada.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-nine-lives-stealer",
+    "name": "Ladra de Nove Vidas",
+    "english": "Nine Lives Stealer",
+    "text": "+2. Crítico em alvo com menos de 100 PV: Constituição CD 15 ou morre. 1d8 + 1 cargas.",
+    "rarity": "Muito raro",
+    "group": "Arma",
+    "attunement": true
+  },
+  {
+    "id": "m-oathbow",
+    "name": "Arco do Juramento",
+    "english": "Oathbow",
+    "text": "Jure um inimigo: vantagem, ignora cobertura e distância, e mais 3d6. Outras armas ficam com desvantagem.",
+    "rarity": "Muito raro",
+    "group": "Arma",
+    "attunement": true
+  },
+  {
+    "id": "m-oil-of-etherealness",
+    "name": "Óleo da Forma Etérea",
+    "english": "Oil of Etherealness",
+    "text": "Cobre uma criatura, que fica etérea por 1 hora.",
+    "rarity": "Raro",
+    "group": "Poção"
+  },
+  {
+    "id": "m-oil-of-sharpness",
+    "name": "Óleo do Corte",
+    "english": "Oil of Sharpness",
+    "text": "Uma arma ganha +3 por 1 hora.",
+    "rarity": "Muito raro",
+    "group": "Poção"
+  },
+  {
+    "id": "m-oil-of-slipperiness",
+    "name": "Óleo Escorregadio",
+    "english": "Oil of Slipperiness",
+    "text": "Movimentação Livre por 8 horas, ou Área Escorregadia no chão.",
+    "rarity": "Incomum",
+    "group": "Poção"
+  },
+  {
+    "id": "m-pearl-of-power",
+    "name": "Pérola do Poder",
+    "english": "Pearl of Power",
+    "text": "Recupere um espaço de até 3º círculo, uma vez por dia.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-periapt-of-health",
+    "name": "Periapto da Saúde",
+    "english": "Periapt of Health",
+    "text": "Imune a doenças.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-periapt-of-proof-against-poison",
+    "name": "Periapto Contra Veneno",
+    "english": "Periapt of Proof against Poison",
+    "text": "Imune a veneno.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-periapt-of-wound-closure",
+    "name": "Periapto de Fechar Feridas",
+    "english": "Periapt of Wound Closure",
+    "text": "Estabiliza sozinho, e Dados de Vida curam o dobro.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-philter-of-love",
+    "name": "Filtro do Amor",
+    "english": "Philter of Love",
+    "text": "Quem bebe se encanta por 1 hora pela primeira criatura que vir em 10 minutos.",
+    "rarity": "Incomum",
+    "group": "Poção"
+  },
+  {
+    "id": "m-pipes-of-haunting",
+    "name": "Flauta Assombrada",
+    "english": "Pipes of Haunting",
+    "text": "3 cargas: amedronta a até 9 m, Sabedoria CD 15.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-pipes-of-the-sewers",
+    "name": "Flauta dos Esgotos",
+    "english": "Pipes of the Sewers",
+    "text": "3 cargas: chama e controla enxames de ratos.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-plate-armor-of-etherealness",
+    "name": "Placas da Forma Etérea",
+    "english": "Plate Armor of Etherealness",
+    "text": "Forma Etérea por 10 minutos, uma vez por dia.",
+    "rarity": "Lendário",
+    "group": "Armadura",
+    "attunement": true
+  },
+  {
+    "id": "m-portable-hole",
+    "name": "Buraco Portátil",
+    "english": "Portable Hole",
+    "text": "Um pano que vira buraco de 1,8 m de largura e 3 m de fundo. Dentro de uma Bolsa de Carga, explode para o Plano Astral.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-potion-of-animal-friendship",
+    "name": "Poção da Amizade Animal",
+    "english": "Potion of Animal Friendship",
+    "text": "Amizade Animal à vontade por 1 hora, CD 13.",
+    "rarity": "Incomum",
+    "group": "Poção"
+  },
+  {
+    "id": "m-potion-of-clairvoyance",
+    "name": "Poção da Clarividência",
+    "english": "Potion of Clairvoyance",
+    "text": "Efeito de Clarividência.",
+    "rarity": "Raro",
+    "group": "Poção"
+  },
+  {
+    "id": "m-potion-of-climbing",
+    "name": "Poção de Escalada",
+    "english": "Potion of Climbing",
+    "text": "Por 1 hora, escala no deslocamento normal e com vantagem.",
+    "rarity": "Comum",
+    "group": "Poção"
+  },
+  {
+    "id": "m-potion-of-diminution",
+    "name": "Poção da Diminuição",
+    "english": "Potion of Diminution",
+    "text": "Encolhe por 1d4 horas, como Aumentar/Reduzir.",
+    "rarity": "Raro",
+    "group": "Poção"
+  },
+  {
+    "id": "m-potion-of-flying",
+    "name": "Poção do Voo",
+    "english": "Potion of Flying",
+    "text": "Voo igual ao deslocamento por 1 hora.",
+    "rarity": "Muito raro",
+    "group": "Poção"
+  },
+  {
+    "id": "m-potion-of-gaseous-form",
+    "name": "Poção da Forma Gasosa",
+    "english": "Potion of Gaseous Form",
+    "text": "Forma Gasosa por 1 hora, sem concentração.",
+    "rarity": "Raro",
+    "group": "Poção"
+  },
+  {
+    "id": "m-potion-of-giant-strength",
+    "name": "Poção da Força do Gigante",
+    "english": "Potion of Giant Strength",
+    "text": "Força 21 a 29 por 1 hora, conforme o gigante.",
+    "rarity": "Varia",
+    "group": "Poção"
+  },
+  {
+    "id": "m-potion-of-growth",
+    "name": "Poção do Crescimento",
+    "english": "Potion of Growth",
+    "text": "Cresce por 1d4 horas, como Aumentar/Reduzir.",
+    "rarity": "Incomum",
+    "group": "Poção"
+  },
+  {
+    "id": "m-potion-of-healing",
+    "name": "Poção de Cura",
+    "english": "Potion of Healing",
+    "text": "Recupera 2d4 + 2 PV. A maior, 4d4 + 4; a superior, 8d4 + 8; a suprema, 10d4 + 20.",
+    "rarity": "Varia",
+    "group": "Poção"
+  },
+  {
+    "id": "m-potion-of-heroism",
+    "name": "Poção do Heroísmo",
+    "english": "Potion of Heroism",
+    "text": "10 PV temporários e Bênção por 1 hora, sem concentração.",
+    "rarity": "Raro",
+    "group": "Poção"
+  },
+  {
+    "id": "m-potion-of-invisibility",
+    "name": "Poção da Invisibilidade",
+    "english": "Potion of Invisibility",
+    "text": "Invisível por 1 hora ou até atacar ou conjurar.",
+    "rarity": "Muito raro",
+    "group": "Poção"
+  },
+  {
+    "id": "m-potion-of-mind-reading",
+    "name": "Poção da Leitura Mental",
+    "english": "Potion of Mind Reading",
+    "text": "Detectar Pensamentos, CD 13.",
+    "rarity": "Raro",
+    "group": "Poção"
+  },
+  {
+    "id": "m-potion-of-poison",
+    "name": "Poção de Veneno",
+    "english": "Potion of Poison",
+    "text": "Parece cura: 3d6 de veneno e, com Constituição CD 13, envenenado e mais dano por turno.",
+    "rarity": "Incomum",
+    "group": "Poção"
+  },
+  {
+    "id": "m-potion-of-resistance",
+    "name": "Poção da Resistência",
+    "english": "Potion of Resistance",
+    "text": "Resistência a um tipo de dano por 1 hora.",
+    "rarity": "Incomum",
+    "group": "Poção"
+  },
+  {
+    "id": "m-potion-of-speed",
+    "name": "Poção da Velocidade",
+    "english": "Potion of Speed",
+    "text": "Velocidade por 1 minuto, sem concentração.",
+    "rarity": "Muito raro",
+    "group": "Poção"
+  },
+  {
+    "id": "m-potion-of-water-breathing",
+    "name": "Poção de Respirar na Água",
+    "english": "Potion of Water Breathing",
+    "text": "Respira embaixo da água por 1 hora.",
+    "rarity": "Incomum",
+    "group": "Poção"
+  },
+  {
+    "id": "m-restorative-ointment",
+    "name": "Unguento Restaurador",
+    "english": "Restorative Ointment",
+    "text": "1d4 + 1 doses: 2d8 + 2 PV e cura veneno e doença.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-ring-of-animal-influence",
+    "name": "Anel da Influência Animal",
+    "english": "Ring of Animal Influence",
+    "text": "3 cargas: Amizade Animal, Medo em bestas ou Falar com Animais, CD 13.",
+    "rarity": "Raro",
+    "group": "Anel"
+  },
+  {
+    "id": "m-ring-of-djinni-summoning",
+    "name": "Anel do Djinn",
+    "english": "Ring of Djinni Summoning",
+    "text": "Chama um djinn que serve por até 1 hora, uma vez por dia.",
+    "rarity": "Lendário",
+    "group": "Anel",
+    "attunement": true
+  },
+  {
+    "id": "m-ring-of-elemental-command",
+    "name": "Anel do Comando Elemental",
+    "english": "Ring of Elemental Command",
+    "text": "Ligado a um elemento: vantagem contra elementais dele, controle e magias.",
+    "rarity": "Lendário",
+    "group": "Anel",
+    "attunement": true
+  },
+  {
+    "id": "m-ring-of-evasion",
+    "name": "Anel da Evasão",
+    "english": "Ring of Evasion",
+    "text": "3 cargas, reação: passe numa resistência de Destreza que falhou.",
+    "rarity": "Raro",
+    "group": "Anel",
+    "attunement": true
+  },
+  {
+    "id": "m-ring-of-feather-falling",
+    "name": "Anel da Queda Suave",
+    "english": "Ring of Feather Falling",
+    "text": "Cai 18 m por rodada, sem dano.",
+    "rarity": "Raro",
+    "group": "Anel",
+    "attunement": true
+  },
+  {
+    "id": "m-ring-of-free-action",
+    "name": "Anel da Ação Livre",
+    "english": "Ring of Free Action",
+    "text": "Terreno difícil não atrasa, e magia não reduz seu deslocamento, paralisa nem contém.",
+    "rarity": "Raro",
+    "group": "Anel",
+    "attunement": true
+  },
+  {
+    "id": "m-ring-of-invisibility",
+    "name": "Anel da Invisibilidade",
+    "english": "Ring of Invisibility",
+    "text": "Com uma ação, fique invisível até atacar, conjurar ou querer.",
+    "rarity": "Lendário",
+    "group": "Anel",
+    "attunement": true
+  },
+  {
+    "id": "m-ring-of-jumping",
+    "name": "Anel do Salto",
+    "english": "Ring of Jumping",
+    "text": "Ação bônus: Salto em você à vontade.",
+    "rarity": "Incomum",
+    "group": "Anel",
+    "attunement": true
+  },
+  {
+    "id": "m-ring-of-mind-shielding",
+    "name": "Anel do Escudo Mental",
+    "english": "Ring of Mind Shielding",
+    "text": "Ninguém lê sua mente nem sabe se você mente. Guarda sua alma se morrer.",
+    "rarity": "Incomum",
+    "group": "Anel",
+    "attunement": true
+  },
+  {
+    "id": "m-ring-of-protection",
+    "name": "Anel de Proteção",
+    "english": "Ring of Protection",
+    "text": "+1 na CA e nas resistências.",
+    "rarity": "Raro",
+    "group": "Anel",
+    "attunement": true,
+    "effect": { "ca": 1, "saves": 1 }
+  },
+  {
+    "id": "m-ring-of-regeneration",
+    "name": "Anel da Regeneração",
+    "english": "Ring of Regeneration",
+    "text": "1d6 PV a cada 10 minutos, e partes perdidas crescem de novo em dias.",
+    "rarity": "Muito raro",
+    "group": "Anel",
+    "attunement": true
+  },
+  {
+    "id": "m-ring-of-resistance",
+    "name": "Anel da Resistência",
+    "english": "Ring of Resistance",
+    "text": "Resistência ao tipo de dano da gema.",
+    "rarity": "Raro",
+    "group": "Anel",
+    "attunement": true
+  },
+  {
+    "id": "m-ring-of-shooting-stars",
+    "name": "Anel das Estrelas Cadentes",
+    "english": "Ring of Shooting Stars",
+    "text": "No escuro, luzes e, com 6 cargas, esferas elétricas e estrelas de fogo, CD 15.",
+    "rarity": "Muito raro",
+    "group": "Anel",
+    "attunement": true
+  },
+  {
+    "id": "m-ring-of-spell-storing",
+    "name": "Anel de Armazenar Magias",
+    "english": "Ring of Spell Storing",
+    "text": "Guarda até 5 círculos de magias, que quem o usa conjura.",
+    "rarity": "Raro",
+    "group": "Anel",
+    "attunement": true
+  },
+  {
+    "id": "m-ring-of-spell-turning",
+    "name": "Anel de Refletir Magias",
+    "english": "Ring of Spell Turning",
+    "text": "Vantagem contra magias só em você. Com 20, a de até 7º círculo volta para quem lançou.",
+    "rarity": "Lendário",
+    "group": "Anel",
+    "attunement": true
+  },
+  {
+    "id": "m-ring-of-swimming",
+    "name": "Anel da Natação",
+    "english": "Ring of Swimming",
+    "text": "Nada 12 m.",
+    "rarity": "Incomum",
+    "group": "Anel"
+  },
+  {
+    "id": "m-ring-of-telekinesis",
+    "name": "Anel da Telecinésia",
+    "english": "Ring of Telekinesis",
+    "text": "Telecinésia à vontade, só em objetos soltos.",
+    "rarity": "Muito raro",
+    "group": "Anel",
+    "attunement": true
+  },
+  {
+    "id": "m-ring-of-the-ram",
+    "name": "Anel do Carneiro",
+    "english": "Ring of the Ram",
+    "text": "3 cargas: ataque +7 a 18 m, 2d10 de força e 1,5 m de empurrão por carga.",
+    "rarity": "Raro",
+    "group": "Anel",
+    "attunement": true
+  },
+  {
+    "id": "m-ring-of-three-wishes",
+    "name": "Anel dos Três Desejos",
+    "english": "Ring of Three Wishes",
+    "text": "3 cargas de Desejo. Não recarrega.",
+    "rarity": "Lendário",
+    "group": "Anel"
+  },
+  {
+    "id": "m-ring-of-warmth",
+    "name": "Anel do Calor",
+    "english": "Ring of Warmth",
+    "text": "Resistência a frio e conforto até -45 °C.",
+    "rarity": "Incomum",
+    "group": "Anel",
+    "attunement": true
+  },
+  {
+    "id": "m-ring-of-water-walking",
+    "name": "Anel de Andar sobre a Água",
+    "english": "Ring of Water Walking",
+    "text": "Anda sobre qualquer líquido.",
+    "rarity": "Incomum",
+    "group": "Anel"
+  },
+  {
+    "id": "m-ring-of-x-ray-vision",
+    "name": "Anel da Visão de Raio X",
+    "english": "Ring of X-ray Vision",
+    "text": "Vê através da matéria a até 9 m por 1 minuto. Usar demais dá exaustão, Constituição CD 15.",
+    "rarity": "Raro",
+    "group": "Anel",
+    "attunement": true
+  },
+  {
+    "id": "m-robe-of-eyes",
+    "name": "Robe dos Olhos",
+    "english": "Robe of Eyes",
+    "text": "Vê em volta toda, vantagem em Percepção, visão no escuro e o invisível a até 36 m. Luz forte cega.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-robe-of-scintillating-colors",
+    "name": "Robe Cintilante",
+    "english": "Robe of Scintillating Colors",
+    "text": "3 cargas: luzes que atrapalham ataques contra você e atordoam a até 9 m, Sabedoria CD 15.",
+    "rarity": "Muito raro",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-robe-of-stars",
+    "name": "Robe das Estrelas",
+    "english": "Robe of Stars",
+    "text": "+1 nas resistências, 6 estrelas de Mísseis Mágicos e viagem ao Plano Astral.",
+    "rarity": "Muito raro",
+    "group": "Item maravilhoso",
+    "attunement": true,
+    "effect": { "saves": 1 }
+  },
+  {
+    "id": "m-robe-of-the-archmagi",
+    "name": "Robe do Arquimago",
+    "english": "Robe of the Archmagi",
+    "text": "CA 15 + Destreza sem armadura, vantagem contra magias, e +2 na CD e nos ataques de magia.",
+    "rarity": "Lendário",
+    "group": "Item maravilhoso",
+    "attunement": true,
+    "effect": { "baseCa": 15, "spellDc": 2 }
+  },
+  {
+    "id": "m-robe-of-useful-items",
+    "name": "Robe dos Itens Úteis",
+    "english": "Robe of Useful Items",
+    "text": "Retalhos que viram objetos de verdade quando arrancados.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-rod-of-absorption",
+    "name": "Bastão da Absorção",
+    "english": "Rod of Absorption",
+    "text": "Reação: absorve magia que só mira você e guarda os círculos para virar espaços. Até 50 na vida.",
+    "rarity": "Muito raro",
+    "group": "Bastão",
+    "attunement": true
+  },
+  {
+    "id": "m-rod-of-alertness",
+    "name": "Bastão do Alerta",
+    "english": "Rod of Alertness",
+    "text": "Vantagem em Percepção e iniciativa, magias de detecção e uma aura protetora por dia.",
+    "rarity": "Muito raro",
+    "group": "Bastão",
+    "attunement": true
+  },
+  {
+    "id": "m-rod-of-lordly-might",
+    "name": "Bastão do Poder Senhorial",
+    "english": "Rod of Lordly Might",
+    "text": "Maça +3 com seis botões: espada de fogo, machado, lança, escada, aríete e bússola. Drena, paralisa e assusta.",
+    "rarity": "Lendário",
+    "group": "Bastão",
+    "attunement": true
+  },
+  {
+    "id": "m-rod-of-rulership",
+    "name": "Bastão da Soberania",
+    "english": "Rod of Rulership",
+    "text": "Enfeitiça quem você quiser a até 36 m por 8 horas, Sabedoria CD 15. Uma vez por dia.",
+    "rarity": "Raro",
+    "group": "Bastão",
+    "attunement": true
+  },
+  {
+    "id": "m-rod-of-security",
+    "name": "Bastão da Segurança",
+    "english": "Rod of Security",
+    "text": "Leva até 200 pessoas a um refúgio, onde curam e não envelhecem.",
+    "rarity": "Muito raro",
+    "group": "Bastão"
+  },
+  {
+    "id": "m-rope-of-climbing",
+    "name": "Corda de Escalada",
+    "english": "Rope of Climbing",
+    "text": "18 m, aguenta 1,5 tonelada, move-se e dá nó sozinha.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-rope-of-entanglement",
+    "name": "Corda do Emaranhado",
+    "english": "Rope of Entanglement",
+    "text": "Com uma ação, amarra alguém a até 6 m, Destreza CD 15.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-scarab-of-protection",
+    "name": "Escaravelho da Proteção",
+    "english": "Scarab of Protection",
+    "text": "Vantagem contra magias. 12 cargas: passe em resistência contra necromancia ou morto-vivo.",
+    "rarity": "Lendário",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-scimitar-of-speed",
+    "name": "Cimitarra da Velocidade",
+    "english": "Scimitar of Speed",
+    "text": "+2, e um ataque com ela como ação bônus.",
+    "rarity": "Muito raro",
+    "group": "Arma",
+    "attunement": true
+  },
+  {
+    "id": "m-shield-of-missile-attraction",
+    "name": "Escudo Atrai-Projéteis",
+    "english": "Shield of Missile Attraction",
+    "text": "Resistência a tiros. Amaldiçoado: tiros em quem está a até 3 m vêm para você.",
+    "rarity": "Raro",
+    "group": "Armadura",
+    "attunement": true
+  },
+  {
+    "id": "m-slippers-of-spider-climbing",
+    "name": "Sapatilhas da Aranha",
+    "english": "Slippers of Spider Climbing",
+    "text": "Anda por paredes e tetos com as mãos livres.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-sovereign-glue",
+    "name": "Cola Soberana",
+    "english": "Sovereign Glue",
+    "text": "Gruda dois objetos para sempre. Só o Solvente Universal desfaz.",
+    "rarity": "Lendário",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-spell-scroll",
+    "name": "Pergaminho de Magia",
+    "english": "Spell Scroll",
+    "text": "Uma magia pronta, que some ao ser lida. A CD e o ataque dependem do círculo.",
+    "rarity": "Varia",
+    "group": "Pergaminho"
+  },
+  {
+    "id": "m-spellguard-shield",
+    "name": "Escudo Contra Magia",
+    "english": "Spellguard Shield",
+    "text": "Vantagem contra magias, e ataques mágicos contra você têm desvantagem.",
+    "rarity": "Muito raro",
+    "group": "Armadura",
+    "attunement": true
+  },
+  {
+    "id": "m-sphere-of-annihilation",
+    "name": "Esfera da Aniquilação",
+    "english": "Sphere of Annihilation",
+    "text": "Um buraco negro de 60 cm que apaga o que toca: 4d10 de força. Controle com Inteligência (Arcanismo) CD 25.",
+    "rarity": "Lendário",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-staff-of-charming",
+    "name": "Cajado do Encanto",
+    "english": "Staff of Charming",
+    "text": "10 cargas: Enfeitiçar Pessoa, Comando e Compreender Idiomas. Resiste a encantamento uma vez por dia.",
+    "rarity": "Raro",
+    "group": "Cajado",
+    "attunement": true
+  },
+  {
+    "id": "m-staff-of-fire",
+    "name": "Cajado do Fogo",
+    "english": "Staff of Fire",
+    "text": "Resistência a fogo. 10 cargas: Mãos Flamejantes, Bola de Fogo e Muralha de Fogo.",
+    "rarity": "Muito raro",
+    "group": "Cajado",
+    "attunement": true
+  },
+  {
+    "id": "m-staff-of-frost",
+    "name": "Cajado do Gelo",
+    "english": "Staff of Frost",
+    "text": "Resistência a frio. 10 cargas: Cone de Frio, Névoa, Tempestade de Gelo e Muralha de Gelo.",
+    "rarity": "Muito raro",
+    "group": "Cajado",
+    "attunement": true
+  },
+  {
+    "id": "m-staff-of-healing",
+    "name": "Cajado da Cura",
+    "english": "Staff of Healing",
+    "text": "10 cargas: Curar Ferimentos, Restauração Menor e Curar em Massa.",
+    "rarity": "Raro",
+    "group": "Cajado",
+    "attunement": true
+  },
+  {
+    "id": "m-staff-of-power",
+    "name": "Cajado do Poder",
+    "english": "Staff of Power",
+    "text": "+2 em arma, CA, resistências e ataques de magia. 20 cargas de magias fortes. Quebrado, explode.",
+    "rarity": "Muito raro",
+    "group": "Cajado",
+    "attunement": true,
+    "effect": { "ca": 2, "saves": 2 }
+  },
+  {
+    "id": "m-staff-of-striking",
+    "name": "Cajado do Golpe",
+    "english": "Staff of Striking",
+    "text": "+3. 10 cargas: mais 1d6 de força por carga, até três.",
+    "rarity": "Muito raro",
+    "group": "Cajado",
+    "attunement": true
+  },
+  {
+    "id": "m-staff-of-swarming-insects",
+    "name": "Cajado dos Insetos",
+    "english": "Staff of Swarming Insects",
+    "text": "10 cargas: Inseto Gigante, Praga de Insetos ou uma nuvem que esconde.",
+    "rarity": "Muito raro",
+    "group": "Cajado",
+    "attunement": true
+  },
+  {
+    "id": "m-staff-of-the-magi",
+    "name": "Cajado do Arquimago",
+    "english": "Staff of the Magi",
+    "text": "+2 e vantagem contra magias. 50 cargas, absorve magia e lança muitas. Quebrado, explode.",
+    "rarity": "Lendário",
+    "group": "Cajado",
+    "attunement": true
+  },
+  {
+    "id": "m-staff-of-the-python",
+    "name": "Cajado da Serpente",
+    "english": "Staff of the Python",
+    "text": "Vira uma cobra constritora gigante que obedece.",
+    "rarity": "Muito raro",
+    "group": "Cajado",
+    "attunement": true
+  },
+  {
+    "id": "m-staff-of-the-woodlands",
+    "name": "Cajado da Floresta",
+    "english": "Staff of the Woodlands",
+    "text": "+2 em arma e magia. 10 cargas de magias da natureza, e vira árvore.",
+    "rarity": "Raro",
+    "group": "Cajado",
+    "attunement": true
+  },
+  {
+    "id": "m-staff-of-thunder-and-lightning",
+    "name": "Cajado do Trovão e do Raio",
+    "english": "Staff of Thunder and Lightning",
+    "text": "+2, com cinco poderes elétricos e trovejantes, um uso de cada por dia.",
+    "rarity": "Muito raro",
+    "group": "Cajado",
+    "attunement": true
+  },
+  {
+    "id": "m-staff-of-withering",
+    "name": "Cajado do Definhamento",
+    "english": "Staff of Withering",
+    "text": "3 cargas: mais 2d10 necrótico e desvantagem em Força e Constituição, Constituição CD 15.",
+    "rarity": "Raro",
+    "group": "Cajado",
+    "attunement": true
+  },
+  {
+    "id": "m-stone-of-controlling-earth-elementals",
+    "name": "Pedra dos Elementais da Terra",
+    "english": "Stone of Controlling Earth Elementals",
+    "text": "Encostada no chão, conjura um elemental da terra, uma vez por dia.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-stone-of-good-luck-luckstone",
+    "name": "Pedra da Sorte",
+    "english": "Stone of Good Luck (Luckstone)",
+    "text": "+1 em testes de atributo e resistências.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso",
+    "attunement": true,
+    "effect": { "checks": 1, "saves": 1 }
+  },
+  {
+    "id": "m-sun-blade",
+    "name": "Lâmina Solar",
+    "english": "Sun Blade",
+    "text": "Um cabo que cria uma lâmina de luz: +2, radiante, acuidade, e mais 1d8 em mortos-vivos.",
+    "rarity": "Raro",
+    "group": "Arma",
+    "attunement": true
+  },
+  {
+    "id": "m-sword-of-life-stealing",
+    "name": "Espada Ladra de Vida",
+    "english": "Sword of Life Stealing",
+    "text": "Com 20, mais 10 necrótico, e você ganha 10 PV temporários.",
+    "rarity": "Raro",
+    "group": "Arma",
+    "attunement": true
+  },
+  {
+    "id": "m-sword-of-sharpness",
+    "name": "Espada do Corte",
+    "english": "Sword of Sharpness",
+    "text": "Dano máximo em objetos. Com 20, mais 14 cortante, e pode decepar um membro.",
+    "rarity": "Muito raro",
+    "group": "Arma",
+    "attunement": true
+  },
+  {
+    "id": "m-sword-of-wounding",
+    "name": "Espada do Ferimento",
+    "english": "Sword of Wounding",
+    "text": "Dano só cura com descanso. O ferido perde 1d4 por turno, até Constituição CD 15.",
+    "rarity": "Raro",
+    "group": "Arma",
+    "attunement": true
+  },
+  {
+    "id": "m-talisman-of-pure-good",
+    "name": "Talismã do Bem Puro",
+    "english": "Talisman of Pure Good",
+    "text": "Para os bons, +2 em ataques de magia, e 7 cargas abrem o chão sob os maus.",
+    "rarity": "Lendário",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-talisman-of-the-sphere",
+    "name": "Talismã da Esfera",
+    "english": "Talisman of the Sphere",
+    "text": "Dobra a proficiência para controlar a Esfera da Aniquilação.",
+    "rarity": "Lendário",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-talisman-of-ultimate-evil",
+    "name": "Talismã do Mal Supremo",
+    "english": "Talisman of Ultimate Evil",
+    "text": "Para os maus, +2 em ataques de magia, e 6 cargas abrem o chão sob os bons.",
+    "rarity": "Lendário",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-tome-of-clear-thought",
+    "name": "Tomo do Pensamento Claro",
+    "english": "Tome of Clear Thought",
+    "text": "48 horas de leitura: +2 em Inteligência e no máximo. Volta a funcionar em 100 anos.",
+    "rarity": "Muito raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-tome-of-leadership-and-influence",
+    "name": "Tomo da Liderança",
+    "english": "Tome of Leadership and Influence",
+    "text": "48 horas de leitura: +2 em Carisma e no máximo. Volta a funcionar em 100 anos.",
+    "rarity": "Muito raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-tome-of-understanding",
+    "name": "Tomo da Compreensão",
+    "english": "Tome of Understanding",
+    "text": "48 horas de leitura: +2 em Sabedoria e no máximo. Volta a funcionar em 100 anos.",
+    "rarity": "Muito raro",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-trident-of-fish-command",
+    "name": "Tridente dos Peixes",
+    "english": "Trident of Fish Command",
+    "text": "3 cargas: Dominar Besta em bichos aquáticos, CD 15.",
+    "rarity": "Incomum",
+    "group": "Arma",
+    "attunement": true
+  },
+  {
+    "id": "m-universal-solvent",
+    "name": "Solvente Universal",
+    "english": "Universal Solvent",
+    "text": "Dissolve até 900 cm² de cola, até a Cola Soberana.",
+    "rarity": "Lendário",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-vicious-weapon",
+    "name": "Arma Cruel",
+    "english": "Vicious Weapon",
+    "text": "Com 20 no ataque, mais 7 de dano.",
+    "rarity": "Raro",
+    "group": "Arma"
+  },
+  {
+    "id": "m-vorpal-sword",
+    "name": "Espada Vorpal",
+    "english": "Vorpal Sword",
+    "text": "+3, ignora resistência a cortante. Com 20, corta a cabeça.",
+    "rarity": "Lendário",
+    "group": "Arma",
+    "attunement": true
+  },
+  {
+    "id": "m-wand-of-binding",
+    "name": "Varinha da Prisão",
+    "english": "Wand of Binding",
+    "text": "7 cargas: Imobilizar Pessoa ou Monstro, CD 17, ou vantagem para escapar.",
+    "rarity": "Raro",
+    "group": "Varinha",
+    "attunement": true
+  },
+  {
+    "id": "m-wand-of-enemy-detection",
+    "name": "Varinha Detectora de Inimigos",
+    "english": "Wand of Enemy Detection",
+    "text": "7 cargas: sabe a direção do inimigo mais próximo a até 18 m.",
+    "rarity": "Raro",
+    "group": "Varinha",
+    "attunement": true
+  },
+  {
+    "id": "m-wand-of-fear",
+    "name": "Varinha do Medo",
+    "english": "Wand of Fear",
+    "text": "7 cargas: Comando ou cone de 18 m que amedronta, CD 15.",
+    "rarity": "Raro",
+    "group": "Varinha",
+    "attunement": true
+  },
+  {
+    "id": "m-wand-of-fireballs",
+    "name": "Varinha de Bolas de Fogo",
+    "english": "Wand of Fireballs",
+    "text": "7 cargas: Bola de Fogo CD 15. Cada carga a mais sobe um círculo.",
+    "rarity": "Raro",
+    "group": "Varinha",
+    "attunement": true
+  },
+  {
+    "id": "m-wand-of-lightning-bolts",
+    "name": "Varinha de Relâmpagos",
+    "english": "Wand of Lightning Bolts",
+    "text": "7 cargas: Relâmpago CD 15. Cada carga a mais sobe um círculo.",
+    "rarity": "Raro",
+    "group": "Varinha",
+    "attunement": true
+  },
+  {
+    "id": "m-wand-of-magic-detection",
+    "name": "Varinha de Detectar Magia",
+    "english": "Wand of Magic Detection",
+    "text": "3 cargas: Detectar Magia.",
+    "rarity": "Incomum",
+    "group": "Varinha"
+  },
+  {
+    "id": "m-wand-of-magic-missiles",
+    "name": "Varinha de Mísseis Mágicos",
+    "english": "Wand of Magic Missiles",
+    "text": "7 cargas: Mísseis Mágicos. Cada carga a mais sobe um círculo.",
+    "rarity": "Incomum",
+    "group": "Varinha"
+  },
+  {
+    "id": "m-wand-of-paralysis",
+    "name": "Varinha da Paralisia",
+    "english": "Wand of Paralysis",
+    "text": "7 cargas: raio de 18 m, Constituição CD 15 ou paralisado por 1 minuto.",
+    "rarity": "Raro",
+    "group": "Varinha",
+    "attunement": true
+  },
+  {
+    "id": "m-wand-of-polymorph",
+    "name": "Varinha da Metamorfose",
+    "english": "Wand of Polymorph",
+    "text": "7 cargas: Metamorfose, CD 15.",
+    "rarity": "Muito raro",
+    "group": "Varinha",
+    "attunement": true
+  },
+  {
+    "id": "m-wand-of-secrets",
+    "name": "Varinha dos Segredos",
+    "english": "Wand of Secrets",
+    "text": "3 cargas: aponta porta secreta ou armadilha a até 9 m.",
+    "rarity": "Incomum",
+    "group": "Varinha"
+  },
+  {
+    "id": "m-wand-of-the-war-mage",
+    "name": "Varinha do Mago de Guerra",
+    "english": "Wand of the War Mage, +1, +2, or +3",
+    "text": "+1, +2 ou +3 em ataques de magia, que ignoram meia cobertura.",
+    "rarity": "Varia",
+    "group": "Varinha",
+    "attunement": true
+  },
+  {
+    "id": "m-wand-of-web",
+    "name": "Varinha da Teia",
+    "english": "Wand of Web",
+    "text": "7 cargas: Teia, CD 15.",
+    "rarity": "Incomum",
+    "group": "Varinha",
+    "attunement": true
+  },
+  {
+    "id": "m-wand-of-wonder",
+    "name": "Varinha das Maravilhas",
+    "english": "Wand of Wonder",
+    "text": "7 cargas: um efeito sorteado, bom ou ruim.",
+    "rarity": "Raro",
+    "group": "Varinha",
+    "attunement": true
+  },
+  {
+    "id": "m-weapon",
+    "name": "Arma Mágica",
+    "english": "Weapon, +1, +2, or +3",
+    "text": "Bônus no ataque e no dano conforme a raridade: +1, +2 ou +3.",
+    "rarity": "Varia",
+    "group": "Arma"
+  },
+  {
+    "id": "m-well-of-many-worlds",
+    "name": "Poço dos Muitos Mundos",
+    "english": "Well of Many Worlds",
+    "text": "Um pano que abre passagem para outro mundo ou plano.",
+    "rarity": "Lendário",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-wind-fan",
+    "name": "Leque do Vento",
+    "english": "Wind Fan",
+    "text": "Lufada de Vento, CD 13. Usar mais de uma vez por dia pode rasgá-lo.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso"
+  },
+  {
+    "id": "m-winged-boots",
+    "name": "Botas Aladas",
+    "english": "Winged Boots",
+    "text": "Voo igual ao deslocamento, até 4 horas por dia.",
+    "rarity": "Incomum",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-wings-of-flying",
+    "name": "Asas Voadoras",
+    "english": "Wings of Flying",
+    "text": "Um manto que vira asas: voo de 18 m por 1 hora.",
+    "rarity": "Raro",
+    "group": "Item maravilhoso",
+    "attunement": true
+  },
+  {
+    "id": "m-orb-of-dragonkind",
+    "name": "Orbe dos Dragões",
+    "english": "Orb of Dragonkind",
+    "text": "Artefato que chama e controla dragões maus, com magias de cura e detecção. Carisma CD 15 ou ele domina você.",
+    "rarity": "Artefato",
+    "group": "Item maravilhoso",
+    "attunement": true
+  }
+]

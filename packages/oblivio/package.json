@@ -1,0 +1,59 @@
+{
+  "name": "@tabula/oblivio",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A ficha \"Oblívio\", de Oliver: a folha, o guia de criação e a mesa de Quem Narra.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./tipos.d.ts",
+      "default": "./src/index.tsx"
+    },
+    "./capa": {
+      "types": "./capa.d.ts",
+      "default": "./src/capa.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/caveat": "^6.0.0",
+    "@fontsource/cinzel": "^6.0.0",
+    "@fontsource/cinzel-decorative": "^6.0.0",
+    "@fontsource/courier-prime": "^6.0.0",
+    "@fontsource/eb-garamond": "^6.0.0",
+    "@fontsource/grenze-gotisch": "^6.0.0",
+    "@fontsource/im-fell-english": "^6.0.0",
+    "@fontsource/jacquard-24": "^6.0.0",
+    "@fontsource/kaisei-decol": "^6.0.0",
+    "@fontsource/medievalsharp": "^6.0.0",
+    "@fontsource/metamorphous": "^6.0.0",
+    "@fontsource/nunito": "^6.0.0",
+    "@fontsource/orbitron": "^6.0.0",
+    "@fontsource/oswald": "^6.0.0",
+    "@fontsource/patrick-hand": "^6.0.0",
+    "@fontsource/pirata-one": "^6.0.0",
+    "@fontsource/pixelify-sans": "^6.0.0",
+    "@fontsource/shippori-mincho-b1": "^6.0.0",
+    "@fontsource/special-elite": "^6.0.0",
+    "@fontsource/unifrakturcook": "^6.0.0",
+    "@fontsource/unifrakturmaguntia": "^6.0.0",
+    "@fontsource/vt323": "^6.0.0",
+    "@fontsource/yuji-syuku": "^6.0.0"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "typescript": "~6.0.3",
+    "vite": "^8.3.2",
+    "vitest": "^5.0.3"
+  }
+}

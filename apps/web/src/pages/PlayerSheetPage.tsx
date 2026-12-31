@@ -21,6 +21,18 @@ import { SharedSheetNotes } from '@/components/sheet/SheetNotes';
 import { MysteriumSheet } from '@/components/sheet/mysterium/MysteriumSheet';
 import { OnePieceSheet } from '@/components/sheet/one-piece/OnePieceSheet';
 import { ONE_PIECE_TEMPLATE_ID } from '@/components/sheet/one-piece/rules';
+import { DndSheet } from '@/components/sheet/dnd/lazy';
+import { DND_TEMPLATE_ID } from '@/components/sheet/dnd/template-id';
+import { PathfinderSheet } from '@/components/sheet/pathfinder/lazy';
+import { PATHFINDER_TEMPLATE_ID } from '@/components/sheet/pathfinder/rules';
+import { ChamadoDeCthulhuSheet } from '@/components/sheet/chamado-de-cthulhu/lazy';
+import { CTHULHU_TEMPLATE_ID } from '@/components/sheet/chamado-de-cthulhu/template-id';
+import { OblivioSheet } from '@/components/sheet/oblivio/lazy';
+import { OBLIVIO_TEMPLATE_ID } from '@/components/sheet/oblivio/template-id';
+import { SacramentoSheet } from '@/components/sheet/sacramento/lazy';
+import { SACRAMENTO_TEMPLATE_ID } from '@/components/sheet/sacramento/template-id';
+import { SegundaOrdemSheet } from '@/components/sheet/segunda-ordem/lazy';
+import { SEGUNDA_ORDEM_TEMPLATE_ID } from '@/components/sheet/segunda-ordem/template-id';
 import { VACUO_TEMPLATE_ID } from '@/components/sheet/vacuo/rules';
 import { VacuoSheet } from '@/components/sheet/vacuo/VacuoSheet';
 import {
@@ -198,12 +210,28 @@ function PlayerSheet({
     </p>
   );
 
-  // Fichas próprias (Mysterium, One Piece, Vácuo): o Mestre vê a mesma folha do jogador. O nome e o
+  // Fichas próprias (Mysterium, One Piece, Vácuo, Pathfinder, D&D): o Mestre vê a mesma folha do jogador. O nome e o
   // retrato são do jogador e ficam só para ver; o resto chega a ele pela sessão.
   const isMysterium = compiled.template.id === MYSTERIUM_TEMPLATE_ID;
   const isOnePiece = compiled.template.id === ONE_PIECE_TEMPLATE_ID;
   const isVacuo = compiled.template.id === VACUO_TEMPLATE_ID;
-  if (isMysterium || isOnePiece || isVacuo) {
+  const isPathfinder = compiled.template.id === PATHFINDER_TEMPLATE_ID;
+  const isDnd = compiled.template.id === DND_TEMPLATE_ID;
+  const isSacramento = compiled.template.id === SACRAMENTO_TEMPLATE_ID;
+  const isSegundaOrdem = compiled.template.id === SEGUNDA_ORDEM_TEMPLATE_ID;
+  const isCthulhu = compiled.template.id === CTHULHU_TEMPLATE_ID;
+  const isOblivio = compiled.template.id === OBLIVIO_TEMPLATE_ID;
+  if (
+    isMysterium ||
+    isOnePiece ||
+    isVacuo ||
+    isPathfinder ||
+    isDnd ||
+    isSacramento ||
+    isSegundaOrdem ||
+    isCthulhu ||
+    isOblivio
+  ) {
     const backLink = (
       <Button variant="ghost" size="icon" asChild>
         <Link href={back} aria-label="Voltar à campanha">
@@ -214,7 +242,12 @@ function PlayerSheet({
     const tools = (
       <>
         <DiceButton className="max-md:hidden" />
-        {!compiled.template.bonusTab && <BonusesButton editor={bonusEditor} />}
+        {!compiled.template.bonusTab &&
+          !isDnd &&
+          !isSacramento &&
+          !isSegundaOrdem &&
+          !isCthulhu &&
+          !isOblivio && <BonusesButton editor={bonusEditor} />}
       </>
     );
     const rest = (
@@ -254,6 +287,18 @@ function PlayerSheet({
             <BonusEditorContext value={bonusEditor}>
               {isMysterium ? (
                 <MysteriumSheet {...common} rest={rest} notes={notes} />
+              ) : isPathfinder ? (
+                <PathfinderSheet {...common} notes={notes} />
+              ) : isDnd ? (
+                <DndSheet {...common} notes={notes} />
+              ) : isSegundaOrdem ? (
+                <SegundaOrdemSheet {...common} campaignId={campaignId} notes={notes} />
+              ) : isCthulhu ? (
+                <ChamadoDeCthulhuSheet {...common} campaignId={campaignId} notes={notes} />
+              ) : isOblivio ? (
+                <OblivioSheet {...common} campaignId={campaignId} notes={notes} />
+              ) : isSacramento ? (
+                <SacramentoSheet {...common} campaignId={campaignId} notes={notes} />
               ) : isVacuo ? (
                 <VacuoSheet {...common} campaignId={campaignId} notes={notes} />
               ) : (

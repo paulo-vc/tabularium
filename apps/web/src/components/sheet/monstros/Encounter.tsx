@@ -15,10 +15,12 @@ import {
   type Creature,
   type Tracker,
   type TurnSpent,
+  cardsOnTable,
 } from '@tabula/domain';
 import { XIcon } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { toast } from 'sonner';
+import { dealtCard, MasterCard, SpendCard } from '@/components/live/InitiativeCards';
 import { useServices } from '@/app/services-context';
 import { strikeWith, turnKitOf, type TurnKit } from '@/components/live/turn-kit';
 import { TurnPips } from '@/components/live/TurnPips';
@@ -32,7 +34,7 @@ import { useLiveSession } from '@/components/live/use-live-session';
 import { CreatureSheet, glyphOf } from './CreatureSheet';
 import { DiceContext, type RollDice } from './dice';
 import { Count, Field, Glyph, Section, Select, Text } from './parts';
-import type { Group, MonsterSystem } from './system';
+import { MONSTER, type Group, type MonsterSystem } from './system';
 import type { Draft, Entry } from './use-encounter';
 
 /** Uma linha do encontro já com a criatura na versão certa. */
@@ -85,7 +87,11 @@ export function Encounter({
       sum + system.encounter.weight(system.levelOf(creature), group) * count,
     0,
   );
-  const { name, text } = system.encounter.describe(total, group);
+  const { name, text } = system.encounter.describe(
+    total,
+    group,
+    lines.reduce((sum, { count }) => sum + count, 0),
+  );
   const find = ({ creature }: Combatant) => {
     if (!creature) return undefined;
     const list = creature.origin === 'campanha' ? campaign.bestiary : system.template?.bestiary;
@@ -256,7 +262,8 @@ export function Encounter({
         ) : (
           <div className="pan max-lg:hidden !py-12 text-center">
             <p className="dim">
-              Toque no nome de um monstro para ver a ficha dele e rolar os ataques.
+              Toque no nome de um {(system.noun ?? MONSTER).one} para ver a ficha dele e rolar os
+              ataques.
             </p>
           </div>
         )}
@@ -288,6 +295,7 @@ function Round({
     () => system.template && catalog.compile(system.template),
     [catalog, system.template],
   );
+  const cards = turnKitOf(system.template?.id)?.cards;
   const missing = useMissingInitiatives(campaignId, compiled);
   const sheets = useCombatSheets(campaign);
   const [sheetId, setSheetId] = useState('');
@@ -320,9 +328,11 @@ function Round({
     const sheet = seat ? seat.sheet : free.find(({ id }) => id === sheetId);
     if (!sheet || !compiled) return;
     const start = combatStart(sheet, compiled);
+    const count = cards ? await cards.count(sheet.values) : 1;
     const name = sheet.name.slice(0, 60);
     let initiative = 0;
-    if (start.initiative) {
+    if (cards) initiative = 1;
+    else if (start.initiative) {
       const rolled = await session.roll({
         label: `Iniciativa: ${name}`,
         expression: start.initiative,
@@ -345,6 +355,7 @@ function Round({
       addCombatant(now, {
         name,
         initiative,
+        ...(cards && dealtCard(cardsOnTable(now), count)),
         hidden: false,
         ...(seat
           ? { id: sheetId, kind: 'jogador', userId: seat.userId }
@@ -363,7 +374,10 @@ function Round({
   return (
     <Section title={started ? `Rodada ${tracker.round}` : 'Iniciativa'}>
       {order.length === 0 && (
-        <p className="dim">Ninguém no combate. Os monstros entram com a iniciativa já rolada.</p>
+        <p className="dim">
+          Ninguém no combate. Os {(system.noun ?? MONSTER).many} entram com a{' '}
+          {cards ? 'carta já puxada' : 'iniciativa já rolada'}.
+        </p>
       )}
       <ul aria-label="Combate da mesa">
         {tracker &&
@@ -379,6 +393,14 @@ function Round({
                 .join(', ')}
               onSee={onSee}
               update={update}
+              card={
+                cards && (
+                  <>
+                    <MasterCard one={one} tracker={tracker} />
+                    <SpendCard one={one} tracker={tracker} cards={cards} buttonClass="b s" />
+                  </>
+                )
+              }
               {...(kit && started && { actions: { kit, now: turnOf(tracker, one) } })}
             />
           ))}
@@ -387,8 +409,7 @@ function Round({
         <div className="mt-3 flex flex-wrap gap-2">
           {missing.missing > 0 && (
             <button type="button" className="b p" onClick={() => void missing.roll()}>
-              <Glyph name="dado" size={18} />{' '}
-              {started ? 'Rolar quem falta' : 'Rolar todos e iniciar'}
+              <Glyph name="dado" size={18} /> {missing.label}
             </button>
           )}
           <button
@@ -430,7 +451,7 @@ function Round({
             onChange={setSheetId}
           />
           <button type="button" className="b" disabled={!sheetId} onClick={() => void addSheet()}>
-            Rolar e pôr na ordem
+            {cards ? 'Puxar carta e pôr na ordem' : 'Rolar e pôr na ordem'}
           </button>
         </div>
       )}
@@ -439,12 +460,13 @@ function Round({
         onSubmit={(event) => {
           event.preventDefault();
           const value = Math.trunc(Number(initiative));
-          if (!name.trim() || !Number.isFinite(value)) return;
+          if (!name.trim() || (!cards && !Number.isFinite(value))) return;
           const done = update((now) =>
             addCombatant(now, {
               id: crypto.randomUUID(),
               name: name.trim().slice(0, 60),
-              initiative: Math.max(-INITIATIVE_RANGE, Math.min(INITIATIVE_RANGE, value)),
+              initiative: clampInitiative(value),
+              ...(cards && dealtCard(cardsOnTable(now))),
               kind: 'npc',
               hidden: false,
             }),
@@ -460,13 +482,15 @@ function Round({
           value={name}
           onChange={setName}
         />
-        <Text
-          label="Iniciativa"
-          className="w-[80px]"
-          center
-          value={initiative}
-          onChange={setInitiative}
-        />
+        {!cards && (
+          <Text
+            label="Iniciativa"
+            className="w-[80px]"
+            center
+            value={initiative}
+            onChange={setInitiative}
+          />
+        )}
         <button type="submit" className="b" disabled={!name.trim()}>
           Pôr na ordem
         </button>
@@ -484,7 +508,10 @@ function Fighter({
   onSee,
   update,
   actions,
+  card,
 }: {
+  /** A carta, no lugar do número. */
+  card?: ReactNode;
   one: Combatant;
   system: MonsterSystem;
   turn: boolean;
@@ -510,21 +537,23 @@ function Fighter({
       style={one.hp?.value === 0 ? { opacity: 0.55 } : undefined}
     >
       <div className="flex items-center gap-2">
-        <input
-          // Muda por fora quando o valor de lá muda; aqui, só vale ao sair do campo.
-          key={one.initiative}
-          defaultValue={one.initiative}
-          inputMode="numeric"
-          aria-label={`Iniciativa de ${one.name}`}
-          style={{ textAlign: 'center', width: 52, padding: '0.4rem 0' }}
-          onBlur={(event) => {
-            const value = Math.trunc(Number(event.target.value));
-            if (event.target.value.trim() && Math.abs(value) <= INITIATIVE_RANGE) {
-              if (value !== one.initiative)
-                update((now) => updateCombatant(now, one.id, { initiative: value }));
-            } else event.target.value = String(one.initiative);
-          }}
-        />
+        {card ?? (
+          <input
+            // Muda por fora quando o valor de lá muda; aqui, só vale ao sair do campo.
+            key={one.initiative}
+            defaultValue={one.initiative}
+            inputMode="numeric"
+            aria-label={`Iniciativa de ${one.name}`}
+            style={{ textAlign: 'center', width: 52, padding: '0.4rem 0' }}
+            onBlur={(event) => {
+              const value = Math.trunc(Number(event.target.value));
+              if (event.target.value.trim() && Math.abs(value) <= INITIATIVE_RANGE) {
+                if (value !== one.initiative)
+                  update((now) => updateCombatant(now, one.id, { initiative: value }));
+              } else event.target.value = String(one.initiative);
+            }}
+          />
+        )}
         {creature && (
           <span className="ac">
             <Glyph name={glyphOf(system, creature)} size={26} />

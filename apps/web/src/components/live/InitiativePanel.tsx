@@ -24,6 +24,8 @@ import {
   type CustomDie,
   type PublicTracker,
   type Tracker,
+  cardsOnTable,
+  type SheetValues,
 } from '@tabula/domain';
 import {
   ChevronLeftIcon,
@@ -69,6 +71,7 @@ import {
 } from './CombatCreature';
 import { combatStart, useMissingInitiatives } from './combat-sheets';
 import { useDiceSettings } from './use-dice-table';
+import { CardTag, dealtCard, MasterCard, PlayerCards, SpendCard } from './InitiativeCards';
 import { turnKitOf, type TurnKit } from './turn-kit';
 import { TurnPips } from './TurnPips';
 import { useInitiativeRoll } from './use-initiative-roll';
@@ -240,7 +243,11 @@ export function GameMasterInitiative({
   const hasBestiary = bestiary.campaign.length + bestiary.system.length + npcs.length > 0;
   const hpValue = parseHp(hpText);
   const validHp = hpText.trim() === '' || hpValue !== null;
-  const parsedInitiative = parseInitiativeInput(initiative, checkDice, dice);
+  const cards = kit?.cards;
+  // A carta sai ao entrar: não há o que digitar.
+  const parsedInitiative = cards
+    ? ({ kind: 'valor', value: 0 } as const)
+    : parseInitiativeInput(initiative, checkDice, dice);
   const count = Number(quantity);
   const validCount = Number.isInteger(count) && count >= 1 && count <= MAX_AT_ONCE;
 
@@ -255,12 +262,13 @@ export function GameMasterInitiative({
     const baseName = name.trim();
     if (!baseName || !parsedInitiative || !validCount || !validHp || adding) return;
     setAdding(true);
+    const tracked = live.initiative?.combatants ?? [];
     try {
       const created: Combatant[] = [];
       for (let i = 1; i <= count; i++) {
         const label = count > 1 ? `${baseName} ${i}` : baseName;
         let value = parsedInitiative.kind === 'valor' ? parsedInitiative.value : 0;
-        if (parsedInitiative.kind === 'rolar') {
+        if (!cards && parsedInitiative.kind === 'rolar') {
           const rolled = await session.roll({
             label: `Iniciativa: ${label}`,
             expression: parsedInitiative.expression,
@@ -277,6 +285,7 @@ export function GameMasterInitiative({
           id: crypto.randomUUID(),
           name: label,
           initiative: initiativeValue,
+          ...(cards && dealtCard(cardsOnTable({ combatants: [...tracked, ...created] }))),
           kind: 'npc',
           hidden,
           ...(hpValue !== null ? { hp: hpOf(hpValue) } : {}),
@@ -353,7 +362,7 @@ export function GameMasterInitiative({
           {missing.missing > 0 && (
             <Button onClick={() => void missing.roll()}>
               <DicesIcon />
-              {tracker.phase === 'preparando' ? 'Rolar todos e iniciar' : 'Rolar quem falta'}
+              {missing.label}
             </Button>
           )}
           <Button
@@ -425,14 +434,18 @@ export function GameMasterInitiative({
                     combatant.hidden && 'border-dashed',
                   )}
                 >
-                  <InitiativeInput
-                    key={`${combatant.id}:${combatant.initiative}`}
-                    name={combatant.name}
-                    value={combatant.initiative}
-                    onCommit={(value) =>
-                      change((t) => t && updateCombatant(t, combatant.id, { initiative: value }))
-                    }
-                  />
+                  {cards ? (
+                    <MasterCard one={combatant} tracker={tracker} />
+                  ) : (
+                    <InitiativeInput
+                      key={`${combatant.id}:${combatant.initiative}`}
+                      name={combatant.name}
+                      value={combatant.initiative}
+                      onCommit={(value) =>
+                        change((t) => t && updateCombatant(t, combatant.id, { initiative: value }))
+                      }
+                    />
+                  )}
                   {combatant.kind === 'jogador' ? (
                     <UserIcon
                       className="text-muted-foreground size-4 shrink-0"
@@ -479,6 +492,7 @@ export function GameMasterInitiative({
                     />
                   </span>
                   {current && <Badge className="hidden sm:inline-flex">Agora</Badge>}
+                  {cards && <SpendCard one={combatant} tracker={tracker} cards={cards} />}
                   {kit && tracker.phase === 'combate' && (
                     <TurnPips
                       kit={kit}
@@ -637,21 +651,23 @@ export function GameMasterInitiative({
               onChange={(event) => setName(event.target.value)}
             />
           </div>
-          <div className="space-y-1">
-            <Label htmlFor={`${base}-ini`} className="text-xs">
-              Iniciativa
-            </Label>
-            <Input
-              id={`${base}-ini`}
-              value={initiative}
-              placeholder="+2"
-              title={`Um número (15), um modificador (+2 rola ${checkDice}+2) ou uma rolagem (2d6+1)`}
-              aria-describedby={`${base}-ini-ajuda`}
-              aria-invalid={initiative.trim() !== '' && !parsedInitiative}
-              className="h-8 w-full text-center font-mono"
-              onChange={(event) => setInitiative(event.target.value)}
-            />
-          </div>
+          {!cards && (
+            <div className="space-y-1">
+              <Label htmlFor={`${base}-ini`} className="text-xs">
+                Iniciativa
+              </Label>
+              <Input
+                id={`${base}-ini`}
+                value={initiative}
+                placeholder="+2"
+                title={`Um número (15), um modificador (+2 rola ${checkDice}+2) ou uma rolagem (2d6+1)`}
+                aria-describedby={`${base}-ini-ajuda`}
+                aria-invalid={initiative.trim() !== '' && !parsedInitiative}
+                className="h-8 w-full text-center font-mono"
+                onChange={(event) => setInitiative(event.target.value)}
+              />
+            </div>
+          )}
           <div className="space-y-1">
             <Label htmlFor={`${base}-pv`} className="text-xs">
               PV
@@ -699,11 +715,17 @@ export function GameMasterInitiative({
             <PlusIcon /> Adicionar
           </Button>
           <p id={`${base}-ini-ajuda`} className="text-muted-foreground col-span-3 text-xs">
-            Iniciativa: um número (<span className="font-mono">15</span>), um modificador (
-            <span className="font-mono">+2</span> rola{' '}
-            <span className="font-mono">{checkDice}+2</span>) ou uma rolagem (
-            <span className="font-mono">2d6+1</span>). Com quantidade, cada criatura rola a sua. Com
-            PV, dá dano e cura pelo combate; os jogadores veem só se ela está ferida.
+            {cards ? (
+              'Cada um que entra puxa uma carta. Toque na carta para trocar ou marcar a que saiu no baralho de verdade.'
+            ) : (
+              <>
+                Iniciativa: um número (<span className="font-mono">15</span>), um modificador (
+                <span className="font-mono">+2</span> rola{' '}
+                <span className="font-mono">{checkDice}+2</span>) ou uma rolagem (
+                <span className="font-mono">2d6+1</span>). Com quantidade, cada criatura rola a sua.
+              </>
+            )}{' '}
+            Com PV, dá dano e cura pelo combate; os jogadores veem só se ela está ferida.
           </p>
         </form>
       </CardContent>
@@ -756,8 +778,11 @@ export function PlayerInitiative({
   initiativeRoll,
   codex = NO_PAGES,
   kit,
+  values,
 }: {
   campaignId: string;
+  /** A ficha do jogador, para saber quantas cartas ele puxa. */
+  values?: SheetValues | undefined;
   /** O que cabe num turno, nos sistemas que contam ações. */
   kit?: TurnKit | undefined;
   /** Páginas do códice que o jogador pode ler: as condições abrem a página delas. */
@@ -795,7 +820,10 @@ export function PlayerInitiative({
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">
-        {canRoll && initiativeRoll && (
+        {kit?.cards && me && (
+          <PlayerCards tracker={tracker} id={me.id} cards={kit.cards} values={values} />
+        )}
+        {canRoll && initiativeRoll && !kit?.cards && (
           <Button onClick={() => void rollInitiative(initiativeRoll)}>
             <DicesIcon /> Rolar iniciativa ({initiativeRoll})
           </Button>
@@ -817,9 +845,13 @@ export function PlayerInitiative({
                   current && 'border-primary bg-primary/10 font-semibold',
                 )}
               >
-                <span className="text-muted-foreground w-8 text-right tabular-nums">
-                  {combatant.initiative}
-                </span>
+                {kit?.cards ? (
+                  <CardTag one={combatant} />
+                ) : (
+                  <span className="text-muted-foreground w-8 text-right tabular-nums">
+                    {combatant.initiative}
+                  </span>
+                )}
                 <span className="min-w-0 flex-1">
                   <span
                     className={cn(

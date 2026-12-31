@@ -1,0 +1,370 @@
+{
+  "kinds": {
+    "Aberração": {
+      "attacks": [
+        {
+          "name": "Tentáculo",
+          "type": "contundente",
+          "reach": 3
+        },
+        {
+          "name": "Mordida",
+          "type": "perfurante",
+          "reach": 1.5
+        }
+      ],
+      "sizes": ["Médio", "Grande"],
+      "bends": [2, 1, 2, 2, 1, 0],
+      "speeds": ["9 m", "6 m, voo 9 m", "9 m, natação 9 m"],
+      "senses": "visão no escuro 36 m",
+      "immune": "",
+      "conditionImmune": "",
+      "languages": "Dialeto Profundo, telepatia 36 m",
+      "elements": ["ácido", "psíquico"],
+      "names": ["Olho", "Coisa", "Devorador", "Sussurro", "Verme"]
+    },
+    "Besta": {
+      "attacks": [
+        {
+          "name": "Mordida",
+          "type": "perfurante",
+          "reach": 1.5
+        },
+        {
+          "name": "Garras",
+          "type": "cortante",
+          "reach": 1.5
+        }
+      ],
+      "sizes": ["Pequeno", "Médio", "Grande", "Enorme"],
+      "bends": [2, 2, 2, -4, 1, -2],
+      "speeds": ["12 m", "12 m, escalada 9 m", "3 m, voo 18 m", "9 m, natação 12 m"],
+      "senses": "visão no escuro 18 m",
+      "immune": "",
+      "conditionImmune": "",
+      "languages": "",
+      "elements": ["veneno"],
+      "names": ["Lobo", "Javali", "Serpente", "Urso", "Corvo", "Aranha", "Pantera"]
+    },
+    "Celestial": {
+      "attacks": [
+        {
+          "name": "Espada de luz",
+          "type": "radiante",
+          "reach": 1.5
+        },
+        {
+          "name": "Lança solar",
+          "type": "radiante",
+          "reach": 1.5
+        }
+      ],
+      "sizes": ["Médio", "Grande"],
+      "bends": [2, 2, 2, 1, 3, 3],
+      "speeds": ["9 m, voo 18 m"],
+      "senses": "visão no escuro 36 m",
+      "immune": "radiante",
+      "conditionImmune": "enfeitiçado, amedrontado",
+      "languages": "Celestial, Comum",
+      "elements": ["radiante"],
+      "names": ["Arauto", "Vigia", "Lâmina", "Coro"]
+    },
+    "Constructo": {
+      "attacks": [
+        {
+          "name": "Punho",
+          "type": "contundente",
+          "reach": 1.5
+        },
+        {
+          "name": "Lâmina",
+          "type": "cortante",
+          "reach": 1.5
+        }
+      ],
+      "sizes": ["Médio", "Grande"],
+      "bends": [3, -1, 3, -3, 0, -5],
+      "speeds": ["9 m", "6 m"],
+      "senses": "visão no escuro 18 m",
+      "immune": "veneno, psíquico",
+      "conditionImmune": "enfeitiçado, exaustão, amedrontado, paralisado, envenenado",
+      "languages": "entende o criador, mas não fala",
+      "elements": ["fogo", "elétrico"],
+      "names": ["Sentinela", "Golem", "Guardião", "Autômato"]
+    },
+    "Dragão": {
+      "attacks": [
+        {
+          "name": "Mordida",
+          "type": "perfurante",
+          "reach": 3
+        },
+        {
+          "name": "Garra",
+          "type": "cortante",
+          "reach": 1.5
+        }
+      ],
+      "sizes": ["Grande", "Enorme", "Imenso"],
+      "bends": [4, 0, 3, 1, 1, 3],
+      "speeds": ["12 m, voo 24 m", "12 m, escalada 12 m, voo 24 m"],
+      "senses": "visão no escuro 36 m, percepção às cegas 9 m",
+      "immune": "*",
+      "conditionImmune": "",
+      "languages": "Comum, Dracônico",
+      "elements": ["fogo", "frio", "ácido", "elétrico", "veneno"],
+      "names": ["Dragão", "Draco", "Serpe"]
+    },
+    "Elemental": {
+      "attacks": [
+        {
+          "name": "Pancada",
+          "type": "contundente",
+          "reach": 1.5
+        },
+        {
+          "name": "Toque",
+          "type": "*",
+          "reach": 1.5
+        }
+      ],
+      "sizes": ["Médio", "Grande"],
+      "bends": [2, 2, 2, -3, 0, -3],
+      "speeds": ["12 m", "9 m, voo 18 m", "9 m, escavar 9 m"],
+      "senses": "visão no escuro 18 m",
+      "immune": "*, veneno",
+      "conditionImmune": "exaustão, paralisado, petrificado, envenenado, inconsciente",
+      "languages": "Primordial",
+      "elements": ["fogo", "frio", "elétrico", "ácido"],
+      "names": ["Fúria", "Chama", "Maré", "Rocha", "Vendaval"]
+    },
+    "Fada": {
+      "attacks": [
+        {
+          "name": "Garras",
+          "type": "cortante",
+          "reach": 1.5
+        },
+        {
+          "name": "Lâmina de espinhos",
+          "type": "perfurante",
+          "reach": 1.5
+        }
+      ],
+      "sizes": ["Miúdo", "Pequeno", "Médio"],
+      "bends": [-1, 3, 1, 1, 2, 3],
+      "speeds": ["9 m", "9 m, voo 12 m"],
+      "senses": "visão no escuro 18 m",
+      "immune": "",
+      "conditionImmune": "enfeitiçado",
+      "languages": "Silvestre, Élfico",
+      "elements": ["psíquico", "frio"],
+      "names": ["Dama", "Duende", "Caçador", "Bufão"]
+    },
+    "Gigante": {
+      "attacks": [
+        {
+          "name": "Clava",
+          "type": "contundente",
+          "reach": 3
+        },
+        {
+          "name": "Pisão",
+          "type": "contundente",
+          "reach": 1.5
+        }
+      ],
+      "sizes": ["Grande", "Enorme"],
+      "bends": [5, -1, 4, -2, 0, -1],
+      "speeds": ["12 m"],
+      "senses": "visão no escuro 18 m",
+      "immune": "",
+      "conditionImmune": "",
+      "languages": "Gigante",
+      "elements": ["trovejante"],
+      "names": ["Gigante", "Ogro", "Ciclope", "Brutamontes"]
+    },
+    "Gosma": {
+      "attacks": [
+        {
+          "name": "Pseudópode",
+          "type": "contundente",
+          "reach": 1.5
+        }
+      ],
+      "sizes": ["Médio", "Grande"],
+      "bends": [2, -3, 4, -5, -2, -5],
+      "speeds": ["6 m, escalada 6 m", "4,5 m"],
+      "senses": "percepção às cegas 18 m",
+      "immune": "*",
+      "conditionImmune": "cego, enfeitiçado, surdo, exaustão, amedrontado, caído",
+      "languages": "",
+      "elements": ["ácido", "veneno"],
+      "names": ["Lodo", "Gosma", "Muco", "Geleia"]
+    },
+    "Humanoide": {
+      "attacks": [
+        {
+          "name": "Espada",
+          "type": "cortante",
+          "reach": 1.5
+        },
+        {
+          "name": "Lança",
+          "type": "perfurante",
+          "reach": 1.5
+        },
+        {
+          "name": "Machado",
+          "type": "cortante",
+          "reach": 1.5
+        }
+      ],
+      "sizes": ["Pequeno", "Médio"],
+      "bends": [2, 1, 1, 0, 0, 1],
+      "speeds": ["9 m"],
+      "senses": "",
+      "immune": "",
+      "conditionImmune": "",
+      "languages": "Comum",
+      "elements": ["fogo", "necrótico"],
+      "names": ["Capitão", "Caçadora", "Cultista", "Mercenário", "Batedor", "Carrasco"]
+    },
+    "Ínfero": {
+      "attacks": [
+        {
+          "name": "Garras",
+          "type": "cortante",
+          "reach": 1.5
+        },
+        {
+          "name": "Chifres",
+          "type": "perfurante",
+          "reach": 1.5
+        },
+        {
+          "name": "Chicote",
+          "type": "cortante",
+          "reach": 3
+        }
+      ],
+      "sizes": ["Pequeno", "Médio", "Grande"],
+      "bends": [3, 1, 2, 1, 1, 3],
+      "speeds": ["9 m", "9 m, voo 18 m"],
+      "senses": "visão no escuro 36 m",
+      "immune": "fogo, veneno",
+      "conditionImmune": "envenenado",
+      "languages": "Infernal, telepatia 36 m",
+      "elements": ["fogo"],
+      "names": ["Demônio", "Diabo", "Algoz", "Torturador"]
+    },
+    "Monstruosidade": {
+      "attacks": [
+        {
+          "name": "Mordida",
+          "type": "perfurante",
+          "reach": 1.5
+        },
+        {
+          "name": "Garras",
+          "type": "cortante",
+          "reach": 1.5
+        },
+        {
+          "name": "Cauda",
+          "type": "contundente",
+          "reach": 3
+        }
+      ],
+      "sizes": ["Médio", "Grande", "Enorme"],
+      "bends": [3, 1, 3, -3, 1, -2],
+      "speeds": ["12 m", "9 m, voo 18 m", "9 m, escavar 6 m"],
+      "senses": "visão no escuro 18 m",
+      "immune": "",
+      "conditionImmune": "",
+      "languages": "",
+      "elements": ["veneno", "ácido", "trovejante"],
+      "names": ["Quimera", "Caçador", "Besta", "Rasteiro", "Mandíbula"]
+    },
+    "Morto-vivo": {
+      "attacks": [
+        {
+          "name": "Garras",
+          "type": "cortante",
+          "reach": 1.5
+        },
+        {
+          "name": "Toque gélido",
+          "type": "necrótico",
+          "reach": 1.5
+        }
+      ],
+      "sizes": ["Médio", "Grande"],
+      "bends": [2, 1, 2, -1, 1, 1],
+      "speeds": ["9 m", "6 m", "voo 12 m"],
+      "senses": "visão no escuro 18 m",
+      "immune": "necrótico, veneno",
+      "conditionImmune": "exaustão, envenenado",
+      "languages": "os que sabia em vida",
+      "elements": ["necrótico", "frio"],
+      "names": ["Carniçal", "Espectro", "Cavaleiro", "Múmia", "Viúva"]
+    },
+    "Planta": {
+      "attacks": [
+        {
+          "name": "Cipó",
+          "type": "contundente",
+          "reach": 3
+        },
+        {
+          "name": "Espinhos",
+          "type": "perfurante",
+          "reach": 1.5
+        }
+      ],
+      "sizes": ["Médio", "Grande", "Enorme"],
+      "bends": [3, -2, 4, -3, 1, -3],
+      "speeds": ["6 m", "9 m"],
+      "senses": "percepção às cegas 18 m",
+      "immune": "",
+      "conditionImmune": "cego, surdo",
+      "languages": "",
+      "elements": ["veneno", "ácido"],
+      "names": ["Raiz", "Ente", "Flor", "Espinheiro"]
+    }
+  },
+  "endings": [
+    "da Névoa",
+    "do Pântano",
+    "das Cinzas",
+    "da Lua Morta",
+    "do Abismo",
+    "de Ferro",
+    "do Eclipse",
+    "dos Ossos",
+    "da Fome",
+    "do Inverno",
+    "das Correntes",
+    "do Poço",
+    "de Sangue",
+    "da Colheita",
+    "do Véu",
+    "da Tempestade",
+    "das Mil Bocas",
+    "do Rei Afogado",
+    "da Última Vela",
+    "de Obsidiana"
+  ],
+  "stories": [
+    "Aparece onde alguém morreu sem ser enterrado.",
+    "Só caça quando a lua some.",
+    "Guarda algo que não sabe mais o que é.",
+    "Os moradores deixam comida na porta para ele não bater.",
+    "Foi feito para servir, e o dono já morreu.",
+    "Repete a última frase de quem matou.",
+    "Segue o mesmo caminho toda noite, há cem anos.",
+    "Tem medo de uma coisa só, e ninguém descobriu qual.",
+    "Era um herói antes do que aconteceu na mina.",
+    "Barganha antes de atacar, e cumpre o que promete."
+  ]
+}

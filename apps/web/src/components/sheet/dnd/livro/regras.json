@@ -1,0 +1,677 @@
+{
+  "options": {
+    "estilo": [
+      {
+        "name": "Arquearia",
+        "text": "+2 nos ataques com armas à distância.",
+        "classes": ["guerreiro", "patrulheiro"]
+      },
+      {
+        "name": "Defesa",
+        "text": "+1 na CA vestindo armadura.",
+        "classes": ["guerreiro", "paladino", "patrulheiro"]
+      },
+      {
+        "name": "Duelismo",
+        "text": "+2 no dano com uma arma corpo a corpo numa mão e nenhuma outra arma.",
+        "classes": ["guerreiro", "paladino", "patrulheiro"]
+      },
+      {
+        "name": "Combate com Armas Grandes",
+        "text": "Ao causar dano corpo a corpo com arma de duas mãos (ou versátil nas duas), role de novo os dados que derem 1 ou 2.",
+        "classes": ["guerreiro", "paladino"]
+      },
+      {
+        "name": "Proteção",
+        "text": "Reação, com escudo: dê desvantagem a um ataque contra alguém a até 1,5 m de você.",
+        "classes": ["guerreiro", "paladino"]
+      },
+      {
+        "name": "Combate com Duas Armas",
+        "text": "Some o modificador de atributo no dano do segundo ataque.",
+        "classes": ["guerreiro", "patrulheiro"]
+      }
+    ],
+    "terreno": [
+      {
+        "name": "Ártico",
+        "text": "",
+        "spells": {
+          "3": ["hold-person", "spike-growth"],
+          "5": ["sleet-storm", "slow"],
+          "7": ["freedom-of-movement", "ice-storm"],
+          "9": ["commune-with-nature", "cone-of-cold"]
+        }
+      },
+      {
+        "name": "Costa",
+        "text": "",
+        "spells": {
+          "3": ["mirror-image", "misty-step"],
+          "5": ["water-breathing", "water-walk"],
+          "7": ["control-water", "freedom-of-movement"],
+          "9": ["conjure-elemental", "scrying"]
+        }
+      },
+      {
+        "name": "Deserto",
+        "text": "",
+        "spells": {
+          "3": ["blur", "silence"],
+          "5": ["create-food-and-water", "protection-from-energy"],
+          "7": ["blight", "hallucinatory-terrain"],
+          "9": ["insect-plague", "wall-of-stone"]
+        }
+      },
+      {
+        "name": "Floresta",
+        "text": "",
+        "spells": {
+          "3": ["barkskin", "spider-climb"],
+          "5": ["call-lightning", "plant-growth"],
+          "7": ["divination", "freedom-of-movement"],
+          "9": ["commune-with-nature", "tree-stride"]
+        }
+      },
+      {
+        "name": "Pradaria",
+        "text": "",
+        "spells": {
+          "3": ["invisibility", "pass-without-trace"],
+          "5": ["daylight", "haste"],
+          "7": ["divination", "freedom-of-movement"],
+          "9": ["dream", "insect-plague"]
+        }
+      },
+      {
+        "name": "Montanha",
+        "text": "",
+        "spells": {
+          "3": ["spider-climb", "spike-growth"],
+          "5": ["lightning-bolt", "meld-into-stone"],
+          "7": ["stone-shape", "stoneskin"],
+          "9": ["passwall", "wall-of-stone"]
+        }
+      },
+      {
+        "name": "Pântano",
+        "text": "",
+        "spells": {
+          "3": ["darkness", "acid-arrow"],
+          "5": ["water-walk", "stinking-cloud"],
+          "7": ["freedom-of-movement", "locate-creature"],
+          "9": ["insect-plague", "scrying"]
+        }
+      }
+    ],
+    "presa": [
+      {
+        "name": "Matador de Colossos",
+        "text": "Uma vez por turno, mais 1d8 de dano com arma em quem já está ferido."
+      },
+      {
+        "name": "Matador de Gigantes",
+        "text": "Reação: ataque uma criatura Grande ou maior a até 1,5 m que atacou você."
+      },
+      {
+        "name": "Destruidor de Hordas",
+        "text": "Uma vez por turno, ataque de novo com a mesma arma outro alvo a até 1,5 m do primeiro."
+      }
+    ],
+    "defesa": [
+      {
+        "name": "Escapar da Horda",
+        "text": "Ataques de oportunidade contra você têm desvantagem."
+      },
+      {
+        "name": "Defesa contra Ataques Múltiplos",
+        "text": "Quando alguém o acerta, você ganha +4 na CA contra os outros ataques dele no turno."
+      },
+      { "name": "Vontade de Aço", "text": "Vantagem em resistências contra amedrontado." }
+    ],
+    "multi": [
+      {
+        "name": "Saraivada",
+        "text": "Com uma ação, ataque à distância todos que quiser a até 3 m de um ponto, um ataque e uma munição para cada."
+      },
+      {
+        "name": "Ataque Giratório",
+        "text": "Com uma ação, ataque corpo a corpo todos que quiser a até 1,5 m, um ataque para cada."
+      }
+    ],
+    "superior": [
+      {
+        "name": "Evasão",
+        "text": "Em efeitos de área com resistência de Destreza para metade do dano, você não sofre nada se passar e metade se falhar."
+      },
+      {
+        "name": "Manter-se contra a Maré",
+        "text": "Reação: quem errar você corpo a corpo repete o ataque contra outra criatura à sua escolha."
+      },
+      {
+        "name": "Esquiva Sobrenatural",
+        "text": "Reação: reduza à metade o dano de um ataque de alguém que você vê."
+      }
+    ],
+    "metamagia": [
+      {
+        "name": "Magia Cuidadosa",
+        "text": "1 ponto: até seu Carisma em criaturas passam sozinhas na resistência da magia."
+      },
+      {
+        "name": "Magia Distante",
+        "text": "1 ponto: dobra o alcance, ou dá 9 m a uma magia de toque."
+      },
+      {
+        "name": "Magia Potencializada",
+        "text": "1 ponto: role de novo até seu Carisma em dados de dano. Pode somar com outra Metamagia."
+      },
+      { "name": "Magia Estendida", "text": "1 ponto: dobra a duração, até 24 horas." },
+      {
+        "name": "Magia Elevada",
+        "text": "3 pontos: um alvo tem desvantagem na primeira resistência contra a magia."
+      },
+      { "name": "Magia Acelerada", "text": "2 pontos: magia de 1 ação vira ação bônus." },
+      { "name": "Magia Sutil", "text": "1 ponto: sem voz nem gestos." },
+      {
+        "name": "Magia Geminada",
+        "text": "Pontos iguais ao círculo (1 para truque): uma magia de alvo único afeta um segundo alvo."
+      }
+    ],
+    "dragao": [
+      { "name": "Azul", "text": "Dano elétrico." },
+      { "name": "Branco", "text": "Dano de frio." },
+      { "name": "Bronze", "text": "Dano elétrico." },
+      { "name": "Cobre", "text": "Dano de ácido." },
+      { "name": "Latão", "text": "Dano de fogo." },
+      { "name": "Negro", "text": "Dano de ácido." },
+      { "name": "Ouro", "text": "Dano de fogo." },
+      { "name": "Prata", "text": "Dano de frio." },
+      { "name": "Verde", "text": "Dano de veneno." },
+      { "name": "Vermelho", "text": "Dano de fogo." }
+    ],
+    "pacto": [
+      {
+        "name": "Pacto da Corrente",
+        "text": "Você aprende Convocar Familiar e a conjura como ritual, sem contar no limite. O familiar também pode ser diabrete, pseudodragão, quasit ou sprite. Ao Atacar, troque um ataque seu por um dele, com a reação dele."
+      },
+      {
+        "name": "Pacto da Lâmina",
+        "text": "Com uma ação, crie uma arma corpo a corpo na mão, no formato que quiser. Você é proficiente nela e ela conta como mágica. Pode ligar uma arma mágica sua com 1 hora de ritual."
+      },
+      {
+        "name": "Pacto do Tomo",
+        "text": "Um livro com três truques de qualquer lista, que não contam no limite. Se perder, 1 hora de cerimônia traz outro."
+      }
+    ],
+    "invocacao": [
+      { "name": "Armadura de Sombras", "text": "Armadura Arcana em você à vontade, sem espaço." },
+      {
+        "name": "Explosão Agonizante",
+        "text": "Some Carisma no dano da Rajada Mística.",
+        "requires": "Rajada Mística"
+      },
+      {
+        "name": "Explosão Repulsiva",
+        "text": "Ao acertar a Rajada Mística, empurre o alvo até 3 m.",
+        "requires": "Rajada Mística"
+      },
+      { "name": "Fala Bestial", "text": "Falar com Animais à vontade, sem espaço." },
+      { "name": "Influência Enganadora", "text": "Proficiência em Enganação e Persuasão." },
+      {
+        "name": "Lança Mística",
+        "text": "A Rajada Mística alcança 90 m.",
+        "requires": "Rajada Mística"
+      },
+      {
+        "name": "Ladrão dos Cinco Destinos",
+        "text": "Perdição uma vez por descanso longo, gastando um espaço."
+      },
+      {
+        "name": "Livro de Segredos Antigos",
+        "text": "Guarde rituais de qualquer classe no seu livro, começando com dois de 1º círculo, e os conjure como ritual.",
+        "requires": "Pacto do Tomo"
+      },
+      { "name": "Máscara das Muitas Faces", "text": "Disfarçar-se à vontade, sem espaço." },
+      {
+        "name": "Olhar de Duas Mentes",
+        "text": "Com uma ação, toque um humanoide que aceite e perceba pelos sentidos dele até o fim do seu próximo turno. Fica cego e surdo ao seu redor."
+      },
+      { "name": "Olhos do Guardião das Runas", "text": "Você lê qualquer escrita." },
+      {
+        "name": "Vigor Ínfero",
+        "text": "Vitalidade Falsa em você à vontade, no 1º círculo, sem espaço."
+      },
+      { "name": "Visão do Diabo", "text": "Você enxerga no escuro, até mágico, a até 36 m." },
+      { "name": "Visão Mística", "text": "Detectar Magia à vontade, sem espaço." },
+      { "name": "Visões Nebulosas", "text": "Imagem Silenciosa à vontade, sem espaço." },
+      {
+        "name": "Voz do Mestre das Correntes",
+        "text": "Fale e perceba pelo familiar a qualquer distância no mesmo plano.",
+        "requires": "Pacto da Corrente"
+      },
+      {
+        "name": "Lâmina Sedenta",
+        "text": "Ataque duas vezes com a arma do pacto na ação de Atacar.",
+        "level": 5,
+        "requires": "Pacto da Lâmina"
+      },
+      {
+        "name": "Obscurecer a Mente",
+        "text": "Lentidão uma vez por descanso longo, gastando um espaço.",
+        "level": 5
+      },
+      {
+        "name": "Sinal de Mau Agouro",
+        "text": "Rogar Maldição uma vez por descanso longo, gastando um espaço.",
+        "level": 5
+      },
+      {
+        "name": "Um com as Sombras",
+        "text": "Na penumbra ou no escuro, com uma ação, fique invisível até se mover, agir ou reagir.",
+        "level": 5
+      },
+      {
+        "name": "Escultor da Carne",
+        "text": "Metamorfose uma vez por descanso longo, gastando um espaço.",
+        "level": 7
+      },
+      {
+        "name": "Palavra Terrível",
+        "text": "Confusão uma vez por descanso longo, gastando um espaço.",
+        "level": 7
+      },
+      {
+        "name": "Sussurros Sedutores",
+        "text": "Compulsão uma vez por descanso longo, gastando um espaço.",
+        "level": 7
+      },
+      {
+        "name": "Passo Ascendente",
+        "text": "Levitação em você à vontade, sem espaço.",
+        "level": 9
+      },
+      { "name": "Salto Sobrenatural", "text": "Salto em você à vontade, sem espaço.", "level": 9 },
+      {
+        "name": "Servos do Caos",
+        "text": "Conjurar Elemental uma vez por descanso longo, gastando um espaço.",
+        "level": 9
+      },
+      {
+        "name": "Sussurros da Sepultura",
+        "text": "Falar com os Mortos à vontade, sem espaço.",
+        "level": 9
+      },
+      {
+        "name": "Bebedor de Vida",
+        "text": "A arma do pacto causa mais Carisma (mínimo 1) necrótico.",
+        "level": 12,
+        "requires": "Pacto da Lâmina"
+      },
+      {
+        "name": "Correntes de Carceri",
+        "text": "Imobilizar Monstro à vontade em celestial, ínfero ou elemental, sem espaço. Uma vez por criatura a cada descanso longo.",
+        "level": 15,
+        "requires": "Pacto da Corrente"
+      },
+      {
+        "name": "Mestre das Infinitas Formas",
+        "text": "Alterar-se à vontade, sem espaço.",
+        "level": 15
+      },
+      {
+        "name": "Visão da Bruxa",
+        "text": "Você vê a forma real de metamorfos e de quem está disfarçado por ilusão ou transmutação, a até 9 m.",
+        "level": 15
+      },
+      {
+        "name": "Visões de Reinos Distantes",
+        "text": "Olho Arcano à vontade, sem espaço.",
+        "level": 15
+      }
+    ]
+  },
+  "skills": [
+    {
+      "id": "atletismo",
+      "name": "Atletismo",
+      "ability": "for",
+      "english": "Athletics",
+      "text": "Escalar, saltar, nadar, agarrar e empurrar."
+    },
+    {
+      "id": "acrobacia",
+      "name": "Acrobacia",
+      "ability": "des",
+      "english": "Acrobatics",
+      "text": "Equilíbrio, piruetas e escapar de quem agarra você."
+    },
+    {
+      "id": "furtividade",
+      "name": "Furtividade",
+      "ability": "des",
+      "english": "Stealth",
+      "text": "Esconder-se e andar sem ser notado."
+    },
+    {
+      "id": "prestidigitacao",
+      "name": "Prestidigitação",
+      "ability": "des",
+      "english": "Sleight of Hand",
+      "text": "Furtar, esconder algo na mão, truques."
+    },
+    {
+      "id": "arcanismo",
+      "name": "Arcanismo",
+      "ability": "int",
+      "english": "Arcana",
+      "text": "Saber sobre magia, planos e símbolos arcanos."
+    },
+    {
+      "id": "historia",
+      "name": "História",
+      "ability": "int",
+      "english": "History",
+      "text": "Lembrar de reinos, guerras e lendas."
+    },
+    {
+      "id": "investigacao",
+      "name": "Investigação",
+      "ability": "int",
+      "english": "Investigation",
+      "text": "Achar pistas e tirar conclusões."
+    },
+    {
+      "id": "natureza",
+      "name": "Natureza",
+      "ability": "int",
+      "english": "Nature",
+      "text": "Saber sobre plantas, animais e clima."
+    },
+    {
+      "id": "religiao",
+      "name": "Religião",
+      "ability": "int",
+      "english": "Religion",
+      "text": "Saber sobre deuses, ritos e cultos."
+    },
+    {
+      "id": "intuicao",
+      "name": "Intuição",
+      "ability": "sab",
+      "english": "Insight",
+      "text": "Perceber mentira e intenção."
+    },
+    {
+      "id": "animais",
+      "name": "Lidar com Animais",
+      "ability": "sab",
+      "english": "Animal Handling",
+      "text": "Acalmar e conduzir animais."
+    },
+    {
+      "id": "medicina",
+      "name": "Medicina",
+      "ability": "sab",
+      "english": "Medicine",
+      "text": "Estabilizar e reconhecer doenças."
+    },
+    {
+      "id": "percepcao",
+      "name": "Percepção",
+      "ability": "sab",
+      "english": "Perception",
+      "text": "Ver, ouvir e notar o que está em volta."
+    },
+    {
+      "id": "sobrevivencia",
+      "name": "Sobrevivência",
+      "ability": "sab",
+      "english": "Survival",
+      "text": "Rastrear, caçar e se guiar no mato."
+    },
+    {
+      "id": "atuacao",
+      "name": "Atuação",
+      "ability": "car",
+      "english": "Performance",
+      "text": "Música, dança e contar histórias."
+    },
+    {
+      "id": "enganacao",
+      "name": "Enganação",
+      "ability": "car",
+      "english": "Deception",
+      "text": "Mentir e esconder a verdade."
+    },
+    {
+      "id": "intimidacao",
+      "name": "Intimidação",
+      "ability": "car",
+      "english": "Intimidation",
+      "text": "Ameaçar para conseguir algo."
+    },
+    {
+      "id": "persuasao",
+      "name": "Persuasão",
+      "ability": "car",
+      "english": "Persuasion",
+      "text": "Convencer com boa conversa."
+    }
+  ],
+  "conditions": [
+    {
+      "id": "agarrado",
+      "name": "Agarrado",
+      "text": "Deslocamento 0. Acaba se quem agarrou ficar incapacitado ou você sair do alcance dele."
+    },
+    {
+      "id": "amedrontado",
+      "name": "Amedrontado",
+      "text": "Desvantagem em testes e ataques enquanto vê o que teme. Não pode chegar mais perto dele."
+    },
+    {
+      "id": "atordoado",
+      "name": "Atordoado",
+      "text": "Incapacitado, sem se mover, fala mal. Falha em resistências de Força e Destreza. Ataques contra você têm vantagem."
+    },
+    {
+      "id": "caido",
+      "name": "Caído",
+      "text": "Só rasteja. Desvantagem para atacar. Quem está a até 1,5 m tem vantagem contra você; de longe, desvantagem. Levantar custa metade do deslocamento."
+    },
+    {
+      "id": "cego",
+      "name": "Cego",
+      "text": "Falha no que pede visão. Desvantagem para atacar, e ataques contra você têm vantagem."
+    },
+    {
+      "id": "contido",
+      "name": "Contido",
+      "text": "Deslocamento 0. Desvantagem para atacar e em resistências de Destreza. Ataques contra você têm vantagem."
+    },
+    {
+      "id": "enfeiticado",
+      "name": "Enfeitiçado",
+      "text": "Não ataca quem o enfeitiçou, que tem vantagem em testes sociais com você."
+    },
+    {
+      "id": "envenenado",
+      "name": "Envenenado",
+      "text": "Desvantagem em ataques e testes de atributo."
+    },
+    { "id": "incapacitado", "name": "Incapacitado", "text": "Sem ações nem reações." },
+    {
+      "id": "inconsciente",
+      "name": "Inconsciente",
+      "text": "Incapacitado e caído, larga o que segura. Falha em resistências de Força e Destreza. Ataques têm vantagem, e de perto são críticos."
+    },
+    {
+      "id": "invisivel",
+      "name": "Invisível",
+      "text": "Seus ataques têm vantagem, e ataques contra você têm desvantagem."
+    },
+    {
+      "id": "paralisado",
+      "name": "Paralisado",
+      "text": "Incapacitado, sem mover nem falar. Falha em Força e Destreza. Ataques têm vantagem, e de perto são críticos."
+    },
+    {
+      "id": "petrificado",
+      "name": "Petrificado",
+      "text": "Vira pedra: incapacitado, falha em Força e Destreza, resistência a todo dano, imune a veneno e doença. Ataques têm vantagem."
+    },
+    { "id": "surdo", "name": "Surdo", "text": "Falha no que pede audição." }
+  ],
+  "dragons": {
+    "Azul": { "damage": "elétrico", "area": "linha de 1,5 por 9 m", "save": "des" },
+    "Branco": { "damage": "frio", "area": "cone de 4,5 m", "save": "con" },
+    "Bronze": { "damage": "elétrico", "area": "linha de 1,5 por 9 m", "save": "des" },
+    "Cobre": { "damage": "ácido", "area": "linha de 1,5 por 9 m", "save": "des" },
+    "Latão": { "damage": "fogo", "area": "linha de 1,5 por 9 m", "save": "des" },
+    "Negro": { "damage": "ácido", "area": "linha de 1,5 por 9 m", "save": "des" },
+    "Ouro": { "damage": "fogo", "area": "cone de 4,5 m", "save": "des" },
+    "Prata": { "damage": "frio", "area": "cone de 4,5 m", "save": "con" },
+    "Verde": { "damage": "veneno", "area": "cone de 4,5 m", "save": "con" },
+    "Vermelho": { "damage": "fogo", "area": "cone de 4,5 m", "save": "des" }
+  },
+  "exhaustion": [
+    "Desvantagem em testes de atributo.",
+    "Deslocamento pela metade.",
+    "Desvantagem em ataques e resistências.",
+    "Máximo de PV pela metade.",
+    "Deslocamento 0.",
+    "Morte."
+  ],
+  "reminders": [
+    [
+      "Ações em combate",
+      "Atacar, Conjurar, Disparar (dobra o movimento), Desengajar (sem ataque de oportunidade), Esquivar (ataques contra você têm desvantagem), Ajudar (dá vantagem), Esconder-se, Preparar, Procurar e Usar um objeto."
+    ],
+    [
+      "Vantagem e desvantagem",
+      "Role dois d20: com vantagem fica o maior; com desvantagem, o menor. Se tiver as duas, elas se anulam."
+    ],
+    ["Crítico", "Um 20 no ataque sempre acerta e dobra os dados de dano. Um 1 sempre erra."],
+    [
+      "Duas armas",
+      "Ao Atacar com arma leve numa mão, ataque com outra leve usando ação bônus. O segundo dano não soma o modificador, a não ser com o estilo de luta."
+    ],
+    [
+      "Concentração",
+      "Só uma magia por vez. Ao sofrer dano, resistência de Constituição CD 10 ou metade do dano, o que for maior. Acaba se você ficar incapacitado."
+    ],
+    [
+      "Magia com ação bônus",
+      "No turno em que você conjura com ação bônus, a outra magia só pode ser um truque de 1 ação."
+    ],
+    [
+      "Morte",
+      "Com 0 PV, role d20 no começo do turno: 10 ou mais é sucesso. Três sucessos estabilizam, três falhas matam. O 1 vale duas falhas e o 20 traz você de volta com 1 PV. Sofrer dano caído é uma falha, ou duas se for crítico."
+    ],
+    [
+      "Descanso curto",
+      "Pelo menos 1 hora. Gaste Dados de Vida: cada um cura o dado + Constituição."
+    ],
+    [
+      "Descanso longo",
+      "Pelo menos 8 horas, uma vez por dia. Volta todo PV e metade dos Dados de Vida, e tira 1 nível de exaustão se você comeu e bebeu."
+    ],
+    [
+      "Cobertura",
+      "Meia cobertura dá +2 na CA e em Destreza; três quartos, +5; total, ninguém mira em você."
+    ],
+    [
+      "Agarrar e empurrar",
+      "No lugar de um ataque, Atletismo contra Atletismo ou Acrobacia do alvo. Agarrado tem deslocamento 0. Empurrar derruba ou afasta 1,5 m."
+    ],
+    [
+      "Dificuldades",
+      "Muito fácil 5, fácil 10, média 15, difícil 20, muito difícil 25, quase impossível 30."
+    ],
+    [
+      "Multiclasse",
+      "Precisa de 13 no atributo principal da classe nova e da atual. A proficiência usa o nível total, e os espaços de magia vêm de uma tabela única."
+    ]
+  ],
+  "enemies": [
+    "aberrações",
+    "bestas",
+    "celestiais",
+    "constructos",
+    "dragões",
+    "elementais",
+    "fadas",
+    "gigantes",
+    "ínferos",
+    "gosmas",
+    "monstruosidades",
+    "mortos-vivos",
+    "plantas",
+    "duas raças humanoides"
+  ],
+  "terrains": [
+    "ártico",
+    "costa",
+    "deserto",
+    "floresta",
+    "montanha",
+    "pântano",
+    "pradaria",
+    "subterrâneo"
+  ],
+  "familiars": [
+    "bat",
+    "cat",
+    "crab",
+    "frog",
+    "hawk",
+    "lizard",
+    "octopus",
+    "owl",
+    "poisonous-snake",
+    "quipper",
+    "rat",
+    "raven",
+    "sea-horse",
+    "spider",
+    "weasel"
+  ],
+  "chainFamiliars": ["imp", "pseudodragon", "quasit", "sprite"],
+  "experience": [
+    0, 300, 900, 2700, 6500, 14000, 23000, 34000, 48000, 64000, 85000, 100000, 120000, 140000,
+    165000, 195000, 225000, 265000, 305000, 355000
+  ],
+  "weaponIds": {
+    "longswords": "longsword",
+    "rapiers": "rapier",
+    "shortswords": "shortsword",
+    "hand-crossbows": "crossbow-hand",
+    "clubs": "club",
+    "daggers": "dagger",
+    "javelins": "javelin",
+    "maces": "mace",
+    "quarterstaffs": "quarterstaff",
+    "sickles": "sickle",
+    "spears": "spear",
+    "darts": "dart",
+    "slings": "sling",
+    "scimitars": "scimitar",
+    "crossbows-light": "crossbow-light"
+  },
+  "feats": [
+    {
+      "name": "Agarrador",
+      "text": "Vantagem em ataques contra quem você agarra. Com uma ação, tente imobilizar: teste de agarrar; se vencer, os dois ficam contidos.",
+      "requires": "Força 13"
+    }
+  ],
+  "backgrounds": [
+    {
+      "name": "Acólito",
+      "skills": ["intuicao", "religiao"],
+      "gives": "Duas línguas",
+      "text": "Abrigo dos Fiéis: templos da sua fé curam e abrigam você e seu grupo."
+    }
+  ]
+}

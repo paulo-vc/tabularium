@@ -1,0 +1,2226 @@
+{
+  "id": "oblivio-fan",
+  "version": "1.0.0",
+  "name": "Oblívio RPG (fã)",
+  "description": "Ficha de fãs, grátis, para o horror de Oblívio RPG: os sete Papéis, Conhecimentos, Estresse por região do corpo, próteses, Coragem, equipamento com durabilidade, um guia de criação, 24 temas e a mesa de Quem Narra, com Ameaças e cena. Os textos de regra são resumos. Para jogar, você precisa do jogo.\n\nConteúdo não oficial: Oblívio RPG é dos seus autores e da sua editora, que não fizeram nem aprovaram esta ficha. As Ameaças prontas são ideias nossas, na conta do Playtest 1.4, e não as do livro.\n\nDesenhos feitos com IA por Oliver. As silhuetas das Ameaças são de game-icons.net, de Lorc, Delapouite e outros, sob CC BY 3.0, com a cor mudada.\n\nAviso: terror, violência e perda de membros.",
+  "author": "Oliver",
+  "accent": "vermelho",
+  "headingFont": "serifa",
+  "style": "sombrio",
+  "license": "Conteúdo de fãs, não oficial e sem cobrança",
+  "language": "pt-BR",
+  "tags": ["terror", "sobrevivência", "fã"],
+  "source": "community",
+  "checkDice": "1d20",
+  "minAppVersion": "1.5.0",
+  "codex": [
+    {
+      "id": "testes",
+      "title": "Testes e Zona de Acerto",
+      "category": "Regras",
+      "body": "Role 1d20 e some 2 se for especializado no Conhecimento. Um 1 no dado é sempre Falha Extrema; um total de 20 ou mais é Sucesso Extremo. O sucesso começa em 10 na Zona Reduzida, em 13 na Normal e em 16 na Aumentada.\n\nDepois de falhar e antes da consequência, dá para **forçar**: some 1d4 e sofra 2 PE no combate ou num Conhecimento especializado, ou 4 PE nos outros."
+    },
+    {
+      "id": "combate",
+      "title": "Teste de Combate",
+      "category": "Regras",
+      "body": "Escolha as regiões do corpo que quer arriscar e role 1d20 para cada uma. Um Sucesso tira 1 de Proteção do alvo, e um Extremo tira 2. Uma falha causa PE na região arriscada. O dano é a sua Dor mais os dados da arma."
+    },
+    {
+      "id": "acoes",
+      "title": "Ações de Cena",
+      "category": "Regras",
+      "body": "- **Acalmar (4PA).** sob \"Pavor\", teste de Emocional pra se acalmar; sem a mazela, teste de Social pra acalmar aliados.\n- **Acelerar (4PA).** dobra sua Velocidade até o fim do próximo turno.\n- **Ajudar (1PA).** +1 num dado de um aliado (fora do turno, após a rolagem; acumulável).\n- **Analisar (2PA).** teste de Duelo (dif. pelo Nível de Ameaça); sucesso deixa o alvo \"Analisado\" (depois vira 1 Falha Reg. em Sucesso Reg. contra ele).\n- **Atacar (2PA).** realiza um Teste de Combate pra ferir um alvo.\n- **Ataque Conjunto (2PA+4PA).** cada um gasta 2PA pra preparar; na rodada seguinte, 4PA pra executar. +1 nos dados por preparador; somam a Dor ao zerar a Proteção.\n- **Comandar (1PA).** manda sua Companhia fazer um Teste ou Ação de até 2PA.\n- **Distrair (2PA).** disputa de Social (dif. pelo Nível de Ameaça); vencendo, testes do alvo contra você ficam Reduzidos e contra outros Aumentados.\n- **Encurtar Distância (3PA).** disputa de Esforço; vencendo, empurra o alvo pra Casa vazia mais à frente da fileira dele.\n- **Escapar (2 ou 5PA).** Teste Complexo pra fugir, com sucessos iguais ao maior Nível de Ameaça, mais o número delas se for mais de uma; com 5PA pode dobrar os sucessos.\n- **Esconder (2PA).** teste de Engenhosidade; escondido não pode ser alvo. Agir revela; achar exige Rastro.\n- **Esquivar (2PA).** teste de Reflexos (dif. pelo Nível da Ameaça); sucesso evita o dano. Fora do turno.\n- **Fabricar (5PA).** teste de Engenhosidade (momento tranquilo); gasta Recursos pra criar item/Modificação: consumível custa os usos dele; durável Leve 4, Médio 6, Pesado 10. Exige Kit de Ferramentas.\n- **Mirar (5PA).** Teste de Combate dobrando os sucessos, mas com Dificuldade Aumentada.\n- **Mover (2PA).** move Casas = Velocidade. Deitar/levantar conta; remove \"No Chão\" (sem mover).\n- **Pegar (2PA).** guarda/saca um Equipamento (Carregado↔Guardado) ou troca com adjacente.\n- **Preparar (3PA).** deixa uma ação pronta por um gatilho; ao disparar, gasta 1PA. Perde-se se não ocorrer até o próximo turno.\n- **Vasculhar (3PA).** teste de Rastro; sucesso acha 1d4 Recursos. 1×/Cena por Jogador."
+    },
+    {
+      "id": "papel-quem-age",
+      "title": "Quem Age",
+      "category": "Papéis",
+      "body": "A principal arma do grupo, enfrentando as ameaças de frente. É o Papel dos combatentes.\n\n**Limite de Estresse:** 15 + Carne ou Determinação.\n\n**Conhecimentos:** Duelo, Engenhosidade, Esforço, Mundo, Rastro, Reflexos.\n\n**Voracidade (Passivo).** na 1ª vez que causar dano na cena de Combate, dobre sua Dor.\n\n- **Ataque em Dupla (5PA).** escolha uma Persona adjacente; ambas atacam o mesmo alvo juntas (ela não gasta PA). Se a Proteção do alvo já for 0, o PE é automático.\n- **Estocada (2PA).** mova ao menos 1 Casa e Ataque sem gastar PA. Se zerar a Proteção do alvo, cause PE extra igual às Casas avançadas.\n- **Sede de Sangue (Passivo).** ao eliminar um alvo, recupere PE igual ao dano que ele sofreu no golpe final."
+    },
+    {
+      "id": "papel-quem-comanda",
+      "title": "Quem Comanda",
+      "category": "Papéis",
+      "body": "O principal vínculo do grupo, liderando criaturas para combater as adversidades. É o Papel dos mentores.\n\n**Limite de Estresse:** 10 + Carne ou Determinação.\n\n**Conhecimentos:** Duelo, Emocional, Esforço, Místico, Mundo, Social.\n\n**Companhia (Passivo).** adquire uma Companhia — região extra (até 5 PE) que volta na próxima Cena e concede Conhecimento, Habilidade, bônus de Aspecto e espaços de inventário.\n\n- **Lamber Feridas (2PA).** recupera PE da Companhia = ½ Determinação; usos entre Descansos = Fôlego +1.\n- **Passeio (Passivo).** ao fim da Cena, teste de Social; com sucesso, +1 Coragem.\n- **Pega! (2PA).** alvo até distância 3; teste de Duelo; com sucesso reduz a Proteção dele em 1d4 e a Companhia recebe esse PE."
+    },
+    {
+      "id": "papel-quem-cuida",
+      "title": "Quem Cuida",
+      "category": "Papéis",
+      "body": "O principal suporte do grupo, mantendo todos de pé. É o Papel daqueles que curam.\n\n**Limite de Estresse:** 10 + Carne ou Determinação.\n\n**Conhecimentos:** Emocional, Esforço, Místico, Mundo, Saber, Social.\n\n**Ajudar os Necessitados (2PA).** recupera PE = ½ Mente de um alvo adjacente (ou divide entre dois); usos entre Descansos = Fôlego +1.\n\n- **Abrir Feridas (Passivo).** após causar dano, gaste 2PA p/ dano extra = total que curou de outras Personas nessa Cena. 1×/Cena.\n- **Bálsamo (1PA).** remove uma Mazela de si ou de adjacente, exceto \"No Escuro\".\n- **Última Esperança (4PA).** você e os aliados curam PE = sua Mente; repete nos próximos 2 turnos sem PA. 1× entre Descansos."
+    },
+    {
+      "id": "papel-quem-produz",
+      "title": "Quem Produz",
+      "category": "Papéis",
+      "body": "O principal recurso do grupo, produzindo itens diversos. É o Papel dos inventores.\n\n**Limite de Estresse:** 15 + Carne ou Determinação.\n\n**Conhecimentos:** Engenhosidade, Esforço, Místico, Mundo, Rastro, Saber.\n\n**Gambiarra (3PA).** aplica uma Modificação (custo ≤2, sem consumir) num Equipamento em distância 1; ao fim da Cena ela encerra e o equip. acumula 2 PE. 3×/partida.\n\n- **Economia de Materiais (Passivo).** reduz em 1 o custo de fabricação de um tipo de equipamento/Modificação (mín 1). Pode obter +1×.\n- **Forja de Guerra (Passivo).** pode Fabricar mesmo em alta tensão (combate, perseguição).\n- **Forja Viva (Passivo).** não precisa mais de Kit de Ferramentas para Fabricar."
+    },
+    {
+      "id": "papel-quem-protege",
+      "title": "Quem Protege",
+      "category": "Papéis",
+      "body": "A principal defesa do grupo, protegendo todos do mal. É o Papel dos guardiões.\n\n**Limite de Estresse:** 20 + Carne ou Determinação.\n\n**Conhecimentos:** Duelo, Esforço, Mundo, Rastro, Reflexos, Saber.\n\n**Escudo Humano (Passivo).** quando uma Persona atrás de você na fila sofrer PE de Combate, reduza em ½ Carne. Para enquanto você estiver \"No Chão\".\n\n- **Aríete (5PA).** reduza sua Proteção a 0 e faça Teste de Combate contra alvo até distância 2; se reduzir a Proteção dele à metade ou menos, zere-a.\n- **Armadura de Espinhos (Passivo).** ao sofrer dano corpo a corpo, cause dano no adversário = ½ Carne.\n- **Repartir a Dor (Passivo).** após um aliado atrás de você sofrer dano, pode reduzi-lo pela metade e receber esse PE."
+    },
+    {
+      "id": "papel-quem-resolve",
+      "title": "Quem Resolve",
+      "category": "Papéis",
+      "body": "A carta na manga do grupo, auxiliando em diversas situações. É o Papel dos estrategistas.\n\n**Limite de Estresse:** 15 + Carne ou Determinação.\n\n**Conhecimentos:** Duelo, Emocional, Esforço, Reflexos, Saber, Social.\n\n**Dar uma Mãozinha (Passivo).** após uma Persona falhar, sofra 2 PE e gaste 1PA p/ rolar 1d6; com 5-6 a falha vira sucesso. Usos = Fôlego.\n\n- **Instrução Decisiva (3PA).** um aliado realiza na hora uma Ação/Habilidade de custo ≤4PA sem gastar os PA dela.\n- **Pegar Emprestado (Passivo).** no começo da Partida, escolha uma Habilidade de aliado e use como sua até o fim.\n- **Recuperar os Ânimos (Passivo).** quando aliado até distância 3 atingir o limite numa região, gaste 1PA p/ recuperar PE = ½ Determinação. 1×/Cena por aliado."
+    },
+    {
+      "id": "papel-quem-sabe",
+      "title": "Quem Sabe",
+      "category": "Papéis",
+      "body": "A principal fonte de conhecimento do grupo, sabendo de tudo um pouco. É o Papel dos estudiosos.\n\n**Limite de Estresse:** 10 + Carne ou Determinação.\n\n**Conhecimentos:** Duelo, Engenhosidade, Místico, Mundo, Rastro, Saber.\n\n**Repertório de Conhecimento (Passivo).** após você ou aliado testar, gaste 1PA p/ somar ½ Mente a um dado rolado. Usos entre Descansos = Fôlego +1.\n\n- **Feedback Defensivo (2PA).** teste de Duelo; com sucesso aumenta a Proteção máx do aliado em ½ Mente até o fim da Cena. 1 Persona/Cena.\n- **Plano de Contingência (Passivo).** antes de um teste, reduza a dificuldade; receba PE = dificuldade original (Regular 2, Aumentada 4).\n- **Ponto Fraco (4PA).** disputa de Duelo com alvo até distância 4; vencendo, inflige Carne Fraca, Lentidão, Náusea ou No Chão."
+    },
+    {
+      "id": "motivacoes",
+      "title": "Motivações",
+      "category": "Papéis",
+      "body": "- **Alcançar o Ideal.** tornar seus sonhos reais, seja um bem ou uma utopia.\n- **Encontrar Aquilo.** buscar algo ou alguém fora do seu alcance.\n- **Retribuir.** devolver ao mundo o bem ou o mal que sofreu.\n- **Salvar Aquilo.** manter em segurança algo que vale a sua vida.\n- **Seguir as Regras.** sua âncora: um código, fé, lei ou moral.\n- **Se Redimir.** reparar ou apagar um arrependimento do passado."
+    },
+    {
+      "id": "conhecimentos",
+      "title": "Conhecimentos",
+      "category": "Regras",
+      "body": "- **Duelo.** Situações de confronto: analisar adversários, procurar fraquezas ou terrenos vantajosos.\n- **Emocional.** Situações emocionais: controlar suas emoções, manipulá-las ou manter a calma.\n- **Engenhosidade.** Situações cuidadosas: ações furtivas, desarmar uma bomba ou fazer trabalhos manuais.\n- **Esforço.** Situações exaustivas: exercícios físicos, resistir a efeitos nocivos ou levantar pesos.\n- **Místico.** Situações sobrenaturais: analisar fenômenos misteriosos, estudar temas paranormais ou interagir com o que está além da compreensão.\n- **Mundo.** Situações de sobrevivência: domar animais, lidar com o ambiente ou identificar plantas venenosas.\n- **Rastro.** Situações atenciosas: captar diferentes sentidos, encontrar o que procura ou perceber detalhes ocultos ao redor.\n- **Reflexos.** Situações ágeis: acrobacias, se esquivar de algo ou testar sua velocidade de reação.\n- **Saber.** Situações de aprendizado: lembrar de algo, aprender um novo tema ou realizar estudos.\n- **Social.** Situações sociais: convencer alguém, influenciar emoções alheias ou manipular como lhe enxergam."
+    },
+    {
+      "id": "fardos",
+      "title": "Fardos",
+      "category": "Corpo",
+      "body": "1. **Colapso.** Teste de Esforço. Se falhar, a Persona morre imediatamente.\n2. **Deterioração.** Quem Narra escolhe um Atributo: ele perde 1d4 para sempre, e o máximo dele cai o mesmo tanto.\n3. **Fraqueza.** Ataques bem-sucedidos causam um dado adicional de dano na Persona.\n4. **Guilhotina.** Perde um braço ou perna (inclusive Próteses). Role 1d4: 1 Braço Esq., 2 Braço Dir., 3 Perna Esq., 4 Perna Dir. (role de novo se não tiver a região).\n5. **Redução.** Limite máximo de Estresse reduzido em 1 ponto.\n6. **Temor.** Toda perda de Coragem é em dobro."
+    },
+    {
+      "id": "mazelas",
+      "title": "Mazelas",
+      "category": "Corpo",
+      "body": "- **Carne Fraca.** Na próxima vez que sofrer dano, dobra o valor. Remove: automático após sofrer dano.\n- **Ferida.** Ao fim de cada turno/Cena, sofre 3 PE por Ferida acumulada (empilha). Remove: Kit de Primeiros Socorros (2PA).\n- **Fome.** Recupera só metade do Estresse, exceto por alimentos. Remove: comer um alimento.\n- **Jura de Morte.** Combate contra você fica mais fácil; inimigos são obrigados a te atacar. Remove: Escapar/Esconder com sucesso, ou derrotar o responsável.\n- **Lentidão.** Velocidade pela metade (mín 1); Escapar/Esquivar mais difíceis. Remove: após Cena de Descanso.\n- **Náusea.** Testes físicos e de Combate mais difíceis; não gasta PA fora do turno. Remove: Esforço (2PA) ou Kit de Primeiros Socorros.\n- **No Chão.** Combate contra você mais fácil; seus Testes de Combate mais difíceis. Remove: Mover (2PA).\n- **No Escuro.** Todos os testes mais difíceis e ganha \"Pavor\". Remove: acender uma Fonte de Luz.\n- **Pavor.** −3 PA; testes contra a origem do Pavor mais difíceis. Remove: Acalmar com sucesso.\n- **Pegando Fogo.** 2 PE ao adquirir + ganha \"Ferida\"; mais 2 PE ao fim de cada turno. Remove: 2PA pra apagar as chamas.\n- **Sem Fôlego.** Custo de todas as ações +1 PA; não pode se mover. Remove: Esforço (2PA) com sucesso.\n- **Sem Reação.** Proteção zerada; não gasta PA no próximo turno e falha testes que faria. Remove: ao fim do próximo turno."
+    },
+    {
+      "id": "equipamento-consumiveis-bombas",
+      "title": "Consumíveis · Bombas",
+      "category": "Equipamento",
+      "body": "- **Bomba Atordoante** (1 espaço). 1 uso (1PA) · Alc 3. Alvo no alcance disputa Reflexos; o perdedor fica \"Sem Reação\".\n- **Bomba de Estalo** (1 espaço). 1 uso (1PA) · 2d4 PE · Alc 3. Reflexos; perdedor sofre 2d4 PE e fica \"No Chão\".\n- **Bomba de Fumaça** (1 espaço). 1 uso (1PA) · Alc 3. Reduz dificuldade p/ se esconder na área; aumenta p/ achar alvos nela. Dura 1d4 rodadas.\n- **Bomba Incendiária** (1 espaço). 1 uso (1PA) · 1d8 PE · Alc 3. Reflexos; perdedor sofre 1d8 PE e fica \"Pegando Fogo\"."
+    },
+    {
+      "id": "equipamento-consumiveis-luz",
+      "title": "Consumíveis · Luz",
+      "category": "Equipamento",
+      "body": "- **Combustível** (1 espaço). 1 uso (2PA). Alimenta uma Fonte de Luz p/ continuar acesa.\n- **Fogueira** (3 espaços). 1 uso. Necessária p/ Cenas de Descanso (locais escuros ou seguros).\n- **Fonte de Luz** (1 espaço). —. Ilumina 1 Cena / 6 rodadas. Começa apagada; precisa de Combustível."
+    },
+    {
+      "id": "equipamento-consumiveis-utilidades",
+      "title": "Consumíveis · Utilidades",
+      "category": "Equipamento",
+      "body": "- **Estimulante** (1 espaço). 1 uso (1PA). Confere 1 ponto de Coragem a uma Persona.\n- **Kit de Ferramentas** (4 espaços). 5 usos (2PA). +5 PE a um Durável (1 uso) · −1 Falha Extrema de Prótese (2 usos). Necessário p/ Fabricar.\n- **Kit de Primeiros Socorros** (2 espaços). 5 usos (2PA). Remove Ferida ou Náusea (1 uso) · +10 PE (3 usos).\n- **Munição** (2 espaços). 5 usos (2PA). Recarrega uma Arma de Projétil.\n- **Ração** (2 espaços). 1 uso (2PA). Recupera 5 PE de uma Persona.\n- **Recurso** (1 espaço). —. Matéria-prima p/ fabricar equipamentos.\n- **Utensílio** (2 espaços). 5 usos (1PA). Tipo definido por Quem Narra (Binóculo, Corda, Mapa...). Reduz dificuldade de Testes de Conhecimento."
+    },
+    {
+      "id": "equipamento-armas-leves",
+      "title": "Armas Leves",
+      "category": "Equipamento",
+      "body": "- **Arremessável** (1 espaço). Estr 2 · 1d4 PE · Alc 1/3. Estocar (1) ou Arremessar (3; fica indisponível, recupera com \"Pegar\"; dobra Bônus de Dano ao arremessar).\n- **Arma Pequena de Projétil** (1 espaço). Estr 3 · 1d6 PE · Alc 3. Recarga 2PA a cada 3 ataques · Tiro Certeiro (Mirar dobra dados) · Saque Rápido (+½ Prontidão).\n- **Arma de Taco** (2 espaços). Estr 4 · 1d4 PE · Alc 1. Apagar as Luzes: após Sucesso Extremo, alvo testa Reflexos ou fica \"Sem Reação\".\n- **Lâmina Curta** (2 espaços). Estr 3 · 1d4 PE · Alc 1. Corte Relâmpago: sofra até ½ Prontidão de PE na região p/ rolar dados adicionais iguais.\n- **Lâmina de Guerra** (3 espaços). Estr 4 · 2d4 PE · Alc 2. Ataque Carregado (4PA): próximo golpe causa 2d4+8 PE."
+    },
+    {
+      "id": "equipamento-armas-medias-forca-6-arriscar-2-regioes",
+      "title": "Armas Médias (Força ≥6 · arriscar ≥2 regiões)",
+      "category": "Equipamento",
+      "body": "- **Arma de Corda** (3 espaços). Estr 5 · 1d6 PE · Alc 3. Fisgar: disputa Esforço; vencendo puxa o alvo 1 Casa + \"Sem Fôlego\"; perdendo, perde a arma.\n- **Arma Média de Projétil** (2 espaços). Estr 6 · 1d10 PE · Alc 4. Recarga 2PA a cada 2 ataques · Tiro Certeiro · Dedo no Gatilho (1 Teste contra 2 alvos).\n- **Lâmina Longa** (4 espaços). Estr 7 · 1d10 PE · Alc 3. Destruir Barreiras: −1 Proteção máx do alvo por Sucesso Extremo."
+    },
+    {
+      "id": "equipamento-armas-pesadas-forca-e-carne-7-arriscar-3-regioes",
+      "title": "Armas Pesadas (Força e Carne ≥7 · arriscar ≥3 regiões)",
+      "category": "Equipamento",
+      "body": "- **Arma Grande de Projétil** (5 espaços). Estr 8 · 2d10 PE · Alc 5. Recarga 2PA a cada ataque · Tiro Certeiro · Calibre Pesado: alvo testa ou fica \"Ferida\".\n- **Arma Grande de Haste** (4 espaços). Estr 8 · 1d12 PE · Alc 4. Tudo que Vai, Volta: após o dano, gaste 1PA p/ +1d6 PE."
+    },
+    {
+      "id": "equipamento-protecoes-leves",
+      "title": "Proteções Leves",
+      "category": "Equipamento",
+      "body": "- **Escudo Leve** (2 espaços). Estr 4 · Prot +1. Manter a Guarda (cai ao atingir o limite) · Prontidão (2PA dobra o bônus; Estresse vai pro escudo).\n- **Vestimenta Leve** (1 espaço). Estr 6 · Prot +1. Só 1 Vestimenta carregada por vez."
+    },
+    {
+      "id": "equipamento-protecoes-medias-carne-6",
+      "title": "Proteções Médias (Carne ≥6)",
+      "category": "Equipamento",
+      "body": "- **Escudo Médio** (3 espaços). Estr 6 · Prot +2. Manter a Guarda · Prontidão (2PA dobra o bônus).\n- **Vestimenta Média** (2 espaços). Estr 8 · Prot +2. Só 1 Vestimenta carregada por vez."
+    },
+    {
+      "id": "equipamento-protecoes-pesadas-carne-e-forca-7",
+      "title": "Proteções Pesadas (Carne e Força ≥7)",
+      "category": "Equipamento",
+      "body": "- **Escudo Pesado** (4 espaços). Estr 8 · Prot +3. Manter a Guarda · Prontidão (2PA dobra o bônus).\n- **Vestimenta Pesada** (3 espaços). Estr 10 · Prot +3. Só 1 Vestimenta carregada por vez."
+    },
+    {
+      "id": "equipamento-utilidades-duravel",
+      "title": "Utilidades (Durável)",
+      "category": "Equipamento",
+      "body": "- **Prótese** (3 espaços). Estr 5. Ocupa o lugar de uma Região; pode ser arriscada normalmente."
+    },
+    {
+      "id": "modificacoes",
+      "title": "Modificações",
+      "category": "Equipamento",
+      "body": "- **Bandoleira** (Todos exc. Vestimentas · 2 Rec). Conta como Carregado mesmo sem região livre.\n- **Empunhadura** (Armas · 3 Rec). Após um Teste de Combate, re-rola 1 dado à escolha e mantém o melhor.\n- **Mortal** (Armas · 3 Rec). +1d6 ao Bônus de Dano da arma.\n- **Vida Longa** (Consumíveis exc. Bombas · 2 Rec). +1 no Número de Usos.\n- **Contrapeso** (Duráveis Médios/Pesados · 3 Rec). −1 (mín 1) nas regiões mínimas do Manuseio.\n- **Radiante** (Duráveis · 2 Rec). Ganha também os efeitos de Fonte de Luz.\n- **Amarra** (Escudos · 3 Rec). Amarra o escudo numa região (que carrega +1 equip.; não cai).\n- **Bélica** (Escudos · 2 Rec). O escudo também vira Arma (Bônus de Dano 1d6).\n- **Espaçosa** (Vestimentas · 3 Rec). +2 Espaços de Inventário enquanto carregada.\n- **Versátil** (Vestimentas · 2 Rec). Escolha 1 Conhecimento; reduz a dificuldade dos testes dele."
+    }
+  ],
+  "fields": [
+    {
+      "id": "jogador",
+      "key": "jogador",
+      "label": "Jogador",
+      "type": "text"
+    },
+    {
+      "id": "papel",
+      "key": "papel",
+      "label": "Papel",
+      "type": "text"
+    },
+    {
+      "id": "motivacao",
+      "key": "motivacao",
+      "label": "Motivação",
+      "type": "text"
+    },
+    {
+      "id": "carne",
+      "key": "carne",
+      "label": "Carne",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "max": 99,
+      "default": 0
+    },
+    {
+      "id": "forca",
+      "key": "forca",
+      "label": "Força",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "max": 99,
+      "default": 0
+    },
+    {
+      "id": "prontidao",
+      "key": "prontidao",
+      "label": "Prontidão",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "max": 99,
+      "default": 0
+    },
+    {
+      "id": "determinacao",
+      "key": "determinacao",
+      "label": "Determinação",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "max": 99,
+      "default": 0
+    },
+    {
+      "id": "mente",
+      "key": "mente",
+      "label": "Mente",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "max": 99,
+      "default": 0
+    },
+    {
+      "id": "folego",
+      "key": "folego",
+      "label": "Fôlego",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "max": 99,
+      "default": 0
+    },
+    {
+      "id": "dor",
+      "key": "dor",
+      "label": "Dor",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "max": 99,
+      "default": 0
+    },
+    {
+      "id": "protecao",
+      "key": "protecao",
+      "label": "Proteção",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "max": 99,
+      "default": 0
+    },
+    {
+      "id": "coragem",
+      "key": "coragem",
+      "label": "Coragem",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "max": 99,
+      "default": 0
+    },
+    {
+      "id": "velocidade",
+      "key": "velocidade",
+      "label": "Velocidade",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "max": 99,
+      "default": 0
+    },
+    {
+      "id": "estresse",
+      "key": "estresse",
+      "label": "Estresse",
+      "type": "resource",
+      "default": 0,
+      "color": "vermelho"
+    },
+    {
+      "id": "pa",
+      "key": "pa",
+      "label": "Pontos de Ação",
+      "type": "resource",
+      "default": 5,
+      "color": "ambar"
+    },
+    {
+      "id": "notas",
+      "key": "anotacoes",
+      "label": "Anotações",
+      "type": "longtext"
+    },
+    {
+      "id": "folha",
+      "key": "folha",
+      "label": "Dados da folha",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_2",
+      "key": "folha_2",
+      "label": "Dados da folha, parte 2",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_3",
+      "key": "folha_3",
+      "label": "Dados da folha, parte 3",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_4",
+      "key": "folha_4",
+      "label": "Dados da folha, parte 4",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_5",
+      "key": "folha_5",
+      "label": "Dados da folha, parte 5",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_6",
+      "key": "folha_6",
+      "label": "Dados da folha, parte 6",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_7",
+      "key": "folha_7",
+      "label": "Dados da folha, parte 7",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_8",
+      "key": "folha_8",
+      "label": "Dados da folha, parte 8",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_9",
+      "key": "folha_9",
+      "label": "Dados da folha, parte 9",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_10",
+      "key": "folha_10",
+      "label": "Dados da folha, parte 10",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_11",
+      "key": "folha_11",
+      "label": "Dados da folha, parte 11",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_12",
+      "key": "folha_12",
+      "label": "Dados da folha, parte 12",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_13",
+      "key": "folha_13",
+      "label": "Dados da folha, parte 13",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_14",
+      "key": "folha_14",
+      "label": "Dados da folha, parte 14",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_15",
+      "key": "folha_15",
+      "label": "Dados da folha, parte 15",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_16",
+      "key": "folha_16",
+      "label": "Dados da folha, parte 16",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_17",
+      "key": "folha_17",
+      "label": "Dados da folha, parte 17",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_18",
+      "key": "folha_18",
+      "label": "Dados da folha, parte 18",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_19",
+      "key": "folha_19",
+      "label": "Dados da folha, parte 19",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_20",
+      "key": "folha_20",
+      "label": "Dados da folha, parte 20",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_21",
+      "key": "folha_21",
+      "label": "Dados da folha, parte 21",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_22",
+      "key": "folha_22",
+      "label": "Dados da folha, parte 22",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_23",
+      "key": "folha_23",
+      "label": "Dados da folha, parte 23",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_24",
+      "key": "folha_24",
+      "label": "Dados da folha, parte 24",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_25",
+      "key": "folha_25",
+      "label": "Dados da folha, parte 25",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_26",
+      "key": "folha_26",
+      "label": "Dados da folha, parte 26",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_27",
+      "key": "folha_27",
+      "label": "Dados da folha, parte 27",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_28",
+      "key": "folha_28",
+      "label": "Dados da folha, parte 28",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_29",
+      "key": "folha_29",
+      "label": "Dados da folha, parte 29",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_30",
+      "key": "folha_30",
+      "label": "Dados da folha, parte 30",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    }
+  ],
+  "layouts": {
+    "full": [
+      {
+        "kind": "section",
+        "title": "Atributos",
+        "columns": 3,
+        "display": "compacto",
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "carne"
+          },
+          {
+            "kind": "field",
+            "fieldId": "forca"
+          },
+          {
+            "kind": "field",
+            "fieldId": "prontidao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "determinacao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "mente"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Aspectos",
+        "columns": 3,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "estresse"
+          },
+          {
+            "kind": "field",
+            "fieldId": "pa"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folego"
+          },
+          {
+            "kind": "field",
+            "fieldId": "dor"
+          },
+          {
+            "kind": "field",
+            "fieldId": "protecao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "coragem"
+          },
+          {
+            "kind": "field",
+            "fieldId": "velocidade"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Persona",
+        "columns": 3,
+        "tab": "Ficha",
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "jogador"
+          },
+          {
+            "kind": "field",
+            "fieldId": "papel"
+          },
+          {
+            "kind": "field",
+            "fieldId": "motivacao"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Anotações",
+        "columns": 1,
+        "tab": "Anotações",
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "notas"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Guardado pela folha",
+        "columns": 1,
+        "tab": "Anotações",
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "folha"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_2"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_3"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_4"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_5"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_6"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_7"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_8"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_9"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_10"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_11"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_12"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_13"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_14"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_15"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_16"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_17"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_18"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_19"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_20"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_21"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_22"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_23"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_24"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_25"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_26"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_27"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_28"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_29"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_30"
+          }
+        ]
+      }
+    ],
+    "gmSummary": ["estresse", "pa", "coragem", "protecao"],
+    "side": ["Atributos", "Aspectos"]
+  },
+  "creatureStats": [
+    "Nível",
+    "Proteção",
+    "Velocidade",
+    "Carne",
+    "Força",
+    "Prontidão",
+    "Determinação",
+    "Mente"
+  ],
+  "bestiaryForPlayers": false,
+  "bestiary": [
+    {
+      "id": "rato-cego",
+      "name": "Rato Cego",
+      "kind": "Bicho",
+      "hp": 11,
+      "initiative": "7",
+      "stats": [
+        {
+          "label": "Nível",
+          "value": "1"
+        },
+        {
+          "label": "Proteção",
+          "value": "4"
+        },
+        {
+          "label": "Velocidade",
+          "value": "4"
+        },
+        {
+          "label": "Carne",
+          "value": "1"
+        },
+        {
+          "label": "Força",
+          "value": "1"
+        },
+        {
+          "label": "Prontidão",
+          "value": "7"
+        },
+        {
+          "label": "Determinação",
+          "value": "1"
+        },
+        {
+          "label": "Mente",
+          "value": "0"
+        },
+        {
+          "label": "Testes contra ela",
+          "value": "Dificuldade Reduzida"
+        },
+        {
+          "label": "Conhecimentos",
+          "value": "Rastro"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Em bando",
+          "type": "passiva",
+          "notes": "Quando o combate começa, todas as Fracotes usam a maior Velocidade entre elas."
+        },
+        {
+          "id": "a2",
+          "name": "Morder o calcanhar",
+          "damage": "1d8+4",
+          "notes": "Teste de Reflexos. Alcance: 1. Se acertar uma perna, a Persona fica com Lentidão até o fim da rodada."
+        },
+        {
+          "id": "a3",
+          "name": "Só ouve",
+          "type": "passiva",
+          "notes": "Quem fica parado e calado não pode ser alvo dele."
+        }
+      ],
+      "text": "Gordo, pelado e sem olhos. Acha a comida pelo som da respiração."
+    },
+    {
+      "id": "cao-magro",
+      "name": "Cão Magro",
+      "kind": "Bicho",
+      "hp": 11,
+      "initiative": "6",
+      "stats": [
+        {
+          "label": "Nível",
+          "value": "1"
+        },
+        {
+          "label": "Proteção",
+          "value": "3"
+        },
+        {
+          "label": "Velocidade",
+          "value": "3"
+        },
+        {
+          "label": "Carne",
+          "value": "1"
+        },
+        {
+          "label": "Força",
+          "value": "2"
+        },
+        {
+          "label": "Prontidão",
+          "value": "6"
+        },
+        {
+          "label": "Determinação",
+          "value": "1"
+        },
+        {
+          "label": "Mente",
+          "value": "0"
+        },
+        {
+          "label": "Testes contra ela",
+          "value": "Dificuldade Reduzida"
+        },
+        {
+          "label": "Conhecimentos",
+          "value": "Rastro, Reflexos"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Gosto de sangue",
+          "type": "passiva",
+          "notes": "No primeiro dano do turno em alguém, pode gastar 1 PA para causar 5 a mais."
+        },
+        {
+          "id": "a2",
+          "name": "Agarrar e puxar",
+          "damage": "1d8+4",
+          "notes": "Teste de Reflexos. Alcance: 1. Se falhar, o alvo é puxado 1 Casa."
+        },
+        {
+          "id": "a3",
+          "name": "Cheiro de fraqueza",
+          "type": "passiva",
+          "notes": "Causa +2 PE em quem está com Ferida."
+        }
+      ],
+      "text": "As costelas aparecem. Anda atrás do grupo por dias, esperando alguém cair."
+    },
+    {
+      "id": "saqueador",
+      "name": "Saqueador",
+      "kind": "Gente",
+      "hp": 11,
+      "initiative": "2",
+      "stats": [
+        {
+          "label": "Nível",
+          "value": "1"
+        },
+        {
+          "label": "Proteção",
+          "value": "1"
+        },
+        {
+          "label": "Velocidade",
+          "value": "1"
+        },
+        {
+          "label": "Carne",
+          "value": "1"
+        },
+        {
+          "label": "Força",
+          "value": "6"
+        },
+        {
+          "label": "Prontidão",
+          "value": "2"
+        },
+        {
+          "label": "Determinação",
+          "value": "0"
+        },
+        {
+          "label": "Mente",
+          "value": "1"
+        },
+        {
+          "label": "Testes contra ela",
+          "value": "Dificuldade Reduzida"
+        },
+        {
+          "label": "Conhecimentos",
+          "value": "Engenhosidade"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Escorregadia",
+          "type": "passiva",
+          "notes": "Até levar o primeiro PE, todo Teste de Combate contra ela é mais difícil."
+        },
+        {
+          "id": "a2",
+          "name": "Pancada",
+          "damage": "1d8+4",
+          "notes": "Teste de Reflexos. Alcance: 1. Com o que tiver na mão."
+        },
+        {
+          "id": "a3",
+          "name": "Tomar da mão",
+          "notes": "Teste de Engenhosidade. Alcance: 1. Se falhar, a Persona perde um item Carregado. Ele fica com o Saqueador."
+        },
+        {
+          "id": "a4",
+          "name": "Medo de morrer",
+          "type": "passiva",
+          "notes": "Com metade do limite de Estresse, tenta fugir."
+        }
+      ],
+      "text": "Alguém que já perdeu tudo e agora tira dos outros."
+    },
+    {
+      "id": "mao-perdida",
+      "name": "Mão Perdida",
+      "kind": "Coisa",
+      "hp": 11,
+      "initiative": "3",
+      "stats": [
+        {
+          "label": "Nível",
+          "value": "1"
+        },
+        {
+          "label": "Proteção",
+          "value": "2"
+        },
+        {
+          "label": "Velocidade",
+          "value": "2"
+        },
+        {
+          "label": "Carne",
+          "value": "1"
+        },
+        {
+          "label": "Força",
+          "value": "5"
+        },
+        {
+          "label": "Prontidão",
+          "value": "3"
+        },
+        {
+          "label": "Determinação",
+          "value": "1"
+        },
+        {
+          "label": "Mente",
+          "value": "0"
+        },
+        {
+          "label": "Testes contra ela",
+          "value": "Dificuldade Reduzida"
+        },
+        {
+          "label": "Conhecimentos",
+          "value": "Esforço"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Em bando",
+          "type": "passiva",
+          "notes": "Quando o combate começa, todas as Fracotes usam a maior Velocidade entre elas."
+        },
+        {
+          "id": "a2",
+          "name": "Apertar",
+          "damage": "1d8+4",
+          "notes": "Teste de Esforço. Alcance: 1. Se falhar, a Persona fica Sem Fôlego enquanto a mão estiver nela."
+        }
+      ],
+      "text": "Uma mão que ainda se lembra do dono. Vem em bando."
+    },
+    {
+      "id": "moscaria",
+      "name": "Moscaria",
+      "kind": "Bicho",
+      "hp": 24,
+      "initiative": "10",
+      "stats": [
+        {
+          "label": "Nível",
+          "value": "2"
+        },
+        {
+          "label": "Proteção",
+          "value": "7"
+        },
+        {
+          "label": "Velocidade",
+          "value": "7"
+        },
+        {
+          "label": "Carne",
+          "value": "4"
+        },
+        {
+          "label": "Força",
+          "value": "2"
+        },
+        {
+          "label": "Prontidão",
+          "value": "10"
+        },
+        {
+          "label": "Determinação",
+          "value": "4"
+        },
+        {
+          "label": "Mente",
+          "value": "0"
+        },
+        {
+          "label": "Testes contra ela",
+          "value": "Dificuldade Reduzida"
+        },
+        {
+          "label": "Conhecimentos",
+          "value": "Reflexos"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Por todo lado",
+          "type": "passiva",
+          "notes": "A cada nova ordem de turnos, cada Persona sofre 1 PE por Numérica na Cena."
+        },
+        {
+          "id": "a2",
+          "name": "Entrar na boca",
+          "damage": "1d12+6",
+          "notes": "Teste de Esforço. Alcance: 1. Pega todos da mesma Casa. Quem falha fica com Náusea."
+        },
+        {
+          "id": "a3",
+          "name": "Sem corpo",
+          "type": "passiva",
+          "notes": "Arma corpo a corpo causa só metade do PE. Fogo causa o dobro."
+        }
+      ],
+      "text": "Uma nuvem de moscas gordas, com zumbido de reza."
+    },
+    {
+      "id": "enforcado",
+      "name": "Enforcado",
+      "kind": "Morto",
+      "hp": 24,
+      "initiative": "3",
+      "stats": [
+        {
+          "label": "Nível",
+          "value": "2"
+        },
+        {
+          "label": "Proteção",
+          "value": "3"
+        },
+        {
+          "label": "Velocidade",
+          "value": "3"
+        },
+        {
+          "label": "Carne",
+          "value": "4"
+        },
+        {
+          "label": "Força",
+          "value": "8"
+        },
+        {
+          "label": "Prontidão",
+          "value": "3"
+        },
+        {
+          "label": "Determinação",
+          "value": "4"
+        },
+        {
+          "label": "Mente",
+          "value": "1"
+        },
+        {
+          "label": "Testes contra ela",
+          "value": "Dificuldade Reduzida"
+        },
+        {
+          "label": "Conhecimentos",
+          "value": "Esforço"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "De longe",
+          "type": "passiva",
+          "notes": "Do lugar 3 para trás na fila dela, os Testes de Combate dela são mais fáceis."
+        },
+        {
+          "id": "a2",
+          "name": "Laçar",
+          "damage": "1d12+5",
+          "notes": "Teste de Reflexos. Alcance: 3. Se falhar, a Persona é puxada até ele e fica Sem Fôlego."
+        },
+        {
+          "id": "a3",
+          "name": "Fora do chão",
+          "type": "passiva",
+          "notes": "Não fica No Chão, e nada no piso o afeta."
+        }
+      ],
+      "text": "Continua pendurado. A corda não está presa a nada."
+    },
+    {
+      "id": "penitente",
+      "name": "Penitente",
+      "kind": "Gente",
+      "hp": 29,
+      "initiative": "3",
+      "stats": [
+        {
+          "label": "Nível",
+          "value": "2"
+        },
+        {
+          "label": "Proteção",
+          "value": "3"
+        },
+        {
+          "label": "Velocidade",
+          "value": "6"
+        },
+        {
+          "label": "Carne",
+          "value": "3"
+        },
+        {
+          "label": "Força",
+          "value": "3"
+        },
+        {
+          "label": "Prontidão",
+          "value": "3"
+        },
+        {
+          "label": "Determinação",
+          "value": "9"
+        },
+        {
+          "label": "Mente",
+          "value": "2"
+        },
+        {
+          "label": "Testes contra ela",
+          "value": "Dificuldade Reduzida"
+        },
+        {
+          "label": "Conhecimentos",
+          "value": "Místico, Duelo"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Gosto de sangue",
+          "type": "passiva",
+          "notes": "No primeiro dano do turno em alguém, pode gastar 1 PA para causar 5 a mais."
+        },
+        {
+          "id": "a2",
+          "name": "Açoite",
+          "damage": "1d12+3",
+          "notes": "Teste de Reflexos. Alcance: 2. O Penitente sofre 1 PE e causa +1."
+        },
+        {
+          "id": "a3",
+          "name": "Confissão",
+          "notes": "Teste de Emocional. Alcance: 3. Se falhar, a Persona conta um segredo em voz alta e fica com Pavor."
+        }
+      ],
+      "text": "Pede desculpa a cada golpe. Não para de golpear."
+    },
+    {
+      "id": "boneca-de-osso",
+      "name": "Boneca de Osso",
+      "kind": "Coisa",
+      "hp": 23,
+      "initiative": "10",
+      "stats": [
+        {
+          "label": "Nível",
+          "value": "2"
+        },
+        {
+          "label": "Proteção",
+          "value": "6"
+        },
+        {
+          "label": "Velocidade",
+          "value": "6"
+        },
+        {
+          "label": "Carne",
+          "value": "2"
+        },
+        {
+          "label": "Força",
+          "value": "2"
+        },
+        {
+          "label": "Prontidão",
+          "value": "10"
+        },
+        {
+          "label": "Determinação",
+          "value": "3"
+        },
+        {
+          "label": "Mente",
+          "value": "3"
+        },
+        {
+          "label": "Testes contra ela",
+          "value": "Dificuldade Reduzida"
+        },
+        {
+          "label": "Conhecimentos",
+          "value": "Engenhosidade"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Escorregadia",
+          "type": "passiva",
+          "notes": "Até levar o primeiro PE, todo Teste de Combate contra ela é mais difícil."
+        },
+        {
+          "id": "a2",
+          "name": "Agulha",
+          "damage": "1d12+6",
+          "notes": "Teste de Reflexos. Alcance: 1. Causa Ferida."
+        },
+        {
+          "id": "a3",
+          "name": "Trocar de lugar",
+          "notes": "Reação. Teste de Reflexos. Alcance: 2. Quando seria atingida, troca de Casa com uma Persona até distância 2 que falhar em Reflexos."
+        }
+      ],
+      "text": "Pequena, costurada com cabelo. Aparece sempre do lado de quem dorme."
+    },
+    {
+      "id": "guarda-oco",
+      "name": "Guarda Oco",
+      "kind": "Coisa",
+      "hp": 42,
+      "initiative": "3",
+      "stats": [
+        {
+          "label": "Nível",
+          "value": "3"
+        },
+        {
+          "label": "Proteção",
+          "value": "7"
+        },
+        {
+          "label": "Velocidade",
+          "value": "5"
+        },
+        {
+          "label": "Carne",
+          "value": "12"
+        },
+        {
+          "label": "Força",
+          "value": "7"
+        },
+        {
+          "label": "Prontidão",
+          "value": "3"
+        },
+        {
+          "label": "Determinação",
+          "value": "7"
+        },
+        {
+          "label": "Mente",
+          "value": "1"
+        },
+        {
+          "label": "Testes contra ela",
+          "value": "Dificuldade Normal"
+        },
+        {
+          "label": "Conhecimentos",
+          "value": "Duelo"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Aguenta firme",
+          "type": "passiva",
+          "notes": "Antes de sofrer PE, pode gastar 1 PA para sofrer 5 a menos."
+        },
+        {
+          "id": "a2",
+          "name": "Golpe pesado",
+          "damage": "2d8+5",
+          "notes": "Teste de Reflexos. Alcance: 2. Se falhar por Falha Extrema, a Persona fica No Chão."
+        },
+        {
+          "id": "a3",
+          "name": "Erguer o escudo",
+          "notes": "Reação. Uma vez por rodada, recupera 2 de Proteção."
+        },
+        {
+          "id": "a4",
+          "name": "Vazio",
+          "type": "passiva",
+          "notes": "Não sofre Náusea, Fome nem Ferida."
+        }
+      ],
+      "text": "Uma armadura de pé. Dentro dela só tem vento."
+    },
+    {
+      "id": "carrasco",
+      "name": "Carrasco",
+      "kind": "Gente",
+      "hp": 38,
+      "initiative": "4",
+      "stats": [
+        {
+          "label": "Nível",
+          "value": "3"
+        },
+        {
+          "label": "Proteção",
+          "value": "6"
+        },
+        {
+          "label": "Velocidade",
+          "value": "4"
+        },
+        {
+          "label": "Carne",
+          "value": "8"
+        },
+        {
+          "label": "Força",
+          "value": "11"
+        },
+        {
+          "label": "Prontidão",
+          "value": "4"
+        },
+        {
+          "label": "Determinação",
+          "value": "5"
+        },
+        {
+          "label": "Mente",
+          "value": "2"
+        },
+        {
+          "label": "Testes contra ela",
+          "value": "Dificuldade Normal"
+        },
+        {
+          "label": "Conhecimentos",
+          "value": "Duelo, Esforço"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Gosto de sangue",
+          "type": "passiva",
+          "notes": "No primeiro dano do turno em alguém, pode gastar 1 PA para causar 5 a mais."
+        },
+        {
+          "id": "a2",
+          "name": "Machado",
+          "damage": "2d8+7",
+          "notes": "Teste de Reflexos. Alcance: 1. Numa Falha Extrema, a região atingida também sofre Guilhotina."
+        },
+        {
+          "id": "a3",
+          "name": "Apontar o próximo",
+          "notes": "Teste de Emocional. Alcance: 5. Se falhar, a Persona recebe Jura de Morte."
+        }
+      ],
+      "text": "Um capuz, um machado e uma lista de nomes. Alguém do grupo está nela."
+    },
+    {
+      "id": "viuva-do-poco",
+      "name": "Viúva do Poço",
+      "kind": "Aparição",
+      "hp": 41,
+      "initiative": "5",
+      "stats": [
+        {
+          "label": "Nível",
+          "value": "3"
+        },
+        {
+          "label": "Proteção",
+          "value": "4"
+        },
+        {
+          "label": "Velocidade",
+          "value": "8"
+        },
+        {
+          "label": "Carne",
+          "value": "4"
+        },
+        {
+          "label": "Força",
+          "value": "5"
+        },
+        {
+          "label": "Prontidão",
+          "value": "5"
+        },
+        {
+          "label": "Determinação",
+          "value": "11"
+        },
+        {
+          "label": "Mente",
+          "value": "5"
+        },
+        {
+          "label": "Testes contra ela",
+          "value": "Dificuldade Normal"
+        },
+        {
+          "label": "Conhecimentos",
+          "value": "Emocional, Místico"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Combustão",
+          "type": "passiva",
+          "notes": "Quando o combate começa, ela e as outras Ameaças ganham 1 de Coragem."
+        },
+        {
+          "id": "a2",
+          "name": "Abraço gelado",
+          "damage": "2d8+5",
+          "notes": "Teste de Esforço. Alcance: 1. Se falhar, a Persona fica com Lentidão."
+        },
+        {
+          "id": "a3",
+          "name": "Chamar pelo nome",
+          "notes": "Teste de Emocional. Alcance: 4. Quem falha anda até ela no próximo turno."
+        },
+        {
+          "id": "a4",
+          "name": "Só na água",
+          "type": "passiva",
+          "notes": "Fora da água, a Proteção dela cai pela metade."
+        }
+      ],
+      "text": "Sobe devagar, com a água. Pergunta pelo marido."
+    },
+    {
+      "id": "javali-costurado",
+      "name": "Javali Costurado",
+      "kind": "Bicho",
+      "hp": 41,
+      "initiative": "5",
+      "stats": [
+        {
+          "label": "Nível",
+          "value": "3"
+        },
+        {
+          "label": "Proteção",
+          "value": "8"
+        },
+        {
+          "label": "Velocidade",
+          "value": "4"
+        },
+        {
+          "label": "Carne",
+          "value": "11"
+        },
+        {
+          "label": "Força",
+          "value": "10"
+        },
+        {
+          "label": "Prontidão",
+          "value": "5"
+        },
+        {
+          "label": "Determinação",
+          "value": "4"
+        },
+        {
+          "label": "Mente",
+          "value": "0"
+        },
+        {
+          "label": "Testes contra ela",
+          "value": "Dificuldade Normal"
+        },
+        {
+          "label": "Conhecimentos",
+          "value": "Esforço"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Aguenta firme",
+          "type": "passiva",
+          "notes": "Antes de sofrer PE, pode gastar 1 PA para sofrer 5 a menos."
+        },
+        {
+          "id": "a2",
+          "name": "Investida",
+          "damage": "2d8+7",
+          "notes": "Teste de Reflexos. Alcance: 1. Anda até 3 Casas em linha antes. Se falhar, a Persona fica No Chão."
+        },
+        {
+          "id": "a3",
+          "name": "Costura aberta",
+          "type": "passiva",
+          "notes": "Ao zerar a Proteção dele, quem estiver adjacente sofre 1d4 PE."
+        }
+      ],
+      "text": "Três bichos numa pele só. Todos com fome."
+    },
+    {
+      "id": "sineiro",
+      "name": "Sineiro",
+      "kind": "Morto",
+      "hp": 53,
+      "initiative": "4",
+      "stats": [
+        {
+          "label": "Nível",
+          "value": "4"
+        },
+        {
+          "label": "Proteção",
+          "value": "5"
+        },
+        {
+          "label": "Velocidade",
+          "value": "8"
+        },
+        {
+          "label": "Carne",
+          "value": "7"
+        },
+        {
+          "label": "Força",
+          "value": "8"
+        },
+        {
+          "label": "Prontidão",
+          "value": "4"
+        },
+        {
+          "label": "Determinação",
+          "value": "13"
+        },
+        {
+          "label": "Mente",
+          "value": "8"
+        },
+        {
+          "label": "Testes contra ela",
+          "value": "Dificuldade Normal"
+        },
+        {
+          "label": "Conhecimentos",
+          "value": "Místico, Rastro"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Cercada",
+          "type": "passiva",
+          "notes": "Quando o combate começa, soma à Proteção o número de aliadas dela na Cena."
+        },
+        {
+          "id": "a2",
+          "name": "Badalada",
+          "damage": "1d12",
+          "notes": "Teste de Emocional. Alcance: todos. Quem falha fica com Pavor."
+        },
+        {
+          "id": "a3",
+          "name": "Martelo do sino",
+          "damage": "1d20+6",
+          "notes": "Teste de Reflexos. Alcance: 2. Se falhar, a Persona fica Sem Reação."
+        },
+        {
+          "id": "a4",
+          "name": "Chamar os mortos",
+          "notes": "Uma vez por Cena: chegam 1d4 Ameaças de Nível 1."
+        }
+      ],
+      "text": "Toca um sino sem som. Quem ouve já está perto demais."
+    },
+    {
+      "id": "mae-de-cera",
+      "name": "Mãe de Cera",
+      "kind": "Coisa",
+      "hp": 54,
+      "initiative": "3",
+      "stats": [
+        {
+          "label": "Nível",
+          "value": "4"
+        },
+        {
+          "label": "Proteção",
+          "value": "8"
+        },
+        {
+          "label": "Velocidade",
+          "value": "6"
+        },
+        {
+          "label": "Carne",
+          "value": "14"
+        },
+        {
+          "label": "Força",
+          "value": "7"
+        },
+        {
+          "label": "Prontidão",
+          "value": "3"
+        },
+        {
+          "label": "Determinação",
+          "value": "10"
+        },
+        {
+          "label": "Mente",
+          "value": "6"
+        },
+        {
+          "label": "Testes contra ela",
+          "value": "Dificuldade Normal"
+        },
+        {
+          "label": "Conhecimentos",
+          "value": "Esforço, Social"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Aguenta firme",
+          "type": "passiva",
+          "notes": "Antes de sofrer PE, pode gastar 1 PA para sofrer 5 a menos."
+        },
+        {
+          "id": "a2",
+          "name": "Derramar",
+          "damage": "1d20+5",
+          "notes": "Teste de Reflexos. Alcance: 2. Se falhar, a Persona fica Pegando Fogo."
+        },
+        {
+          "id": "a3",
+          "name": "Moldar",
+          "notes": "Teste de Esforço. Alcance: 1. Cobre uma região: ela não pode ser arriscada até alguém gastar 2PA para quebrar a cera."
+        },
+        {
+          "id": "a4",
+          "name": "Refazer",
+          "type": "passiva",
+          "notes": "No começo do turno, recupera 1d6 de Estresse, se não estiver na água."
+        }
+      ],
+      "text": "Derrete e se refaz. Os rostos na barriga ainda piscam."
+    },
+    {
+      "id": "cacador-de-lanterna",
+      "name": "Caçador de Lanterna",
+      "kind": "Gente",
+      "hp": 48,
+      "initiative": "12",
+      "stats": [
+        {
+          "label": "Nível",
+          "value": "4"
+        },
+        {
+          "label": "Proteção",
+          "value": "9"
+        },
+        {
+          "label": "Velocidade",
+          "value": "10"
+        },
+        {
+          "label": "Carne",
+          "value": "6"
+        },
+        {
+          "label": "Força",
+          "value": "6"
+        },
+        {
+          "label": "Prontidão",
+          "value": "12"
+        },
+        {
+          "label": "Determinação",
+          "value": "8"
+        },
+        {
+          "label": "Mente",
+          "value": "8"
+        },
+        {
+          "label": "Testes contra ela",
+          "value": "Dificuldade Normal"
+        },
+        {
+          "label": "Conhecimentos",
+          "value": "Rastro, Duelo, Mundo"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "De longe",
+          "type": "passiva",
+          "notes": "Do lugar 3 para trás na fila dela, os Testes de Combate dela são mais fáceis."
+        },
+        {
+          "id": "a2",
+          "name": "Tiro na luz",
+          "damage": "1d20+9",
+          "notes": "Teste de Reflexos. Alcance: 5. Contra alvo marcado, o teste tem Dificuldade Aumentada."
+        },
+        {
+          "id": "a3",
+          "name": "Marcar com a lanterna",
+          "notes": "Teste de Rastro. Alcance: 5. Se falhar, a Persona fica marcada até o fim da Cena e não consegue se esconder."
+        },
+        {
+          "id": "a4",
+          "name": "Armadilha",
+          "damage": "1d12",
+          "notes": "Reação. Teste de Engenhosidade. Alcance: 1. Quando alguém entra numa Casa ao lado dele."
+        }
+      ],
+      "text": "A luz dele não ilumina. Ela marca."
+    },
+    {
+      "id": "cobra-de-cordas",
+      "name": "Cobra de Cordas",
+      "kind": "Coisa",
+      "hp": 50,
+      "initiative": "7",
+      "stats": [
+        {
+          "label": "Nível",
+          "value": "4"
+        },
+        {
+          "label": "Proteção",
+          "value": "8"
+        },
+        {
+          "label": "Velocidade",
+          "value": "7"
+        },
+        {
+          "label": "Carne",
+          "value": "10"
+        },
+        {
+          "label": "Força",
+          "value": "15"
+        },
+        {
+          "label": "Prontidão",
+          "value": "7"
+        },
+        {
+          "label": "Determinação",
+          "value": "7"
+        },
+        {
+          "label": "Mente",
+          "value": "1"
+        },
+        {
+          "label": "Testes contra ela",
+          "value": "Dificuldade Normal"
+        },
+        {
+          "label": "Conhecimentos",
+          "value": "Esforço, Reflexos"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Por todo lado",
+          "type": "passiva",
+          "notes": "A cada nova ordem de turnos, cada Persona sofre 1 PE por Numérica na Cena."
+        },
+        {
+          "id": "a2",
+          "name": "Enrolar",
+          "damage": "1d20+11",
+          "notes": "Teste de Esforço. Alcance: 2. Pega até duas Personas. Quem falha fica Sem Fôlego e presa."
+        },
+        {
+          "id": "a3",
+          "name": "Apertar o nó",
+          "damage": "1d12",
+          "notes": "Teste de Esforço. Alcance: 1. Só em quem está preso."
+        }
+      ],
+      "text": "Feita das cordas de um navio afundado. Ainda cheira a sal."
+    },
+    {
+      "id": "carroca-de-dentes",
+      "name": "Carroça de Dentes",
+      "kind": "Coisa",
+      "hp": 66,
+      "initiative": "8",
+      "stats": [
+        {
+          "label": "Nível",
+          "value": "5"
+        },
+        {
+          "label": "Proteção",
+          "value": "12"
+        },
+        {
+          "label": "Velocidade",
+          "value": "8"
+        },
+        {
+          "label": "Carne",
+          "value": "16"
+        },
+        {
+          "label": "Força",
+          "value": "14"
+        },
+        {
+          "label": "Prontidão",
+          "value": "8"
+        },
+        {
+          "label": "Determinação",
+          "value": "9"
+        },
+        {
+          "label": "Mente",
+          "value": "3"
+        },
+        {
+          "label": "Testes contra ela",
+          "value": "Dificuldade Aumentada"
+        },
+        {
+          "label": "Conhecimentos",
+          "value": "Esforço, Mundo"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Aguenta firme",
+          "type": "passiva",
+          "notes": "Antes de sofrer PE, pode gastar 1 PA para sofrer 5 a menos."
+        },
+        {
+          "id": "a2",
+          "name": "Gosto de sangue",
+          "type": "passiva",
+          "notes": "No primeiro dano do turno em alguém, pode gastar 1 PA para causar 5 a mais."
+        },
+        {
+          "id": "a3",
+          "name": "Atropelar",
+          "damage": "2d12+11",
+          "notes": "Teste de Reflexos. Alcance: 1. Passa por até 4 Casas em linha: todos nelas testam."
+        },
+        {
+          "id": "a4",
+          "name": "Mastigar",
+          "damage": "2d8",
+          "notes": "Teste de Esforço. Alcance: 1. Só em quem está No Chão. Numa Falha Extrema, a Persona perde um membro."
+        },
+        {
+          "id": "a5",
+          "name": "Casco grosso",
+          "type": "passiva",
+          "notes": "Sucesso Regular só tira 1 de Proteção dela, mesmo com habilidades."
+        }
+      ],
+      "text": "Não tem cavalo. As rodas mastigam a estrada."
+    },
+    {
+      "id": "juiz-sem-rosto",
+      "name": "Juiz sem Rosto",
+      "kind": "Aparição",
+      "hp": 64,
+      "initiative": "8",
+      "stats": [
+        {
+          "label": "Nível",
+          "value": "5"
+        },
+        {
+          "label": "Proteção",
+          "value": "8"
+        },
+        {
+          "label": "Velocidade",
+          "value": "11"
+        },
+        {
+          "label": "Carne",
+          "value": "8"
+        },
+        {
+          "label": "Força",
+          "value": "8"
+        },
+        {
+          "label": "Prontidão",
+          "value": "8"
+        },
+        {
+          "label": "Determinação",
+          "value": "14"
+        },
+        {
+          "label": "Mente",
+          "value": "12"
+        },
+        {
+          "label": "Testes contra ela",
+          "value": "Dificuldade Aumentada"
+        },
+        {
+          "label": "Conhecimentos",
+          "value": "Social, Emocional, Saber"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Combustão",
+          "type": "passiva",
+          "notes": "Quando o combate começa, ela e as outras Ameaças ganham 1 de Coragem."
+        },
+        {
+          "id": "a2",
+          "name": "Sentença",
+          "damage": "2d12+8",
+          "notes": "Teste de Emocional. Alcance: 5. Se falhar, a Persona também perde 1 de Coragem."
+        },
+        {
+          "id": "a3",
+          "name": "Trocar a culpa",
+          "notes": "Teste de Social. Alcance: 5. Escolhe duas Personas: se as duas falharem, trocam o Estresse de uma região."
+        },
+        {
+          "id": "a4",
+          "name": "Objeção",
+          "notes": "Reação. Teste de Social. Alcance: 5. Uma vez por rodada, quando alguém gasta Coragem: o gasto não faz efeito se a Persona falhar."
+        }
+      ],
+      "text": "Já decidiu. Só quer ouvir o grupo pedir."
+    },
+    {
+      "id": "o-banquete",
+      "name": "O Banquete",
+      "kind": "Escuridão",
+      "hp": 76,
+      "initiative": "4",
+      "stats": [
+        {
+          "label": "Nível",
+          "value": "6"
+        },
+        {
+          "label": "Proteção",
+          "value": "10"
+        },
+        {
+          "label": "Velocidade",
+          "value": "0"
+        },
+        {
+          "label": "Carne",
+          "value": "16"
+        },
+        {
+          "label": "Força",
+          "value": "13"
+        },
+        {
+          "label": "Prontidão",
+          "value": "4"
+        },
+        {
+          "label": "Determinação",
+          "value": "15"
+        },
+        {
+          "label": "Mente",
+          "value": "12"
+        },
+        {
+          "label": "Testes contra ela",
+          "value": "Dificuldade Aumentada"
+        },
+        {
+          "label": "Conhecimentos",
+          "value": "Social, Místico, Esforço"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Cercada",
+          "type": "passiva",
+          "notes": "Quando o combate começa, soma à Proteção o número de aliadas dela na Cena."
+        },
+        {
+          "id": "a2",
+          "name": "Aguenta firme",
+          "type": "passiva",
+          "notes": "Antes de sofrer PE, pode gastar 1 PA para sofrer 5 a menos."
+        },
+        {
+          "id": "a3",
+          "name": "Servir",
+          "damage": "2d20+8",
+          "notes": "Teste de Esforço. Alcance: 2. Numa Falha Extrema, a mesa fica com um membro da Persona."
+        },
+        {
+          "id": "a4",
+          "name": "Convidar",
+          "notes": "Teste de Social. Alcance: todos. Quem falha senta à mesa: fica Sem Reação até alguém puxar a cadeira (2PA)."
+        },
+        {
+          "id": "a5",
+          "name": "Fome sem fim",
+          "type": "passiva",
+          "notes": "Toda Persona na Cena fica com Fome."
+        },
+        {
+          "id": "a6",
+          "name": "Prato quebrado",
+          "type": "passiva",
+          "notes": "A cada 20 de Estresse sofrido, perde 2 de Proteção até o fim da Cena."
+        }
+      ],
+      "text": "Uma mesa posta no meio do nada. Todos os lugares têm nome."
+    },
+    {
+      "id": "aquilo-que-apaga",
+      "name": "Aquilo que Apaga",
+      "kind": "Escuridão",
+      "hp": 76,
+      "initiative": "12",
+      "stats": [
+        {
+          "label": "Nível",
+          "value": "6"
+        },
+        {
+          "label": "Proteção",
+          "value": "11"
+        },
+        {
+          "label": "Velocidade",
+          "value": "14"
+        },
+        {
+          "label": "Carne",
+          "value": "11"
+        },
+        {
+          "label": "Força",
+          "value": "11"
+        },
+        {
+          "label": "Prontidão",
+          "value": "12"
+        },
+        {
+          "label": "Determinação",
+          "value": "16"
+        },
+        {
+          "label": "Mente",
+          "value": "10"
+        },
+        {
+          "label": "Testes contra ela",
+          "value": "Dificuldade Aumentada"
+        },
+        {
+          "label": "Conhecimentos",
+          "value": "Rastro, Místico, Reflexos"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Escorregadia",
+          "type": "passiva",
+          "notes": "Até levar o primeiro PE, todo Teste de Combate contra ela é mais difícil."
+        },
+        {
+          "id": "a2",
+          "name": "Gosto de sangue",
+          "type": "passiva",
+          "notes": "No primeiro dano do turno em alguém, pode gastar 1 PA para causar 5 a mais."
+        },
+        {
+          "id": "a3",
+          "name": "Apagar",
+          "damage": "2d20+11",
+          "notes": "Teste de Reflexos. Alcance: 3. Se falhar, a Persona esquece uma Habilidade até a próxima Cena de Descanso."
+        },
+        {
+          "id": "a4",
+          "name": "Engolir a luz",
+          "notes": "Teste de Místico. Alcance: todos. Apaga as Fontes de Luz de quem falha: No Escuro."
+        },
+        {
+          "id": "a5",
+          "name": "Não estava ali",
+          "notes": "Reação. Uma vez por rodada, ignora um ataque de quem está No Escuro."
+        }
+      ],
+      "text": "Onde estava, ninguém lembra o que havia."
+    }
+  ]
+}

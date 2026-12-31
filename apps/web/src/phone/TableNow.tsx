@@ -59,6 +59,7 @@ export function TableNow({
         campaignId={campaign.id}
         initiativeRoll={initiativeExpression(compiled, values, derived)}
         codex={codex}
+        values={values}
         kit={turnKitOf(compiled.template.id)}
       />
       <RollLog campaignId={campaign.id} isGameMaster={false} brief />

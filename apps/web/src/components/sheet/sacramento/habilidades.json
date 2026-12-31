@@ -1,0 +1,260 @@
+[
+  {
+    "id": "natureza",
+    "name": "Armas da Natureza",
+    "kind": "Combate",
+    "mark": "Arma rústica",
+    "text": "Com arma rústica (faca de pedra, lança, machadinha), o ataque causa +1{v} por ponto em Físico."
+  },
+  {
+    "id": "sacana",
+    "name": "Ataque Sacana",
+    "kind": "Combate",
+    "mark": "Surpresa",
+    "text": "Ataque surpresa com lâmina escondida causa dano extra.",
+    "levels": [
+      [1, "{v}"],
+      [3, "{v}{v}"],
+      [6, "{v}{v}{v}"]
+    ]
+  },
+  {
+    "id": "bar",
+    "name": "Briga de Bar",
+    "kind": "Combate",
+    "mark": "Improviso",
+    "text": "Objeto pequeno ou médio usado como arma causa 3{d}. Objeto grande causa 1{v}, com −1 no Teste de Violência."
+  },
+  {
+    "id": "sabao",
+    "name": "Coldre de Sabão",
+    "kind": "Combate",
+    "mark": "Iniciativa",
+    "text": "Puxe duas cartas na Iniciativa e fique com a que preferir."
+  },
+  {
+    "id": "dedo",
+    "name": "Dedo Quente",
+    "kind": "Combate",
+    "mark": "Revólver",
+    "text": "+1 em Testes de Violência com revólver. Contra alvo sem cobertura, o tiro causa dano extra.",
+    "levels": [
+      [1, "{v}"],
+      [3, "{v}{v}"],
+      [6, "{v}{v}{v}"]
+    ]
+  },
+  {
+    "id": "furia",
+    "name": "Fúria dos Aflitos",
+    "kind": "Combate",
+    "mark": "Corpo a corpo",
+    "text": "Enquanto estiver em fúria: −1 de Defesa e +3{d} nos ataques corpo a corpo."
+  },
+  {
+    "id": "gatilho",
+    "name": "Gatilho Furioso",
+    "kind": "Combate",
+    "mark": "Revólver",
+    "text": "Dê dois tiros na mesma Ação de Combate gastando 1 Movimento. Dá para repetir enquanto tiver Ações, Movimentos e balas."
+  },
+  {
+    "id": "livra",
+    "name": "Livramento",
+    "kind": "Combate",
+    "mark": "Sobrevivência",
+    "text": "Ao perder toda a Vida, você cai e recupera 2{v}. Se cair de novo no mesmo combate, faça o Teste de Morte."
+  },
+  {
+    "id": "marreta",
+    "name": "Marretada",
+    "kind": "Combate",
+    "mark": "Desarmado",
+    "text": "Socos e chutes causam +1{d} por ponto em Físico."
+  },
+  {
+    "id": "parrudo",
+    "name": "Parrudeza",
+    "kind": "Combate",
+    "mark": "Vida",
+    "text": "+2{v}, já somados na ficha. Pode ser escolhida mais de uma vez."
+  },
+  {
+    "id": "punhos",
+    "name": "Punhos do Oriente",
+    "kind": "Combate",
+    "mark": "Desarmado",
+    "text": "Você pode gastar Movimentos para fazer ataques desarmados."
+  },
+  {
+    "id": "ossos",
+    "name": "Quebra-Ossos",
+    "kind": "Combate",
+    "mark": "Agarrão",
+    "text": "Gaste 1 Movimento e 1 Ação de Combate para imobilizar o alvo ou causar o dano do golpe.",
+    "levels": [
+      [1, "{v} + {d}"],
+      [3, "{v} + {d}{d}"],
+      [6, "{v}{v} + {d}{d}{d}"]
+    ]
+  },
+  {
+    "id": "valei",
+    "name": "Valei-me",
+    "kind": "Combate",
+    "mark": "Explosivo",
+    "text": "Improvise um explosivo com um Teste de Tradição NA 7. No meio do combate, custa também 2 Ações e 1 Movimento.",
+    "levels": [
+      [1, "{v}{v}"],
+      [3, "{v}{v}{v}"],
+      [6, "{v}{v}{v}{v}"]
+    ]
+  },
+  {
+    "id": "sorte",
+    "name": "Sorte dos Covardes",
+    "kind": "Combate",
+    "mark": "Cartas",
+    "text": "No começo do combate, puxe uma carta. O naipe vale até o fim: ♣ +2 Ações, ♥ +2{v}, ♠ +2 Movimentos, ♦ +1 em Violência. Só funciona com até 1 em Intelecto e até 2 em Violência."
+  },
+  {
+    "id": "gaviao",
+    "name": "Zói de Gavião",
+    "kind": "Combate",
+    "mark": "Fuzil e arco",
+    "text": "+1 em Testes de Violência com fuzil ou arco longo. Em posição vantajosa, o disparo causa dano extra.",
+    "levels": [
+      [1, "{v}"],
+      [3, "{v}{v}"],
+      [6, "{v}{v}{v}"]
+    ]
+  },
+  {
+    "id": "manga",
+    "name": "Às na Manga",
+    "kind": "Profissão",
+    "mark": "Cartas",
+    "text": "Em jogos de cartas, role 2d6 e use o melhor."
+  },
+  {
+    "id": "botija",
+    "name": "Boca na Botija",
+    "kind": "Profissão",
+    "mark": "Atenção",
+    "text": "Testes de Atenção com 2d6, usando o melhor. Ser pego de surpresa não reduz sua Defesa.",
+    "twoDice": 0
+  },
+  {
+    "id": "cancao",
+    "name": "Canção da Emoção",
+    "kind": "Profissão",
+    "mark": "Música",
+    "text": "Uma vez por sessão, gaste 2 Ações de Combate por PJ beneficiado e dê a todos um bônus do seu nível. Cada bônus a mais custa outras 2 Ações por PJ.",
+    "levels": [
+      [1, "+1 Movimento"],
+      [3, "+1 Ação"],
+      [4, "+1 Violência"],
+      [6, "+3{v} temporários"]
+    ]
+  },
+  {
+    "id": "chamego",
+    "name": "Chamego",
+    "kind": "Profissão",
+    "mark": "Laço",
+    "text": "Para laçar, role 2d6 e use o melhor. Quem tenta se soltar do laço tem −1 no teste."
+  },
+  {
+    "id": "cuspe",
+    "name": "Cuspe e Cola",
+    "kind": "Profissão",
+    "mark": "Cura",
+    "text": "Cure alguém durante o combate: colado no paciente, gaste 2 Ações de Combate para cada {v}. Tem limite de usos por combate.",
+    "levels": [
+      [1, "1 uso"],
+      [3, "2 usos"],
+      [6, "4 usos"]
+    ]
+  },
+  {
+    "id": "fogo",
+    "name": "Fogo no Céu",
+    "kind": "Profissão",
+    "mark": "Explosivos",
+    "text": "Testes com explosivos usam 2d6, ficando com o melhor. Falha crítica não explode em você."
+  },
+  {
+    "id": "fumaca",
+    "name": "Fumaça na Água",
+    "kind": "Profissão",
+    "mark": "Roubo",
+    "text": "Testes de Roubo para furtar, se esconder ou andar em silêncio usam 2d6, ficando com o melhor.",
+    "twoDice": 4
+  },
+  {
+    "id": "galope",
+    "name": "Galope Certeiro",
+    "kind": "Profissão",
+    "mark": "Montaria",
+    "text": "No seu próprio cavalo, Testes de Montaria usam 2d6, ficando com o melhor. Montaria estranha não dá penalidade.",
+    "twoDice": 2
+  },
+  {
+    "id": "nadinha",
+    "name": "Não Vai Doer Nadinha",
+    "kind": "Profissão",
+    "mark": "Medicina",
+    "text": "Testes de Medicina com 2d6, usando o melhor. Você também cura a mais.",
+    "levels": [
+      [1, "{v}"],
+      [3, "{v}{v}"],
+      [6, "{v}{v}{v}{v}"]
+    ],
+    "twoDice": 1
+  },
+  {
+    "id": "natural",
+    "name": "Natural da Natureza",
+    "kind": "Profissão",
+    "mark": "Suor",
+    "text": "Testes de Suor com 2d6, usando o melhor. Você acha comida, erva medicinal e abrigo no mato sem precisar de teste.",
+    "twoDice": 5
+  },
+  {
+    "id": "sabia",
+    "name": "Sabiá Imperatriz",
+    "kind": "Profissão",
+    "mark": "Negócios",
+    "text": "Testes de Negócios com 2d6, usando o melhor.",
+    "twoDice": 3
+  },
+  {
+    "id": "sabugos",
+    "name": "Sabugos e Peçonhas",
+    "kind": "Profissão",
+    "mark": "Veneno",
+    "text": "Seu veneno causa 1{d} a cada ação do alvo, até ele se curar, resistir ou desmaiar."
+  },
+  {
+    "id": "salve",
+    "name": "Salve-se Quem Puder",
+    "kind": "Profissão",
+    "mark": "Fuga",
+    "text": "Testes para escapar ou fugir usam 2d6, ficando com o melhor. Na fuga, você ganha +1 Movimento só para correr."
+  },
+  {
+    "id": "sorrisao",
+    "name": "Sorrisão, Chapéu na Mão",
+    "kind": "Profissão",
+    "mark": "Comércio",
+    "text": "Compre itens comuns 25% mais barato e venda 25% mais caro. Não vale para itens raros."
+  },
+  {
+    "id": "coruja",
+    "name": "Zói de Coruja",
+    "kind": "Profissão",
+    "mark": "Tradição",
+    "text": "Testes de Tradição para lembrar de algo usam 2d6, ficando com o melhor.",
+    "twoDice": 6
+  }
+]

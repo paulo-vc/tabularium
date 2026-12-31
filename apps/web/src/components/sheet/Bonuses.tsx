@@ -352,6 +352,8 @@ function BonusManager({
   children: (parts: { add: ReactNode; list: ReactNode }) => ReactNode;
 }) {
   const { compiled, bonuses, onChange, newId } = editor;
+  // Os aliados têm o lugar deles na ficha.
+  const listed = bonuses.filter(({ ally }) => !ally);
   // O formulário continua montado enquanto o diálogo fecha (sem piscar outro conteúdo).
   const [form, setForm] = useState<{ bonus: Bonus; isNew: boolean } | null>(null);
   const [open, setOpen] = useState(false);
@@ -394,14 +396,14 @@ function BonusManager({
     </Button>
   );
   const list =
-    bonuses.length === 0 ? (
+    listed.length === 0 ? (
       <p className="text-muted-foreground text-sm">
         Itens mágicos, maldições e bênçãos que mudam um valor da ficha: +2 em Atletismo, +1 no bônus
         de proficiência, −2 em Sabedoria…
       </p>
     ) : (
       <ul aria-label="Bônus da ficha" className="space-y-2">
-        {bonuses.map((bonus) => (
+        {listed.map((bonus) => (
           <BonusRow
             key={bonus.id}
             bonus={bonus}
@@ -471,7 +473,7 @@ export function BonusSection() {
  */
 export function BonusesButton({ editor }: { editor: BonusEditor }) {
   const [open, setOpen] = useState(false);
-  const active = editor.bonuses.filter((b) => b.active).length;
+  const active = editor.bonuses.filter((b) => b.active && !b.ally).length;
   return (
     <>
       <Button

@@ -339,6 +339,7 @@ function PlayerView({
           campaignId={campaign.id}
           initiativeRoll={initiativeRoll}
           codex={codex}
+          values={linked?.values}
           kit={turnKitOf(campaign.templateRef.id)}
         />
         <RollLog campaignId={campaign.id} isGameMaster={false} />

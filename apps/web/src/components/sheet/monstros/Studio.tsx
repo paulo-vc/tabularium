@@ -7,10 +7,13 @@ import {
   type Combatant,
   type Creature,
   type CreatureOrigin,
+  cardsOnTable,
 } from '@tabula/domain';
 import { CopyPlusIcon, PaletteIcon, SearchIcon, Trash2Icon, Undo2Icon } from 'lucide-react';
 import { useCallback, useDeferredValue, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
+import { dealtCard } from '@/components/live/InitiativeCards';
+import { turnKitOf } from '@/components/live/turn-kit';
 import { useServices } from '@/app/services-context';
 import { useDiceSettings } from '@/components/live/use-dice-table';
 import { useLiveSession } from '@/components/live/use-live-session';
@@ -32,8 +35,10 @@ import { EditorFrame } from './EditorFrame';
 import { Encounter, type Line } from './Encounter';
 import { readCreatures, saveCreatures } from './files';
 import './monstros.css';
+import { isPerson } from './person';
+import { PeoplePart } from './PersonParts';
 import { Count, Glyph, Section, type GlyphName } from './parts';
-import type { MonsterSystem, Version } from './system';
+import { MONSTER, type MonsterSystem, type Version } from './system';
 import { themeStyle, useTheme } from './themes';
 import { useEncounter, type Entry } from './use-encounter';
 
@@ -42,6 +47,7 @@ const PARTS = [
   ['galeria', 'Galeria', 'hidra'],
   ['criar', 'Criar', 'dado'],
   ['prontos', 'Prontos', 'bruxa'],
+  ['npcs', 'NPCs', 'humanoide'],
   ['encontro', 'Encontro', 'espadas'],
 ] as const satisfies readonly (readonly [string, string, GlyphName])[];
 type Part = (typeof PARTS)[number][0];
@@ -54,6 +60,8 @@ const plain = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').to
 
 /** A área de monstros do Mestre: criar, usar os prontos, montar o encontro e ir ao combate. */
 export function MonsterStudio({ campaign, system }: { campaign: Campaign; system: MonsterSystem }) {
+  const noun = system.noun ?? MONSTER;
+  const title = noun.many.charAt(0).toUpperCase() + noun.many.slice(1);
   const { campaigns, session, diceTable } = useServices();
   const live = useLiveSession();
   // Com os dados na mesa, o resultado já aparece lá.
@@ -76,6 +84,7 @@ export function MonsterStudio({ campaign, system }: { campaign: Campaign; system
   const onUndo = useCallback((run: (() => void) | undefined) => setUndo(run ? { run } : null), []);
   const file = useRef<HTMLInputElement>(null);
 
+  const cards = turnKitOf(system.template?.id)?.cards;
   const active = live.kind === 'mestre' && live.campaignId === campaign.id;
   const seated = active ? live.players.flatMap(({ sheet }) => (sheet ? [sheet] : [])) : [];
   // Os números do grupo vêm da mesa, até o Mestre escrever outros.
@@ -96,6 +105,9 @@ export function MonsterStudio({ campaign, system }: { campaign: Campaign; system
     [system],
   );
   const own = useMemo(() => mark(campaign.bestiary), [mark, campaign.bestiary]);
+  // Os NPCs têm a parte deles; a galeria fica com os monstros.
+  const { people } = system;
+  const gallery = people ? own.filter(({ creature }) => !isPerson(creature)) : own;
   const ready = useMemo(() => mark(system.template?.bestiary), [mark, system.template]);
   const wanted = plain(useDeferredValue(search));
   const matches = (one: (typeof own)[number]) =>
@@ -157,18 +169,20 @@ export function MonsterStudio({ campaign, system }: { campaign: Campaign; system
       });
     return saved.ok;
   };
-  const toCombat = async () => {
-    if (!active || adding) return;
+  /** Rola a iniciativa de cada um e põe na ordem da mesa. */
+  const toCombat = async (list: readonly Line[]) => {
+    if (!active || adding) return false;
     const already = live.initiative?.combatants.length ?? live.players.length;
+    const count = list.reduce((sum, line) => sum + line.count, 0);
     if (already + count > COMBATANT_LIMIT) {
       toast.error(`O combate aceita até ${COMBATANT_LIMIT} participantes`);
-      return;
+      return false;
     }
     setAdding(true);
     try {
       const created: Combatant[] = [];
-      for (const line of lines) {
-        if (!(await settle(line))) return;
+      for (const line of list) {
+        if (!(await settle(line))) return false;
         const { creature } = line;
         // Se já há "Lobo 1" e "Lobo 2" no combate, os novos seguem do 3.
         const taken = new Set(live.initiative?.combatants.map(({ name }) => name));
@@ -178,19 +192,28 @@ export function MonsterStudio({ campaign, system }: { campaign: Campaign; system
           while (!alone && taken.has(`${creature.name} ${number}`)) number++;
           const name = (alone ? creature.name : `${creature.name} ${number}`).slice(0, 60);
           taken.add(name);
-          const rolled = await session.roll({
-            label: `Iniciativa: ${name}`,
-            expression: system.initiativeDice(creature),
-            secret: true,
-          });
-          if (!rolled.ok) {
+          const mine =
+            cards &&
+            dealtCard(
+              cardsOnTable({ combatants: [...(live.initiative?.combatants ?? []), ...created] }),
+              system.cards?.(creature),
+            );
+          const rolled = mine
+            ? undefined
+            : await session.roll({
+                label: `Iniciativa: ${name}`,
+                expression: system.initiativeDice(creature),
+                secret: true,
+              });
+          if (rolled && !rolled.ok) {
             toast.error('Não foi possível rolar', { description: rolled.error.message });
-            return;
+            return false;
           }
           created.push({
             id: crypto.randomUUID(),
             name,
-            initiative: rolled.value.result.total,
+            initiative: rolled?.value.result.total ?? 0,
+            ...mine,
             kind: 'npc',
             hidden: false,
             hp: { value: creature.hp, max: creature.hp },
@@ -215,15 +238,23 @@ export function MonsterStudio({ campaign, system }: { campaign: Campaign; system
         ),
       );
       if (result.ok) {
-        // Quem já está no combate sai da lista, para não entrar duas vezes.
-        setDraft((now) => ({ ...now, entries: [] }));
         toast.success('No combate', { description: created.map(({ name }) => name).join(', ') });
       } else {
         toast.error('Não foi possível alterar o combate', { description: result.error.message });
       }
+      return result.ok;
     } finally {
       setAdding(false);
     }
+  };
+  /** Um monstro sozinho, direto para a iniciativa. */
+  const fight = async (
+    origin: CreatureOrigin,
+    creature: Creature,
+    kind: Version = 'normal',
+    count = 1,
+  ) => {
+    if (await toCombat([{ origin, id: creature.id, kind, count, creature }])) go('encontro');
   };
   const draw = (grade: string, wantedKind: string) => {
     const pool = ready.filter((one) => !wantedKind || one.kind === wantedKind);
@@ -254,11 +285,14 @@ export function MonsterStudio({ campaign, system }: { campaign: Campaign; system
 
   // ---------- Guardar ----------
 
+  /** Onde a criatura mora: com os NPCs ou com os monstros. */
+  const home = (creature: Creature): Part => (people && isPerson(creature) ? 'npcs' : 'galeria');
+
   /** Guarda no bestiário da campanha e abre no editor. */
   const keep = async (creature: Creature, portrait?: File) => {
     const saved = await campaigns.saveCreature(campaign.id, creature, portrait);
     if (saved.ok) {
-      go('galeria');
+      go(home(creature));
       setEditingId(creature.id);
     } else toast.error('Não foi possível guardar', { description: saved.error.message });
   };
@@ -270,7 +304,7 @@ export function MonsterStudio({ campaign, system }: { campaign: Campaign; system
   const load = async (chosen: File) => {
     const read = readCreatures(await chosen.text(), system.id, system.fromEclipse);
     if (read.length === 0) {
-      toast.error('Não achei monstros deste sistema nesse arquivo');
+      toast.error(`Não achei ${noun.many} deste sistema nesse arquivo`);
       return;
     }
     let done = 0;
@@ -278,7 +312,7 @@ export function MonsterStudio({ campaign, system }: { campaign: Campaign; system
       if ((await campaigns.saveCreature(campaign.id, creature)).ok) done++;
     }
     go('galeria');
-    toast.success(done === 1 ? '1 monstro carregado' : `${done} monstros carregados`, {
+    toast.success(done === 1 ? `1 ${noun.one} carregado` : `${done} ${noun.many} carregados`, {
       ...(done < read.length && {
         description: `${read.length - done} não couberam no bestiário da campanha.`,
       }),
@@ -353,11 +387,11 @@ export function MonsterStudio({ campaign, system }: { campaign: Campaign; system
       >
         <header className="bar">
           <div>
-            <b className="fc block truncate leading-tight">Monstros</b>
+            <b className="fc block truncate leading-tight">{title}</b>
             <span className="dim block truncate text-[.86rem] leading-tight">{system.label}</span>
           </div>
-          <nav aria-label="Monstros">
-            {PARTS.map(([id, label, glyph]) => (
+          <nav aria-label={title}>
+            {PARTS.filter(([id]) => id !== 'npcs' || people).map(([id, label, glyph]) => (
               <button
                 key={id}
                 type="button"
@@ -406,8 +440,11 @@ export function MonsterStudio({ campaign, system }: { campaign: Campaign; system
               campaignId={campaign.id}
               creature={editing}
               onUndo={onUndo}
-              onBack={() => go('galeria')}
+              onBack={() =>
+                go(home(own.find((one) => one.creature.id === editing.id)?.creature ?? editing))
+              }
               onEncounter={() => toEncounter('campanha', editing)}
+              onFight={active ? (creature) => void fight('campanha', creature) : undefined}
               onCopy={(creature, to) => void keep(fresh(adjusted(creature, to)))}
               onRemove={() => setRemoving(editing)}
             />
@@ -417,11 +454,11 @@ export function MonsterStudio({ campaign, system }: { campaign: Campaign; system
             <>
               <div className="mb-5 flex flex-wrap items-center gap-2">
                 <div className="mr-auto">
-                  <h1 className="fd text-[1.6rem] leading-tight">Seus monstros</h1>
+                  <h1 className="fd text-[1.6rem] leading-tight">Seus {noun.many}</h1>
                   <p className="dim">{campaign.name}. Os jogadores não veem.</p>
                 </div>
                 <button type="button" className="b p" onClick={() => go('criar')}>
-                  <Glyph name="dado" /> Criar monstro
+                  <Glyph name="dado" /> Criar {noun.one}
                 </button>
                 <button
                   type="button"
@@ -436,7 +473,7 @@ export function MonsterStudio({ campaign, system }: { campaign: Campaign; system
                   hidden
                   type="file"
                   accept=".json,application/json"
-                  aria-label="Arquivo de monstros"
+                  aria-label={`Arquivo de ${noun.many}`}
                   onChange={(event) => {
                     const [chosen] = event.target.files ?? [];
                     if (chosen) void load(chosen);
@@ -458,13 +495,13 @@ export function MonsterStudio({ campaign, system }: { campaign: Campaign; system
                   </button>
                 )}
               </div>
-              {own.length > 5 && <div className="mb-4 flex flex-wrap gap-2">{filters}</div>}
-              {own.length === 0 && (
+              {gallery.length > 5 && <div className="mb-4 flex flex-wrap gap-2">{filters}</div>}
+              {gallery.length === 0 && (
                 <div className="pan !py-12 text-center">
                   <span className="ac inline-block">
-                    <Glyph name="dragao" size={90} />
+                    <Glyph name={system.empty ?? 'dragao'} size={90} />
                   </span>
-                  <p className="fc mt-2 text-[1.25rem]">Nenhum monstro ainda</p>
+                  <p className="fc mt-2 text-[1.25rem]">Nenhum {noun.one} ainda</p>
                   <p className="dim mb-4">
                     Gere um ao acaso, monte do seu jeito ou comece por um dos {ready.length}{' '}
                     prontos.
@@ -480,7 +517,7 @@ export function MonsterStudio({ campaign, system }: { campaign: Campaign; system
                 </div>
               )}
               <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
-                {(own.length > 5 ? own.filter(matches) : own).map((one) => (
+                {(gallery.length > 5 ? gallery.filter(matches) : gallery).map((one) => (
                   <article key={one.creature.id} className="ge">
                     <Cover
                       system={system}
@@ -508,6 +545,17 @@ export function MonsterStudio({ campaign, system }: { campaign: Campaign; system
                       >
                         Ao encontro
                       </button>
+                      {active && (
+                        <button
+                          type="button"
+                          className="b g s"
+                          disabled={adding}
+                          aria-label={`Pôr ${one.creature.name} no combate`}
+                          onClick={() => void fight('campanha', one.creature)}
+                        >
+                          <Glyph name="espadas" size={18} />
+                        </button>
+                      )}
                       <span className="flex">
                         <button
                           type="button"
@@ -547,6 +595,19 @@ export function MonsterStudio({ campaign, system }: { campaign: Campaign; system
               }
               full={full}
               onKeep={keep}
+              onFight={
+                active
+                  ? async (creature, portrait) => {
+                      const saved = await campaigns.saveCreature(campaign.id, creature, portrait);
+                      if (saved.ok) await fight('campanha', creature);
+                      else {
+                        toast.error('Não foi possível guardar', {
+                          description: saved.error.message,
+                        });
+                      }
+                    }
+                  : undefined
+              }
             />
           )}
 
@@ -557,8 +618,8 @@ export function MonsterStudio({ campaign, system }: { campaign: Campaign; system
                 {found.length === 0 && (
                   <p className="dim py-3">
                     {ready.length === 0
-                      ? 'Esta campanha usa uma versão do sistema sem bestiário. Atualize o sistema para ver os monstros.'
-                      : 'Nenhum monstro com esse filtro.'}
+                      ? 'Esta campanha usa uma versão do sistema sem bestiário. Atualize o sistema para ver os prontos.'
+                      : `Nenhum ${noun.one} com esse filtro.`}
                   </p>
                 )}
                 {found.slice(0, shown).map((one) => (
@@ -608,6 +669,33 @@ export function MonsterStudio({ campaign, system }: { campaign: Campaign; system
             </div>
           )}
 
+          {!editing && part === 'npcs' && people && (
+            <PeoplePart
+              system={system}
+              people={people}
+              campaignId={campaign.id}
+              own={own.map(({ creature }) => creature).filter(isPerson)}
+              full={full}
+              busy={adding}
+              onOpen={setEditingId}
+              onKeep={(creature) => void keep(fresh(creature))}
+              onFight={
+                active
+                  ? (creature) =>
+                      void (async () => {
+                        const one = fresh(creature);
+                        const saved = await campaigns.saveCreature(campaign.id, one);
+                        if (saved.ok) await fight('campanha', one);
+                        else
+                          toast.error('Não foi possível guardar', {
+                            description: saved.error.message,
+                          });
+                      })()
+                  : undefined
+              }
+            />
+          )}
+
           {!editing && part === 'encontro' && (
             <Encounter
               system={system}
@@ -619,7 +707,12 @@ export function MonsterStudio({ campaign, system }: { campaign: Campaign; system
               fromTable={seated.length > 0 && draft.players === null && draft.level === null}
               adding={adding}
               onCount={change}
-              onCombat={() => void toCombat()}
+              onCombat={() =>
+                void toCombat(lines).then((done) => {
+                  // Quem já está no combate sai da lista, para não entrar duas vezes.
+                  if (done) setDraft((now) => ({ ...now, entries: [] }));
+                })
+              }
               onDraw={draw}
               rollFor={rollFor}
               onGallery={() => go('galeria')}
@@ -643,7 +736,7 @@ export function MonsterStudio({ campaign, system }: { campaign: Campaign; system
                 variant="destructive"
                 onClick={() => {
                   if (!removing) return;
-                  if (editingId === removing.id) go('galeria');
+                  if (editingId === removing.id) go(home(removing));
                   void campaigns.removeCreature(campaign.id, removing.id);
                 }}
               >
@@ -698,6 +791,17 @@ export function MonsterStudio({ campaign, system }: { campaign: Campaign; system
               Pôr no encontro
             </button>
           </div>
+          {active && (
+            <button
+              type="button"
+              className="b flex-[1_1_100%]"
+              disabled={adding}
+              onClick={() => void fight('sistema', shownCreature, version, amount)}
+            >
+              <Glyph name="espadas" size={18} /> Pôr no combate com{' '}
+              {cards ? 'a carta puxada' : 'a iniciativa rolada'}
+            </button>
+          )}
         </div>
       </>
     );

@@ -1,0 +1,1099 @@
+/*
+ * Ficha de D&D: a interface do Estúdio de Fichas, com faixas de pontas cortadas, painéis de filete
+ * duplo e os seis atributos em corrente. As cores chegam prontas do tema (`look.ts`). `.dnd` vale na
+ * folha e nas janelas dela, que abrem fora da folha.
+ */
+@import '@fontsource/cabin/latin-500.css';
+@import '@fontsource/cabin/latin-500-italic.css';
+@import '@fontsource/cabin/latin-700.css';
+@import '@fontsource/cinzel/latin-700.css';
+@import '@fontsource/cinzel-decorative/latin-700.css';
+
+@layer components {
+  .dnd {
+    color: var(--ink);
+    font:
+      500 15.5px/1.45 Cabin,
+      system-ui,
+      sans-serif;
+    font-variant-numeric: lining-nums;
+    color-scheme: dark;
+  }
+  .dnd-folha {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    background: radial-gradient(120% 60rem at 50% 0, var(--bg2), transparent 75%), var(--bg);
+  }
+  .dnd-folha::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: url('./textura.webp') 0 0 / 384px;
+    mix-blend-mode: overlay;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .dnd button {
+    cursor: pointer;
+    color: inherit;
+    font: inherit;
+  }
+  .dnd button:disabled {
+    cursor: default;
+    opacity: 0.4;
+  }
+  .dnd :is(input, textarea, select) {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--ln);
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--bg) 70%, transparent);
+    color: var(--ink);
+    font: inherit;
+    padding: 0.4rem 0.6rem;
+  }
+  .dnd input[type='range'] {
+    height: 26px;
+    border-radius: 13px;
+    accent-color: var(--ac);
+    padding: 0;
+  }
+  .dnd input[type='checkbox'] {
+    width: auto;
+  }
+  .dnd textarea {
+    display: block;
+    min-height: 5.5rem;
+    resize: vertical;
+  }
+  .dnd select {
+    appearance: none;
+    background-image:
+      linear-gradient(45deg, transparent 50%, var(--dim) 50%),
+      linear-gradient(135deg, var(--dim) 50%, transparent 50%);
+    background-position:
+      calc(100% - 15px) 52%,
+      calc(100% - 10px) 52%;
+    background-repeat: no-repeat;
+    background-size: 5px 5px;
+    padding-right: 1.7rem;
+    text-overflow: ellipsis;
+  }
+  .dnd option {
+    background: #1a1012;
+    color: #eee;
+  }
+  .dnd :focus-visible {
+    outline: 2px solid var(--ac);
+    outline-offset: 2px;
+  }
+  .dnd ::placeholder {
+    color: color-mix(in srgb, var(--dim) 75%, transparent);
+  }
+  .dnd * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ln2) transparent;
+  }
+  .dnd .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dnd .grid > * {
+    min-width: 0;
+  }
+  .dnd .fd {
+    font-family:
+      Cinzel Decorative,
+      Cinzel,
+      serif;
+    font-weight: 700;
+  }
+  .dnd .fc {
+    font-family: Cinzel, serif;
+    font-weight: 700;
+  }
+  /* O título do sistema (`data-titulos`) não vale aqui: a folha tem a letra dela. */
+  .dnd :is(h1, h2, h3) {
+    font-family: Cinzel, serif !important;
+  }
+  .dnd .dim {
+    color: var(--dim);
+  }
+  .dnd .ac {
+    color: var(--ac);
+  }
+  .dnd .pan {
+    background: color-mix(in srgb, var(--pan) 88%, transparent);
+    position: relative;
+    border: 1px solid var(--ln);
+    box-shadow:
+      inset 0 0 0 3px var(--bg),
+      inset 0 0 0 4px color-mix(in srgb, var(--ln) 65%, transparent);
+    border-radius: 5px;
+    padding: 1rem;
+  }
+  .dnd .fx {
+    isolation: isolate;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 40px;
+    margin-bottom: 0.6rem;
+    padding: 0.25rem 1.6rem;
+    display: flex;
+    position: relative;
+  }
+  .dnd .fx:before,
+  .dnd .fx:after {
+    content: '';
+    z-index: -1;
+    clip-path: polygon(
+      14px 0,
+      calc(100% - 14px) 0,
+      100% 50%,
+      calc(100% - 14px) 100%,
+      14px 100%,
+      0 50%
+    );
+    position: absolute;
+    inset: 0;
+  }
+  .dnd .fx:before {
+    background: var(--ln2);
+  }
+  .dnd .fx:after {
+    background: linear-gradient(var(--pan2), color-mix(in srgb, var(--on) 34%, var(--pan)));
+    inset: 1.5px;
+  }
+  .dnd .fx h2,
+  .dnd .fx h3 {
+    text-align: center;
+    text-wrap: balance;
+    font-size: 1.02rem;
+    line-height: 1.15;
+  }
+  .dnd .fx .end {
+    gap: 0.3rem;
+    display: flex;
+    position: absolute;
+    right: 1.3rem;
+  }
+  .dnd .fx.has {
+    justify-content: flex-start;
+    padding-right: 5.2rem;
+  }
+  .dnd .fx.has h2 {
+    text-align: left;
+  }
+  .dnd .b {
+    border: 1px solid var(--ln2);
+    background: var(--pan2);
+    text-align: center;
+    border-radius: 3px;
+    justify-content: center;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 38px;
+    padding: 0.3rem 0.85rem;
+    font-weight: 700;
+    line-height: 1.15;
+    transition:
+      background 0.15s,
+      border-color 0.15s;
+    display: inline-flex;
+  }
+  .dnd .b:hover:not(:disabled) {
+    border-color: var(--ac);
+    background: color-mix(in srgb, var(--on) 35%, var(--pan2));
+  }
+  .dnd .b.p {
+    background: var(--on);
+    border-color: color-mix(in srgb, var(--on) 60%, var(--ac));
+    color: var(--onk);
+  }
+  .dnd .b.p:hover:not(:disabled) {
+    filter: brightness(1.14);
+  }
+  .dnd .b.s {
+    min-height: 32px;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.92rem;
+  }
+  .dnd .b.g {
+    color: var(--dim);
+    background: 0 0;
+    border-color: #0000;
+  }
+  .dnd .b.g:hover:not(:disabled) {
+    color: var(--ink);
+  }
+  .dnd .b.sel {
+    background: var(--on);
+    border-color: var(--ac);
+    color: var(--onk);
+  }
+  .dnd .ib {
+    width: 34px;
+    height: 34px;
+    color: var(--dim);
+    background: 0 0;
+    border: 1px solid #0000;
+    border-radius: 3px;
+    flex: none;
+    place-items: center;
+    display: inline-grid;
+  }
+  .dnd .ib:hover {
+    color: var(--ink);
+    border-color: var(--ln2);
+  }
+  .dnd .tag {
+    border: 1px solid var(--ln);
+    color: var(--dim);
+    white-space: nowrap;
+    border-radius: 2px;
+    padding: 0.02rem 0.45rem;
+    font-size: 0.84rem;
+    line-height: 1.4;
+    display: inline-block;
+  }
+  .dnd .tag.hot {
+    color: var(--onk);
+    background: var(--on);
+    border-color: var(--on);
+  }
+  .dnd .lk {
+    text-align: left;
+    background: 0 0;
+    border: 0;
+    padding: 0;
+    font-weight: 700;
+  }
+  .dnd .lk:hover {
+    color: var(--ac);
+  }
+  .dnd .lab {
+    color: var(--dim);
+    margin-bottom: 0.2rem;
+    font-size: 0.88rem;
+    display: block;
+  }
+  .dnd .row {
+    border-top: 1px solid color-mix(in srgb, var(--ln) 60%, transparent);
+  }
+  .dnd .row:first-child {
+    border-top: 0;
+  }
+  .dnd .chain {
+    gap: 0.7rem;
+    display: grid;
+    position: relative;
+  }
+  .dnd .chain:before {
+    content: '';
+    border-inline: 1px solid var(--ln2);
+    background: var(--bg);
+    width: 9px;
+    position: absolute;
+    top: 40px;
+    bottom: 40px;
+    left: 101px;
+  }
+  .dnd .abr {
+    grid-template-columns: 70px 62px minmax(0, 1fr);
+    align-items: center;
+    display: grid;
+    position: relative;
+  }
+  .dnd .abb {
+    border: 1.5px solid var(--ln2);
+    background: var(--pan2);
+    height: 80px;
+    box-shadow:
+      inset 0 0 0 3px var(--bg),
+      inset 0 0 0 4px var(--ln);
+    border-radius: 8px;
+    flex-direction: column;
+    align-items: center;
+    padding: 7px 0 0;
+    display: flex;
+    position: relative;
+  }
+  .dnd .abb b {
+    font-size: 1.75rem;
+    line-height: 1.1;
+  }
+  .dnd .abb small {
+    letter-spacing: 0.06em;
+    font-size: 0.86rem;
+    line-height: 1.1;
+  }
+  .dnd .abb i {
+    text-align: center;
+    border: 1.5px solid var(--ln2);
+    background: var(--bg);
+    border-radius: 50%;
+    min-width: 42px;
+    padding: 0 0.4rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1.45;
+    position: absolute;
+    bottom: -9px;
+  }
+  .dnd .svc {
+    border: 1.5px solid var(--ln2);
+    background: var(--bg);
+    width: 54px;
+    height: 54px;
+    box-shadow:
+      inset 0 0 0 3px var(--bg),
+      inset 0 0 0 4px var(--ln);
+    border-radius: 50%;
+    justify-self: center;
+    place-items: center;
+    padding: 0;
+    font-size: 1.15rem;
+    display: grid;
+    position: relative;
+  }
+  .dnd .svc.on {
+    background: color-mix(in srgb, var(--on) 60%, var(--bg));
+    border-color: var(--ac);
+  }
+  .dnd .svc:before,
+  .dnd .svc:after {
+    content: '';
+    border-block: 1px solid var(--ln2);
+    background: var(--bg);
+    width: 6px;
+    height: 9px;
+    margin-top: -5px;
+    position: absolute;
+    top: 50%;
+  }
+  .dnd .svc:before {
+    right: 100%;
+  }
+  .dnd .svc:after {
+    left: 100%;
+  }
+  .dnd .skb {
+    border: 1.5px solid var(--ln);
+    background: color-mix(in srgb, var(--pan) 90%, transparent);
+    border-radius: 8px;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 80px;
+    padding: 0.3rem 0.5rem;
+    display: flex;
+  }
+  .dnd .sk {
+    text-align: left;
+    background: 0 0;
+    border: 0;
+    border-radius: 3px;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 27px;
+    padding: 0 0.2rem;
+    line-height: 1.15;
+    display: flex;
+  }
+  .dnd .sk:hover {
+    background: var(--pan2);
+  }
+  .dnd .dot {
+    border: 1.5px solid var(--ln2);
+    border-radius: 50%;
+    flex: none;
+    width: 13px;
+    height: 13px;
+    position: relative;
+  }
+  .dnd .dot.h {
+    background: linear-gradient(90deg, var(--ac) 50%, transparent 50%);
+  }
+  .dnd .dot.f {
+    background: var(--ac);
+    border-color: var(--ac);
+  }
+  .dnd .dot.e {
+    background: var(--ac);
+    border-color: var(--ac);
+    box-shadow:
+      0 0 0 2px var(--pan),
+      0 0 0 3.5px var(--ac);
+  }
+  .dnd .sk b {
+    text-align: right;
+    min-width: 2.1rem;
+    margin-left: auto;
+  }
+  .dnd .anel {
+    aspect-ratio: 1;
+    width: min(100%, 350px);
+    margin: 0 auto;
+    position: relative;
+  }
+  .dnd .anel > svg.fr {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+  }
+  .dnd .por {
+    border: 2px solid var(--ln2);
+    background: radial-gradient(circle at 50% 35%, var(--pan2), var(--bg));
+    color: var(--ac);
+    border-radius: 50%;
+    place-items: center;
+    padding: 0;
+    display: grid;
+    position: absolute;
+    inset: 29%;
+    overflow: hidden;
+  }
+  .dnd .por img {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+  }
+  .dnd .por svg {
+    width: 72px !important;
+    height: 72px !important;
+  }
+  .dnd .hex {
+    aspect-ratio: 1.12;
+    isolation: isolate;
+    background: 0 0;
+    border: 0;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 27%;
+    padding: 0;
+    line-height: 1;
+    display: flex;
+    position: absolute;
+    transform: translate(-50%, -50%);
+  }
+  .dnd .hex:before,
+  .dnd .hex:after {
+    content: '';
+    z-index: -1;
+    clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+    position: absolute;
+    inset: 0;
+  }
+  .dnd .hex:before {
+    background: var(--ln2);
+  }
+  .dnd .hex:after {
+    background: linear-gradient(var(--pan2), var(--pan));
+    inset: 2px;
+  }
+  .dnd button.hex:hover:before {
+    background: var(--ac);
+  }
+  .dnd .hex b {
+    font-size: 1.5rem;
+    line-height: 1.1;
+  }
+  .dnd .hex small {
+    color: var(--dim);
+    font-size: 0.8rem;
+  }
+  .dnd .hex.big b {
+    font-size: 1.85rem;
+  }
+  .dnd .hex.big:after {
+    background: linear-gradient(color-mix(in srgb, var(--on) 55%, var(--pan)), var(--pan));
+  }
+  .dnd .vb {
+    clip-path: polygon(
+      10px 0,
+      calc(100% - 10px) 0,
+      100% 50%,
+      calc(100% - 10px) 100%,
+      10px 100%,
+      0 50%
+    );
+    background: var(--ln2);
+    height: 30px;
+    position: relative;
+  }
+  .dnd .vb > div {
+    clip-path: inherit;
+    background: var(--bg);
+    position: absolute;
+    inset: 1.5px;
+  }
+  .dnd .vb i {
+    transform-origin: 0;
+    background: linear-gradient(#c2303c, #7c1620);
+    transition: transform 0.35s;
+    position: absolute;
+    inset: 0;
+  }
+  .dnd .vb i.t {
+    opacity: 0.85;
+    background: linear-gradient(#5aa9d8, #2b6f9b);
+    height: 7px;
+  }
+  .dnd .vb span {
+    text-shadow: 0 1px 3px #000;
+    place-items: center;
+    font-weight: 700;
+    display: grid;
+    position: absolute;
+    inset: 0;
+  }
+  .dnd .pip {
+    border: 1.5px solid var(--ln2);
+    background: var(--bg);
+    border-radius: 50%;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    position: relative;
+  }
+  .dnd .pip:after {
+    content: '';
+    background: radial-gradient(
+      circle at 35% 30%,
+      color-mix(in srgb, var(--ac) 65%, #fff),
+      var(--ac) 45%,
+      var(--on)
+    );
+    border-radius: 50%;
+    position: absolute;
+    inset: 3px;
+    opacity: 1;
+    transition:
+      opacity 0.2s,
+      transform 0.2s;
+  }
+  .dnd .pip.u:after {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  .dnd .slot {
+    border: 1px solid var(--ln);
+    background: color-mix(in srgb, var(--pan) 80%, transparent);
+    border-radius: 5px;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    min-width: 62px;
+    padding: 0.5rem 0.3rem;
+    display: flex;
+  }
+  .dnd .slot > b {
+    border: 1.5px solid var(--ln2);
+    border-radius: 50%;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    font-size: 1.05rem;
+    display: grid;
+  }
+  .dnd .gal {
+    background: var(--pan);
+    border: 1px solid var(--ln);
+    border-radius: 6px;
+    flex-direction: column;
+    transition: border-color 0.15s;
+    display: flex;
+    overflow: hidden;
+  }
+  .dnd .gal:hover {
+    border-color: var(--ln2);
+  }
+  .dnd .gal .cap {
+    aspect-ratio: 1.18;
+    text-align: left;
+    width: 100%;
+    color: var(--ac);
+    background: radial-gradient(circle at 50% 36%, var(--pan2), var(--bg));
+    border: 0;
+    place-items: center;
+    padding: 0;
+    display: grid;
+    position: relative;
+    overflow: hidden;
+  }
+  .dnd .gal .cap > svg {
+    margin-bottom: 2.6rem;
+  }
+  .dnd .gal .cap img {
+    object-fit: cover;
+    object-position: 50% 20%;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+  }
+  .dnd .gal .sombra {
+    background: linear-gradient(transparent, var(--bg) 88%);
+    height: 58%;
+    position: absolute;
+    inset: auto 0 0;
+  }
+  .dnd .gal .tx {
+    color: var(--ink);
+    position: absolute;
+    inset: auto 0.9rem 0.55rem;
+  }
+  .dnd .gal .nv {
+    width: 46px;
+    height: 41px;
+    color: var(--onk);
+    background: var(--on);
+    clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+    place-items: center;
+    font-size: 1.1rem;
+    display: grid;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+  }
+  .dnd .bag {
+    flex-direction: column;
+    align-items: center;
+    display: flex;
+    position: relative;
+  }
+  .dnd .bag svg {
+    width: 100%;
+    max-width: 74px;
+    color: var(--ln2);
+  }
+  .dnd .bag input {
+    text-align: center;
+    background: 0 0;
+    border: 0;
+    width: 76%;
+    max-width: 58px;
+    height: 36%;
+    padding: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    position: absolute;
+    top: 38%;
+    left: 50%;
+    transform: translate(-50%);
+  }
+  .dnd .bag small {
+    margin-top: -0.1rem;
+    font-weight: 700;
+  }
+  .dnd .smk {
+    border: 1.5px solid var(--sc);
+    background: color-mix(in srgb, var(--sc) 13%, var(--bg));
+    border-radius: 50%;
+    flex: none;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    display: inline-grid;
+    color: var(--sc);
+  }
+  .dnd .bar {
+    z-index: 30;
+    background: var(--bg);
+    border-bottom: 1px solid var(--ln);
+    position: sticky;
+    top: 0;
+  }
+  .dnd .tab {
+    color: var(--dim);
+    white-space: nowrap;
+    background: 0 0;
+    border: 0;
+    border-bottom: 2px solid #0000;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 0.8rem;
+    font-weight: 700;
+    display: flex;
+  }
+  .dnd .tab:hover {
+    color: var(--ink);
+  }
+  .dnd .tab.on {
+    color: var(--ink);
+    border-color: var(--ac);
+  }
+  .dnd .nav {
+    display: none;
+  }
+  .dnd .mbg {
+    z-index: 60;
+    background: #000000b8;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    display: flex;
+    position: fixed;
+    inset: 0;
+  }
+  .dnd .mod {
+    background: var(--pan);
+    border: 1px solid var(--ln2);
+    border-radius: 6px;
+    flex-direction: column;
+    width: 100%;
+    max-height: min(92dvh, 900px);
+    display: flex;
+    overflow: hidden;
+  }
+  .dnd .mod > header {
+    border-bottom: 1px solid var(--ln);
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 0.6rem 0.6rem 1.1rem;
+    display: flex;
+  }
+  .dnd .mod > header h2 {
+    flex: 1;
+    font-size: 1.12rem;
+    line-height: 1.2;
+  }
+  .dnd .mod > .bd {
+    overscroll-behavior: contain;
+    flex: 1;
+    padding: 1.1rem;
+    overflow: auto;
+  }
+  .dnd .mod > footer {
+    border-top: 1px solid var(--ln);
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding: 0.7rem 1.1rem;
+    display: flex;
+  }
+  .dnd .opt {
+    text-align: left;
+    border: 1px solid var(--ln);
+    background: var(--pan2);
+    border-radius: 4px;
+    align-items: flex-start;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    line-height: 1.35;
+    display: flex;
+  }
+  .dnd .opt.criar {
+    border-style: dashed;
+    border-color: var(--ln2);
+  }
+  .dnd .opt:hover {
+    border-color: var(--ln2);
+  }
+  .dnd .opt.sel {
+    border-color: var(--ac);
+    background: color-mix(in srgb, var(--on) 38%, var(--pan2));
+  }
+  .dnd .rc {
+    z-index: 70;
+    background: var(--pan2);
+    border: 1px solid var(--rc, var(--ln2));
+    border-radius: 6px;
+    align-items: center;
+    gap: 0.9rem;
+    width: min(430px, 100% - 1.2rem);
+    padding: 0.75rem 0.8rem;
+    display: flex;
+    position: fixed;
+    bottom: 1.2rem;
+    left: 50%;
+    transform: translate(-50%);
+    box-shadow: 0 10px 34px #000;
+  }
+  .dnd .rc .n {
+    width: 66px;
+    height: 66px;
+    color: var(--ink);
+    flex: none;
+    place-items: center;
+    font-size: 1.55rem;
+    display: grid;
+    position: relative;
+  }
+  .dnd .rc .n svg {
+    color: var(--rc, var(--on));
+    opacity: 0.4;
+    position: absolute;
+    inset: 0;
+  }
+  .dnd .rc .n b {
+    text-shadow: 0 1px 4px #000;
+    position: relative;
+  }
+  .dnd .toast {
+    pointer-events: none;
+    z-index: 80;
+    background: var(--on);
+    max-width: calc(100% - 2rem);
+    color: var(--onk);
+    border-radius: 4px;
+    padding: 0.6rem 1.1rem;
+    font-weight: 700;
+    position: fixed;
+    top: 3.7rem;
+    left: 50%;
+    transform: translate(-50%);
+    box-shadow: 0 8px 24px #000;
+  }
+  .dnd .tb {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.95rem;
+  }
+  .dnd .tb th {
+    text-align: left;
+    color: var(--dim);
+    border-bottom: 1px solid var(--ln2);
+    padding: 0.3rem 0.5rem;
+    font-weight: 700;
+  }
+  .dnd .tb td {
+    border-bottom: 1px solid color-mix(in srgb, var(--ln) 50%, transparent);
+    padding: 0.3rem 0.5rem;
+    vertical-align: top;
+  }
+  .dnd .todo {
+    text-align: left;
+    background: 0 0;
+    border: 0;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    min-height: 38px;
+    padding: 0.4rem 0.2rem;
+    line-height: 1.2;
+    display: flex;
+  }
+  .dnd .todo:before {
+    content: '';
+    border: 1.5px solid var(--ac);
+    flex: none;
+    width: 9px;
+    height: 9px;
+    transform: rotate(45deg);
+  }
+  .dnd .todo:hover {
+    color: var(--ac);
+  }
+  @media (pointer: coarse) {
+    .dnd .b,
+    .dnd .b.s {
+      min-height: 44px;
+    }
+    .dnd .ib {
+      width: 44px;
+      height: 44px;
+    }
+    .dnd .sk {
+      min-height: 38px;
+    }
+    .dnd .pip {
+      width: 30px;
+      height: 30px;
+    }
+    .dnd .todo {
+      min-height: 46px;
+    }
+    .dnd input,
+    .dnd select,
+    .dnd textarea {
+      min-height: 44px;
+      font-size: 16px;
+    }
+    .dnd .bag input,
+    .dnd input[type='checkbox'] {
+      min-height: 0;
+    }
+  }
+  @media (max-width: 820px) {
+    /* A barra de baixo avisa a altura: o chat e a música sobem, e a página abre espaço. */
+    html:has(.dnd .nav) {
+      --barra-polegar: calc(61px + env(safe-area-inset-bottom));
+    }
+    .dnd .deskt {
+      display: none !important;
+    }
+    .dnd .nav {
+      z-index: 40;
+      background: var(--pan);
+      border-top: 1px solid var(--ln2);
+      padding-bottom: env(safe-area-inset-bottom);
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      display: grid;
+      position: fixed;
+      inset: auto 0 0;
+    }
+    .dnd .nav button {
+      height: 60px;
+      color: var(--dim);
+      background: 0 0;
+      border: 0;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2px;
+      padding: 0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+    }
+    .dnd .nav button.on {
+      color: var(--ink);
+      box-shadow: inset 0 2px var(--ac);
+    }
+    .dnd .nav button.on svg {
+      color: var(--ac);
+    }
+    .dnd .rc {
+      bottom: calc(70px + env(safe-area-inset-bottom));
+    }
+    .dnd .mbg {
+      align-items: flex-end;
+      padding: 0;
+    }
+    .dnd .mod {
+      border-width: 1px 0 0;
+      border-radius: 10px 10px 0 0;
+      max-height: 94dvh;
+    }
+    .dnd .mod > .bd {
+      padding: 0.9rem;
+    }
+    .dnd .pan {
+      padding: 0.85rem;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .dnd .rc .n b {
+      animation: 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) rl;
+    }
+    @keyframes rl {
+      0% {
+        opacity: 0;
+        transform: rotate(-40deg) scale(0.4);
+      }
+    }
+  }
+}
+@layer components {
+  .dnd .rc {
+    pointer-events: auto;
+  }
+  .dnd .rc[data-vinte] {
+    --rc: #e8b93f;
+  }
+  /* Com uma janela aberta, o resultado sobe para não cobrir os botões dela. */
+  body:has(.dnd .mbg) .dnd .rc {
+    top: 0.8rem;
+    bottom: auto;
+  }
+}
+@layer components {
+  .dnd .passo {
+    flex: 1;
+    height: 9px;
+    border: 0;
+    background: var(--ln);
+    clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
+    padding: 0;
+  }
+  .dnd .passo[data-feito] {
+    background: var(--ac);
+  }
+}
+/* As colunas de cada aba. */
+@layer components {
+  .dnd :is(.ficha-colunas, .colunas, .lado) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 1.5rem;
+  }
+  .dnd :is(.ficha-colunas, .colunas, .lado) > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    min-width: 0;
+  }
+  /* No celular, a vida e a defesa vêm antes dos atributos. */
+  .dnd .ficha-colunas > :nth-child(2) {
+    order: -1;
+  }
+  @media (min-width: 1024px) {
+    .dnd :is(.ficha-colunas, .colunas) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .dnd .ficha-colunas > :nth-child(2) {
+      order: 0;
+    }
+    .dnd :is(.ficha-colunas, .colunas) > :nth-child(3) {
+      grid-column: 1 / -1;
+    }
+    .dnd .lado {
+      grid-template-columns: minmax(0, 1fr) 330px;
+    }
+    .dnd .lado.largo {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    }
+  }
+  @media (min-width: 1280px) {
+    .dnd .ficha-colunas {
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.05fr) minmax(0, 0.93fr);
+    }
+    .dnd .colunas {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .dnd :is(.ficha-colunas, .colunas) > :nth-child(3) {
+      grid-column: auto;
+    }
+  }
+  .dnd .duas {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.25rem 1rem;
+  }
+  .dnd .aberto {
+    margin-top: 0.5rem;
+    border-radius: 4px;
+    background: var(--pan2);
+    padding: 0.75rem;
+  }
+  .dnd .tb tr[data-aqui] {
+    background: color-mix(in srgb, var(--on) 40%, transparent);
+  }
+  .dnd .turno {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    padding: 0.7rem 0.9rem;
+  }
+  .dnd .turno p {
+    flex: 1 1 12rem;
+  }
+  @media (max-width: 1279px) {
+    .dnd .tab .nome {
+      display: none;
+    }
+  }
+}

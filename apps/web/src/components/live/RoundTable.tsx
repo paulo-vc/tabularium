@@ -92,6 +92,15 @@ interface Seat {
   hp: { field: FieldOf<'resource'>; current: number; max: number | undefined } | null;
 }
 
+/**
+ * Zerou, caiu. Menos no recurso que nasce em zero e não tem máximo na definição: esse conta
+ * para cima (o Estresse), e zero é o melhor que ele pode estar.
+ */
+export function isSpent(hp: Seat['hp']): boolean {
+  if (!hp || hp.max === undefined || hp.current > 0) return false;
+  return hp.field.max !== undefined || hp.field.default !== 0;
+}
+
 /** O primeiro recurso em destaque (em geral, a vida), para a barrinha do lugar. */
 export function firstResource(
   compiled: CompiledTemplate | undefined,
@@ -123,7 +132,7 @@ function seatOf(
   const hp = firstResource(compiled, player);
   const graves = compiled && player.sheet ? graveConditions(compiled, player.sheet.values) : [];
   const onTurn = tracker?.phase === 'combate' && tracker.activeId === player.sheetId;
-  const fell = graves.length > 0 || (hp !== null && hp.max !== undefined && hp.current <= 0);
+  const fell = graves.length > 0 || isSpent(hp);
   const state: SeatState = !player.online
     ? 'offline'
     : fell

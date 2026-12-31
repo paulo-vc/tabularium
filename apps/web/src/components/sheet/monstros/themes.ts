@@ -70,6 +70,28 @@ export const ECLIPSE_THEMES: readonly Theme[] = [
   theme('vazio', 'Vazio', '#000000 #0a0a0a #141414 #2e2e2e #f2f2f2 #8a8a8a #ffffff #000000'),
 ];
 /** As cores do espaço, para o Vácuo. */
+/** Os temas do faroeste, tirados das paisagens da ficha de Sacramento. */
+export const WESTERN_THEMES: readonly Theme[] = [
+  theme('saloon', 'Saloon', '#140d08 #1e140d #2a1d13 #4a3524 #f0e2c4 #b39c78 #d9a04a #1a1006'),
+  theme('poeira', 'Poeira', '#1a110a #261a10 #342417 #573f28 #f3e6cd #bda37c #e0803c #1a0d05'),
+  theme(
+    'sangue-seco',
+    'Sangue seco',
+    '#130a08 #1d100d #291814 #4c2a23 #f1dfd2 #b08d80 #d2553c #160603',
+  ),
+  theme('cova', 'Cova rasa', '#0d0f0d #151915 #1e241e #363f35 #e3e6d8 #98a08d #b9c26a #10130a'),
+  theme(
+    'noite',
+    'Noite no sertão',
+    '#0b0f17 #121824 #1a2333 #2f3d54 #e2e6ee #8f9bb0 #e3b45c #171006',
+  ),
+  theme(
+    'cartaz',
+    'Cartaz de procurado',
+    '#b59a6b #dcc79b #cbb383 #9a7f52 #20150c #5a452c #7c1f16 #f8ecd2',
+    true,
+  ),
+];
 export const SPACE_THEMES: readonly Theme[] = [
   theme('fosforo', 'Fósforo', '#060f0c #0b1814 #112520 #234038 #dcf0ea #86a79d #8fe0cf #05120e'),
   theme('nave', 'Nave-mãe', '#0b0d0f #14181b #1d2327 #363f45 #e4eaec #94a0a6 #f2b84b #171006'),

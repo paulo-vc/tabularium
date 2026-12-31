@@ -2,6 +2,9 @@ import 'fake-indexeddb/auto';
 import type { SystemTemplate } from '@tabula/domain';
 import { TabulaDatabase } from '@tabula/storage';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import cthulhu from '../../../../packages/templates/community/chamado-de-cthulhu.json';
+import oblivio from '../../../../packages/templates/community/oblivio.json';
+import segundaOrdem from '../../../../packages/templates/community/segunda-ordem.json';
 import { slugify } from './files';
 import { createServices, type Services } from './services';
 import { copyName } from './sheets';
@@ -201,5 +204,88 @@ describe('utilitários', () => {
   it('copyName respeita o limite de 100 caracteres', () => {
     expect(copyName('a'.repeat(100))).toHaveLength(100);
     expect(copyName('a'.repeat(100)).endsWith(' (cópia)')).toBe(true);
+  });
+});
+
+describe('arquivo da ficha avulsa "Segunda Ordem"', () => {
+  const file = JSON.stringify({
+    app: 'segunda-ordem',
+    v: 1,
+    fichas: [
+      { t: 'a', nome: 'Ana', at: { f: 8 }, pv: 5, pvM: 12 },
+      { t: 'a', nome: 'Beto' },
+      { t: 'c', nome: 'Bicho' },
+    ],
+  });
+
+  it('pede o sistema antes', async () => {
+    const result = await services.files.import(file);
+    expect(result).toMatchObject({ ok: false, issues: [{ code: 'template-ausente' }] });
+  });
+
+  it('cria uma ficha por personagem, com os valores', async () => {
+    await services.files.installTemplate(segundaOrdem as SystemTemplate);
+    const result = await services.files.import(file);
+    expect(result).toMatchObject({ ok: true, kind: 'sheet', total: 2 });
+    const sheets = await services.sheetRepository.list();
+    expect(sheets.map((sheet) => sheet.name).sort()).toEqual(['Ana', 'Beto']);
+    const ana = sheets.find((sheet) => sheet.name === 'Ana');
+    expect(ana?.values).toMatchObject({ fisico: 'd8', pv: { current: 5, max: 12 } });
+  });
+});
+
+describe('arquivo da ficha avulsa "Chamado de Cthulhu"', () => {
+  const file = JSON.stringify({
+    app: 'investigador',
+    v: 1,
+    fichas: [
+      { sis: 'coc', nome: 'Rute', amb: 'a20', oc: 'Médico', a: { con: 60, tam: 60 }, pv: 7 },
+      { sis: 'coc', nome: 'Davi' },
+    ],
+    mesa: { oc: [{ n: 'Faroleiro', f: 'edu', sk: [], cr: [9, 30] }] },
+  });
+
+  it('pede o sistema antes', async () => {
+    const result = await services.files.import(file);
+    expect(result).toMatchObject({ ok: false, issues: [{ code: 'template-ausente' }] });
+  });
+
+  it('cria uma ficha por personagem, com os valores, e guarda as criações', async () => {
+    await services.files.installTemplate(cthulhu as SystemTemplate);
+    const result = await services.files.import(file);
+    expect(result).toMatchObject({ ok: true, kind: 'sheet', total: 2 });
+    const sheets = await services.sheetRepository.list();
+    const rute = sheets.find((sheet) => sheet.name === 'Rute');
+    expect(rute?.values).toMatchObject({
+      con: 60,
+      ocupacao: 'Médico',
+      pv: { current: 7, max: 12 },
+    });
+    const [kept] = await services.device.listKept('chamado-de-cthulhu:criado');
+    expect(kept?.[1]).toContain('Faroleiro');
+  });
+});
+
+describe('arquivo da ficha avulsa "Oblívio"', () => {
+  it('cria a ficha com os valores que a página guarda em texto', async () => {
+    await services.files.installTemplate(oblivio as SystemTemplate);
+    const result = await services.files.import(
+      JSON.stringify({
+        nome: 'Ísis',
+        papel: 'quem_cuida',
+        carne: '3',
+        fuga: '2',
+        estresse: { torso: { c: 2, m: 6 } },
+        habsel: {},
+        conh: {},
+        inv: [{ n: 'Lança', t: 2, eq: true, img: 'eq_lanca.png' }],
+      }),
+    );
+    expect(result).toMatchObject({ ok: true, kind: 'sheet' });
+    const [sheet] = await services.sheetRepository.list();
+    expect(sheet).toMatchObject({
+      name: 'Ísis',
+      values: { papel: 'Quem Cuida', carne: 3, prontidao: 2, estresse: { current: 2 } },
+    });
   });
 });

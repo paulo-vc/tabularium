@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { initials, seatPositions } from './RoundTable';
+import { initials, isSpent, seatPositions } from './RoundTable';
 
 describe('lugares da mesa redonda', () => {
   it('um jogador fica no alto; dois, um de cada lado', () => {
@@ -38,5 +38,25 @@ describe('iniciais do medalhão', () => {
     expect(initials('Rui de Matos')).toBe('RM');
     expect(initials('Lia')).toBe('LI');
     expect(initials('  ')).toBe('?');
+  });
+});
+
+describe('quem caiu', () => {
+  const field = { id: 'x', key: 'x', label: 'X', type: 'resource' as const };
+
+  it('vida zerada caiu; sem máximo conhecido, não dá para dizer', () => {
+    expect(isSpent({ field, current: 0, max: 10 })).toBe(true);
+    expect(isSpent({ field, current: 3, max: 10 })).toBe(false);
+    expect(isSpent({ field, current: 0, max: undefined })).toBe(false);
+    expect(isSpent(null)).toBe(false);
+  });
+
+  it('o que conta para cima, como o Estresse, em zero está ótimo', () => {
+    expect(isSpent({ field: { ...field, default: 0 }, current: 0, max: 15 })).toBe(false);
+  });
+
+  it('vida com máximo calculado cai em zero, mesmo nascendo em zero', () => {
+    const max = { kind: 'formula' } as never;
+    expect(isSpent({ field: { ...field, default: 0, max }, current: 0, max: 15 })).toBe(true);
   });
 });
