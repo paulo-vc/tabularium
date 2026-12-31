@@ -1,0 +1,188 @@
+[
+  {
+    "id": "fuga",
+    "name": "Fuga",
+    "motto": "Você escapou de alguém poderoso e há um bom preço pela sua cabeça.",
+    "steps": [
+      {
+        "text": "Use a fama de procurado para ajudar a gangue",
+        "times": 1
+      },
+      {
+        "text": "Meta a gangue em encrenca por ser procurado",
+        "times": 3
+      },
+      {
+        "text": "Abra mão de algo ou alguém que ama para seguir livre",
+        "times": 1
+      },
+      {
+        "text": "Livre-se do pior caçador de recompensas no seu rastro",
+        "times": 1
+      },
+      {
+        "text": "Junte o dinheiro que cobre o preço da sua cabeça",
+        "times": 1
+      },
+      {
+        "text": "Deixe de ser procurado: pague ou acerte com a lei",
+        "times": 1
+      }
+    ]
+  },
+  {
+    "id": "vinganca",
+    "name": "Vingança",
+    "motto": "Alguém destruiu o que era seu e vai pagar por isso.",
+    "steps": [
+      {
+        "text": "Meta a gangue em encrenca por causa da vingança",
+        "times": 3
+      },
+      {
+        "text": "Ache e ajude a última vítima do seu alvo",
+        "times": 1
+      },
+      {
+        "text": "Vá ao último lugar onde o alvo foi visto",
+        "times": 1
+      },
+      {
+        "text": "Resolva outro estrago que o alvo deixou pelo caminho",
+        "times": 1
+      },
+      {
+        "text": "Descubra onde o alvo está e chame para o duelo",
+        "times": 1
+      },
+      {
+        "text": "Vença o duelo e feche a conta",
+        "times": 1
+      }
+    ]
+  },
+  {
+    "id": "divida",
+    "name": "Dívida",
+    "motto": "Você deve a gente poderosa. Ou paga em dinheiro, ou com a vida.",
+    "steps": [
+      {
+        "text": "Esconda dinheiro da gangue para pagar a dívida",
+        "times": 1
+      },
+      {
+        "text": "Meta a gangue em encrenca por causa da dívida",
+        "times": 3
+      },
+      {
+        "text": "Pegue um trabalho que paga muito e arrisca mais ainda",
+        "times": 1
+      },
+      {
+        "text": "Junte metade do valor ou consiga um desconto",
+        "times": 1
+      },
+      {
+        "text": "Roube ou engane quem você ama para completar o dinheiro",
+        "times": 1
+      },
+      {
+        "text": "Pague a dívida",
+        "times": 1
+      }
+    ]
+  },
+  {
+    "id": "remorso",
+    "name": "Remorso",
+    "motto": "Você fez algo imperdoável contra os seus.",
+    "steps": [
+      {
+        "text": "Adote uma proibição como castigo, como não matar ou não roubar",
+        "times": 1
+      },
+      {
+        "text": "Meta a gangue em encrenca por causa do remorso",
+        "times": 3
+      },
+      {
+        "text": "Reencontre quem você feriu e preste um serviço importante",
+        "times": 1
+      },
+      {
+        "text": "Ache um jeito de compensar o que fez",
+        "times": 1
+      },
+      {
+        "text": "Sacrifique algo que importa para ganhar o perdão",
+        "times": 1
+      },
+      {
+        "text": "Faça as pazes com o passado",
+        "times": 1
+      }
+    ]
+  },
+  {
+    "id": "recomeco",
+    "name": "Recomeço",
+    "motto": "Você já foi grande. Largou tudo e perdeu a honra.",
+    "steps": [
+      {
+        "text": "Mostre à gangue que ainda serve para alguma coisa",
+        "times": 1
+      },
+      {
+        "text": "Encontre alguém que se lembre da sua fama",
+        "times": 1
+      },
+      {
+        "text": "Aprenda pelo menos 2 habilidades novas",
+        "times": 2
+      },
+      {
+        "text": "Meta a gangue em encrenca pela busca do recomeço",
+        "times": 3
+      },
+      {
+        "text": "Repita façanhas à altura das antigas",
+        "times": 2
+      },
+      {
+        "text": "Recupere a honra e a glória de antes",
+        "times": 1
+      }
+    ]
+  },
+  {
+    "id": "ambicao",
+    "name": "Ambição",
+    "motto": "Você vai ser o maior que já pisou no Oeste.",
+    "steps": [
+      {
+        "text": "Enfrente três rivais do seu ramo",
+        "times": 3
+      },
+      {
+        "text": "Meta a gangue em encrenca por causa da ambição",
+        "times": 3
+      },
+      {
+        "text": "Faça três grandes nomes conhecerem o seu",
+        "times": 3
+      },
+      {
+        "text": "Perca alguém importante por causa da ambição. Não pode ser o primeiro passo",
+        "times": 1
+      },
+      {
+        "text": "Faça amizade com um rival que quer o mesmo que você",
+        "times": 1
+      },
+      {
+        "text": "Vença a disputa final e tome o posto",
+        "times": 1
+      }
+    ]
+  }
+]

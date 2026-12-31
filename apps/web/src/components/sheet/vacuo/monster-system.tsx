@@ -9,6 +9,7 @@ import {
   Text,
   type GlyphName,
 } from '../monstros/parts';
+import { SPACE_CAST } from './cast';
 import type { EditorProps, MonsterSystem } from '../monstros/system';
 import { SPACE_THEMES } from '../monstros/themes';
 import { useFields } from '../monstros/use-fields';
@@ -434,6 +435,22 @@ export const vacuoMonsters = (template: SystemTemplate | undefined): MonsterSyst
   randomName,
   generate: (wish) => writeMonster(generateMonster(wish)),
   blank: (wish) => writeMonster(blankMonster(wish)),
+  people: {
+    cast: SPACE_CAST,
+    kind: 'Gente',
+    levels: [1, 2, 3],
+    make: (wish, random, story) => {
+      const monster = generateMonster(wish, random);
+      return writeMonster({
+        ...monster,
+        // São de bicho, mesmo quando o papel na luta é o mesmo.
+        abilities: monster.abilities.filter(
+          ({ name }) => name !== 'Não devia existir' && name !== 'Casca fechada',
+        ),
+        story,
+      });
+    },
+  },
   encounter: {
     level: false,
     grades: DANGERS.map(([name]) => name),

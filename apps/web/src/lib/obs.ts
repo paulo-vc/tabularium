@@ -35,6 +35,7 @@ export interface ObsTurn {
   id: string;
   name: string;
   initiative: number;
+  card?: string | undefined;
   active: boolean;
 }
 
@@ -62,10 +63,11 @@ export function obsTurns(tracker: Tracker | null): ObsTurn[] {
   const { combatants, activeId } = publicView(tracker);
   const active = combatants.findIndex((combatant) => combatant.id === activeId);
   const start = Math.max(0, Math.min(active - 2, combatants.length - TURNS_SHOWN));
-  return combatants.slice(start, start + TURNS_SHOWN).map(({ id, name, initiative }) => ({
+  return combatants.slice(start, start + TURNS_SHOWN).map(({ id, name, initiative, card }) => ({
     id,
     name,
     initiative,
+    ...(card && { card }),
     active: id === activeId,
   }));
 }

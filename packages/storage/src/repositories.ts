@@ -250,6 +250,8 @@ export class DexieSessionStateRepository implements SessionStateRepository {
 
 const DEVICE_ID_KEY = 'deviceId';
 const DISPLAY_NAME_KEY = 'displayName';
+/** O que as fichas próprias guardam no aparelho. */
+const KEPT_PREFIX = 'guardado:';
 const SOUND_SETTINGS_KEY = 'sons';
 
 export class DexieDeviceRepository implements DeviceRepository {
@@ -290,6 +292,21 @@ export class DexieDeviceRepository implements DeviceRepository {
       throw new InvalidDataError('Preferências de som inválidas', zodIssues(parsed.error.issues));
     }
     await this.db.settings.put({ key: SOUND_SETTINGS_KEY, value: parsed.data });
+  }
+
+  async listKept(prefix: string): Promise<[key: string, value: string][]> {
+    const found = await this.db.settings
+      .where('key')
+      .startsWith(KEPT_PREFIX + prefix)
+      .toArray();
+    return found.flatMap(({ key, value }) =>
+      typeof value === 'string' ? [[key.slice(KEPT_PREFIX.length), value] as [string, string]] : [],
+    );
+  }
+
+  async setKept(key: string, value: string | null): Promise<void> {
+    if (value === null) await this.db.settings.delete(KEPT_PREFIX + key);
+    else await this.db.settings.put({ key: KEPT_PREFIX + key, value });
   }
 }
 

@@ -1,0 +1,1328 @@
+[
+  {
+    "id": "barbaro",
+    "name": "Bárbaro",
+    "english": "Barbarian",
+    "text": "Luta movido pela fúria. Aguenta e bate como ninguém.",
+    "main": "Força e Constituição",
+    "die": 12,
+    "saves": ["for", "con"],
+    "skillCount": 2,
+    "skills": ["animais", "atletismo", "intimidacao", "natureza", "percepcao", "sobrevivencia"],
+    "proficiencies": [
+      "light-armor",
+      "medium-armor",
+      "shields",
+      "simple-weapons",
+      "martial-weapons"
+    ],
+    "multiclass": ["shields", "simple-weapons", "martial-weapons"],
+    "requires": [["for"]],
+    "order": ["for", "con", "des", "sab", "car", "int"],
+    "subclassName": "Caminho Primitivo",
+    "subclassLevel": 3,
+    "boosts": [4, 8, 12, 16, 19],
+    "table": [
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0], "rages": 2, "rageDamage": 2 },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0], "rages": 2, "rageDamage": 2 },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0], "rages": 3, "rageDamage": 2 },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0], "rages": 3, "rageDamage": 2 },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0], "rages": 3, "rageDamage": 2 },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0], "rages": 4, "rageDamage": 2 },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0], "rages": 4, "rageDamage": 2 },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0], "rages": 4, "rageDamage": 2 },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0], "rages": 4, "rageDamage": 3 },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0], "rages": 4, "rageDamage": 3 },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0], "rages": 4, "rageDamage": 3 },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0], "rages": 5, "rageDamage": 3 },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0], "rages": 5, "rageDamage": 3 },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0], "rages": 5, "rageDamage": 3 },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0], "rages": 5, "rageDamage": 3 },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0], "rages": 5, "rageDamage": 4 },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0], "rages": 6, "rageDamage": 4 },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0], "rages": 6, "rageDamage": 4 },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0], "rages": 6, "rageDamage": 4 },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0], "rages": 9999, "rageDamage": 4 }
+    ],
+    "features": [
+      {
+        "level": 1,
+        "name": "Fúria",
+        "text": "Ação bônus, por 1 minuto. Sem armadura pesada: vantagem em testes e resistências de Força, dano extra corpo a corpo com Força e resistência a contundente, cortante e perfurante. Não conjura nem se concentra. Acaba antes se você cair inconsciente ou passar um turno sem atacar um inimigo nem sofrer dano. Recupera os usos em descanso longo."
+      },
+      {
+        "level": 1,
+        "name": "Defesa sem Armadura",
+        "text": "Sem armadura, sua CA é 10 + Destreza + Constituição. Pode usar escudo."
+      },
+      {
+        "level": 2,
+        "name": "Ataque Descuidado",
+        "text": "No primeiro ataque do turno, você pode ter vantagem nos ataques corpo a corpo com Força neste turno. Em troca, ataques contra você têm vantagem até seu próximo turno."
+      },
+      {
+        "level": 2,
+        "name": "Sentido de Perigo",
+        "text": "Vantagem em resistências de Destreza contra o que você vê, como armadilhas e magias. Não vale cego, surdo ou incapacitado."
+      },
+      { "level": 5, "name": "Ataque Extra", "text": "Você ataca duas vezes na ação de Atacar." },
+      {
+        "level": 5,
+        "name": "Movimento Rápido",
+        "text": "+3 m de deslocamento sem armadura pesada."
+      },
+      {
+        "level": 7,
+        "name": "Instinto Selvagem",
+        "text": "Vantagem na iniciativa. Se for surpreendido e não estiver incapacitado, age normalmente se entrar em fúria primeiro."
+      },
+      {
+        "level": 9,
+        "name": "Crítico Brutal",
+        "text": "No acerto crítico corpo a corpo, role 1 dado de dano da arma a mais. São 2 no 13º nível e 3 no 17º."
+      },
+      {
+        "level": 11,
+        "name": "Fúria Implacável",
+        "text": "Em fúria, ao cair a 0 PV sem morrer, faça resistência de Constituição CD 10 para ficar com 1 PV. A CD sobe 5 a cada uso e volta a 10 num descanso."
+      },
+      {
+        "level": 15,
+        "name": "Fúria Persistente",
+        "text": "Sua fúria só acaba antes se você cair inconsciente ou quiser."
+      },
+      {
+        "level": 18,
+        "name": "Força Indomável",
+        "text": "Se um teste de Força der menos que o seu valor de Força, use o valor."
+      },
+      {
+        "level": 20,
+        "name": "Campeão Primitivo",
+        "text": "Força e Constituição sobem 4, com máximo de 24. Suas fúrias viram ilimitadas."
+      }
+    ],
+    "starting": {
+      "always": [
+        ["explorers-pack", 1],
+        ["javelin", 4]
+      ],
+      "choices": [
+        [[["greataxe", 1]], [["?m", 1]]],
+        [[["handaxe", 2]], [["?s", 1]]]
+      ]
+    }
+  },
+  {
+    "id": "bardo",
+    "name": "Bardo",
+    "english": "Bard",
+    "text": "Música que vira magia. Ajuda o grupo e se vira em tudo.",
+    "main": "Carisma e Destreza",
+    "die": 8,
+    "saves": ["des", "car"],
+    "skillCount": 3,
+    "skills": [
+      "acrobacia",
+      "animais",
+      "arcanismo",
+      "atletismo",
+      "enganacao",
+      "historia",
+      "intuicao",
+      "intimidacao",
+      "investigacao",
+      "medicina",
+      "natureza",
+      "percepcao",
+      "atuacao",
+      "persuasao",
+      "religiao",
+      "prestidigitacao",
+      "furtividade",
+      "sobrevivencia"
+    ],
+    "proficiencies": [
+      "light-armor",
+      "simple-weapons",
+      "longswords",
+      "rapiers",
+      "shortswords",
+      "hand-crossbows"
+    ],
+    "multiclass": ["light-armor"],
+    "requires": [["car"]],
+    "order": ["car", "des", "con", "sab", "int", "for"],
+    "casting": "car",
+    "mode": "conhece",
+    "subclassName": "Colégio de Bardo",
+    "subclassLevel": 3,
+    "boosts": [4, 8, 12, 16, 19],
+    "table": [
+      { "slots": [2, 0, 0, 0, 0, 0, 0, 0, 0], "cantrips": 2, "known": 4 },
+      { "slots": [3, 0, 0, 0, 0, 0, 0, 0, 0], "cantrips": 2, "known": 5 },
+      { "slots": [4, 2, 0, 0, 0, 0, 0, 0, 0], "cantrips": 2, "known": 6 },
+      { "slots": [4, 3, 0, 0, 0, 0, 0, 0, 0], "cantrips": 3, "known": 7 },
+      { "slots": [4, 3, 2, 0, 0, 0, 0, 0, 0], "cantrips": 3, "known": 8 },
+      { "slots": [4, 3, 3, 0, 0, 0, 0, 0, 0], "cantrips": 3, "known": 9 },
+      { "slots": [4, 3, 3, 1, 0, 0, 0, 0, 0], "cantrips": 3, "known": 10 },
+      { "slots": [4, 3, 3, 2, 0, 0, 0, 0, 0], "cantrips": 3, "known": 11 },
+      { "slots": [4, 3, 3, 3, 1, 0, 0, 0, 0], "cantrips": 3, "known": 12 },
+      { "slots": [4, 3, 3, 3, 2, 0, 0, 0, 0], "cantrips": 4, "known": 14 },
+      { "slots": [4, 3, 3, 3, 2, 1, 0, 0, 0], "cantrips": 4, "known": 15 },
+      { "slots": [4, 3, 3, 3, 2, 1, 0, 0, 0], "cantrips": 4, "known": 15 },
+      { "slots": [4, 3, 3, 3, 2, 1, 1, 0, 0], "cantrips": 4, "known": 16 },
+      { "slots": [4, 3, 3, 3, 2, 1, 1, 0, 0], "cantrips": 4, "known": 18 },
+      { "slots": [4, 3, 3, 3, 2, 1, 1, 1, 0], "cantrips": 4, "known": 19 },
+      { "slots": [4, 3, 3, 3, 2, 1, 1, 1, 0], "cantrips": 4, "known": 19 },
+      { "slots": [4, 3, 3, 3, 2, 1, 1, 1, 1], "cantrips": 4, "known": 20 },
+      { "slots": [4, 3, 3, 3, 3, 1, 1, 1, 1], "cantrips": 4, "known": 22 },
+      { "slots": [4, 3, 3, 3, 3, 2, 1, 1, 1], "cantrips": 4, "known": 22 },
+      { "slots": [4, 3, 3, 3, 3, 2, 2, 1, 1], "cantrips": 4, "known": 22 }
+    ],
+    "features": [
+      {
+        "level": 1,
+        "name": "Conjuração",
+        "text": "Você conjura magias de bardo com Carisma. Conhece um número fixo delas e pode trocar uma a cada nível. Um instrumento serve de foco. Conjura como ritual as que conhece e permitem."
+      },
+      {
+        "level": 1,
+        "name": "Inspiração de Bardo",
+        "text": "Ação bônus: outra criatura a até 18 m que ouve você ganha um dado. Em até 10 minutos, ela o soma a um teste, ataque ou resistência, depois de ver o d20. O dado é d6, d8 no 5º nível, d10 no 10º e d12 no 15º. Usos iguais ao seu Carisma por descanso longo."
+      },
+      {
+        "level": 2,
+        "name": "Pau pra Toda Obra",
+        "text": "Some metade da proficiência em testes de atributo que ainda não a usam."
+      },
+      {
+        "level": 2,
+        "name": "Canção do Descanso",
+        "text": "Num descanso curto, quem ouve sua música e gasta Dado de Vida recupera 1d6 PV a mais. É d8 no 9º nível, d10 no 13º e d12 no 17º."
+      },
+      {
+        "level": 3,
+        "name": "Especialização",
+        "text": "Escolha duas perícias em que é proficiente: a proficiência nelas dobra. Mais duas no 10º nível."
+      },
+      {
+        "level": 5,
+        "name": "Fonte de Inspiração",
+        "text": "Você recupera a Inspiração de Bardo também em descanso curto."
+      },
+      {
+        "level": 6,
+        "name": "Contraencanto",
+        "text": "Com uma ação, até o fim do seu próximo turno, você e aliados a até 9 m que ouvem têm vantagem contra amedrontado e enfeitiçado."
+      },
+      {
+        "level": 10,
+        "name": "Segredos Mágicos",
+        "text": "Aprenda duas magias de qualquer classe, de um círculo que você conjura. Contam como de bardo. Mais duas no 14º nível e no 18º."
+      },
+      {
+        "level": 20,
+        "name": "Inspiração Superior",
+        "text": "Ao rolar iniciativa sem nenhum uso de Inspiração, você recupera um."
+      }
+    ],
+    "starting": {
+      "always": [
+        ["leather-armor", 1],
+        ["dagger", 1]
+      ],
+      "choices": [
+        [[["rapier", 1]], [["longsword", 1]], [["?s", 1]]],
+        [[["diplomats-pack", 1]], [["entertainers-pack", 1]]],
+        [
+          [["lute", 1]],
+          [["lyre", 1]],
+          [["flute", 1]],
+          [["drum", 1]],
+          [["viol", 1]],
+          [["horn", 1]],
+          [["bagpipes", 1]],
+          [["pan-flute", 1]],
+          [["shawm", 1]],
+          [["dulcimer", 1]]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "clerigo",
+    "name": "Clérigo",
+    "english": "Cleric",
+    "text": "Canal do poder de um deus. Cura, protege e pune.",
+    "main": "Sabedoria e Constituição",
+    "die": 8,
+    "saves": ["sab", "car"],
+    "skillCount": 2,
+    "skills": ["historia", "intuicao", "medicina", "persuasao", "religiao"],
+    "proficiencies": ["light-armor", "medium-armor", "shields", "simple-weapons"],
+    "multiclass": ["light-armor", "medium-armor", "shields"],
+    "requires": [["sab"]],
+    "order": ["sab", "con", "for", "car", "des", "int"],
+    "casting": "sab",
+    "mode": "prepara",
+    "subclassName": "Domínio Divino",
+    "subclassLevel": 1,
+    "boosts": [4, 8, 12, 16, 19],
+    "table": [
+      { "slots": [2, 0, 0, 0, 0, 0, 0, 0, 0], "cantrips": 3 },
+      { "slots": [3, 0, 0, 0, 0, 0, 0, 0, 0], "cantrips": 3 },
+      { "slots": [4, 2, 0, 0, 0, 0, 0, 0, 0], "cantrips": 3 },
+      { "slots": [4, 3, 0, 0, 0, 0, 0, 0, 0], "cantrips": 4 },
+      { "slots": [4, 3, 2, 0, 0, 0, 0, 0, 0], "cantrips": 4 },
+      { "slots": [4, 3, 3, 0, 0, 0, 0, 0, 0], "cantrips": 4 },
+      { "slots": [4, 3, 3, 1, 0, 0, 0, 0, 0], "cantrips": 4 },
+      { "slots": [4, 3, 3, 2, 0, 0, 0, 0, 0], "cantrips": 4 },
+      { "slots": [4, 3, 3, 3, 1, 0, 0, 0, 0], "cantrips": 4 },
+      { "slots": [4, 3, 3, 3, 2, 0, 0, 0, 0], "cantrips": 5 },
+      { "slots": [4, 3, 3, 3, 2, 1, 0, 0, 0], "cantrips": 5 },
+      { "slots": [4, 3, 3, 3, 2, 1, 0, 0, 0], "cantrips": 5 },
+      { "slots": [4, 3, 3, 3, 2, 1, 1, 0, 0], "cantrips": 5 },
+      { "slots": [4, 3, 3, 3, 2, 1, 1, 0, 0], "cantrips": 5 },
+      { "slots": [4, 3, 3, 3, 2, 1, 1, 1, 0], "cantrips": 5 },
+      { "slots": [4, 3, 3, 3, 2, 1, 1, 1, 0], "cantrips": 5 },
+      { "slots": [4, 3, 3, 3, 2, 1, 1, 1, 1], "cantrips": 5 },
+      { "slots": [4, 3, 3, 3, 3, 1, 1, 1, 1], "cantrips": 5 },
+      { "slots": [4, 3, 3, 3, 3, 2, 1, 1, 1], "cantrips": 5 },
+      { "slots": [4, 3, 3, 3, 3, 2, 2, 1, 1], "cantrips": 5 }
+    ],
+    "features": [
+      {
+        "level": 1,
+        "name": "Conjuração",
+        "text": "Você conjura magias de clérigo com Sabedoria. Todo dia prepara nível + Sabedoria magias da lista, sem contar as do domínio. O símbolo sagrado é o foco. Conjura como ritual as que preparou e permitem."
+      },
+      {
+        "level": 1,
+        "name": "Magias de Domínio",
+        "text": "As magias do seu domínio ficam sempre preparadas e não contam no limite."
+      },
+      {
+        "level": 2,
+        "name": "Canalizar Divindade",
+        "text": "Uma vez por descanso curto ou longo, use um efeito: Expulsar Mortos-Vivos ou o do seu domínio. São 2 usos no 6º nível e 3 no 18º."
+      },
+      {
+        "level": 2,
+        "name": "Expulsar Mortos-Vivos",
+        "text": "Canalizar Divindade, 1 ação: morto-vivo a até 9 m que vê ou ouve você faz resistência de Sabedoria. Se falhar, foge de você por 1 minuto ou até sofrer dano."
+      },
+      {
+        "level": 5,
+        "name": "Destruir Mortos-Vivos",
+        "text": "Quem falha contra Expulsar é destruído se o ND for baixo: 1/2 no 5º nível, 1 no 8º, 2 no 11º, 3 no 14º e 4 no 17º."
+      },
+      {
+        "level": 10,
+        "name": "Intervenção Divina",
+        "text": "Com uma ação, peça ajuda à divindade e role d100. Se der seu nível de clérigo ou menos, ela intervém, e você só pode pedir de novo em 7 dias. Se não, tente depois de um descanso longo."
+      },
+      {
+        "level": 20,
+        "name": "Intervenção Divina Aprimorada",
+        "text": "Seu pedido funciona sozinho, sem rolar."
+      }
+    ],
+    "starting": {
+      "always": [["shield", 1]],
+      "choices": [
+        [[["mace", 1]], [["warhammer", 1]]],
+        [[["scale-mail", 1]], [["leather-armor", 1]], [["chain-mail", 1]]],
+        [
+          [
+            ["crossbow-light", 1],
+            ["crossbow-bolt", 20]
+          ],
+          [["?s", 1]]
+        ],
+        [[["priests-pack", 1]], [["explorers-pack", 1]]],
+        [[["amulet", 1]], [["emblem", 1]], [["reliquary", 1]]]
+      ]
+    }
+  },
+  {
+    "id": "druida",
+    "name": "Druida",
+    "english": "Druid",
+    "text": "Guardião da natureza que vira fera.",
+    "main": "Sabedoria e Constituição",
+    "die": 8,
+    "saves": ["int", "sab"],
+    "skillCount": 2,
+    "skills": [
+      "arcanismo",
+      "animais",
+      "intuicao",
+      "medicina",
+      "natureza",
+      "percepcao",
+      "religiao",
+      "sobrevivencia"
+    ],
+    "proficiencies": [
+      "light-armor",
+      "medium-armor",
+      "shields",
+      "clubs",
+      "daggers",
+      "javelins",
+      "maces",
+      "quarterstaffs",
+      "sickles",
+      "spears",
+      "darts",
+      "slings",
+      "scimitars",
+      "herbalism-kit"
+    ],
+    "multiclass": ["light-armor", "medium-armor", "shields"],
+    "requires": [["sab"]],
+    "order": ["sab", "con", "des", "int", "car", "for"],
+    "casting": "sab",
+    "mode": "prepara",
+    "subclassName": "Círculo Druídico",
+    "subclassLevel": 2,
+    "boosts": [4, 8, 12, 16, 19],
+    "table": [
+      { "slots": [2, 0, 0, 0, 0, 0, 0, 0, 0], "cantrips": 2 },
+      { "slots": [3, 0, 0, 0, 0, 0, 0, 0, 0], "cantrips": 2 },
+      { "slots": [4, 2, 0, 0, 0, 0, 0, 0, 0], "cantrips": 2 },
+      { "slots": [4, 3, 0, 0, 0, 0, 0, 0, 0], "cantrips": 3 },
+      { "slots": [4, 3, 2, 0, 0, 0, 0, 0, 0], "cantrips": 3 },
+      { "slots": [4, 3, 3, 0, 0, 0, 0, 0, 0], "cantrips": 3 },
+      { "slots": [4, 3, 3, 1, 0, 0, 0, 0, 0], "cantrips": 3 },
+      { "slots": [4, 3, 3, 2, 0, 0, 0, 0, 0], "cantrips": 3 },
+      { "slots": [4, 3, 3, 3, 1, 0, 0, 0, 0], "cantrips": 3 },
+      { "slots": [4, 3, 3, 3, 2, 0, 0, 0, 0], "cantrips": 4 },
+      { "slots": [4, 3, 3, 3, 2, 1, 0, 0, 0], "cantrips": 4 },
+      { "slots": [4, 3, 3, 3, 2, 1, 0, 0, 0], "cantrips": 4 },
+      { "slots": [4, 3, 3, 3, 2, 1, 1, 0, 0], "cantrips": 4 },
+      { "slots": [4, 3, 3, 3, 2, 1, 1, 0, 0], "cantrips": 4 },
+      { "slots": [4, 3, 3, 3, 2, 1, 1, 1, 0], "cantrips": 4 },
+      { "slots": [4, 3, 3, 3, 2, 1, 1, 1, 0], "cantrips": 4 },
+      { "slots": [4, 3, 3, 3, 2, 1, 1, 1, 1], "cantrips": 4 },
+      { "slots": [4, 3, 3, 3, 3, 1, 1, 1, 1], "cantrips": 4 },
+      { "slots": [4, 3, 3, 3, 3, 2, 1, 1, 1], "cantrips": 4 },
+      { "slots": [4, 3, 3, 3, 3, 2, 2, 1, 1], "cantrips": 4 }
+    ],
+    "features": [
+      {
+        "level": 1,
+        "name": "Conjuração",
+        "text": "Você conjura magias de druida com Sabedoria. Todo dia prepara nível + Sabedoria magias da lista. Um foco druídico serve de foco. Conjura como ritual as que preparou e permitem."
+      },
+      {
+        "level": 1,
+        "name": "Druídico",
+        "text": "Você fala a língua secreta dos druidas e deixa mensagens escondidas. Quem não a conhece só nota com Sabedoria (Percepção) CD 15 e não decifra sem magia."
+      },
+      {
+        "level": 2,
+        "name": "Forma Selvagem",
+        "text": "Com uma ação, vire uma besta que já viu, por metade do nível de druida em horas. ND até 1/4 sem nadar nem voar; no 4º nível, 1/2 sem voar; no 8º, ND 1. Usa as estatísticas dela, mas mantém Inteligência, Sabedoria e Carisma. Ganha os PV da besta; com 0, volta e o dano que sobrou passa. Não conjura, mas mantém concentração. 2 usos por descanso curto ou longo."
+      },
+      { "level": 18, "name": "Corpo Atemporal", "text": "Você envelhece 1 ano a cada 10." },
+      {
+        "level": 18,
+        "name": "Magias de Besta",
+        "text": "Em Forma Selvagem, você conjura magias com gestos e voz, menos as que pedem material."
+      },
+      {
+        "level": 20,
+        "name": "Arquidruida",
+        "text": "Forma Selvagem ilimitada. Suas magias dispensam voz, gestos e materiais sem custo, também em forma de besta."
+      }
+    ],
+    "starting": {
+      "always": [
+        ["leather-armor", 1],
+        ["explorers-pack", 1]
+      ],
+      "choices": [
+        [[["shield", 1]], [["?s", 1]]],
+        [[["scimitar", 1]], [["?s", 1]]],
+        [[["sprig-of-mistletoe", 1]], [["totem", 1]], [["wooden-staff", 1]], [["yew-wand", 1]]]
+      ]
+    }
+  },
+  {
+    "id": "guerreiro",
+    "name": "Guerreiro",
+    "english": "Fighter",
+    "text": "Mestre das armas e armaduras. O que mais ataca.",
+    "main": "Força ou Destreza e Constituição",
+    "die": 10,
+    "saves": ["for", "con"],
+    "skillCount": 2,
+    "skills": [
+      "acrobacia",
+      "animais",
+      "atletismo",
+      "historia",
+      "intuicao",
+      "intimidacao",
+      "percepcao",
+      "sobrevivencia"
+    ],
+    "proficiencies": ["all-armor", "shields", "simple-weapons", "martial-weapons"],
+    "multiclass": ["light-armor", "medium-armor", "shields", "simple-weapons", "martial-weapons"],
+    "requires": [["for", "des"]],
+    "order": ["for", "con", "des", "sab", "car", "int"],
+    "subclassName": "Arquétipo Marcial",
+    "subclassLevel": 3,
+    "boosts": [4, 6, 8, 12, 14, 16, 19],
+    "table": [
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] }
+    ],
+    "features": [
+      { "level": 1, "name": "Estilo de Luta", "text": "Você se especializa num jeito de lutar." },
+      {
+        "level": 1,
+        "name": "Retomar o Fôlego",
+        "text": "Ação bônus: recupere 1d10 + seu nível de guerreiro em PV. Uma vez por descanso curto ou longo."
+      },
+      {
+        "level": 2,
+        "name": "Surto de Ação",
+        "text": "No seu turno, ganhe uma ação a mais. Uma vez por descanso curto ou longo; duas a partir do 17º nível, uma por turno."
+      },
+      {
+        "level": 5,
+        "name": "Ataque Extra",
+        "text": "Você ataca duas vezes na ação de Atacar. São três no 11º nível e quatro no 20º."
+      },
+      {
+        "level": 9,
+        "name": "Indomável",
+        "text": "Role de novo uma resistência que falhou e use o novo resultado. Uma vez por descanso longo; duas no 13º nível e três no 17º."
+      }
+    ],
+    "starting": {
+      "always": [],
+      "choices": [
+        [
+          [["chain-mail", 1]],
+          [
+            ["leather-armor", 1],
+            ["longbow", 1],
+            ["arrow", 20]
+          ]
+        ],
+        [
+          [
+            ["?m", 1],
+            ["shield", 1]
+          ],
+          [
+            ["?m", 1],
+            ["?m", 1]
+          ]
+        ],
+        [
+          [
+            ["crossbow-light", 1],
+            ["crossbow-bolt", 20]
+          ],
+          [["handaxe", 2]]
+        ],
+        [[["dungeoneers-pack", 1]], [["explorers-pack", 1]]]
+      ]
+    }
+  },
+  {
+    "id": "monge",
+    "name": "Monge",
+    "english": "Monk",
+    "text": "Arte marcial e energia interior. Rápido e difícil de acertar.",
+    "main": "Destreza e Sabedoria",
+    "die": 8,
+    "saves": ["for", "des"],
+    "skillCount": 2,
+    "skills": ["acrobacia", "atletismo", "historia", "intuicao", "religiao", "furtividade"],
+    "proficiencies": ["simple-weapons", "shortswords"],
+    "multiclass": ["simple-weapons", "shortswords"],
+    "requires": [["des"], ["sab"]],
+    "order": ["des", "sab", "con", "for", "int", "car"],
+    "subclassName": "Tradição Monástica",
+    "subclassLevel": 3,
+    "boosts": [4, 8, 12, 16, 19],
+    "table": [
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] }
+    ],
+    "features": [
+      {
+        "level": 1,
+        "name": "Defesa sem Armadura",
+        "text": "Sem armadura nem escudo, sua CA é 10 + Destreza + Sabedoria."
+      },
+      {
+        "level": 1,
+        "name": "Artes Marciais",
+        "text": "Desarmado ou com arma de monge, sem armadura nem escudo: pode usar Destreza no ataque e no dano, o dado vira d4 (d6 no 5º nível, d8 no 11º, d10 no 17º), e quando Ataca pode dar um golpe desarmado com ação bônus."
+      },
+      {
+        "level": 2,
+        "name": "Chi",
+        "text": "Você tem pontos de chi iguais ao nível de monge, que voltam em descanso curto ou longo. A CD do chi é 8 + proficiência + Sabedoria."
+      },
+      {
+        "level": 2,
+        "name": "Rajada de Golpes",
+        "text": "1 chi: depois de Atacar, dois golpes desarmados com ação bônus."
+      },
+      { "level": 2, "name": "Defesa Paciente", "text": "1 chi: Esquivar com ação bônus." },
+      {
+        "level": 2,
+        "name": "Passo do Vento",
+        "text": "1 chi: Desengajar ou Disparar com ação bônus, e o salto dobra no turno."
+      },
+      {
+        "level": 2,
+        "name": "Movimento sem Armadura",
+        "text": "Deslocamento extra sem armadura nem escudo: 3 m, 4,5 m no 6º nível, 6 m no 10º, 7,5 m no 14º e 9 m no 18º. No 9º nível, você corre por paredes e sobre líquidos no seu turno."
+      },
+      {
+        "level": 3,
+        "name": "Defletir Projéteis",
+        "text": "Reação: reduza o dano de um ataque à distância com arma em 1d10 + Destreza + nível de monge. Se zerar, você pega o projétil e, com 1 chi, o devolve num ataque (6/18 m)."
+      },
+      {
+        "level": 4,
+        "name": "Queda Lenta",
+        "text": "Reação: reduza o dano de queda em 5 vezes o nível de monge."
+      },
+      { "level": 5, "name": "Ataque Extra", "text": "Você ataca duas vezes na ação de Atacar." },
+      {
+        "level": 5,
+        "name": "Golpe Atordoante",
+        "text": "1 chi ao acertar com arma corpo a corpo: resistência de Constituição ou o alvo fica atordoado até o fim do seu próximo turno."
+      },
+      {
+        "level": 6,
+        "name": "Golpes de Chi",
+        "text": "Seus golpes desarmados contam como mágicos."
+      },
+      {
+        "level": 7,
+        "name": "Evasão",
+        "text": "Em efeitos de área com resistência de Destreza para metade do dano, você não sofre nada se passar e metade se falhar."
+      },
+      {
+        "level": 7,
+        "name": "Mente Tranquila",
+        "text": "Com uma ação, acabe com um efeito que o deixa enfeitiçado ou amedrontado."
+      },
+      { "level": 10, "name": "Pureza de Corpo", "text": "Imune a doença e veneno." },
+      {
+        "level": 13,
+        "name": "Idioma do Sol e da Lua",
+        "text": "Você entende todas as línguas faladas, e quem sabe alguma língua o entende."
+      },
+      {
+        "level": 14,
+        "name": "Alma de Diamante",
+        "text": "Proficiência em todas as resistências. Com 1 chi, role de novo uma que falhou."
+      },
+      {
+        "level": 15,
+        "name": "Corpo Atemporal",
+        "text": "Você não sofre com a velhice nem envelhece por magia, e não precisa comer nem beber."
+      },
+      {
+        "level": 18,
+        "name": "Corpo Vazio",
+        "text": "4 chi: invisível por 1 minuto, com resistência a tudo menos força. 8 chi: Projeção Astral, só você, sem materiais."
+      },
+      {
+        "level": 20,
+        "name": "Aperfeiçoamento",
+        "text": "Ao rolar iniciativa sem chi, recupere 4 pontos."
+      }
+    ],
+    "starting": {
+      "always": [["dart", 10]],
+      "choices": [
+        [[["shortsword", 1]], [["?s", 1]]],
+        [[["dungeoneers-pack", 1]], [["explorers-pack", 1]]]
+      ]
+    }
+  },
+  {
+    "id": "paladino",
+    "name": "Paladino",
+    "english": "Paladin",
+    "text": "Guerreiro sagrado preso a um juramento.",
+    "main": "Força e Carisma",
+    "die": 10,
+    "saves": ["sab", "car"],
+    "skillCount": 2,
+    "skills": ["atletismo", "intuicao", "intimidacao", "medicina", "persuasao", "religiao"],
+    "proficiencies": ["all-armor", "shields", "simple-weapons", "martial-weapons"],
+    "multiclass": ["light-armor", "medium-armor", "shields", "simple-weapons", "martial-weapons"],
+    "requires": [["for"], ["car"]],
+    "order": ["for", "car", "con", "sab", "des", "int"],
+    "casting": "car",
+    "mode": "prepara",
+    "subclassName": "Juramento Sagrado",
+    "subclassLevel": 3,
+    "boosts": [4, 8, 12, 16, 19],
+    "table": [
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [2, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [3, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [3, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [4, 2, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [4, 2, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [4, 3, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [4, 3, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [4, 3, 2, 0, 0, 0, 0, 0, 0] },
+      { "slots": [4, 3, 2, 0, 0, 0, 0, 0, 0] },
+      { "slots": [4, 3, 3, 0, 0, 0, 0, 0, 0] },
+      { "slots": [4, 3, 3, 0, 0, 0, 0, 0, 0] },
+      { "slots": [4, 3, 3, 1, 0, 0, 0, 0, 0] },
+      { "slots": [4, 3, 3, 1, 0, 0, 0, 0, 0] },
+      { "slots": [4, 3, 3, 2, 0, 0, 0, 0, 0] },
+      { "slots": [4, 3, 3, 2, 0, 0, 0, 0, 0] },
+      { "slots": [4, 3, 3, 3, 1, 0, 0, 0, 0] },
+      { "slots": [4, 3, 3, 3, 1, 0, 0, 0, 0] },
+      { "slots": [4, 3, 3, 3, 2, 0, 0, 0, 0] },
+      { "slots": [4, 3, 3, 3, 2, 0, 0, 0, 0] }
+    ],
+    "features": [
+      {
+        "level": 1,
+        "name": "Sentido Divino",
+        "text": "Com uma ação, até o fim do seu próximo turno, sinta celestiais, ínferos e mortos-vivos a até 18 m, sem cobertura total, e lugares consagrados ou profanados. 1 + Carisma usos por descanso longo."
+      },
+      {
+        "level": 1,
+        "name": "Cura pelas Mãos",
+        "text": "Você tem 5 PV de cura por nível de paladino, que voltam em descanso longo. Com uma ação e um toque, use quantos quiser, ou 5 para curar uma doença ou veneno. Não vale para mortos-vivos nem constructos."
+      },
+      { "level": 2, "name": "Estilo de Luta", "text": "Você se especializa num jeito de lutar." },
+      {
+        "level": 2,
+        "name": "Conjuração",
+        "text": "Você conjura magias de paladino com Carisma. Todo dia prepara metade do nível + Carisma magias da lista. O símbolo sagrado é o foco."
+      },
+      {
+        "level": 2,
+        "name": "Destruição Divina",
+        "text": "Ao acertar corpo a corpo, gaste um espaço de magia: mais 2d8 radiante, e 1d8 por círculo acima do 1º, até 5d8. Contra ínfero ou morto-vivo, mais 1d8."
+      },
+      { "level": 3, "name": "Saúde Divina", "text": "Imune a doenças." },
+      {
+        "level": 3,
+        "name": "Magias de Juramento",
+        "text": "As magias do seu juramento ficam sempre preparadas e não contam no limite."
+      },
+      {
+        "level": 3,
+        "name": "Canalizar Divindade",
+        "text": "Uma vez por descanso curto ou longo, use um dos efeitos do seu juramento."
+      },
+      { "level": 5, "name": "Ataque Extra", "text": "Você ataca duas vezes na ação de Atacar." },
+      {
+        "level": 6,
+        "name": "Aura de Proteção",
+        "text": "Você e aliados a até 3 m somam seu Carisma (mínimo +1) em resistências, se você estiver consciente. No 18º nível, 9 m."
+      },
+      {
+        "level": 10,
+        "name": "Aura de Coragem",
+        "text": "Você e aliados a até 3 m não podem ser amedrontados, se você estiver consciente. No 18º nível, 9 m."
+      },
+      {
+        "level": 11,
+        "name": "Destruição Divina Aprimorada",
+        "text": "Todo acerto corpo a corpo com arma causa mais 1d8 radiante."
+      },
+      {
+        "level": 14,
+        "name": "Toque Purificador",
+        "text": "Com uma ação, acabe com uma magia em você ou em quem tocar e aceitar. Usos iguais ao Carisma (mínimo 1) por descanso longo."
+      }
+    ],
+    "starting": {
+      "always": [["chain-mail", 1]],
+      "choices": [
+        [
+          [
+            ["?m", 1],
+            ["shield", 1]
+          ],
+          [
+            ["?m", 1],
+            ["?m", 1]
+          ]
+        ],
+        [[["javelin", 5]], [["?s", 1]]],
+        [[["priests-pack", 1]], [["explorers-pack", 1]]],
+        [[["amulet", 1]], [["emblem", 1]], [["reliquary", 1]]]
+      ]
+    }
+  },
+  {
+    "id": "patrulheiro",
+    "name": "Patrulheiro",
+    "english": "Ranger",
+    "text": "Caçador da fronteira, com arma e magia da natureza.",
+    "main": "Destreza e Sabedoria",
+    "die": 10,
+    "saves": ["for", "des"],
+    "skillCount": 3,
+    "skills": [
+      "animais",
+      "atletismo",
+      "intuicao",
+      "investigacao",
+      "natureza",
+      "percepcao",
+      "furtividade",
+      "sobrevivencia"
+    ],
+    "proficiencies": [
+      "light-armor",
+      "medium-armor",
+      "shields",
+      "simple-weapons",
+      "martial-weapons"
+    ],
+    "multiclass": ["light-armor", "medium-armor", "shields", "simple-weapons", "martial-weapons"],
+    "requires": [["des"], ["sab"]],
+    "order": ["des", "sab", "con", "for", "int", "car"],
+    "casting": "sab",
+    "mode": "conhece",
+    "subclassName": "Conclave",
+    "subclassLevel": 3,
+    "boosts": [4, 8, 12, 16, 19],
+    "table": [
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [2, 0, 0, 0, 0, 0, 0, 0, 0], "known": 2 },
+      { "slots": [3, 0, 0, 0, 0, 0, 0, 0, 0], "known": 3 },
+      { "slots": [3, 0, 0, 0, 0, 0, 0, 0, 0], "known": 3 },
+      { "slots": [4, 2, 0, 0, 0, 0, 0, 0, 0], "known": 4 },
+      { "slots": [4, 2, 0, 0, 0, 0, 0, 0, 0], "known": 4 },
+      { "slots": [4, 3, 0, 0, 0, 0, 0, 0, 0], "known": 5 },
+      { "slots": [4, 3, 0, 0, 0, 0, 0, 0, 0], "known": 5 },
+      { "slots": [4, 3, 2, 0, 0, 0, 0, 0, 0], "known": 6 },
+      { "slots": [4, 3, 2, 0, 0, 0, 0, 0, 0], "known": 6 },
+      { "slots": [4, 3, 3, 0, 0, 0, 0, 0, 0], "known": 7 },
+      { "slots": [4, 3, 3, 0, 0, 0, 0, 0, 0], "known": 7 },
+      { "slots": [4, 3, 3, 1, 0, 0, 0, 0, 0], "known": 8 },
+      { "slots": [4, 3, 3, 1, 0, 0, 0, 0, 0], "known": 8 },
+      { "slots": [4, 3, 3, 2, 0, 0, 0, 0, 0], "known": 9 },
+      { "slots": [4, 3, 3, 2, 0, 0, 0, 0, 0], "known": 9 },
+      { "slots": [4, 3, 3, 3, 1, 0, 0, 0, 0], "known": 10 },
+      { "slots": [4, 3, 3, 3, 1, 0, 0, 0, 0], "known": 10 },
+      { "slots": [4, 3, 3, 3, 2, 0, 0, 0, 0], "known": 11 },
+      { "slots": [4, 3, 3, 3, 2, 0, 0, 0, 0], "known": 11 }
+    ],
+    "features": [
+      {
+        "level": 1,
+        "name": "Inimigo Favorito",
+        "text": "Escolha um tipo de inimigo, ou duas raças humanoides: vantagem em Sobrevivência para rastreá-lo e em Inteligência para lembrar dele, e uma língua dele. Mais um no 6º nível e no 14º."
+      },
+      {
+        "level": 1,
+        "name": "Explorador Natural",
+        "text": "Escolha um terreno: proficiência dobrada em testes de Inteligência e Sabedoria ligados a ele. Em viagem de 1 hora ou mais, o grupo não se perde por meios comuns, terreno difícil não atrasa, você fica atento fazendo outra coisa, acha o dobro de comida e rastreia com detalhes. Mais um no 6º nível e no 10º."
+      },
+      { "level": 2, "name": "Estilo de Luta", "text": "Você se especializa num jeito de lutar." },
+      {
+        "level": 2,
+        "name": "Conjuração",
+        "text": "Você conjura magias de patrulheiro com Sabedoria. Conhece um número fixo delas e pode trocar uma a cada nível."
+      },
+      {
+        "level": 3,
+        "name": "Percepção Primitiva",
+        "text": "Com uma ação e um espaço de magia, por 1 minuto por círculo, sinta se há aberração, celestial, dragão, elemental, fada, ínfero ou morto-vivo a até 1,5 km (10 km no terreno favorito). Não diz onde nem quantos."
+      },
+      { "level": 5, "name": "Ataque Extra", "text": "Você ataca duas vezes na ação de Atacar." },
+      {
+        "level": 8,
+        "name": "Passo da Terra",
+        "text": "Terreno difícil comum não custa movimento extra, e plantas não o ferem nem atrasam. Vantagem em resistências contra plantas mágicas que prendem."
+      },
+      {
+        "level": 10,
+        "name": "Esconder-se à Plena Vista",
+        "text": "Com 1 minuto de camuflagem, você ganha +10 em Furtividade encostado numa superfície, até se mover ou agir."
+      },
+      {
+        "level": 14,
+        "name": "Desaparecer",
+        "text": "Esconder-se com ação bônus. Ninguém rastreia você sem magia, a não ser que queira."
+      },
+      {
+        "level": 18,
+        "name": "Sentidos Selvagens",
+        "text": "Sem desvantagem para atacar quem você não vê. Sabe onde estão invisíveis a até 9 m, se não estiver cego ou surdo e eles não estiverem escondidos."
+      },
+      {
+        "level": 20,
+        "name": "Matador de Inimigos",
+        "text": "Uma vez por turno, some Sabedoria no ataque ou no dano contra um inimigo favorito."
+      }
+    ],
+    "starting": {
+      "always": [
+        ["longbow", 1],
+        ["arrow", 20]
+      ],
+      "choices": [
+        [[["scale-mail", 1]], [["leather-armor", 1]]],
+        [
+          [["shortsword", 2]],
+          [
+            ["?s", 1],
+            ["?s", 1]
+          ]
+        ],
+        [[["dungeoneers-pack", 1]], [["explorers-pack", 1]]]
+      ]
+    }
+  },
+  {
+    "id": "ladino",
+    "name": "Ladino",
+    "english": "Rogue",
+    "text": "Precisão, sombra e lábia. Um golpe certo resolve.",
+    "main": "Destreza e Inteligência ou Carisma",
+    "die": 8,
+    "saves": ["des", "int"],
+    "skillCount": 4,
+    "skills": [
+      "acrobacia",
+      "atletismo",
+      "enganacao",
+      "intuicao",
+      "intimidacao",
+      "investigacao",
+      "percepcao",
+      "atuacao",
+      "persuasao",
+      "prestidigitacao",
+      "furtividade"
+    ],
+    "proficiencies": [
+      "light-armor",
+      "simple-weapons",
+      "longswords",
+      "rapiers",
+      "shortswords",
+      "hand-crossbows",
+      "thieves-tools"
+    ],
+    "multiclass": ["light-armor", "thieves-tools"],
+    "requires": [["des"]],
+    "order": ["des", "con", "car", "int", "sab", "for"],
+    "subclassName": "Arquétipo de Ladino",
+    "subclassLevel": 3,
+    "boosts": [4, 8, 10, 12, 16, 19],
+    "table": [
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] },
+      { "slots": [0, 0, 0, 0, 0, 0, 0, 0, 0] }
+    ],
+    "features": [
+      {
+        "level": 1,
+        "name": "Especialização",
+        "text": "Escolha duas perícias em que é proficiente, ou uma e ferramentas de ladrão: a proficiência nelas dobra. Mais duas no 6º nível."
+      },
+      {
+        "level": 1,
+        "name": "Ataque Furtivo",
+        "text": "Uma vez por turno, cause dano extra com arma de acuidade ou à distância se tiver vantagem, ou se um inimigo do alvo estiver a até 1,5 m dele e você não tiver desvantagem. Começa em 1d6 e cresce 1d6 a cada 2 níveis."
+      },
+      {
+        "level": 1,
+        "name": "Gíria de Ladrão",
+        "text": "Um jeito secreto de passar mensagens no meio de conversa comum, que leva 4 vezes mais tempo. Você também lê os sinais dos ladrões."
+      },
+      {
+        "level": 2,
+        "name": "Ação Ardilosa",
+        "text": "Ação bônus em cada turno para Disparar, Desengajar ou Esconder-se."
+      },
+      {
+        "level": 5,
+        "name": "Esquiva Sobrenatural",
+        "text": "Reação: reduza à metade o dano de um ataque de alguém que você vê."
+      },
+      {
+        "level": 7,
+        "name": "Evasão",
+        "text": "Em efeitos de área com resistência de Destreza para metade do dano, você não sofre nada se passar e metade se falhar."
+      },
+      {
+        "level": 11,
+        "name": "Talento Confiável",
+        "text": "Em testes de atributo com proficiência, um d20 de 9 ou menos conta como 10."
+      },
+      {
+        "level": 14,
+        "name": "Sentido Cego",
+        "text": "Se puder ouvir, você sabe onde está qualquer criatura escondida ou invisível a até 3 m."
+      },
+      {
+        "level": 15,
+        "name": "Mente Escorregadia",
+        "text": "Você ganha proficiência em resistências de Sabedoria."
+      },
+      {
+        "level": 18,
+        "name": "Elusivo",
+        "text": "Nenhum ataque tem vantagem contra você, se não estiver incapacitado."
+      },
+      {
+        "level": 20,
+        "name": "Golpe de Sorte",
+        "text": "Transforme um erro em acerto, ou um teste de atributo que falhou em 20 no dado. Uma vez por descanso curto ou longo."
+      }
+    ],
+    "starting": {
+      "always": [
+        ["leather-armor", 1],
+        ["dagger", 2],
+        ["thieves-tools", 1]
+      ],
+      "choices": [
+        [[["rapier", 1]], [["shortsword", 1]]],
+        [
+          [
+            ["shortbow", 1],
+            ["arrow", 20]
+          ],
+          [["shortsword", 1]]
+        ],
+        [[["burglars-pack", 1]], [["dungeoneers-pack", 1]], [["explorers-pack", 1]]]
+      ]
+    }
+  },
+  {
+    "id": "feiticeiro",
+    "name": "Feiticeiro",
+    "english": "Sorcerer",
+    "text": "Magia no sangue, moldada na hora.",
+    "main": "Carisma e Constituição",
+    "die": 6,
+    "saves": ["con", "car"],
+    "skillCount": 2,
+    "skills": ["arcanismo", "enganacao", "intuicao", "intimidacao", "persuasao", "religiao"],
+    "proficiencies": ["daggers", "darts", "slings", "quarterstaffs", "crossbows-light"],
+    "multiclass": [],
+    "requires": [["car"]],
+    "order": ["car", "con", "des", "sab", "int", "for"],
+    "casting": "car",
+    "mode": "conhece",
+    "subclassName": "Origem de Feitiçaria",
+    "subclassLevel": 1,
+    "boosts": [4, 8, 12, 16, 19],
+    "table": [
+      { "slots": [2, 0, 0, 0, 0, 0, 0, 0, 0], "cantrips": 4, "known": 2 },
+      { "slots": [3, 0, 0, 0, 0, 0, 0, 0, 0], "cantrips": 4, "known": 3 },
+      { "slots": [4, 2, 0, 0, 0, 0, 0, 0, 0], "cantrips": 4, "known": 4 },
+      { "slots": [4, 3, 0, 0, 0, 0, 0, 0, 0], "cantrips": 5, "known": 5 },
+      { "slots": [4, 3, 2, 0, 0, 0, 0, 0, 0], "cantrips": 5, "known": 6 },
+      { "slots": [4, 3, 3, 0, 0, 0, 0, 0, 0], "cantrips": 5, "known": 7 },
+      { "slots": [4, 3, 3, 1, 0, 0, 0, 0, 0], "cantrips": 5, "known": 8 },
+      { "slots": [4, 3, 3, 2, 0, 0, 0, 0, 0], "cantrips": 5, "known": 9 },
+      { "slots": [4, 3, 3, 3, 1, 0, 0, 0, 0], "cantrips": 5, "known": 10 },
+      { "slots": [4, 3, 3, 3, 2, 0, 0, 0, 0], "cantrips": 6, "known": 11 },
+      { "slots": [4, 3, 3, 3, 2, 1, 0, 0, 0], "cantrips": 6, "known": 12 },
+      { "slots": [4, 3, 3, 3, 2, 1, 0, 0, 0], "cantrips": 6, "known": 12 },
+      { "slots": [4, 3, 3, 3, 2, 1, 1, 0, 0], "cantrips": 6, "known": 13 },
+      { "slots": [4, 3, 3, 3, 2, 1, 1, 0, 0], "cantrips": 6, "known": 13 },
+      { "slots": [4, 3, 3, 3, 2, 1, 1, 1, 0], "cantrips": 6, "known": 14 },
+      { "slots": [4, 3, 3, 3, 2, 1, 1, 1, 0], "cantrips": 6, "known": 14 },
+      { "slots": [4, 3, 3, 3, 2, 1, 1, 1, 1], "cantrips": 6, "known": 15 },
+      { "slots": [4, 3, 3, 3, 3, 1, 1, 1, 1], "cantrips": 6, "known": 15 },
+      { "slots": [4, 3, 3, 3, 3, 2, 1, 1, 1], "cantrips": 6, "known": 15 },
+      { "slots": [4, 3, 3, 3, 3, 2, 2, 1, 1], "cantrips": 6, "known": 15 }
+    ],
+    "features": [
+      {
+        "level": 1,
+        "name": "Conjuração",
+        "text": "Você conjura magias de feiticeiro com Carisma. Conhece um número fixo delas e pode trocar uma a cada nível. Um foco arcano serve de foco."
+      },
+      {
+        "level": 2,
+        "name": "Fonte de Magia",
+        "text": "Você tem pontos de feitiçaria iguais ao nível de feiticeiro, que voltam em descanso longo. Com ação bônus, crie um espaço: 1º custa 2 pontos, 2º 3, 3º 5, 4º 6 e 5º 7. Ou gaste um espaço e ganhe pontos iguais ao círculo."
+      },
+      {
+        "level": 3,
+        "name": "Metamagia",
+        "text": "Escolha duas opções; mais uma no 10º nível e no 17º. Só uma por magia, a não ser que diga o contrário."
+      },
+      {
+        "level": 20,
+        "name": "Restauração Mística",
+        "text": "Recupere 4 pontos de feitiçaria em cada descanso curto."
+      }
+    ],
+    "starting": {
+      "always": [["dagger", 2]],
+      "choices": [
+        [
+          [
+            ["crossbow-light", 1],
+            ["crossbow-bolt", 20]
+          ],
+          [["?s", 1]]
+        ],
+        [
+          [["component-pouch", 1]],
+          [["crystal", 1]],
+          [["orb", 1]],
+          [["rod", 1]],
+          [["staff", 1]],
+          [["wand", 1]]
+        ],
+        [[["dungeoneers-pack", 1]], [["explorers-pack", 1]]]
+      ]
+    }
+  },
+  {
+    "id": "bruxo",
+    "name": "Bruxo",
+    "english": "Warlock",
+    "text": "Fez um pacto e recebe poder de um patrono.",
+    "main": "Carisma e Constituição",
+    "die": 8,
+    "saves": ["sab", "car"],
+    "skillCount": 2,
+    "skills": [
+      "arcanismo",
+      "enganacao",
+      "historia",
+      "intimidacao",
+      "investigacao",
+      "natureza",
+      "religiao"
+    ],
+    "proficiencies": ["light-armor", "simple-weapons"],
+    "multiclass": ["light-armor", "simple-weapons"],
+    "requires": [["car"]],
+    "order": ["car", "con", "des", "sab", "int", "for"],
+    "casting": "car",
+    "mode": "conhece",
+    "subclassName": "Patrono",
+    "subclassLevel": 1,
+    "boosts": [4, 8, 12, 16, 19],
+    "table": [
+      { "slots": [1, 0, 0, 0, 0, 0, 0, 0, 0], "cantrips": 2, "known": 2 },
+      { "slots": [2, 0, 0, 0, 0, 0, 0, 0, 0], "cantrips": 2, "known": 3, "invocations": 2 },
+      { "slots": [0, 2, 0, 0, 0, 0, 0, 0, 0], "cantrips": 2, "known": 4, "invocations": 2 },
+      { "slots": [0, 2, 0, 0, 0, 0, 0, 0, 0], "cantrips": 3, "known": 5, "invocations": 3 },
+      { "slots": [0, 0, 2, 0, 0, 0, 0, 0, 0], "cantrips": 3, "known": 6, "invocations": 3 },
+      { "slots": [0, 0, 2, 0, 0, 0, 0, 0, 0], "cantrips": 3, "known": 7, "invocations": 4 },
+      { "slots": [0, 0, 0, 2, 0, 0, 0, 0, 0], "cantrips": 3, "known": 8, "invocations": 4 },
+      { "slots": [0, 0, 0, 2, 0, 0, 0, 0, 0], "cantrips": 3, "known": 9, "invocations": 4 },
+      { "slots": [0, 0, 0, 0, 2, 0, 0, 0, 0], "cantrips": 3, "known": 10, "invocations": 5 },
+      { "slots": [0, 0, 0, 0, 2, 0, 0, 0, 0], "cantrips": 4, "known": 10, "invocations": 5 },
+      { "slots": [0, 0, 0, 0, 3, 0, 0, 0, 0], "cantrips": 4, "known": 11, "invocations": 5 },
+      { "slots": [0, 0, 0, 0, 3, 0, 0, 0, 0], "cantrips": 4, "known": 11, "invocations": 6 },
+      { "slots": [0, 0, 0, 0, 3, 0, 0, 0, 0], "cantrips": 4, "known": 12, "invocations": 6 },
+      { "slots": [0, 0, 0, 0, 3, 0, 0, 0, 0], "cantrips": 4, "known": 12, "invocations": 6 },
+      { "slots": [0, 0, 0, 0, 3, 0, 0, 0, 0], "cantrips": 4, "known": 13, "invocations": 7 },
+      { "slots": [0, 0, 0, 0, 3, 0, 0, 0, 0], "cantrips": 4, "known": 13, "invocations": 7 },
+      { "slots": [0, 0, 0, 0, 4, 0, 0, 0, 0], "cantrips": 4, "known": 14, "invocations": 7 },
+      { "slots": [0, 0, 0, 0, 4, 0, 0, 0, 0], "cantrips": 4, "known": 14, "invocations": 8 },
+      { "slots": [0, 0, 0, 0, 4, 0, 0, 0, 0], "cantrips": 4, "known": 15, "invocations": 8 },
+      { "slots": [0, 0, 0, 0, 4, 0, 0, 0, 0], "cantrips": 4, "known": 15, "invocations": 8 }
+    ],
+    "features": [
+      {
+        "level": 1,
+        "name": "Magia de Pacto",
+        "text": "Você conjura magias de bruxo com Carisma. Tem poucos espaços, todos do mesmo círculo, que voltam em descanso curto ou longo. Conhece um número fixo de magias e pode trocar uma a cada nível."
+      },
+      {
+        "level": 2,
+        "name": "Invocações Místicas",
+        "text": "Fragmentos de saber proibido, com efeito permanente. Escolha duas; o número cresce com o nível, e você pode trocar uma a cada nível."
+      },
+      { "level": 3, "name": "Dádiva do Pacto", "text": "Seu patrono dá um presente." },
+      {
+        "level": 11,
+        "name": "Arcano Místico",
+        "text": "Uma magia de 6º círculo de bruxo, conjurada uma vez por descanso longo sem gastar espaço. Também uma de 7º no 13º nível, de 8º no 15º e de 9º no 17º."
+      },
+      {
+        "level": 20,
+        "name": "Mestre Místico",
+        "text": "Com 1 minuto de súplica, recupere todos os espaços da Magia de Pacto. Uma vez por descanso longo."
+      }
+    ],
+    "starting": {
+      "always": [
+        ["leather-armor", 1],
+        ["dagger", 2]
+      ],
+      "choices": [
+        [[["?s", 1]]],
+        [
+          [
+            ["crossbow-light", 1],
+            ["crossbow-bolt", 20]
+          ],
+          [["?s", 1]]
+        ],
+        [
+          [["component-pouch", 1]],
+          [["crystal", 1]],
+          [["orb", 1]],
+          [["rod", 1]],
+          [["staff", 1]],
+          [["wand", 1]]
+        ],
+        [[["scholars-pack", 1]], [["dungeoneers-pack", 1]]]
+      ]
+    }
+  },
+  {
+    "id": "mago",
+    "name": "Mago",
+    "english": "Wizard",
+    "text": "Estuda magia num grimório. A maior lista do jogo.",
+    "main": "Inteligência e Constituição",
+    "die": 6,
+    "saves": ["int", "sab"],
+    "skillCount": 2,
+    "skills": ["arcanismo", "historia", "intuicao", "investigacao", "medicina", "religiao"],
+    "proficiencies": ["daggers", "darts", "slings", "quarterstaffs", "crossbows-light"],
+    "multiclass": [],
+    "requires": [["int"]],
+    "order": ["int", "con", "des", "sab", "car", "for"],
+    "casting": "int",
+    "mode": "prepara",
+    "subclassName": "Tradição Arcana",
+    "subclassLevel": 2,
+    "boosts": [4, 8, 12, 16, 19],
+    "table": [
+      { "slots": [2, 0, 0, 0, 0, 0, 0, 0, 0], "cantrips": 3 },
+      { "slots": [3, 0, 0, 0, 0, 0, 0, 0, 0], "cantrips": 3 },
+      { "slots": [4, 2, 0, 0, 0, 0, 0, 0, 0], "cantrips": 3 },
+      { "slots": [4, 3, 0, 0, 0, 0, 0, 0, 0], "cantrips": 4 },
+      { "slots": [4, 3, 2, 0, 0, 0, 0, 0, 0], "cantrips": 4 },
+      { "slots": [4, 3, 3, 0, 0, 0, 0, 0, 0], "cantrips": 4 },
+      { "slots": [4, 3, 3, 1, 0, 0, 0, 0, 0], "cantrips": 4 },
+      { "slots": [4, 3, 3, 2, 0, 0, 0, 0, 0], "cantrips": 4 },
+      { "slots": [4, 3, 3, 3, 1, 0, 0, 0, 0], "cantrips": 4 },
+      { "slots": [4, 3, 3, 3, 2, 0, 0, 0, 0], "cantrips": 5 },
+      { "slots": [4, 3, 3, 3, 2, 1, 0, 0, 0], "cantrips": 5 },
+      { "slots": [4, 3, 3, 3, 2, 1, 0, 0, 0], "cantrips": 5 },
+      { "slots": [4, 3, 3, 3, 2, 1, 1, 0, 0], "cantrips": 5 },
+      { "slots": [4, 3, 3, 3, 2, 1, 1, 0, 0], "cantrips": 5 },
+      { "slots": [4, 3, 3, 3, 2, 1, 1, 1, 0], "cantrips": 5 },
+      { "slots": [4, 3, 3, 3, 2, 1, 1, 1, 0], "cantrips": 5 },
+      { "slots": [4, 3, 3, 3, 2, 1, 1, 1, 1], "cantrips": 5 },
+      { "slots": [4, 3, 3, 3, 3, 1, 1, 1, 1], "cantrips": 5 },
+      { "slots": [4, 3, 3, 3, 3, 2, 1, 1, 1], "cantrips": 5 },
+      { "slots": [4, 3, 3, 3, 3, 2, 2, 1, 1], "cantrips": 5 }
+    ],
+    "features": [
+      {
+        "level": 1,
+        "name": "Conjuração",
+        "text": "Você conjura magias de mago com Inteligência. Todo dia prepara nível + Inteligência magias do grimório. A cada nível, copia duas de graça. Conjura como ritual qualquer uma do grimório que permita, mesmo sem preparar."
+      },
+      {
+        "level": 1,
+        "name": "Recuperação Arcana",
+        "text": "Uma vez por dia, num descanso curto, recupere espaços de magia que somem até metade do seu nível de mago, arredondado para cima. Nenhum de 6º círculo ou maior."
+      },
+      {
+        "level": 18,
+        "name": "Dominar Magia",
+        "text": "Escolha uma magia de 1º círculo e uma de 2º do grimório. Preparadas, você as conjura no círculo base sem gastar espaço. Troque com 8 horas de estudo."
+      },
+      {
+        "level": 20,
+        "name": "Assinatura Mágica",
+        "text": "Duas magias de 3º círculo ficam sempre preparadas, sem contar no limite, e cada uma pode ser conjurada uma vez sem espaço por descanso curto ou longo."
+      }
+    ],
+    "starting": {
+      "always": [["spellbook", 1]],
+      "choices": [
+        [[["quarterstaff", 1]], [["dagger", 1]]],
+        [
+          [["component-pouch", 1]],
+          [["crystal", 1]],
+          [["orb", 1]],
+          [["rod", 1]],
+          [["staff", 1]],
+          [["wand", 1]]
+        ],
+        [[["scholars-pack", 1]], [["explorers-pack", 1]]]
+      ]
+    }
+  }
+]

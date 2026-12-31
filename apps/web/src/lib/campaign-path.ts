@@ -7,6 +7,8 @@ export const CAMPAIGN_SECTIONS = [
   'mural',
   'navio',
   'monstros',
+  'duelo',
+  'bando',
   'acervo',
   'consulta',
   'ajustes',

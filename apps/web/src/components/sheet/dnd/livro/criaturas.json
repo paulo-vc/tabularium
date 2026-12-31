@@ -1,0 +1,5449 @@
+[
+  {
+    "id": "vulture",
+    "name": "Abutre",
+    "english": "Vulture",
+    "type": "Besta",
+    "size": "Médio",
+    "cr": 0,
+    "ca": 10,
+    "hp": 5,
+    "speed": "3 m, voo 15 m",
+    "abilities": [7, 10, 13, 2, 12, 4],
+    "perception": 13,
+    "attacks": [
+      { "name": "Bico", "bonus": 2, "damage": "1d4", "type": "perfurante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Sentidos Aguçados. Vantagem em Percepção por visão e cheiro.",
+      "Tática de Grupo. Vantagem no ataque se um aliado estiver a até 1,5 m do alvo."
+    ],
+    "flies": true,
+    "beast": true,
+    "skills": "Percepção +3"
+  },
+  {
+    "id": "spider",
+    "name": "Aranha",
+    "english": "Spider",
+    "type": "Besta",
+    "size": "Miúdo",
+    "cr": 0,
+    "ca": 12,
+    "hp": 1,
+    "speed": "6 m, escalada 6 m",
+    "abilities": [2, 14, 8, 1, 10, 2],
+    "perception": 12,
+    "attacks": [
+      {
+        "name": "Mordida",
+        "bonus": 4,
+        "damage": "1",
+        "type": "perfurante",
+        "reach": "1,5 m",
+        "text": "Constituição CD 9 ou 1d4 de veneno"
+      }
+    ],
+    "traits": [
+      "Escala qualquer superfície, até o teto, sem teste.",
+      "Na teia, sabe onde está quem encosta nela.",
+      "Teia não atrapalha seu movimento."
+    ],
+    "senses": "visão no escuro 9 m",
+    "beast": true,
+    "skills": "Furtividade +4"
+  },
+  {
+    "id": "baboon",
+    "name": "Babuíno",
+    "english": "Baboon",
+    "type": "Besta",
+    "size": "Pequeno",
+    "cr": 0,
+    "ca": 12,
+    "hp": 3,
+    "speed": "9 m, escalada 9 m",
+    "abilities": [8, 14, 11, 4, 12, 6],
+    "perception": 11,
+    "attacks": [
+      { "name": "Mordida", "bonus": 1, "damage": "1d4-1", "type": "perfurante", "reach": "1,5 m" }
+    ],
+    "traits": ["Tática de Grupo. Vantagem no ataque se um aliado estiver a até 1,5 m do alvo."],
+    "beast": true
+  },
+  {
+    "id": "giant-fire-beetle",
+    "name": "Besouro de fogo gigante",
+    "english": "Giant Fire Beetle",
+    "type": "Besta",
+    "size": "Pequeno",
+    "cr": 0,
+    "ca": 13,
+    "hp": 4,
+    "speed": "9 m",
+    "abilities": [8, 10, 12, 1, 7, 3],
+    "perception": 8,
+    "attacks": [
+      { "name": "Mordida", "bonus": 1, "damage": "1d6-1", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": ["Luz em 3 m e mais 3 m de penumbra."],
+    "senses": "percepção às cegas 9 m",
+    "beast": true
+  },
+  {
+    "id": "goat",
+    "name": "Bode",
+    "english": "Goat",
+    "type": "Besta",
+    "size": "Médio",
+    "cr": 0,
+    "ca": 10,
+    "hp": 4,
+    "speed": "12 m",
+    "abilities": [12, 10, 11, 2, 10, 5],
+    "perception": 10,
+    "attacks": [
+      { "name": "Marrada", "bonus": 3, "damage": "1d4+1", "type": "contundente", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Investida. Corre 6 m em linha reta e acerta: mais 1d4, e Força CD 10 ou cai.",
+      "Pés Firmes. Vantagem em Força e Destreza para não cair."
+    ],
+    "beast": true
+  },
+  {
+    "id": "crab",
+    "name": "Caranguejo",
+    "english": "Crab",
+    "type": "Besta",
+    "size": "Miúdo",
+    "cr": 0,
+    "ca": 11,
+    "hp": 2,
+    "speed": "6 m, natação 6 m",
+    "abilities": [2, 11, 10, 1, 8, 2],
+    "perception": 9,
+    "attacks": [
+      { "name": "Garra", "bonus": 0, "damage": "1", "type": "contundente", "reach": "1,5 m" }
+    ],
+    "traits": ["Respira no ar e na água."],
+    "senses": "percepção às cegas 9 m",
+    "swims": true,
+    "beast": true,
+    "skills": "Furtividade +2"
+  },
+  {
+    "id": "sea-horse",
+    "name": "Cavalo-marinho",
+    "english": "Sea Horse",
+    "type": "Besta",
+    "size": "Miúdo",
+    "cr": 0,
+    "ca": 11,
+    "hp": 1,
+    "speed": "natação 6 m",
+    "abilities": [1, 12, 8, 1, 10, 2],
+    "perception": 10,
+    "attacks": [],
+    "traits": ["Respira só embaixo da água."],
+    "swims": true,
+    "beast": true
+  },
+  {
+    "id": "deer",
+    "name": "Cervo",
+    "english": "Deer",
+    "type": "Besta",
+    "size": "Médio",
+    "cr": 0,
+    "ca": 13,
+    "hp": 4,
+    "speed": "15 m",
+    "abilities": [11, 16, 11, 2, 14, 5],
+    "perception": 12,
+    "attacks": [
+      { "name": "Mordida", "bonus": 2, "damage": "1d4", "type": "perfurante", "reach": "1,5 m" }
+    ],
+    "traits": [],
+    "beast": true
+  },
+  {
+    "id": "jackal",
+    "name": "Chacal",
+    "english": "Jackal",
+    "type": "Besta",
+    "size": "Pequeno",
+    "cr": 0,
+    "ca": 12,
+    "hp": 3,
+    "speed": "12 m",
+    "abilities": [8, 15, 11, 3, 12, 6],
+    "perception": 13,
+    "attacks": [
+      { "name": "Mordida", "bonus": 1, "damage": "1d4-1", "type": "perfurante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Sentidos Aguçados. Vantagem em Percepção por audição e cheiro.",
+      "Tática de Grupo. Vantagem no ataque se um aliado estiver a até 1,5 m do alvo."
+    ],
+    "beast": true,
+    "skills": "Percepção +3"
+  },
+  {
+    "id": "owl",
+    "name": "Coruja",
+    "english": "Owl",
+    "type": "Besta",
+    "size": "Miúdo",
+    "cr": 0,
+    "ca": 11,
+    "hp": 1,
+    "speed": "1,5 m, voo 18 m",
+    "abilities": [3, 13, 8, 2, 12, 7],
+    "perception": 13,
+    "attacks": [
+      { "name": "Garras", "bonus": 3, "damage": "1", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Rasante. Sair voando do alcance não dá ataque de oportunidade.",
+      "Sentidos Aguçados. Vantagem em Percepção por audição e visão."
+    ],
+    "senses": "visão no escuro 36 m",
+    "flies": true,
+    "beast": true,
+    "skills": "Percepção +3, Furtividade +3"
+  },
+  {
+    "id": "raven",
+    "name": "Corvo",
+    "english": "Raven",
+    "type": "Besta",
+    "size": "Miúdo",
+    "cr": 0,
+    "ca": 12,
+    "hp": 1,
+    "speed": "3 m, voo 15 m",
+    "abilities": [2, 14, 8, 2, 12, 6],
+    "perception": 13,
+    "attacks": [
+      { "name": "Bico", "bonus": 4, "damage": "1", "type": "perfurante", "reach": "1,5 m" }
+    ],
+    "traits": ["Imita sons simples. Intuição CD 10 percebe."],
+    "flies": true,
+    "beast": true,
+    "skills": "Percepção +3"
+  },
+  {
+    "id": "weasel",
+    "name": "Doninha",
+    "english": "Weasel",
+    "type": "Besta",
+    "size": "Miúdo",
+    "cr": 0,
+    "ca": 13,
+    "hp": 1,
+    "speed": "9 m",
+    "abilities": [3, 16, 8, 2, 12, 3],
+    "perception": 13,
+    "attacks": [
+      { "name": "Mordida", "bonus": 5, "damage": "1", "type": "perfurante", "reach": "1,5 m" }
+    ],
+    "traits": ["Sentidos Aguçados. Vantagem em Percepção por audição e cheiro."],
+    "beast": true,
+    "skills": "Percepção +3, Furtividade +5"
+  },
+  {
+    "id": "scorpion",
+    "name": "Escorpião",
+    "english": "Scorpion",
+    "type": "Besta",
+    "size": "Miúdo",
+    "cr": 0,
+    "ca": 11,
+    "hp": 1,
+    "speed": "3 m",
+    "abilities": [2, 11, 8, 1, 8, 2],
+    "perception": 9,
+    "attacks": [
+      {
+        "name": "Ferrão",
+        "bonus": 2,
+        "damage": "1",
+        "type": "perfurante",
+        "reach": "1,5 m",
+        "text": "Constituição CD 9 ou 1d8 de veneno, metade se passar"
+      }
+    ],
+    "traits": [],
+    "senses": "percepção às cegas 3 m",
+    "beast": true
+  },
+  {
+    "id": "hawk",
+    "name": "Falcão",
+    "english": "Hawk",
+    "type": "Besta",
+    "size": "Miúdo",
+    "cr": 0,
+    "ca": 13,
+    "hp": 1,
+    "speed": "3 m, voo 18 m",
+    "abilities": [5, 16, 8, 2, 14, 6],
+    "perception": 14,
+    "attacks": [
+      { "name": "Garras", "bonus": 5, "damage": "1", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": ["Visão Aguçada. Vantagem em Percepção pela visão."],
+    "flies": true,
+    "beast": true,
+    "skills": "Percepção +4"
+  },
+  {
+    "id": "cat",
+    "name": "Gato",
+    "english": "Cat",
+    "type": "Besta",
+    "size": "Miúdo",
+    "cr": 0,
+    "ca": 12,
+    "hp": 2,
+    "speed": "12 m, escalada 9 m",
+    "abilities": [3, 15, 10, 3, 12, 7],
+    "perception": 13,
+    "attacks": [
+      { "name": "Garras", "bonus": 0, "damage": "1", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": ["Faro Aguçado. Vantagem em Percepção pelo cheiro."],
+    "beast": true,
+    "skills": "Percepção +3, Furtividade +4"
+  },
+  {
+    "id": "hyena",
+    "name": "Hiena",
+    "english": "Hyena",
+    "type": "Besta",
+    "size": "Médio",
+    "cr": 0,
+    "ca": 11,
+    "hp": 5,
+    "speed": "15 m",
+    "abilities": [11, 13, 12, 2, 12, 5],
+    "perception": 13,
+    "attacks": [
+      { "name": "Mordida", "bonus": 2, "damage": "1d6", "type": "perfurante", "reach": "1,5 m" }
+    ],
+    "traits": ["Tática de Grupo. Vantagem no ataque se um aliado estiver a até 1,5 m do alvo."],
+    "beast": true,
+    "skills": "Percepção +3"
+  },
+  {
+    "id": "lizard",
+    "name": "Lagarto",
+    "english": "Lizard",
+    "type": "Besta",
+    "size": "Miúdo",
+    "cr": 0,
+    "ca": 10,
+    "hp": 2,
+    "speed": "6 m, escalada 6 m",
+    "abilities": [2, 11, 10, 1, 8, 3],
+    "perception": 9,
+    "attacks": [
+      { "name": "Mordida", "bonus": 0, "damage": "1", "type": "perfurante", "reach": "1,5 m" }
+    ],
+    "traits": [],
+    "senses": "visão no escuro 9 m",
+    "beast": true
+  },
+  {
+    "id": "lemure",
+    "name": "Lêmure",
+    "english": "Lemure",
+    "type": "Ínfero",
+    "size": "Médio",
+    "cr": 0,
+    "ca": 7,
+    "hp": 13,
+    "speed": "4,5 m",
+    "abilities": [10, 5, 11, 1, 11, 3],
+    "perception": 10,
+    "attacks": [
+      { "name": "Punho", "bonus": 3, "damage": "1d4", "type": "contundente", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Escuridão mágica não atrapalha a visão.",
+      "Renasce em 1d10 dias se morrer nos Nove Infernos, a não ser com bênção ou água benta."
+    ],
+    "senses": "visão no escuro 36 m",
+    "resistant": "frio",
+    "immune": "fogo, veneno",
+    "conditionImmune": "enfeitiçado, amedrontado, envenenado",
+    "languages": "entende Infernal, mas não fala"
+  },
+  {
+    "id": "bat",
+    "name": "Morcego",
+    "english": "Bat",
+    "type": "Besta",
+    "size": "Miúdo",
+    "cr": 0,
+    "ca": 12,
+    "hp": 1,
+    "speed": "1,5 m, voo 9 m",
+    "abilities": [2, 15, 8, 2, 12, 4],
+    "perception": 11,
+    "attacks": [
+      { "name": "Mordida", "bonus": 0, "damage": "1", "type": "perfurante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Ecolocalização. Surdo, perde a percepção às cegas.",
+      "Audição Aguçada. Vantagem em Percepção pelo som."
+    ],
+    "senses": "percepção às cegas 18 m",
+    "flies": true,
+    "beast": true
+  },
+  {
+    "id": "quipper",
+    "name": "Piranha",
+    "english": "Quipper",
+    "type": "Besta",
+    "size": "Miúdo",
+    "cr": 0,
+    "ca": 13,
+    "hp": 1,
+    "speed": "natação 12 m",
+    "abilities": [2, 16, 9, 1, 7, 2],
+    "perception": 8,
+    "attacks": [
+      { "name": "Mordida", "bonus": 5, "damage": "1", "type": "perfurante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Frenesi de Sangue. Vantagem corpo a corpo contra quem está ferido.",
+      "Respira só embaixo da água."
+    ],
+    "senses": "visão no escuro 18 m",
+    "swims": true,
+    "beast": true
+  },
+  {
+    "id": "commoner",
+    "name": "Plebeu",
+    "english": "Commoner",
+    "type": "Humanoide",
+    "size": "Médio",
+    "cr": 0,
+    "ca": 10,
+    "hp": 4,
+    "speed": "9 m",
+    "abilities": [10, 10, 10, 10, 10, 10],
+    "perception": 10,
+    "attacks": [
+      { "name": "Clava", "bonus": 2, "damage": "1d4", "type": "contundente", "reach": "1,5 m" }
+    ],
+    "traits": [],
+    "languages": "um qualquer, quase sempre Comum"
+  },
+  {
+    "id": "octopus",
+    "name": "Polvo",
+    "english": "Octopus",
+    "type": "Besta",
+    "size": "Pequeno",
+    "cr": 0,
+    "ca": 12,
+    "hp": 3,
+    "speed": "1,5 m, natação 9 m",
+    "abilities": [4, 15, 11, 3, 10, 4],
+    "perception": 12,
+    "attacks": [
+      {
+        "name": "Tentáculos",
+        "bonus": 4,
+        "damage": "1",
+        "type": "contundente",
+        "reach": "1,5 m",
+        "text": "agarra (escapa com CD 10)"
+      }
+    ],
+    "traits": [
+      "Fora da água, prende o fôlego por 30 minutos.",
+      "Vantagem em Furtividade embaixo da água.",
+      "Respira só embaixo da água.",
+      "Tinta. Embaixo da água, nuvem de 1,5 m por 1 minuto, e Dispara com ação bônus. Volta com descanso."
+    ],
+    "senses": "visão no escuro 9 m",
+    "swims": true,
+    "beast": true,
+    "skills": "Percepção +2, Furtividade +4"
+  },
+  {
+    "id": "rat",
+    "name": "Rato",
+    "english": "Rat",
+    "type": "Besta",
+    "size": "Miúdo",
+    "cr": 0,
+    "ca": 10,
+    "hp": 1,
+    "speed": "6 m",
+    "abilities": [2, 11, 9, 2, 10, 4],
+    "perception": 10,
+    "attacks": [
+      { "name": "Mordida", "bonus": 0, "damage": "1", "type": "perfurante", "reach": "1,5 m" }
+    ],
+    "traits": ["Faro Aguçado. Vantagem em Percepção pelo cheiro."],
+    "senses": "visão no escuro 9 m",
+    "beast": true
+  },
+  {
+    "id": "frog",
+    "name": "Sapo",
+    "english": "Frog",
+    "type": "Besta",
+    "size": "Miúdo",
+    "cr": 0,
+    "ca": 11,
+    "hp": 1,
+    "speed": "6 m, natação 6 m",
+    "abilities": [1, 13, 8, 1, 8, 3],
+    "perception": 11,
+    "attacks": [],
+    "traits": ["Respira no ar e na água.", "Salta 3 m à frente e 1,5 m para cima, mesmo parado."],
+    "senses": "visão no escuro 9 m",
+    "swims": true,
+    "beast": true,
+    "skills": "Percepção +1, Furtividade +3"
+  },
+  {
+    "id": "badger",
+    "name": "Texugo",
+    "english": "Badger",
+    "type": "Besta",
+    "size": "Miúdo",
+    "cr": 0,
+    "ca": 10,
+    "hp": 3,
+    "speed": "6 m, escavar 1,5 m",
+    "abilities": [4, 11, 12, 2, 12, 5],
+    "perception": 11,
+    "attacks": [
+      { "name": "Mordida", "bonus": 2, "damage": "1", "type": "perfurante", "reach": "1,5 m" }
+    ],
+    "traits": ["Faro Aguçado. Vantagem em Percepção pelo cheiro."],
+    "senses": "visão no escuro 9 m",
+    "beast": true
+  },
+  {
+    "id": "eagle",
+    "name": "Águia",
+    "english": "Eagle",
+    "type": "Besta",
+    "size": "Pequeno",
+    "cr": 0,
+    "ca": 12,
+    "hp": 3,
+    "speed": "3 m, voo 18 m",
+    "abilities": [6, 15, 10, 2, 14, 7],
+    "perception": 14,
+    "attacks": [
+      { "name": "Garras", "bonus": 4, "damage": "1d4+2", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": ["Visão Aguçada. Vantagem em Percepção pela visão."],
+    "flies": true,
+    "beast": true,
+    "skills": "Percepção +4"
+  },
+  {
+    "id": "bandit",
+    "name": "Bandido",
+    "english": "Bandit",
+    "type": "Humanoide",
+    "size": "Médio",
+    "cr": 0.125,
+    "ca": 12,
+    "hp": 11,
+    "speed": "9 m",
+    "abilities": [11, 12, 12, 10, 10, 10],
+    "perception": 10,
+    "attacks": [
+      { "name": "Cimitarra", "bonus": 3, "damage": "1d6+1", "type": "cortante", "reach": "1,5 m" },
+      {
+        "name": "Besta leve",
+        "bonus": 3,
+        "damage": "1d8+1",
+        "type": "perfurante",
+        "reach": "24/96 m"
+      }
+    ],
+    "traits": [],
+    "languages": "um qualquer, quase sempre Comum"
+  },
+  {
+    "id": "camel",
+    "name": "Camelo",
+    "english": "Camel",
+    "type": "Besta",
+    "size": "Grande",
+    "cr": 0.125,
+    "ca": 9,
+    "hp": 15,
+    "speed": "15 m",
+    "abilities": [16, 8, 14, 2, 8, 5],
+    "perception": 9,
+    "attacks": [
+      { "name": "Mordida", "bonus": 5, "damage": "1d4", "type": "contundente", "reach": "1,5 m" }
+    ],
+    "traits": [],
+    "beast": true
+  },
+  {
+    "id": "giant-crab",
+    "name": "Caranguejo gigante",
+    "english": "Giant Crab",
+    "type": "Besta",
+    "size": "Médio",
+    "cr": 0.125,
+    "ca": 15,
+    "hp": 13,
+    "speed": "9 m, natação 9 m",
+    "abilities": [13, 15, 11, 1, 9, 3],
+    "perception": 9,
+    "attacks": [
+      {
+        "name": "Garra",
+        "bonus": 3,
+        "damage": "1d6+1",
+        "type": "contundente",
+        "reach": "1,5 m",
+        "text": "agarra (escapa com CD 11)"
+      }
+    ],
+    "traits": ["Respira no ar e na água."],
+    "senses": "percepção às cegas 9 m",
+    "swims": true,
+    "beast": true,
+    "skills": "Furtividade +4"
+  },
+  {
+    "id": "poisonous-snake",
+    "name": "Cobra venenosa",
+    "english": "Poisonous Snake",
+    "type": "Besta",
+    "size": "Miúdo",
+    "cr": 0.125,
+    "ca": 13,
+    "hp": 2,
+    "speed": "9 m, natação 9 m",
+    "abilities": [2, 16, 11, 1, 10, 3],
+    "perception": 10,
+    "attacks": [
+      {
+        "name": "Mordida",
+        "bonus": 5,
+        "damage": "1",
+        "type": "perfurante",
+        "reach": "1,5 m",
+        "text": "Constituição CD 10 ou 2d4 de veneno, metade se passar"
+      }
+    ],
+    "traits": [],
+    "senses": "percepção às cegas 3 m",
+    "swims": true,
+    "beast": true
+  },
+  {
+    "id": "flying-snake",
+    "name": "Cobra voadora",
+    "english": "Flying Snake",
+    "type": "Besta",
+    "size": "Miúdo",
+    "cr": 0.125,
+    "ca": 14,
+    "hp": 5,
+    "speed": "9 m, voo 18 m, natação 9 m",
+    "abilities": [4, 18, 11, 2, 12, 5],
+    "perception": 11,
+    "attacks": [
+      {
+        "name": "Mordida",
+        "bonus": 6,
+        "damage": "1+3d4",
+        "type": "perfurante e veneno",
+        "reach": "1,5 m"
+      }
+    ],
+    "traits": ["Rasante. Sair voando do alcance não dá ataque de oportunidade."],
+    "senses": "percepção às cegas 3 m",
+    "flies": true,
+    "swims": true,
+    "beast": true
+  },
+  {
+    "id": "cultist",
+    "name": "Cultista",
+    "english": "Cultist",
+    "type": "Humanoide",
+    "size": "Médio",
+    "cr": 0.125,
+    "ca": 12,
+    "hp": 9,
+    "speed": "9 m",
+    "abilities": [11, 12, 10, 10, 11, 10],
+    "perception": 10,
+    "attacks": [
+      { "name": "Cimitarra", "bonus": 3, "damage": "1d6+1", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": ["Devoção Sombria. Vantagem contra enfeitiçar e amedrontar."],
+    "skills": "Enganação +2, Religião +2",
+    "languages": "um qualquer, quase sempre Comum"
+  },
+  {
+    "id": "giant-weasel",
+    "name": "Doninha gigante",
+    "english": "Giant Weasel",
+    "type": "Besta",
+    "size": "Médio",
+    "cr": 0.125,
+    "ca": 13,
+    "hp": 9,
+    "speed": "12 m",
+    "abilities": [11, 16, 10, 4, 12, 5],
+    "perception": 13,
+    "attacks": [
+      { "name": "Mordida", "bonus": 5, "damage": "1d4+3", "type": "perfurante", "reach": "1,5 m" }
+    ],
+    "traits": ["Sentidos Aguçados. Vantagem em Percepção por audição e cheiro."],
+    "senses": "visão no escuro 18 m",
+    "beast": true,
+    "skills": "Percepção +3, Furtividade +5"
+  },
+  {
+    "id": "stirge",
+    "name": "Estirge",
+    "english": "Stirge",
+    "type": "Besta",
+    "size": "Miúdo",
+    "cr": 0.125,
+    "ca": 14,
+    "hp": 2,
+    "speed": "3 m, voo 12 m",
+    "abilities": [4, 16, 11, 2, 8, 6],
+    "perception": 9,
+    "attacks": [
+      {
+        "name": "Sugar sangue",
+        "bonus": 5,
+        "damage": "1d4+3",
+        "type": "perfurante",
+        "reach": "1,5 m",
+        "text": "gruda e suga 1d4+3 por turno, até 10 PV"
+      }
+    ],
+    "traits": [],
+    "senses": "visão no escuro 18 m",
+    "flies": true,
+    "beast": true
+  },
+  {
+    "id": "blood-hawk",
+    "name": "Falcão-sangrento",
+    "english": "Blood Hawk",
+    "type": "Besta",
+    "size": "Pequeno",
+    "cr": 0.125,
+    "ca": 12,
+    "hp": 7,
+    "speed": "3 m, voo 18 m",
+    "abilities": [6, 14, 10, 3, 14, 5],
+    "perception": 14,
+    "attacks": [
+      { "name": "Bico", "bonus": 4, "damage": "1d4+2", "type": "perfurante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Visão Aguçada. Vantagem em Percepção pela visão.",
+      "Tática de Grupo. Vantagem no ataque se um aliado estiver a até 1,5 m do alvo."
+    ],
+    "flies": true,
+    "beast": true,
+    "skills": "Percepção +4"
+  },
+  {
+    "id": "guard",
+    "name": "Guarda",
+    "english": "Guard",
+    "type": "Humanoide",
+    "size": "Médio",
+    "cr": 0.125,
+    "ca": 16,
+    "hp": 11,
+    "speed": "9 m",
+    "abilities": [13, 12, 12, 10, 11, 10],
+    "perception": 12,
+    "attacks": [
+      {
+        "name": "Lança",
+        "bonus": 3,
+        "damage": "1d6+1",
+        "type": "perfurante",
+        "reach": "1,5 m ou 6/18 m",
+        "text": "1d8+1 nas duas mãos"
+      }
+    ],
+    "traits": [],
+    "skills": "Percepção +2",
+    "languages": "um qualquer, quase sempre Comum"
+  },
+  {
+    "id": "kobold",
+    "name": "Kobold",
+    "english": "Kobold",
+    "type": "Humanoide",
+    "size": "Pequeno",
+    "cr": 0.125,
+    "ca": 12,
+    "hp": 5,
+    "speed": "9 m",
+    "abilities": [7, 15, 9, 8, 7, 8],
+    "perception": 8,
+    "attacks": [
+      { "name": "Adaga", "bonus": 4, "damage": "1d4+2", "type": "perfurante", "reach": "1,5 m" },
+      { "name": "Funda", "bonus": 4, "damage": "1d4+2", "type": "contundente", "reach": "9/36 m" }
+    ],
+    "traits": [
+      "Sensível ao Sol. Sob o sol, desvantagem em ataques e na Percepção pela visão.",
+      "Tática de Grupo. Vantagem no ataque se um aliado estiver a até 1,5 m do alvo."
+    ],
+    "senses": "visão no escuro 18 m",
+    "languages": "Comum, Dracônico"
+  },
+  {
+    "id": "mastiff",
+    "name": "Mastim",
+    "english": "Mastiff",
+    "type": "Besta",
+    "size": "Médio",
+    "cr": 0.125,
+    "ca": 12,
+    "hp": 5,
+    "speed": "12 m",
+    "abilities": [13, 14, 12, 3, 12, 7],
+    "perception": 13,
+    "attacks": [
+      {
+        "name": "Mordida",
+        "bonus": 3,
+        "damage": "1d6+1",
+        "type": "perfurante",
+        "reach": "1,5 m",
+        "text": "Força CD 11 ou cai"
+      }
+    ],
+    "traits": ["Sentidos Aguçados. Vantagem em Percepção por audição e cheiro."],
+    "beast": true,
+    "skills": "Percepção +3"
+  },
+  {
+    "id": "mule",
+    "name": "Mula",
+    "english": "Mule",
+    "type": "Besta",
+    "size": "Médio",
+    "cr": 0.125,
+    "ca": 10,
+    "hp": 11,
+    "speed": "12 m",
+    "abilities": [14, 10, 13, 2, 10, 5],
+    "perception": 10,
+    "attacks": [
+      { "name": "Cascos", "bonus": 2, "damage": "1d4+2", "type": "contundente", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Carrega como um animal Grande.",
+      "Pés Firmes. Vantagem em Força e Destreza para não cair."
+    ],
+    "beast": true
+  },
+  {
+    "id": "noble",
+    "name": "Nobre",
+    "english": "Noble",
+    "type": "Humanoide",
+    "size": "Médio",
+    "cr": 0.125,
+    "ca": 15,
+    "hp": 9,
+    "speed": "9 m",
+    "abilities": [11, 12, 11, 12, 14, 16],
+    "perception": 12,
+    "attacks": [
+      { "name": "Rapieira", "bonus": 3, "damage": "1d8+1", "type": "perfurante", "reach": "1,5 m" }
+    ],
+    "traits": ["Aparar. Reação: +2 na CA contra um ataque de perto."],
+    "skills": "Enganação +5, Intuição +4, Persuasão +5",
+    "languages": "dois quaisquer"
+  },
+  {
+    "id": "pony",
+    "name": "Pônei",
+    "english": "Pony",
+    "type": "Besta",
+    "size": "Médio",
+    "cr": 0.125,
+    "ca": 10,
+    "hp": 11,
+    "speed": "12 m",
+    "abilities": [15, 10, 13, 2, 11, 7],
+    "perception": 10,
+    "attacks": [
+      { "name": "Cascos", "bonus": 4, "damage": "2d4+2", "type": "contundente", "reach": "1,5 m" }
+    ],
+    "traits": [],
+    "beast": true
+  },
+  {
+    "id": "giant-rat",
+    "name": "Rato gigante",
+    "english": "Giant Rat",
+    "type": "Besta",
+    "size": "Pequeno",
+    "cr": 0.125,
+    "ca": 12,
+    "hp": 7,
+    "speed": "9 m",
+    "abilities": [7, 15, 11, 2, 10, 4],
+    "perception": 10,
+    "attacks": [
+      { "name": "Mordida", "bonus": 4, "damage": "1d4+2", "type": "perfurante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Faro Aguçado. Vantagem em Percepção pelo cheiro.",
+      "Tática de Grupo. Vantagem no ataque se um aliado estiver a até 1,5 m do alvo."
+    ],
+    "senses": "visão no escuro 18 m",
+    "beast": true
+  },
+  {
+    "id": "giant-rat-diseased",
+    "name": "Rato gigante doente",
+    "english": "Giant Rat (Diseased)",
+    "type": "Besta",
+    "size": "Pequeno",
+    "cr": 0.125,
+    "ca": 12,
+    "hp": 7,
+    "speed": "9 m",
+    "abilities": [7, 15, 11, 2, 10, 4],
+    "perception": 10,
+    "attacks": [
+      {
+        "name": "Mordida",
+        "bonus": 4,
+        "damage": "1d4+2",
+        "type": "perfurante",
+        "reach": "1,5 m",
+        "text": "Constituição CD 10 ou pega doença: só cura com magia e perde 1d6 do máximo de PV por dia"
+      }
+    ],
+    "traits": [
+      "Faro Aguçado. Vantagem em Percepção pelo cheiro.",
+      "Tática de Grupo. Vantagem no ataque se um aliado estiver a até 1,5 m do alvo."
+    ],
+    "senses": "visão no escuro 18 m",
+    "beast": true
+  },
+  {
+    "id": "acolyte",
+    "name": "Acólito",
+    "english": "Acolyte",
+    "type": "Humanoide",
+    "size": "Médio",
+    "cr": 0.25,
+    "ca": 10,
+    "hp": 9,
+    "speed": "9 m",
+    "abilities": [10, 10, 10, 10, 14, 11],
+    "perception": 12,
+    "attacks": [
+      { "name": "Clava", "bonus": 2, "damage": "1d4", "type": "contundente", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Conjuração, CD 12, ataque +4. Truques: Luz, Chama Sagrada, Taumaturgia. 1º (3): Bênção, Curar Ferimentos, Santuário."
+    ],
+    "skills": "Medicina +4, Religião +2",
+    "languages": "um qualquer, quase sempre Comum"
+  },
+  {
+    "id": "elk",
+    "name": "Alce",
+    "english": "Elk",
+    "type": "Besta",
+    "size": "Grande",
+    "cr": 0.25,
+    "ca": 10,
+    "hp": 13,
+    "speed": "15 m",
+    "abilities": [16, 10, 12, 2, 10, 6],
+    "perception": 10,
+    "attacks": [
+      { "name": "Marrada", "bonus": 5, "damage": "1d6+3", "type": "contundente", "reach": "1,5 m" },
+      { "name": "Cascos", "bonus": 5, "damage": "2d4+3", "type": "contundente", "reach": "1,5 m" }
+    ],
+    "traits": ["Investida. Corre 6 m em linha reta e acerta: mais 2d6, e Força CD 13 ou cai."],
+    "beast": true
+  },
+  {
+    "id": "giant-wolf-spider",
+    "name": "Aranha-lobo gigante",
+    "english": "Giant Wolf Spider",
+    "type": "Besta",
+    "size": "Médio",
+    "cr": 0.25,
+    "ca": 13,
+    "hp": 11,
+    "speed": "12 m, escalada 12 m",
+    "abilities": [12, 16, 13, 3, 12, 4],
+    "perception": 13,
+    "attacks": [
+      {
+        "name": "Mordida",
+        "bonus": 3,
+        "damage": "1d6+1",
+        "type": "perfurante",
+        "reach": "1,5 m",
+        "text": "Constituição CD 11 ou 2d6 de veneno, metade se passar; se o veneno levar a 0 PV, o alvo fica estável, mas paralisado por 1 hora"
+      }
+    ],
+    "traits": [
+      "Escala qualquer superfície, até o teto, sem teste.",
+      "Na teia, sabe onde está quem encosta nela.",
+      "Teia não atrapalha seu movimento."
+    ],
+    "senses": "visão no escuro 18 m, percepção às cegas 3 m",
+    "beast": true,
+    "skills": "Percepção +3, Furtividade +7"
+  },
+  {
+    "id": "axe-beak",
+    "name": "Bico-machado",
+    "english": "Axe Beak",
+    "type": "Besta",
+    "size": "Grande",
+    "cr": 0.25,
+    "ca": 11,
+    "hp": 19,
+    "speed": "15 m",
+    "abilities": [14, 12, 12, 2, 10, 5],
+    "perception": 10,
+    "attacks": [
+      { "name": "Bico", "bonus": 4, "damage": "1d8+2", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [],
+    "beast": true
+  },
+  {
+    "id": "riding-horse",
+    "name": "Cavalo de montaria",
+    "english": "Riding Horse",
+    "type": "Besta",
+    "size": "Grande",
+    "cr": 0.25,
+    "ca": 10,
+    "hp": 13,
+    "speed": "18 m",
+    "abilities": [16, 10, 12, 2, 11, 7],
+    "perception": 10,
+    "attacks": [
+      { "name": "Cascos", "bonus": 5, "damage": "2d4+3", "type": "contundente", "reach": "1,5 m" }
+    ],
+    "traits": [],
+    "beast": true
+  },
+  {
+    "id": "draft-horse",
+    "name": "Cavalo de tração",
+    "english": "Draft Horse",
+    "type": "Besta",
+    "size": "Grande",
+    "cr": 0.25,
+    "ca": 10,
+    "hp": 19,
+    "speed": "12 m",
+    "abilities": [18, 10, 12, 2, 11, 7],
+    "perception": 10,
+    "attacks": [
+      { "name": "Cascos", "bonus": 6, "damage": "2d4+4", "type": "contundente", "reach": "1,5 m" }
+    ],
+    "traits": [],
+    "beast": true
+  },
+  {
+    "id": "giant-centipede",
+    "name": "Centopeia gigante",
+    "english": "Giant Centipede",
+    "type": "Besta",
+    "size": "Pequeno",
+    "cr": 0.25,
+    "ca": 13,
+    "hp": 4,
+    "speed": "9 m, escalada 9 m",
+    "abilities": [5, 14, 12, 1, 7, 3],
+    "perception": 8,
+    "attacks": [
+      {
+        "name": "Mordida",
+        "bonus": 4,
+        "damage": "1d4+2",
+        "type": "perfurante",
+        "reach": "1,5 m",
+        "text": "Constituição CD 11 ou 3d6 de veneno; se o veneno levar a 0 PV, o alvo fica estável, mas paralisado por 1 hora"
+      }
+    ],
+    "traits": [],
+    "senses": "percepção às cegas 9 m",
+    "beast": true
+  },
+  {
+    "id": "constrictor-snake",
+    "name": "Cobra constritora",
+    "english": "Constrictor Snake",
+    "type": "Besta",
+    "size": "Grande",
+    "cr": 0.25,
+    "ca": 12,
+    "hp": 13,
+    "speed": "9 m, natação 9 m",
+    "abilities": [15, 14, 12, 1, 10, 3],
+    "perception": 10,
+    "attacks": [
+      { "name": "Mordida", "bonus": 4, "damage": "1d6+2", "type": "perfurante", "reach": "1,5 m" },
+      {
+        "name": "Constrição",
+        "bonus": 4,
+        "damage": "1d8+2",
+        "type": "contundente",
+        "reach": "1,5 m",
+        "text": "agarra (escapa com CD 14) e deixa contido"
+      }
+    ],
+    "traits": [],
+    "senses": "percepção às cegas 3 m",
+    "swims": true,
+    "beast": true
+  },
+  {
+    "id": "giant-poisonous-snake",
+    "name": "Cobra venenosa gigante",
+    "english": "Giant Poisonous Snake",
+    "type": "Besta",
+    "size": "Médio",
+    "cr": 0.25,
+    "ca": 14,
+    "hp": 11,
+    "speed": "9 m, natação 9 m",
+    "abilities": [10, 18, 13, 2, 10, 3],
+    "perception": 12,
+    "attacks": [
+      {
+        "name": "Mordida",
+        "bonus": 6,
+        "damage": "1d4+4",
+        "type": "perfurante",
+        "reach": "3 m",
+        "text": "Constituição CD 11 ou 3d6 de veneno, metade se passar"
+      }
+    ],
+    "traits": [],
+    "senses": "percepção às cegas 3 m",
+    "swims": true,
+    "beast": true,
+    "skills": "Percepção +2"
+  },
+  {
+    "id": "giant-owl",
+    "name": "Coruja gigante",
+    "english": "Giant Owl",
+    "type": "Besta",
+    "size": "Grande",
+    "cr": 0.25,
+    "ca": 12,
+    "hp": 19,
+    "speed": "1,5 m, voo 18 m",
+    "abilities": [13, 15, 12, 8, 13, 10],
+    "perception": 15,
+    "attacks": [
+      { "name": "Garras", "bonus": 3, "damage": "2d6+1", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Rasante. Sair voando do alcance não dá ataque de oportunidade.",
+      "Sentidos Aguçados. Vantagem em Percepção por audição e visão."
+    ],
+    "senses": "visão no escuro 36 m",
+    "flies": true,
+    "beast": true,
+    "skills": "Percepção +5, Furtividade +4",
+    "languages": "entende Comum e Gigante e Élfico e Silvestre, mas não fala"
+  },
+  {
+    "id": "blink-dog",
+    "name": "Cão teleportador",
+    "english": "Blink Dog",
+    "type": "Fada",
+    "size": "Médio",
+    "cr": 0.25,
+    "ca": 13,
+    "hp": 22,
+    "speed": "12 m",
+    "abilities": [12, 17, 12, 10, 13, 11],
+    "perception": 10,
+    "attacks": [
+      { "name": "Mordida", "bonus": 3, "damage": "1d6+1", "type": "perfurante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Sentidos Aguçados. Vantagem em Percepção por audição e cheiro.",
+      "Teleporte (volta com 4 a 6 no d6). Vai até 12 m e morde antes ou depois."
+    ],
+    "skills": "Percepção +3, Furtividade +5",
+    "languages": "entende Silvestre, mas não fala"
+  },
+  {
+    "id": "dretch",
+    "name": "Dretch",
+    "english": "Dretch",
+    "type": "Ínfero",
+    "size": "Pequeno",
+    "cr": 0.25,
+    "ca": 11,
+    "hp": 18,
+    "speed": "6 m",
+    "abilities": [11, 11, 12, 5, 8, 3],
+    "perception": 9,
+    "attacks": [
+      { "name": "Mordida", "bonus": 2, "damage": "1d6", "type": "perfurante", "reach": "1,5 m" },
+      { "name": "Garras", "bonus": 2, "damage": "2d4", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Ataques Múltiplos. Uma mordida e uma garra.",
+      "Nuvem Fétida (1 por dia). Raio de 3 m por 1 minuto: quem começa o turno nela faz Constituição CD 11 ou fica envenenado, com só ação ou ação bônus e sem reação."
+    ],
+    "senses": "visão no escuro 18 m",
+    "resistant": "frio, fogo, elétrico",
+    "immune": "veneno",
+    "conditionImmune": "envenenado",
+    "languages": "entende Abissal, mas não fala, telepatia 18 m"
+  },
+  {
+    "id": "drow",
+    "name": "Elfo negro",
+    "english": "Drow",
+    "type": "Humanoide",
+    "size": "Médio",
+    "cr": 0.25,
+    "ca": 15,
+    "hp": 13,
+    "speed": "9 m",
+    "abilities": [10, 14, 10, 11, 11, 12],
+    "perception": 12,
+    "attacks": [
+      {
+        "name": "Espada curta",
+        "bonus": 4,
+        "damage": "1d6+2",
+        "type": "perfurante",
+        "reach": "1,5 m"
+      },
+      {
+        "name": "Besta de mão",
+        "bonus": 4,
+        "damage": "1d6+2",
+        "type": "perfurante",
+        "reach": "9/36 m",
+        "text": "Constituição CD 13 ou envenenado por 1 hora; se falhar por 5, desmaia"
+      }
+    ],
+    "traits": [
+      "Ancestral Feérico. Vantagem contra enfeitiçar, e magia não o faz dormir.",
+      "Conjuração, CD 11. À vontade: Globos de Luz. 1 por dia cada: Escuridão, Fogo das Fadas.",
+      "Sensível ao Sol. Sob o sol, desvantagem em ataques e na Percepção pela visão."
+    ],
+    "senses": "visão no escuro 36 m",
+    "skills": "Percepção +2, Furtividade +4",
+    "languages": "Élfico, Subcomum"
+  },
+  {
+    "id": "flying-sword",
+    "name": "Espada voadora",
+    "english": "Flying Sword",
+    "type": "Constructo",
+    "size": "Pequeno",
+    "cr": 0.25,
+    "ca": 17,
+    "hp": 17,
+    "speed": "voo 15 m",
+    "abilities": [12, 15, 11, 1, 5, 1],
+    "perception": 7,
+    "attacks": [
+      {
+        "name": "Espada longa",
+        "bonus": 3,
+        "damage": "1d8+1",
+        "type": "cortante",
+        "reach": "1,5 m"
+      }
+    ],
+    "traits": [
+      "Fraqueza a Antimagia. Incapacitado em campo antimagia. Contra Dissipar Magia, Constituição ou desmaia por 1 minuto.",
+      "Parado, parece um objeto ou planta comum."
+    ],
+    "senses": "percepção às cegas 18 m",
+    "flies": true,
+    "saves": "DES +4",
+    "immune": "veneno, psíquico",
+    "conditionImmune": "cego, enfeitiçado, cego, amedrontado, paralisado, petrificado, envenenado"
+  },
+  {
+    "id": "skeleton",
+    "name": "Esqueleto",
+    "english": "Skeleton",
+    "type": "Morto-vivo",
+    "size": "Médio",
+    "cr": 0.25,
+    "ca": 13,
+    "hp": 13,
+    "speed": "9 m",
+    "abilities": [10, 14, 15, 6, 8, 5],
+    "perception": 9,
+    "attacks": [
+      {
+        "name": "Espada curta",
+        "bonus": 4,
+        "damage": "1d6+2",
+        "type": "perfurante",
+        "reach": "1,5 m"
+      },
+      {
+        "name": "Arco curto",
+        "bonus": 4,
+        "damage": "1d6+2",
+        "type": "perfurante",
+        "reach": "24/96 m"
+      }
+    ],
+    "traits": [],
+    "senses": "visão no escuro 18 m",
+    "vulnerable": "contundente",
+    "immune": "veneno",
+    "conditionImmune": "envenenado, exaustão",
+    "languages": "entende o que sabia em vida, mas não fala"
+  },
+  {
+    "id": "goblin",
+    "name": "Goblin",
+    "english": "Goblin",
+    "type": "Humanoide",
+    "size": "Pequeno",
+    "cr": 0.25,
+    "ca": 15,
+    "hp": 7,
+    "speed": "9 m",
+    "abilities": [8, 14, 10, 10, 8, 8],
+    "perception": 9,
+    "attacks": [
+      { "name": "Cimitarra", "bonus": 4, "damage": "1d6+2", "type": "cortante", "reach": "1,5 m" },
+      {
+        "name": "Arco curto",
+        "bonus": 4,
+        "damage": "1d6+2",
+        "type": "perfurante",
+        "reach": "24/96 m"
+      }
+    ],
+    "traits": ["Fuga Ágil. Desengaja ou se Esconde com ação bônus."],
+    "senses": "visão no escuro 18 m",
+    "skills": "Furtividade +6",
+    "languages": "Comum, Goblin"
+  },
+  {
+    "id": "boar",
+    "name": "Javali",
+    "english": "Boar",
+    "type": "Besta",
+    "size": "Médio",
+    "cr": 0.25,
+    "ca": 11,
+    "hp": 11,
+    "speed": "12 m",
+    "abilities": [13, 11, 12, 2, 9, 5],
+    "perception": 9,
+    "attacks": [
+      { "name": "Presas", "bonus": 3, "damage": "1d6+1", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Investida. Corre 6 m em linha reta e acerta: mais 1d6, e Força CD 11 ou cai.",
+      "Implacável. Dano de 7 ou menos que o derrubaria deixa com 1 PV. Uma vez por descanso."
+    ],
+    "beast": true
+  },
+  {
+    "id": "giant-lizard",
+    "name": "Lagarto gigante",
+    "english": "Giant Lizard",
+    "type": "Besta",
+    "size": "Grande",
+    "cr": 0.25,
+    "ca": 12,
+    "hp": 19,
+    "speed": "9 m, escalada 9 m",
+    "abilities": [15, 12, 13, 2, 10, 5],
+    "perception": 10,
+    "attacks": [
+      { "name": "Mordida", "bonus": 4, "damage": "1d8+2", "type": "perfurante", "reach": "1,5 m" }
+    ],
+    "traits": [],
+    "senses": "visão no escuro 9 m",
+    "beast": true
+  },
+  {
+    "id": "wolf",
+    "name": "Lobo",
+    "english": "Wolf",
+    "type": "Besta",
+    "size": "Médio",
+    "cr": 0.25,
+    "ca": 13,
+    "hp": 11,
+    "speed": "12 m",
+    "abilities": [12, 15, 12, 3, 12, 6],
+    "perception": 13,
+    "attacks": [
+      {
+        "name": "Mordida",
+        "bonus": 4,
+        "damage": "2d4+2",
+        "type": "perfurante",
+        "reach": "1,5 m",
+        "text": "Força CD 11 ou cai"
+      }
+    ],
+    "traits": [
+      "Sentidos Aguçados. Vantagem em Percepção por audição e cheiro.",
+      "Tática de Grupo. Vantagem no ataque se um aliado estiver a até 1,5 m do alvo."
+    ],
+    "beast": true,
+    "skills": "Percepção +3, Furtividade +4"
+  },
+  {
+    "id": "steam-mephit",
+    "name": "Mefite do vapor",
+    "english": "Steam Mephit",
+    "type": "Elemental",
+    "size": "Pequeno",
+    "cr": 0.25,
+    "ca": 10,
+    "hp": 21,
+    "speed": "9 m, voo 9 m",
+    "abilities": [5, 11, 10, 11, 10, 12],
+    "perception": 10,
+    "attacks": [
+      {
+        "name": "Garras",
+        "bonus": 2,
+        "damage": "1d4+1d4",
+        "type": "cortante e fogo",
+        "reach": "1,5 m"
+      }
+    ],
+    "traits": [
+      "Explosão ao Morrer. A até 1,5 m: Destreza CD 10 ou 1d8 de fogo.",
+      "Conjura Nublar uma vez por dia.",
+      "Sopro de Vapor (volta com 6 no d6). Cone de 4,5 m: Destreza CD 10, 1d8 de fogo ou metade."
+    ],
+    "senses": "visão no escuro 18 m",
+    "flies": true,
+    "immune": "fogo, veneno",
+    "conditionImmune": "envenenado",
+    "languages": "Aquan, Ignan"
+  },
+  {
+    "id": "giant-bat",
+    "name": "Morcego gigante",
+    "english": "Giant Bat",
+    "type": "Besta",
+    "size": "Grande",
+    "cr": 0.25,
+    "ca": 13,
+    "hp": 22,
+    "speed": "3 m, voo 18 m",
+    "abilities": [15, 16, 11, 2, 12, 6],
+    "perception": 11,
+    "attacks": [
+      { "name": "Mordida", "bonus": 4, "damage": "1d6+2", "type": "perfurante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Ecolocalização. Surdo, perde a percepção às cegas.",
+      "Audição Aguçada. Vantagem em Percepção pelo som."
+    ],
+    "senses": "percepção às cegas 18 m",
+    "flies": true,
+    "beast": true
+  },
+  {
+    "id": "panther",
+    "name": "Pantera",
+    "english": "Panther",
+    "type": "Besta",
+    "size": "Médio",
+    "cr": 0.25,
+    "ca": 12,
+    "hp": 13,
+    "speed": "15 m, escalada 12 m",
+    "abilities": [14, 15, 10, 3, 14, 7],
+    "perception": 14,
+    "attacks": [
+      { "name": "Mordida", "bonus": 4, "damage": "1d6+2", "type": "perfurante", "reach": "1,5 m" },
+      { "name": "Garra", "bonus": 4, "damage": "1d4+2", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Faro Aguçado. Vantagem em Percepção pelo cheiro.",
+      "Bote. Corre 6 m em linha reta e acerta: Força CD 12 ou cai. Se cair, mais um ataque com ação bônus."
+    ],
+    "beast": true,
+    "skills": "Percepção +4, Furtividade +6"
+  },
+  {
+    "id": "pseudodragon",
+    "name": "Pseudodragão",
+    "english": "Pseudodragon",
+    "type": "Dragão",
+    "size": "Miúdo",
+    "cr": 0.25,
+    "ca": 13,
+    "hp": 7,
+    "speed": "4,5 m, voo 18 m",
+    "abilities": [6, 15, 13, 10, 12, 10],
+    "perception": 13,
+    "attacks": [
+      { "name": "Mordida", "bonus": 4, "damage": "1d4+2", "type": "perfurante", "reach": "1,5 m" },
+      {
+        "name": "Ferrão",
+        "bonus": 4,
+        "damage": "1d4+2",
+        "type": "perfurante",
+        "reach": "1,5 m",
+        "text": "Constituição CD 11 ou envenenado por 1 hora; se falhar por 5, desmaia"
+      }
+    ],
+    "traits": [
+      "Sentidos Aguçados. Vantagem em Percepção por visão, audição e cheiro.",
+      "Vantagem em resistências contra magia.",
+      "Passa ideias e imagens simples por telepatia a até 30 m."
+    ],
+    "senses": "visão no escuro 18 m, percepção às cegas 3 m",
+    "flies": true,
+    "skills": "Percepção +3, Furtividade +4",
+    "languages": "entende Comum e Dracônico, mas não fala"
+  },
+  {
+    "id": "giant-frog",
+    "name": "Rã gigante",
+    "english": "Giant Frog",
+    "type": "Besta",
+    "size": "Médio",
+    "cr": 0.25,
+    "ca": 11,
+    "hp": 18,
+    "speed": "9 m, natação 9 m",
+    "abilities": [12, 13, 11, 2, 10, 3],
+    "perception": 12,
+    "attacks": [
+      {
+        "name": "Mordida",
+        "bonus": 3,
+        "damage": "1d6+1",
+        "type": "perfurante",
+        "reach": "1,5 m",
+        "text": "agarra (escapa com CD 11) e deixa contido"
+      }
+    ],
+    "traits": [
+      "Respira no ar e na água.",
+      "Salta 6 m à frente e 3 m para cima, mesmo parado.",
+      "Engolir. Morde quem já agarrou, até Pequeno: fica cego, contido e sofre 2d4 de ácido por turno."
+    ],
+    "senses": "visão no escuro 9 m",
+    "swims": true,
+    "beast": true,
+    "skills": "Percepção +2, Furtividade +3"
+  },
+  {
+    "id": "sprite",
+    "name": "Sprite",
+    "english": "Sprite",
+    "type": "Fada",
+    "size": "Miúdo",
+    "cr": 0.25,
+    "ca": 15,
+    "hp": 2,
+    "speed": "3 m, voo 12 m",
+    "abilities": [3, 18, 10, 14, 13, 11],
+    "perception": 13,
+    "attacks": [
+      { "name": "Espada longa", "bonus": 2, "damage": "1", "type": "cortante", "reach": "1,5 m" },
+      {
+        "name": "Arco curto",
+        "bonus": 6,
+        "damage": "1",
+        "type": "perfurante",
+        "reach": "12/48 m",
+        "text": "Constituição CD 10 ou envenenado por 1 minuto; com 5 ou menos, desmaia"
+      }
+    ],
+    "traits": [
+      "Ver o Coração. Toca e sabe a emoção de alguém; Carisma CD 10 ou também o alinhamento.",
+      "Invisibilidade. Com uma ação, até atacar, com concentração."
+    ],
+    "flies": true,
+    "skills": "Percepção +3, Furtividade +8",
+    "languages": "Comum, Élfico, Silvestre"
+  },
+  {
+    "id": "giant-badger",
+    "name": "Texugo gigante",
+    "english": "Giant Badger",
+    "type": "Besta",
+    "size": "Médio",
+    "cr": 0.25,
+    "ca": 10,
+    "hp": 13,
+    "speed": "9 m, escavar 3 m",
+    "abilities": [13, 10, 15, 2, 12, 5],
+    "perception": 11,
+    "attacks": [
+      { "name": "Mordida", "bonus": 3, "damage": "1d6+1", "type": "perfurante", "reach": "1,5 m" },
+      { "name": "Garras", "bonus": 3, "damage": "2d4+1", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Faro Aguçado. Vantagem em Percepção pelo cheiro.",
+      "Ataques Múltiplos. Uma mordida e uma garra."
+    ],
+    "senses": "visão no escuro 9 m",
+    "beast": true
+  },
+  {
+    "id": "zombie",
+    "name": "Zumbi",
+    "english": "Zombie",
+    "type": "Morto-vivo",
+    "size": "Médio",
+    "cr": 0.25,
+    "ca": 8,
+    "hp": 22,
+    "speed": "6 m",
+    "abilities": [13, 6, 16, 3, 6, 5],
+    "perception": 8,
+    "attacks": [
+      { "name": "Pancada", "bonus": 3, "damage": "1d6+1", "type": "contundente", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Ao cair a 0 PV, Constituição CD 5 + o dano deixa com 1. Não vale para radiante nem crítico."
+    ],
+    "senses": "visão no escuro 18 m",
+    "saves": "SAB +0",
+    "immune": "veneno",
+    "conditionImmune": "envenenado",
+    "languages": "entende o que sabia em vida, mas não fala"
+  },
+  {
+    "id": "giant-goat",
+    "name": "Bode gigante",
+    "english": "Giant Goat",
+    "type": "Besta",
+    "size": "Grande",
+    "cr": 0.5,
+    "ca": 11,
+    "hp": 19,
+    "speed": "12 m",
+    "abilities": [17, 11, 12, 3, 12, 6],
+    "perception": 11,
+    "attacks": [
+      { "name": "Marrada", "bonus": 5, "damage": "2d4+3", "type": "contundente", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Investida. Corre 6 m em linha reta e acerta: mais 2d4, e Força CD 13 ou cai.",
+      "Pés Firmes. Vantagem em Força e Destreza para não cair."
+    ],
+    "beast": true
+  },
+  {
+    "id": "thug",
+    "name": "Capanga",
+    "english": "Thug",
+    "type": "Humanoide",
+    "size": "Médio",
+    "cr": 0.5,
+    "ca": 11,
+    "hp": 32,
+    "speed": "9 m",
+    "abilities": [15, 11, 14, 10, 10, 11],
+    "perception": 10,
+    "attacks": [
+      { "name": "Maça", "bonus": 4, "damage": "1d6+2", "type": "contundente", "reach": "1,5 m" },
+      {
+        "name": "Besta pesada",
+        "bonus": 2,
+        "damage": "1d10",
+        "type": "perfurante",
+        "reach": "30/120 m"
+      }
+    ],
+    "traits": [
+      "Tática de Grupo. Vantagem no ataque se um aliado estiver a até 1,5 m do alvo.",
+      "Ataques Múltiplos. Dois ataques de perto."
+    ],
+    "skills": "Intimidação +2",
+    "languages": "um qualquer, quase sempre Comum"
+  },
+  {
+    "id": "warhorse",
+    "name": "Cavalo de guerra",
+    "english": "Warhorse",
+    "type": "Besta",
+    "size": "Grande",
+    "cr": 0.5,
+    "ca": 11,
+    "hp": 19,
+    "speed": "18 m",
+    "abilities": [18, 12, 13, 2, 12, 7],
+    "perception": 11,
+    "attacks": [
+      { "name": "Cascos", "bonus": 6, "damage": "2d6+4", "type": "contundente", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Atropelar. Corre 6 m em linha reta e acerta: Força CD 14 ou cai. Se cair, mais um ataque com ação bônus."
+    ],
+    "beast": true
+  },
+  {
+    "id": "giant-sea-horse",
+    "name": "Cavalo-marinho gigante",
+    "english": "Giant Sea Horse",
+    "type": "Besta",
+    "size": "Grande",
+    "cr": 0.5,
+    "ca": 13,
+    "hp": 16,
+    "speed": "natação 12 m",
+    "abilities": [12, 15, 11, 2, 12, 5],
+    "perception": 11,
+    "attacks": [
+      { "name": "Marrada", "bonus": 3, "damage": "1d6+1", "type": "contundente", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Investida. Corre 6 m em linha reta e acerta: mais 2d6, e Força CD 11 ou cai.",
+      "Respira só embaixo da água."
+    ],
+    "swims": true,
+    "beast": true
+  },
+  {
+    "id": "crocodile",
+    "name": "Crocodilo",
+    "english": "Crocodile",
+    "type": "Besta",
+    "size": "Grande",
+    "cr": 0.5,
+    "ca": 12,
+    "hp": 19,
+    "speed": "6 m, natação 6 m",
+    "abilities": [15, 10, 13, 2, 10, 5],
+    "perception": 10,
+    "attacks": [
+      {
+        "name": "Mordida",
+        "bonus": 4,
+        "damage": "1d10+2",
+        "type": "perfurante",
+        "reach": "1,5 m",
+        "text": "agarra (escapa com CD 12) e deixa contido"
+      }
+    ],
+    "traits": ["Prende o fôlego por 15 minutos."],
+    "swims": true,
+    "beast": true,
+    "skills": "Furtividade +2"
+  },
+  {
+    "id": "gnoll",
+    "name": "Gnoll",
+    "english": "Gnoll",
+    "type": "Humanoide",
+    "size": "Médio",
+    "cr": 0.5,
+    "ca": 15,
+    "hp": 22,
+    "speed": "9 m",
+    "abilities": [14, 12, 11, 6, 10, 7],
+    "perception": 10,
+    "attacks": [
+      { "name": "Mordida", "bonus": 4, "damage": "1d4+2", "type": "perfurante", "reach": "1,5 m" },
+      {
+        "name": "Lança",
+        "bonus": 4,
+        "damage": "1d6+2",
+        "type": "perfurante",
+        "reach": "1,5 m ou 6/18 m",
+        "text": "1d8+2 nas duas mãos"
+      },
+      {
+        "name": "Arco longo",
+        "bonus": 3,
+        "damage": "1d8+1",
+        "type": "perfurante",
+        "reach": "45/180 m"
+      }
+    ],
+    "traits": ["Fúria. Ao derrubar alguém de perto, anda metade e morde com ação bônus."],
+    "senses": "visão no escuro 18 m",
+    "languages": "Gnoll"
+  },
+  {
+    "id": "hobgoblin",
+    "name": "Hobgoblin",
+    "english": "Hobgoblin",
+    "type": "Humanoide",
+    "size": "Médio",
+    "cr": 0.5,
+    "ca": 18,
+    "hp": 11,
+    "speed": "9 m",
+    "abilities": [13, 12, 12, 10, 10, 9],
+    "perception": 10,
+    "attacks": [
+      {
+        "name": "Espada longa",
+        "bonus": 3,
+        "damage": "1d8+1",
+        "type": "cortante",
+        "reach": "1,5 m",
+        "text": "1d10+1 nas duas mãos"
+      },
+      {
+        "name": "Arco longo",
+        "bonus": 3,
+        "damage": "1d8+1",
+        "type": "perfurante",
+        "reach": "45/180 m"
+      }
+    ],
+    "traits": [
+      "Vantagem Marcial. Uma vez por turno, mais 2d6 em quem estiver a até 1,5 m de um aliado dele."
+    ],
+    "senses": "visão no escuro 18 m",
+    "languages": "Comum, Goblin"
+  },
+  {
+    "id": "ape",
+    "name": "Macaco",
+    "english": "Ape",
+    "type": "Besta",
+    "size": "Médio",
+    "cr": 0.5,
+    "ca": 12,
+    "hp": 19,
+    "speed": "9 m, escalada 9 m",
+    "abilities": [16, 14, 14, 6, 12, 7],
+    "perception": 13,
+    "attacks": [
+      { "name": "Punho", "bonus": 5, "damage": "1d6+3", "type": "contundente", "reach": "1,5 m" },
+      { "name": "Pedra", "bonus": 5, "damage": "1d6+3", "type": "contundente", "reach": "7,5/15 m" }
+    ],
+    "traits": ["Ataques Múltiplos. Dois punhos."],
+    "beast": true,
+    "skills": "Atletismo +5, Percepção +3"
+  },
+  {
+    "id": "magmin",
+    "name": "Magmin",
+    "english": "Magmin",
+    "type": "Elemental",
+    "size": "Pequeno",
+    "cr": 0.5,
+    "ca": 14,
+    "hp": 9,
+    "speed": "9 m",
+    "abilities": [7, 15, 12, 8, 11, 10],
+    "perception": 10,
+    "attacks": [
+      {
+        "name": "Toque",
+        "bonus": 4,
+        "damage": "2d6",
+        "type": "fogo",
+        "reach": "1,5 m",
+        "text": "o alvo pega fogo, 1d6 por turno até apagar com uma ação"
+      }
+    ],
+    "traits": [
+      "Explosão ao Morrer. A até 3 m: Destreza CD 11, 2d6 de fogo ou metade.",
+      "Acender-se. Com ação bônus, acende ou apaga: luz em 3 m e mais 3 m de penumbra."
+    ],
+    "senses": "visão no escuro 18 m",
+    "resistant": "contundente, cortante e perfurante não mágico",
+    "immune": "fogo",
+    "languages": "Ignan"
+  },
+  {
+    "id": "dust-mephit",
+    "name": "Mefite da poeira",
+    "english": "Dust Mephit",
+    "type": "Elemental",
+    "size": "Pequeno",
+    "cr": 0.5,
+    "ca": 12,
+    "hp": 17,
+    "speed": "9 m, voo 9 m",
+    "abilities": [5, 14, 10, 9, 11, 10],
+    "perception": 12,
+    "attacks": [
+      { "name": "Garras", "bonus": 4, "damage": "1d4+2", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Explosão ao Morrer. A até 1,5 m: Constituição CD 10 ou cego por 1 minuto, repetindo o teste por turno.",
+      "Conjura Sono uma vez por dia.",
+      "Sopro Cegante (volta com 6 no d6). Cone de 4,5 m: Destreza CD 10 ou cego por 1 minuto, repetindo o teste por turno."
+    ],
+    "senses": "visão no escuro 18 m",
+    "flies": true,
+    "skills": "Percepção +2, Furtividade +4",
+    "vulnerable": "fogo",
+    "immune": "veneno",
+    "conditionImmune": "envenenado",
+    "languages": "Auran, Terran"
+  },
+  {
+    "id": "ice-mephit",
+    "name": "Mefite do gelo",
+    "english": "Ice Mephit",
+    "type": "Elemental",
+    "size": "Pequeno",
+    "cr": 0.5,
+    "ca": 11,
+    "hp": 21,
+    "speed": "9 m, voo 9 m",
+    "abilities": [7, 13, 10, 9, 11, 12],
+    "perception": 12,
+    "attacks": [
+      {
+        "name": "Garras",
+        "bonus": 3,
+        "damage": "1d4+1+1d4",
+        "type": "cortante e frio",
+        "reach": "1,5 m"
+      }
+    ],
+    "traits": [
+      "Explosão ao Morrer. A até 1,5 m: Destreza CD 10, 1d8 cortante ou metade.",
+      "Parado, parece um objeto ou planta comum.",
+      "Conjura Névoa uma vez por dia.",
+      "Sopro Gélido (volta com 6 no d6). Cone de 4,5 m: Destreza CD 10, 2d4 de frio ou metade."
+    ],
+    "senses": "visão no escuro 18 m",
+    "flies": true,
+    "skills": "Percepção +2, Furtividade +3",
+    "vulnerable": "contundente, fogo",
+    "immune": "frio, veneno",
+    "conditionImmune": "envenenado",
+    "languages": "Aquan, Auran"
+  },
+  {
+    "id": "magma-mephit",
+    "name": "Mefite do magma",
+    "english": "Magma Mephit",
+    "type": "Elemental",
+    "size": "Pequeno",
+    "cr": 0.5,
+    "ca": 11,
+    "hp": 22,
+    "speed": "9 m, voo 9 m",
+    "abilities": [8, 12, 12, 7, 10, 10],
+    "perception": 10,
+    "attacks": [
+      {
+        "name": "Garras",
+        "bonus": 3,
+        "damage": "1d4+1+1d4",
+        "type": "cortante e fogo",
+        "reach": "1,5 m"
+      }
+    ],
+    "traits": [
+      "Explosão ao Morrer. A até 1,5 m: Destreza CD 11, 2d6 de fogo ou metade.",
+      "Parado, parece um objeto ou planta comum.",
+      "Conjura Esquentar Metal uma vez por dia, CD 10.",
+      "Sopro de Fogo (volta com 6 no d6). Cone de 4,5 m: Destreza CD 11, 2d6 de fogo ou metade."
+    ],
+    "senses": "visão no escuro 18 m",
+    "flies": true,
+    "skills": "Furtividade +3",
+    "vulnerable": "frio",
+    "immune": "fogo, veneno",
+    "conditionImmune": "envenenado",
+    "languages": "Ignan, Terran"
+  },
+  {
+    "id": "orc",
+    "name": "Orc",
+    "english": "Orc",
+    "type": "Humanoide",
+    "size": "Médio",
+    "cr": 0.5,
+    "ca": 13,
+    "hp": 15,
+    "speed": "9 m",
+    "abilities": [16, 12, 16, 7, 11, 10],
+    "perception": 10,
+    "attacks": [
+      {
+        "name": "Machado grande",
+        "bonus": 5,
+        "damage": "1d12+3",
+        "type": "cortante",
+        "reach": "1,5 m"
+      },
+      {
+        "name": "Azagaia",
+        "bonus": 5,
+        "damage": "1d6+3",
+        "type": "perfurante",
+        "reach": "1,5 m ou 9/36 m"
+      }
+    ],
+    "traits": [
+      "Agressivo. Com ação bônus, anda até o deslocamento na direção de um inimigo que vê."
+    ],
+    "senses": "visão no escuro 18 m",
+    "skills": "Intimidação +2",
+    "languages": "Comum, Orc"
+  },
+  {
+    "id": "lizardfolk",
+    "name": "Povo lagarto",
+    "english": "Lizardfolk",
+    "type": "Humanoide",
+    "size": "Médio",
+    "cr": 0.5,
+    "ca": 13,
+    "hp": 22,
+    "speed": "9 m, natação 9 m",
+    "abilities": [15, 10, 13, 7, 12, 7],
+    "perception": 13,
+    "attacks": [
+      { "name": "Mordida", "bonus": 4, "damage": "1d6+2", "type": "perfurante", "reach": "1,5 m" },
+      {
+        "name": "Clava pesada",
+        "bonus": 4,
+        "damage": "1d6+2",
+        "type": "contundente",
+        "reach": "1,5 m"
+      },
+      {
+        "name": "Azagaia",
+        "bonus": 4,
+        "damage": "1d6+2",
+        "type": "perfurante",
+        "reach": "1,5 m ou 9/36 m"
+      },
+      {
+        "name": "Escudo com espinhos",
+        "bonus": 4,
+        "damage": "1d6+2",
+        "type": "perfurante",
+        "reach": "1,5 m"
+      }
+    ],
+    "traits": [
+      "Prende o fôlego por 15 minutos.",
+      "Ataques Múltiplos. Dois ataques de perto, com armas diferentes."
+    ],
+    "swims": true,
+    "skills": "Percepção +3, Furtividade +4, Sobrevivência +5",
+    "languages": "Dracônico"
+  },
+  {
+    "id": "shadow",
+    "name": "Sombra",
+    "english": "Shadow",
+    "type": "Morto-vivo",
+    "size": "Médio",
+    "cr": 0.5,
+    "ca": 12,
+    "hp": 16,
+    "speed": "12 m",
+    "abilities": [6, 14, 13, 6, 10, 8],
+    "perception": 10,
+    "attacks": [
+      {
+        "name": "Drenar Força",
+        "bonus": 4,
+        "damage": "2d6+2",
+        "type": "necrótico",
+        "reach": "1,5 m",
+        "text": "a Força do alvo cai 1d4 até um descanso. Se chegar a 0, morre"
+      }
+    ],
+    "traits": [
+      "Passa por frestas de 2,5 cm.",
+      "Esconder nas Sombras. No escuro ou penumbra, Esconde-se com ação bônus.",
+      "Fraqueza ao Sol. Sob o sol, desvantagem em ataques, testes e resistências."
+    ],
+    "senses": "visão no escuro 18 m",
+    "skills": "Furtividade +4",
+    "vulnerable": "radiante",
+    "resistant": "ácido, frio, fogo, elétrico, trovejante, contundente, cortante e perfurante não mágico",
+    "immune": "necrótico, veneno",
+    "conditionImmune": "exaustão, amedrontado, agarrado, paralisado, petrificado, envenenado, caído, contido"
+  },
+  {
+    "id": "satyr",
+    "name": "Sátiro",
+    "english": "Satyr",
+    "type": "Fada",
+    "size": "Médio",
+    "cr": 0.5,
+    "ca": 14,
+    "hp": 31,
+    "speed": "12 m",
+    "abilities": [12, 16, 11, 12, 10, 14],
+    "perception": 12,
+    "attacks": [
+      { "name": "Marrada", "bonus": 3, "damage": "2d4+1", "type": "contundente", "reach": "1,5 m" },
+      {
+        "name": "Espada curta",
+        "bonus": 5,
+        "damage": "1d6+3",
+        "type": "perfurante",
+        "reach": "1,5 m"
+      },
+      {
+        "name": "Arco curto",
+        "bonus": 5,
+        "damage": "1d6+3",
+        "type": "perfurante",
+        "reach": "24/96 m"
+      }
+    ],
+    "traits": ["Resistência à Magia. Vantagem em resistências contra magias."],
+    "skills": "Percepção +2, Atuação +6, Furtividade +5",
+    "languages": "Comum, Élfico, Silvestre"
+  },
+  {
+    "id": "reef-shark",
+    "name": "Tubarão de recife",
+    "english": "Reef Shark",
+    "type": "Besta",
+    "size": "Médio",
+    "cr": 0.5,
+    "ca": 12,
+    "hp": 22,
+    "speed": "natação 12 m",
+    "abilities": [14, 13, 13, 1, 10, 4],
+    "perception": 12,
+    "attacks": [
+      { "name": "Mordida", "bonus": 4, "damage": "1d8+2", "type": "perfurante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Tática de Grupo. Vantagem no ataque se um aliado estiver a até 1,5 m do alvo.",
+      "Respira só embaixo da água."
+    ],
+    "senses": "percepção às cegas 9 m",
+    "swims": true,
+    "beast": true,
+    "skills": "Percepção +2"
+  },
+  {
+    "id": "black-bear",
+    "name": "Urso-negro",
+    "english": "Black Bear",
+    "type": "Besta",
+    "size": "Médio",
+    "cr": 0.5,
+    "ca": 11,
+    "hp": 19,
+    "speed": "12 m, escalada 9 m",
+    "abilities": [15, 10, 14, 2, 12, 7],
+    "perception": 13,
+    "attacks": [
+      { "name": "Mordida", "bonus": 3, "damage": "1d6+2", "type": "perfurante", "reach": "1,5 m" },
+      { "name": "Garras", "bonus": 3, "damage": "2d4+2", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Faro Aguçado. Vantagem em Percepção pelo cheiro.",
+      "Ataques Múltiplos. Uma mordida e uma garra."
+    ],
+    "beast": true
+  },
+  {
+    "id": "giant-wasp",
+    "name": "Vespa gigante",
+    "english": "Giant Wasp",
+    "type": "Besta",
+    "size": "Médio",
+    "cr": 0.5,
+    "ca": 12,
+    "hp": 13,
+    "speed": "3 m, voo 15 m",
+    "abilities": [10, 14, 10, 1, 10, 3],
+    "perception": 10,
+    "attacks": [
+      {
+        "name": "Ferrão",
+        "bonus": 4,
+        "damage": "1d6+2",
+        "type": "perfurante",
+        "reach": "1,5 m",
+        "text": "Constituição CD 11 ou 3d6 de veneno, metade se passar; se o veneno levar a 0 PV, o alvo fica estável, mas paralisado por 1 hora"
+      }
+    ],
+    "traits": [],
+    "flies": true,
+    "beast": true
+  },
+  {
+    "id": "giant-vulture",
+    "name": "Abutre gigante",
+    "english": "Giant Vulture",
+    "type": "Besta",
+    "size": "Grande",
+    "cr": 1,
+    "ca": 10,
+    "hp": 22,
+    "speed": "3 m, voo 18 m",
+    "abilities": [15, 10, 15, 6, 12, 7],
+    "perception": 13,
+    "attacks": [
+      { "name": "Bico", "bonus": 4, "damage": "2d4+2", "type": "perfurante", "reach": "1,5 m" },
+      { "name": "Garras", "bonus": 4, "damage": "2d6+2", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Sentidos Aguçados. Vantagem em Percepção por visão e cheiro.",
+      "Tática de Grupo. Vantagem no ataque se um aliado estiver a até 1,5 m do alvo.",
+      "Ataques Múltiplos. Um bico e uma garra."
+    ],
+    "flies": true,
+    "beast": true,
+    "skills": "Percepção +3",
+    "languages": "entende Comum, mas não fala"
+  },
+  {
+    "id": "giant-spider",
+    "name": "Aranha gigante",
+    "english": "Giant Spider",
+    "type": "Besta",
+    "size": "Grande",
+    "cr": 1,
+    "ca": 14,
+    "hp": 26,
+    "speed": "9 m, escalada 9 m",
+    "abilities": [14, 16, 12, 2, 11, 4],
+    "perception": 10,
+    "attacks": [
+      {
+        "name": "Mordida",
+        "bonus": 5,
+        "damage": "1d8+3",
+        "type": "perfurante",
+        "reach": "1,5 m",
+        "text": "Constituição CD 11 ou 2d8 de veneno, metade se passar; se o veneno levar a 0 PV, o alvo fica estável, mas paralisado por 1 hora"
+      },
+      {
+        "name": "Teia",
+        "bonus": 5,
+        "reach": "9/18 m",
+        "text": "o alvo fica contido, Força CD 12 escapa. Recarrega com 5 ou 6 no d6"
+      }
+    ],
+    "traits": [
+      "Escala qualquer superfície, até o teto, sem teste.",
+      "Na teia, sabe onde está quem encosta nela.",
+      "Teia não atrapalha seu movimento."
+    ],
+    "senses": "visão no escuro 18 m, percepção às cegas 3 m",
+    "beast": true,
+    "skills": "Furtividade +7"
+  },
+  {
+    "id": "animated-armor",
+    "name": "Armadura animada",
+    "english": "Animated Armor",
+    "type": "Constructo",
+    "size": "Médio",
+    "cr": 1,
+    "ca": 18,
+    "hp": 33,
+    "speed": "7,5 m",
+    "abilities": [14, 11, 13, 1, 3, 1],
+    "perception": 6,
+    "attacks": [
+      { "name": "Pancada", "bonus": 4, "damage": "1d6+2", "type": "contundente", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Fraqueza a Antimagia. Incapacitado em campo antimagia. Contra Dissipar Magia, Constituição ou desmaia por 1 minuto.",
+      "Parado, parece um objeto ou planta comum.",
+      "Ataques Múltiplos. Dois ataques de perto."
+    ],
+    "senses": "percepção às cegas 18 m",
+    "immune": "veneno, psíquico",
+    "conditionImmune": "cego, enfeitiçado, surdo, exaustão, amedrontado, paralisado, petrificado, envenenado"
+  },
+  {
+    "id": "bugbear",
+    "name": "Bugbear",
+    "english": "Bugbear",
+    "type": "Humanoide",
+    "size": "Médio",
+    "cr": 1,
+    "ca": 16,
+    "hp": 27,
+    "speed": "9 m",
+    "abilities": [15, 14, 13, 8, 11, 9],
+    "perception": 10,
+    "attacks": [
+      {
+        "name": "Maça estrela",
+        "bonus": 4,
+        "damage": "2d8+2",
+        "type": "perfurante",
+        "reach": "1,5 m"
+      },
+      {
+        "name": "Azagaia",
+        "bonus": 4,
+        "damage": "2d6+2",
+        "type": "perfurante",
+        "reach": "1,5 m ou 9/36 m",
+        "text": "1d6+2 se jogada"
+      }
+    ],
+    "traits": ["Ataque Surpresa. Na primeira rodada, mais 2d6 em quem foi surpreendido."],
+    "senses": "visão no escuro 18 m",
+    "skills": "Furtividade +6, Sobrevivência +2",
+    "languages": "Comum, Goblin"
+  },
+  {
+    "id": "ghoul",
+    "name": "Carniçal",
+    "english": "Ghoul",
+    "type": "Morto-vivo",
+    "size": "Médio",
+    "cr": 1,
+    "ca": 12,
+    "hp": 22,
+    "speed": "9 m",
+    "abilities": [13, 15, 10, 7, 10, 6],
+    "perception": 10,
+    "attacks": [
+      { "name": "Mordida", "bonus": 2, "damage": "2d6+2", "type": "perfurante", "reach": "1,5 m" },
+      {
+        "name": "Garras",
+        "bonus": 4,
+        "damage": "2d4+2",
+        "type": "cortante",
+        "reach": "1,5 m",
+        "text": "Constituição CD 10 ou paralisado por 1 minuto, repetindo o teste por turno. Não afeta elfo nem morto-vivo"
+      }
+    ],
+    "traits": [],
+    "senses": "visão no escuro 18 m",
+    "immune": "veneno",
+    "conditionImmune": "envenenado, enfeitiçado, exaustão",
+    "languages": "Comum"
+  },
+  {
+    "id": "imp",
+    "name": "Diabrete",
+    "english": "Imp",
+    "type": "Ínfero",
+    "size": "Miúdo",
+    "cr": 1,
+    "ca": 13,
+    "hp": 10,
+    "speed": "6 m, voo 12 m",
+    "abilities": [6, 17, 13, 11, 12, 14],
+    "perception": 11,
+    "attacks": [
+      {
+        "name": "Ferrão",
+        "bonus": 5,
+        "damage": "1d4+3",
+        "type": "perfurante",
+        "reach": "1,5 m",
+        "text": "Constituição CD 11 ou 3d6 de veneno, metade se passar"
+      }
+    ],
+    "traits": [
+      "Com uma ação, vira rato, corvo ou aranha, ou volta ao normal.",
+      "Escuridão mágica não atrapalha a visão.",
+      "Vantagem em resistências contra magia.",
+      "Invisibilidade. Com uma ação, até atacar, com concentração."
+    ],
+    "senses": "visão no escuro 36 m",
+    "flies": true,
+    "skills": "Enganação +4, Intuição +3, Persuasão +4, Furtividade +5",
+    "resistant": "frio, contundente, cortante e perfurante não mágico, menos de prata",
+    "immune": "fogo, veneno",
+    "conditionImmune": "envenenado",
+    "languages": "Infernal, Comum"
+  },
+  {
+    "id": "dryad",
+    "name": "Dríade",
+    "english": "Dryad",
+    "type": "Fada",
+    "size": "Médio",
+    "cr": 1,
+    "ca": 11,
+    "hp": 22,
+    "speed": "9 m",
+    "abilities": [10, 12, 11, 14, 15, 18],
+    "perception": 14,
+    "attacks": [
+      { "name": "Clava", "bonus": 2, "damage": "1d4", "type": "contundente", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Conjuração, CD 14. À vontade: Arte Druídica. 3 por dia cada: Enredar, Bom Fruto. 1 por dia cada: Pele de Árvore, Passos sem Pegadas, Bordão Místico.",
+      "Resistência à Magia. Vantagem em resistências contra magias.",
+      "Fala com bestas e plantas.",
+      "Passo Arbóreo. Gasta 3 m, entra numa árvore viva e sai de outra a até 18 m.",
+      "Encanto Feérico. Humanoide ou besta a até 9 m: Sabedoria CD 14 ou enfeitiçado por 24 horas, repetindo o teste se for ferido."
+    ],
+    "senses": "visão no escuro 18 m",
+    "skills": "Percepção +4, Furtividade +5",
+    "languages": "Élfico, Silvestre"
+  },
+  {
+    "id": "specter",
+    "name": "Espectro",
+    "english": "Specter",
+    "type": "Morto-vivo",
+    "size": "Médio",
+    "cr": 1,
+    "ca": 12,
+    "hp": 22,
+    "speed": "voo 15 m",
+    "abilities": [1, 14, 11, 10, 10, 11],
+    "perception": 10,
+    "attacks": [
+      {
+        "name": "Drenar Vida",
+        "bonus": 4,
+        "damage": "3d6",
+        "type": "necrótico",
+        "reach": "1,5 m",
+        "text": "Constituição CD 10 ou o máximo de PV cai no mesmo tanto até um descanso longo"
+      }
+    ],
+    "traits": [
+      "Incorpóreo. Atravessa criaturas e objetos como terreno difícil. Sofre 1d10 de força se parar dentro de um.",
+      "Sensível ao Sol. Sob o sol, desvantagem em ataques e na Percepção pela visão."
+    ],
+    "senses": "visão no escuro 18 m",
+    "flies": true,
+    "resistant": "ácido, frio, fogo, elétrico, trovejante, contundente, cortante e perfurante não mágico",
+    "immune": "necrótico, veneno",
+    "conditionImmune": "enfeitiçado, exaustão, agarrado, paralisado, petrificado, envenenado, caído, contido, inconsciente",
+    "languages": "entende o que sabia em vida, mas não fala"
+  },
+  {
+    "id": "spy",
+    "name": "Espião",
+    "english": "Spy",
+    "type": "Humanoide",
+    "size": "Médio",
+    "cr": 1,
+    "ca": 12,
+    "hp": 27,
+    "speed": "9 m",
+    "abilities": [10, 15, 10, 12, 14, 16],
+    "perception": 16,
+    "attacks": [
+      {
+        "name": "Espada curta",
+        "bonus": 4,
+        "damage": "1d6+2",
+        "type": "perfurante",
+        "reach": "1,5 m"
+      },
+      {
+        "name": "Besta de mão",
+        "bonus": 4,
+        "damage": "1d6+2",
+        "type": "perfurante",
+        "reach": "9/36 m"
+      }
+    ],
+    "traits": [
+      "Ação Ardilosa. Dispara, Desengaja ou se Esconde com ação bônus.",
+      "Ataque Furtivo. Uma vez por turno, mais 2d6 com vantagem ou aliado a até 1,5 m do alvo.",
+      "Ataques Múltiplos. Dois ataques de perto."
+    ],
+    "skills": "Enganação +5, Intuição +4, Investigação +5, Percepção +6, Persuasão +5, Furtividade +4",
+    "languages": "dois quaisquer"
+  },
+  {
+    "id": "harpy",
+    "name": "Harpia",
+    "english": "Harpy",
+    "type": "Monstruosidade",
+    "size": "Médio",
+    "cr": 1,
+    "ca": 11,
+    "hp": 38,
+    "speed": "6 m, voo 12 m",
+    "abilities": [12, 13, 12, 7, 10, 13],
+    "perception": 10,
+    "attacks": [
+      { "name": "Garras", "bonus": 3, "damage": "2d4+1", "type": "cortante", "reach": "1,5 m" },
+      { "name": "Clava", "bonus": 3, "damage": "1d4+1", "type": "contundente", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Ataques Múltiplos. Uma garra e uma clava.",
+      "Canção Sedutora. Humanoides e gigantes a até 90 m que ouvem: Sabedoria CD 11 ou enfeitiçado, incapacitado e andando até ela. Repete ao sofrer dano e no fim do turno."
+    ],
+    "flies": true,
+    "languages": "Comum"
+  },
+  {
+    "id": "giant-hyena",
+    "name": "Hiena gigante",
+    "english": "Giant Hyena",
+    "type": "Besta",
+    "size": "Grande",
+    "cr": 1,
+    "ca": 12,
+    "hp": 45,
+    "speed": "15 m",
+    "abilities": [16, 14, 14, 2, 12, 7],
+    "perception": 13,
+    "attacks": [
+      { "name": "Mordida", "bonus": 5, "damage": "2d6+3", "type": "perfurante", "reach": "1,5 m" }
+    ],
+    "traits": ["Fúria. Ao derrubar alguém corpo a corpo, anda metade e morde com ação bônus."],
+    "beast": true,
+    "skills": "Percepção +3"
+  },
+  {
+    "id": "hippogriff",
+    "name": "Hipogrifo",
+    "english": "Hippogriff",
+    "type": "Monstruosidade",
+    "size": "Grande",
+    "cr": 1,
+    "ca": 11,
+    "hp": 19,
+    "speed": "12 m, voo 18 m",
+    "abilities": [17, 13, 13, 2, 12, 8],
+    "perception": 15,
+    "attacks": [
+      { "name": "Bico", "bonus": 5, "damage": "1d10+3", "type": "perfurante", "reach": "1,5 m" },
+      { "name": "Garras", "bonus": 5, "damage": "2d6+3", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Visão Aguçada. Vantagem em Percepção pela visão.",
+      "Ataques Múltiplos. Um bico e uma garra."
+    ],
+    "flies": true,
+    "skills": "Percepção +5"
+  },
+  {
+    "id": "lion",
+    "name": "Leão",
+    "english": "Lion",
+    "type": "Besta",
+    "size": "Grande",
+    "cr": 1,
+    "ca": 12,
+    "hp": 26,
+    "speed": "15 m",
+    "abilities": [17, 15, 13, 3, 12, 8],
+    "perception": 13,
+    "attacks": [
+      { "name": "Mordida", "bonus": 5, "damage": "1d8+3", "type": "perfurante", "reach": "1,5 m" },
+      { "name": "Garra", "bonus": 5, "damage": "1d6+3", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Faro Aguçado. Vantagem em Percepção pelo cheiro.",
+      "Tática de Grupo. Vantagem no ataque se um aliado estiver a até 1,5 m do alvo.",
+      "Bote. Corre 6 m em linha reta e acerta: Força CD 13 ou cai. Se cair, mais um ataque com ação bônus.",
+      "Com impulso, salta 7,5 m."
+    ],
+    "beast": true,
+    "skills": "Percepção +3, Furtividade +6"
+  },
+  {
+    "id": "dire-wolf",
+    "name": "Lobo atroz",
+    "english": "Dire Wolf",
+    "type": "Besta",
+    "size": "Grande",
+    "cr": 1,
+    "ca": 14,
+    "hp": 37,
+    "speed": "15 m",
+    "abilities": [17, 15, 15, 3, 12, 7],
+    "perception": 13,
+    "attacks": [
+      {
+        "name": "Mordida",
+        "bonus": 5,
+        "damage": "2d6+3",
+        "type": "perfurante",
+        "reach": "1,5 m",
+        "text": "Força CD 13 ou cai"
+      }
+    ],
+    "traits": [
+      "Sentidos Aguçados. Vantagem em Percepção por audição e cheiro.",
+      "Tática de Grupo. Vantagem no ataque se um aliado estiver a até 1,5 m do alvo."
+    ],
+    "beast": true,
+    "skills": "Percepção +3, Furtividade +4"
+  },
+  {
+    "id": "giant-octopus",
+    "name": "Polvo gigante",
+    "english": "Giant Octopus",
+    "type": "Besta",
+    "size": "Grande",
+    "cr": 1,
+    "ca": 11,
+    "hp": 52,
+    "speed": "3 m, natação 18 m",
+    "abilities": [17, 13, 13, 4, 10, 4],
+    "perception": 14,
+    "attacks": [
+      {
+        "name": "Tentáculos",
+        "bonus": 5,
+        "damage": "2d6+3",
+        "type": "contundente",
+        "reach": "4,5 m",
+        "text": "agarra (escapa com CD 16) e deixa contido"
+      }
+    ],
+    "traits": [
+      "Fora da água, prende o fôlego por 1 hora.",
+      "Vantagem em Furtividade embaixo da água.",
+      "Respira só embaixo da água.",
+      "Tinta. Embaixo da água, nuvem de 6 m por 1 minuto, e Dispara com ação bônus. Volta com descanso."
+    ],
+    "senses": "visão no escuro 18 m",
+    "swims": true,
+    "beast": true,
+    "skills": "Percepção +4, Furtividade +5"
+  },
+  {
+    "id": "quasit",
+    "name": "Quasit",
+    "english": "Quasit",
+    "type": "Ínfero",
+    "size": "Miúdo",
+    "cr": 1,
+    "ca": 13,
+    "hp": 7,
+    "speed": "12 m",
+    "abilities": [5, 17, 10, 7, 10, 10],
+    "perception": 10,
+    "attacks": [
+      {
+        "name": "Garra",
+        "bonus": 4,
+        "damage": "1d4+3",
+        "type": "perfurante",
+        "reach": "1,5 m",
+        "text": "Constituição CD 10 ou 2d4 de veneno, e envenenado por 1 minuto"
+      }
+    ],
+    "traits": [
+      "Com uma ação, vira morcego, centopeia ou sapo, ou volta ao normal.",
+      "Vantagem em resistências contra magia.",
+      "Assustar. Uma vez por dia, alguém a até 6 m: Sabedoria CD 10 ou amedrontado por 1 minuto.",
+      "Invisibilidade. Com uma ação, até atacar, com concentração."
+    ],
+    "senses": "visão no escuro 36 m",
+    "skills": "Furtividade +5",
+    "resistant": "frio, fogo, elétrico, contundente, cortante e perfurante não mágico",
+    "immune": "veneno",
+    "conditionImmune": "envenenado",
+    "languages": "Abissal, Comum"
+  },
+  {
+    "id": "giant-toad",
+    "name": "Sapo gigante",
+    "english": "Giant Toad",
+    "type": "Besta",
+    "size": "Grande",
+    "cr": 1,
+    "ca": 11,
+    "hp": 39,
+    "speed": "6 m, natação 12 m",
+    "abilities": [15, 13, 13, 2, 10, 3],
+    "perception": 10,
+    "attacks": [
+      {
+        "name": "Mordida",
+        "bonus": 4,
+        "damage": "1d10+2+1d10",
+        "type": "perfurante e veneno",
+        "reach": "1,5 m",
+        "text": "agarra (escapa com CD 13) e deixa contido"
+      }
+    ],
+    "traits": [
+      "Respira no ar e na água.",
+      "Salta 6 m à frente e 3 m para cima, mesmo parado.",
+      "Engolir. Morde quem já agarrou, até Médio: fica cego, contido e sofre 3d6 de ácido por turno."
+    ],
+    "senses": "visão no escuro 9 m",
+    "swims": true,
+    "beast": true
+  },
+  {
+    "id": "tiger",
+    "name": "Tigre",
+    "english": "Tiger",
+    "type": "Besta",
+    "size": "Grande",
+    "cr": 1,
+    "ca": 12,
+    "hp": 37,
+    "speed": "12 m",
+    "abilities": [17, 15, 14, 3, 12, 8],
+    "perception": 13,
+    "attacks": [
+      { "name": "Mordida", "bonus": 5, "damage": "1d10+3", "type": "perfurante", "reach": "1,5 m" },
+      { "name": "Garra", "bonus": 5, "damage": "1d8+3", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Faro Aguçado. Vantagem em Percepção pelo cheiro.",
+      "Bote. Corre 6 m em linha reta e acerta: Força CD 13 ou cai. Se cair, mais um ataque com ação bônus."
+    ],
+    "senses": "visão no escuro 18 m",
+    "beast": true,
+    "skills": "Percepção +3, Furtividade +6"
+  },
+  {
+    "id": "brown-bear",
+    "name": "Urso-pardo",
+    "english": "Brown Bear",
+    "type": "Besta",
+    "size": "Grande",
+    "cr": 1,
+    "ca": 11,
+    "hp": 34,
+    "speed": "12 m, escalada 9 m",
+    "abilities": [19, 10, 16, 2, 13, 7],
+    "perception": 13,
+    "attacks": [
+      { "name": "Mordida", "bonus": 5, "damage": "1d8+4", "type": "perfurante", "reach": "1,5 m" },
+      { "name": "Garras", "bonus": 5, "damage": "2d6+4", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Faro Aguçado. Vantagem em Percepção pelo cheiro.",
+      "Ataques Múltiplos. Uma mordida e uma garra."
+    ],
+    "beast": true,
+    "skills": "Percepção +3"
+  },
+  {
+    "id": "giant-eagle",
+    "name": "Águia gigante",
+    "english": "Giant Eagle",
+    "type": "Besta",
+    "size": "Grande",
+    "cr": 1,
+    "ca": 13,
+    "hp": 26,
+    "speed": "3 m, voo 24 m",
+    "abilities": [16, 17, 13, 8, 14, 10],
+    "perception": 14,
+    "attacks": [
+      { "name": "Bico", "bonus": 5, "damage": "1d6+3", "type": "perfurante", "reach": "1,5 m" },
+      { "name": "Garras", "bonus": 5, "damage": "2d6+3", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Visão Aguçada. Vantagem em Percepção pela visão.",
+      "Ataques Múltiplos. Um bico e uma garra."
+    ],
+    "flies": true,
+    "beast": true,
+    "skills": "Percepção +4",
+    "languages": "entende Comum e Gigante e Auran, mas não fala"
+  },
+  {
+    "id": "giant-elk",
+    "name": "Alce gigante",
+    "english": "Giant Elk",
+    "type": "Besta",
+    "size": "Enorme",
+    "cr": 2,
+    "ca": 14,
+    "hp": 42,
+    "speed": "18 m",
+    "abilities": [19, 16, 14, 7, 14, 10],
+    "perception": 14,
+    "attacks": [
+      { "name": "Marrada", "bonus": 6, "damage": "2d6+4", "type": "contundente", "reach": "3 m" },
+      { "name": "Cascos", "bonus": 6, "damage": "4d8+4", "type": "contundente", "reach": "1,5 m" }
+    ],
+    "traits": ["Investida. Corre 6 m em linha reta e acerta: mais 2d6, e Força CD 14 ou cai."],
+    "beast": true,
+    "skills": "Percepção +4",
+    "languages": "entende Comum e Gigante e Élfico e Silvestre, mas não fala"
+  },
+  {
+    "id": "azer",
+    "name": "Azer",
+    "english": "Azer",
+    "type": "Elemental",
+    "size": "Médio",
+    "cr": 2,
+    "ca": 15,
+    "hp": 39,
+    "speed": "9 m",
+    "abilities": [17, 12, 15, 12, 13, 10],
+    "perception": 11,
+    "attacks": [
+      {
+        "name": "Martelo de guerra",
+        "bonus": 5,
+        "damage": "1d8+3+1d6",
+        "type": "contundente e fogo",
+        "reach": "1,5 m",
+        "text": "1d10+3 nas duas mãos"
+      }
+    ],
+    "traits": [
+      "Corpo Ardente. Quem encosta ou bate de perto sofre 1d10 de fogo.",
+      "Luz em 3 m e mais 3 m de penumbra."
+    ],
+    "saves": "CON +4",
+    "immune": "fogo, veneno",
+    "conditionImmune": "envenenado",
+    "languages": "Ignan"
+  },
+  {
+    "id": "berserker",
+    "name": "Berserker",
+    "english": "Berserker",
+    "type": "Humanoide",
+    "size": "Médio",
+    "cr": 2,
+    "ca": 13,
+    "hp": 67,
+    "speed": "9 m",
+    "abilities": [16, 12, 17, 9, 11, 9],
+    "perception": 10,
+    "attacks": [
+      {
+        "name": "Machado grande",
+        "bonus": 5,
+        "damage": "1d12+3",
+        "type": "cortante",
+        "reach": "1,5 m"
+      }
+    ],
+    "traits": [
+      "Imprudente. Pode ter vantagem nos ataques de perto do turno; em troca, atacam-no com vantagem."
+    ],
+    "languages": "um qualquer, quase sempre Comum"
+  },
+  {
+    "id": "sea-hag",
+    "name": "Bruxa do mar",
+    "english": "Sea Hag",
+    "type": "Fada",
+    "size": "Médio",
+    "cr": 2,
+    "ca": 14,
+    "hp": 52,
+    "speed": "9 m, natação 12 m",
+    "abilities": [16, 13, 16, 12, 12, 13],
+    "perception": 11,
+    "attacks": [
+      { "name": "Garras", "bonus": 5, "damage": "2d6+3", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Respira no ar e na água.",
+      "Aparência Horrenda. Humanoide que começa o turno a até 9 m e a vê: Sabedoria CD 11 ou amedrontado por 1 minuto.",
+      "Olhar da Morte. Alguém amedrontado a até 9 m: Sabedoria CD 11 ou cai a 0 PV.",
+      "Aparência Ilusória. Parece outra criatura feia. Tocar revela, ou Investigação CD 16."
+    ],
+    "senses": "visão no escuro 18 m",
+    "swims": true,
+    "languages": "Aquan, Comum, Gigante"
+  },
+  {
+    "id": "bandit-captain",
+    "name": "Capitão bandido",
+    "english": "Bandit Captain",
+    "type": "Humanoide",
+    "size": "Médio",
+    "cr": 2,
+    "ca": 15,
+    "hp": 65,
+    "speed": "9 m",
+    "abilities": [15, 16, 14, 14, 11, 14],
+    "perception": 10,
+    "attacks": [
+      { "name": "Cimitarra", "bonus": 5, "damage": "1d6+3", "type": "cortante", "reach": "1,5 m" },
+      {
+        "name": "Adaga",
+        "bonus": 5,
+        "damage": "1d4+3",
+        "type": "perfurante",
+        "reach": "1,5 m ou 6/18 m"
+      }
+    ],
+    "traits": [
+      "Ataques Múltiplos. Duas cimitarras e uma adaga, ou duas adagas jogadas.",
+      "Aparar. Reação: +2 na CA contra um ataque de perto."
+    ],
+    "skills": "Atletismo +4, Enganação +4",
+    "saves": "FOR +4, DES +5, SAB +2",
+    "languages": "dois quaisquer"
+  },
+  {
+    "id": "ghast",
+    "name": "Carniçal fétido",
+    "english": "Ghast",
+    "type": "Morto-vivo",
+    "size": "Médio",
+    "cr": 2,
+    "ca": 13,
+    "hp": 36,
+    "speed": "9 m",
+    "abilities": [16, 17, 10, 11, 10, 8],
+    "perception": 10,
+    "attacks": [
+      { "name": "Mordida", "bonus": 3, "damage": "2d8+3", "type": "perfurante", "reach": "1,5 m" },
+      {
+        "name": "Garras",
+        "bonus": 5,
+        "damage": "2d6+3",
+        "type": "cortante",
+        "reach": "1,5 m",
+        "text": "Constituição CD 10 ou paralisado por 1 minuto, repetindo o teste por turno. Não afeta morto-vivo"
+      }
+    ],
+    "traits": [
+      "Fedor. Quem começa o turno a até 1,5 m: Constituição CD 10 ou envenenado até o próximo turno.",
+      "Ele e carniçais a até 9 m têm vantagem contra Expulsar."
+    ],
+    "senses": "visão no escuro 18 m",
+    "resistant": "necrótico",
+    "immune": "veneno",
+    "conditionImmune": "envenenado, enfeitiçado, exaustão",
+    "languages": "Comum"
+  },
+  {
+    "id": "giant-constrictor-snake",
+    "name": "Cobra constritora gigante",
+    "english": "Giant Constrictor Snake",
+    "type": "Besta",
+    "size": "Enorme",
+    "cr": 2,
+    "ca": 12,
+    "hp": 60,
+    "speed": "9 m, natação 9 m",
+    "abilities": [19, 14, 12, 1, 10, 3],
+    "perception": 12,
+    "attacks": [
+      { "name": "Mordida", "bonus": 6, "damage": "2d6+4", "type": "perfurante", "reach": "3 m" },
+      {
+        "name": "Constrição",
+        "bonus": 6,
+        "damage": "2d8+4",
+        "type": "contundente",
+        "reach": "1,5 m",
+        "text": "agarra (escapa com CD 16) e deixa contido"
+      }
+    ],
+    "traits": [],
+    "senses": "percepção às cegas 3 m",
+    "swims": true,
+    "beast": true,
+    "skills": "Percepção +2"
+  },
+  {
+    "id": "gelatinous-cube",
+    "name": "Cubo gelatinoso",
+    "english": "Gelatinous Cube",
+    "type": "Gosma",
+    "size": "Grande",
+    "cr": 2,
+    "ca": 6,
+    "hp": 84,
+    "speed": "4,5 m",
+    "abilities": [14, 3, 20, 1, 6, 1],
+    "perception": 8,
+    "attacks": [
+      { "name": "Pseudópode", "bonus": 4, "damage": "3d6", "type": "ácido", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Ocupa todo o espaço. Quem entra é engolfado, com desvantagem. Puxar alguém para fora: Força CD 12 e 3d6 de ácido em quem puxa.",
+      "Transparente. Parado, Percepção CD 15 para notar.",
+      "Engolfar. Anda por cima de quem é Grande ou menor: Destreza CD 12 ou 3d6 de ácido e fica preso, contido e sem ar, com 6d6 por turno. Força CD 12 escapa."
+    ],
+    "senses": "percepção às cegas 18 m",
+    "conditionImmune": "cego, enfeitiçado, surdo, exaustão, amedrontado, caído"
+  },
+  {
+    "id": "cult-fanatic",
+    "name": "Fanático",
+    "english": "Cult Fanatic",
+    "type": "Humanoide",
+    "size": "Médio",
+    "cr": 2,
+    "ca": 13,
+    "hp": 22,
+    "speed": "9 m",
+    "abilities": [11, 14, 12, 10, 13, 14],
+    "perception": 11,
+    "attacks": [
+      {
+        "name": "Adaga",
+        "bonus": 4,
+        "damage": "1d4+2",
+        "type": "perfurante",
+        "reach": "1,5 m ou 6/18 m"
+      }
+    ],
+    "traits": [
+      "Devoção Sombria. Vantagem contra enfeitiçar e amedrontar.",
+      "Conjuração, CD 11, ataque +3. Truques: Luz, Chama Sagrada, Taumaturgia. 1º (4): Comando, Infligir Ferimentos, Escudo da Fé. 2º (3): Imobilizar Pessoa, Arma Espiritual.",
+      "Ataques Múltiplos. Dois ataques de perto."
+    ],
+    "skills": "Enganação +4, Persuasão +4, Religião +2",
+    "languages": "um qualquer, quase sempre Comum"
+  },
+  {
+    "id": "griffon",
+    "name": "Grifo",
+    "english": "Griffon",
+    "type": "Monstruosidade",
+    "size": "Grande",
+    "cr": 2,
+    "ca": 12,
+    "hp": 59,
+    "speed": "9 m, voo 24 m",
+    "abilities": [18, 15, 16, 2, 13, 8],
+    "perception": 15,
+    "attacks": [
+      { "name": "Bico", "bonus": 6, "damage": "1d8+4", "type": "perfurante", "reach": "1,5 m" },
+      { "name": "Garras", "bonus": 6, "damage": "2d6+4", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Visão Aguçada. Vantagem em Percepção pela visão.",
+      "Ataques Múltiplos. Um bico e uma garra."
+    ],
+    "senses": "visão no escuro 18 m",
+    "flies": true,
+    "skills": "Percepção +5"
+  },
+  {
+    "id": "gargoyle",
+    "name": "Gárgula",
+    "english": "Gargoyle",
+    "type": "Elemental",
+    "size": "Médio",
+    "cr": 2,
+    "ca": 15,
+    "hp": 52,
+    "speed": "9 m, voo 18 m",
+    "abilities": [15, 11, 16, 6, 11, 7],
+    "perception": 10,
+    "attacks": [
+      { "name": "Mordida", "bonus": 4, "damage": "1d6+2", "type": "perfurante", "reach": "1,5 m" },
+      { "name": "Garras", "bonus": 4, "damage": "1d6+2", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Parado, parece um objeto ou planta comum.",
+      "Ataques Múltiplos. Uma mordida e uma garra."
+    ],
+    "senses": "visão no escuro 18 m",
+    "flies": true,
+    "resistant": "contundente, cortante e perfurante não mágico, menos de adamante",
+    "immune": "veneno",
+    "conditionImmune": "exaustão, petrificado, envenenado",
+    "languages": "Terran"
+  },
+  {
+    "id": "giant-boar",
+    "name": "Javali gigante",
+    "english": "Giant Boar",
+    "type": "Besta",
+    "size": "Grande",
+    "cr": 2,
+    "ca": 12,
+    "hp": 42,
+    "speed": "12 m",
+    "abilities": [17, 10, 16, 2, 7, 5],
+    "perception": 8,
+    "attacks": [
+      { "name": "Presas", "bonus": 5, "damage": "2d6+3", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Investida. Corre 6 m em linha reta e acerta: mais 2d6, e Força CD 13 ou cai.",
+      "Implacável. Dano de 10 ou menos que o derrubaria deixa com 1 PV. Uma vez por descanso."
+    ],
+    "beast": true
+  },
+  {
+    "id": "mimic",
+    "name": "Mímico",
+    "english": "Mimic",
+    "type": "Monstruosidade",
+    "size": "Médio",
+    "cr": 2,
+    "ca": 12,
+    "hp": 58,
+    "speed": "4,5 m",
+    "abilities": [17, 12, 15, 5, 13, 8],
+    "perception": 11,
+    "attacks": [
+      {
+        "name": "Pseudópode",
+        "bonus": 5,
+        "damage": "1d8+3",
+        "type": "contundente",
+        "reach": "1,5 m"
+      },
+      {
+        "name": "Mordida",
+        "bonus": 5,
+        "damage": "1d8+3+1d8",
+        "type": "perfurante e ácido",
+        "reach": "1,5 m"
+      }
+    ],
+    "traits": [
+      "Vira um objeto ou volta ao normal.",
+      "Adesivo. Como objeto, gruda quem encosta: agarrado (CD 13, com desvantagem).",
+      "Parado, parece um objeto ou planta comum.",
+      "Vantagem contra quem agarrou."
+    ],
+    "senses": "visão no escuro 18 m",
+    "skills": "Furtividade +5",
+    "immune": "ácido",
+    "conditionImmune": "caído"
+  },
+  {
+    "id": "ogre",
+    "name": "Ogro",
+    "english": "Ogre",
+    "type": "Gigante",
+    "size": "Grande",
+    "cr": 2,
+    "ca": 11,
+    "hp": 59,
+    "speed": "12 m",
+    "abilities": [19, 8, 16, 5, 7, 7],
+    "perception": 8,
+    "attacks": [
+      {
+        "name": "Clava grande",
+        "bonus": 6,
+        "damage": "2d8+4",
+        "type": "contundente",
+        "reach": "1,5 m"
+      },
+      {
+        "name": "Azagaia",
+        "bonus": 6,
+        "damage": "2d6+4",
+        "type": "perfurante",
+        "reach": "1,5 m ou 9/36 m"
+      }
+    ],
+    "traits": [],
+    "senses": "visão no escuro 18 m",
+    "languages": "Comum, Gigante"
+  },
+  {
+    "id": "plesiosaurus",
+    "name": "Plesiossauro",
+    "english": "Plesiosaurus",
+    "type": "Besta",
+    "size": "Grande",
+    "cr": 2,
+    "ca": 13,
+    "hp": 68,
+    "speed": "6 m, natação 12 m",
+    "abilities": [18, 15, 16, 2, 12, 5],
+    "perception": 13,
+    "attacks": [
+      { "name": "Mordida", "bonus": 6, "damage": "3d6+4", "type": "perfurante", "reach": "3 m" }
+    ],
+    "traits": ["Prende o fôlego por 1 hora."],
+    "swims": true,
+    "beast": true,
+    "skills": "Percepção +3, Furtividade +4"
+  },
+  {
+    "id": "pegasus",
+    "name": "Pégaso",
+    "english": "Pegasus",
+    "type": "Celestial",
+    "size": "Grande",
+    "cr": 2,
+    "ca": 12,
+    "hp": 59,
+    "speed": "18 m, voo 27 m",
+    "abilities": [18, 15, 16, 10, 15, 13],
+    "perception": 16,
+    "attacks": [
+      { "name": "Cascos", "bonus": 6, "damage": "2d6+4", "type": "contundente", "reach": "1,5 m" }
+    ],
+    "traits": [],
+    "flies": true,
+    "skills": "Percepção +6",
+    "saves": "DES +4, SAB +4, CAR +3",
+    "languages": "entende Comum e Élfico e Silvestre e Celestial, mas não fala"
+  },
+  {
+    "id": "rhinoceros",
+    "name": "Rinoceronte",
+    "english": "Rhinoceros",
+    "type": "Besta",
+    "size": "Grande",
+    "cr": 2,
+    "ca": 11,
+    "hp": 45,
+    "speed": "12 m",
+    "abilities": [21, 8, 15, 2, 12, 6],
+    "perception": 11,
+    "attacks": [
+      { "name": "Chifrada", "bonus": 7, "damage": "2d8+5", "type": "contundente", "reach": "1,5 m" }
+    ],
+    "traits": ["Investida. Corre 6 m em linha reta e acerta: mais 2d8, e Força CD 15 ou cai."],
+    "beast": true
+  },
+  {
+    "id": "priest",
+    "name": "Sacerdote",
+    "english": "Priest",
+    "type": "Humanoide",
+    "size": "Médio",
+    "cr": 2,
+    "ca": 13,
+    "hp": 27,
+    "speed": "7,5 m",
+    "abilities": [10, 10, 12, 13, 16, 13],
+    "perception": 13,
+    "attacks": [
+      { "name": "Maça", "bonus": 2, "damage": "1d6", "type": "contundente", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Eminência Divina. Com ação bônus e um espaço, mais 3d6 radiante nos ataques de perto do turno, e 1d6 por círculo acima do 1º.",
+      "Conjuração, CD 13, ataque +5. Truques: Luz, Chama Sagrada, Taumaturgia. 1º (4): Curar Ferimentos, Raio Guiador, Santuário. 2º (3): Restauração Menor, Arma Espiritual. 3º (2): Dissipar Magia, Espíritos Guardiões."
+    ],
+    "skills": "Medicina +7, Persuasão +3, Religião +4",
+    "languages": "dois quaisquer"
+  },
+  {
+    "id": "rug-of-smothering",
+    "name": "Tapete sufocante",
+    "english": "Rug of Smothering",
+    "type": "Constructo",
+    "size": "Grande",
+    "cr": 2,
+    "ca": 12,
+    "hp": 33,
+    "speed": "3 m",
+    "abilities": [17, 14, 10, 1, 3, 1],
+    "perception": 6,
+    "attacks": [
+      {
+        "name": "Sufocar",
+        "bonus": 5,
+        "damage": "2d6+3",
+        "type": "contundente",
+        "reach": "1,5 m",
+        "text": "agarra (escapa com CD 13), deixa contido, cego e sem ar, e causa 2d6+3 por turno"
+      }
+    ],
+    "traits": [
+      "Fraqueza a Antimagia. Incapacitado em campo antimagia. Contra Dissipar Magia, Constituição ou desmaia por 1 minuto.",
+      "Dividir Dano. Enquanto agarra alguém, os dois dividem o dano que ele sofre.",
+      "Parado, parece um objeto ou planta comum."
+    ],
+    "senses": "percepção às cegas 18 m",
+    "immune": "veneno, psíquico",
+    "conditionImmune": "cego, enfeitiçado, cego, amedrontado, paralisado, petrificado, envenenado"
+  },
+  {
+    "id": "saber-toothed-tiger",
+    "name": "Tigre dentes-de-sabre",
+    "english": "Saber-Toothed Tiger",
+    "type": "Besta",
+    "size": "Grande",
+    "cr": 2,
+    "ca": 12,
+    "hp": 52,
+    "speed": "12 m",
+    "abilities": [18, 14, 15, 3, 12, 8],
+    "perception": 13,
+    "attacks": [
+      { "name": "Mordida", "bonus": 6, "damage": "1d10+5", "type": "perfurante", "reach": "1,5 m" },
+      { "name": "Garra", "bonus": 6, "damage": "2d6+5", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Faro Aguçado. Vantagem em Percepção pelo cheiro.",
+      "Bote. Corre 6 m em linha reta e acerta: Força CD 14 ou cai. Se cair, mais um ataque com ação bônus."
+    ],
+    "beast": true,
+    "skills": "Percepção +3, Furtividade +6"
+  },
+  {
+    "id": "hunter-shark",
+    "name": "Tubarão caçador",
+    "english": "Hunter Shark",
+    "type": "Besta",
+    "size": "Grande",
+    "cr": 2,
+    "ca": 12,
+    "hp": 45,
+    "speed": "natação 12 m",
+    "abilities": [18, 13, 15, 1, 10, 4],
+    "perception": 12,
+    "attacks": [
+      { "name": "Mordida", "bonus": 6, "damage": "2d8+4", "type": "perfurante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Frenesi de Sangue. Vantagem corpo a corpo contra quem está ferido.",
+      "Respira só embaixo da água."
+    ],
+    "senses": "visão no escuro 9 m",
+    "swims": true,
+    "beast": true,
+    "skills": "Percepção +2"
+  },
+  {
+    "id": "polar-bear",
+    "name": "Urso-polar",
+    "english": "Polar Bear",
+    "type": "Besta",
+    "size": "Grande",
+    "cr": 2,
+    "ca": 12,
+    "hp": 42,
+    "speed": "12 m, natação 9 m",
+    "abilities": [20, 10, 16, 2, 13, 7],
+    "perception": 13,
+    "attacks": [
+      { "name": "Mordida", "bonus": 7, "damage": "1d8+5", "type": "perfurante", "reach": "1,5 m" },
+      { "name": "Garras", "bonus": 7, "damage": "2d6+5", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Faro Aguçado. Vantagem em Percepção pelo cheiro.",
+      "Ataques Múltiplos. Uma mordida e uma garra."
+    ],
+    "swims": true,
+    "beast": true,
+    "skills": "Percepção +3"
+  },
+  {
+    "id": "phase-spider",
+    "name": "Aranha fásica",
+    "english": "Phase Spider",
+    "type": "Monstruosidade",
+    "size": "Grande",
+    "cr": 3,
+    "ca": 13,
+    "hp": 32,
+    "speed": "9 m, escalada 9 m",
+    "abilities": [15, 15, 12, 6, 10, 6],
+    "perception": 10,
+    "attacks": [
+      {
+        "name": "Mordida",
+        "bonus": 4,
+        "damage": "1d10+2",
+        "type": "perfurante",
+        "reach": "1,5 m",
+        "text": "Constituição CD 11 ou 4d8 de veneno, metade se passar; se o veneno levar a 0 PV, o alvo fica estável, mas paralisado por 1 hora"
+      }
+    ],
+    "traits": [
+      "Passeio Etéreo. Com ação bônus, entra ou sai do Plano Etéreo.",
+      "Escala qualquer superfície, até o teto, sem teste.",
+      "Teia não atrapalha seu movimento."
+    ],
+    "senses": "visão no escuro 18 m",
+    "skills": "Furtividade +6"
+  },
+  {
+    "id": "basilisk",
+    "name": "Basilisco",
+    "english": "Basilisk",
+    "type": "Monstruosidade",
+    "size": "Médio",
+    "cr": 3,
+    "ca": 12,
+    "hp": 52,
+    "speed": "6 m",
+    "abilities": [16, 8, 15, 2, 8, 7],
+    "perception": 9,
+    "attacks": [
+      {
+        "name": "Mordida",
+        "bonus": 5,
+        "damage": "2d6+3+2d6",
+        "type": "perfurante e veneno",
+        "reach": "1,5 m"
+      }
+    ],
+    "traits": [
+      "Olhar Petrificante. Quem começa o turno a até 9 m e se veem: Constituição CD 12 ou contido, virando pedra. Falhou de novo no fim do próximo turno, petrificado. Desviar os olhos evita, mas ele fica invisível para você."
+    ],
+    "senses": "visão no escuro 18 m"
+  },
+  {
+    "id": "green-hag",
+    "name": "Bruxa verde",
+    "english": "Green Hag",
+    "type": "Fada",
+    "size": "Médio",
+    "cr": 3,
+    "ca": 17,
+    "hp": 82,
+    "speed": "9 m",
+    "abilities": [18, 12, 16, 13, 14, 14],
+    "perception": 14,
+    "attacks": [
+      { "name": "Garras", "bonus": 6, "damage": "2d8+4", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Respira no ar e na água.",
+      "Conjuração, CD 12. À vontade: Globos de Luz, Ilusão Menor, Zombaria Viciosa.",
+      "Imita vozes e bichos. Intuição CD 14 percebe.",
+      "Aparência Ilusória. Parece outra criatura do mesmo tamanho. Tocar revela, ou Investigação CD 20.",
+      "Passagem Invisível. Invisível até atacar ou conjurar, sem deixar rastro."
+    ],
+    "senses": "visão no escuro 18 m",
+    "skills": "Arcanismo +3, Enganação +4, Percepção +4, Furtividade +3",
+    "languages": "Comum, Dracônico, Silvestre"
+  },
+  {
+    "id": "knight",
+    "name": "Cavaleiro",
+    "english": "Knight",
+    "type": "Humanoide",
+    "size": "Médio",
+    "cr": 3,
+    "ca": 18,
+    "hp": 52,
+    "speed": "9 m",
+    "abilities": [16, 11, 14, 11, 11, 15],
+    "perception": 10,
+    "attacks": [
+      {
+        "name": "Espada grande",
+        "bonus": 5,
+        "damage": "2d6+3",
+        "type": "cortante",
+        "reach": "1,5 m"
+      },
+      {
+        "name": "Besta pesada",
+        "bonus": 2,
+        "damage": "1d10",
+        "type": "perfurante",
+        "reach": "30/120 m"
+      }
+    ],
+    "traits": [
+      "Bravura. Vantagem contra amedrontar.",
+      "Ataques Múltiplos. Dois ataques de perto.",
+      "Liderança (1 por descanso). Por 1 minuto, aliados a até 9 m que o ouvem somam 1d4 em ataques e resistências.",
+      "Aparar. Reação: +2 na CA contra um ataque de perto."
+    ],
+    "saves": "CON +4, SAB +2",
+    "languages": "um qualquer, quase sempre Comum"
+  },
+  {
+    "id": "hell-hound",
+    "name": "Cão infernal",
+    "english": "Hell Hound",
+    "type": "Ínfero",
+    "size": "Médio",
+    "cr": 3,
+    "ca": 15,
+    "hp": 45,
+    "speed": "15 m",
+    "abilities": [17, 12, 14, 6, 13, 6],
+    "perception": 15,
+    "attacks": [
+      {
+        "name": "Mordida",
+        "bonus": 5,
+        "damage": "1d8+3+2d6",
+        "type": "perfurante e fogo",
+        "reach": "1,5 m"
+      }
+    ],
+    "traits": [
+      "Sentidos Aguçados. Vantagem em Percepção por audição e cheiro.",
+      "Tática de Grupo. Vantagem no ataque se um aliado estiver a até 1,5 m do alvo.",
+      "Sopro de Fogo (volta com 5 ou 6 no d6). Cone de 4,5 m: Destreza CD 12, 6d6 de fogo ou metade."
+    ],
+    "senses": "visão no escuro 18 m",
+    "skills": "Percepção +5",
+    "immune": "fogo",
+    "languages": "entende Infernal, mas não fala"
+  },
+  {
+    "id": "doppelganger",
+    "name": "Doppelganger",
+    "english": "Doppelganger",
+    "type": "Monstruosidade",
+    "size": "Médio",
+    "cr": 3,
+    "ca": 14,
+    "hp": 52,
+    "speed": "9 m",
+    "abilities": [11, 18, 14, 11, 12, 14],
+    "perception": 11,
+    "attacks": [
+      { "name": "Pancada", "bonus": 6, "damage": "1d6+4", "type": "contundente", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Vira um humanoide que já viu.",
+      "Emboscada. Na primeira rodada, vantagem e mais 3d6 em quem surpreendeu.",
+      "Ataques Múltiplos. Dois ataques de perto.",
+      "Ler Pensamentos. Alguém a até 18 m, com concentração: vantagem em Intuição, Enganação, Intimidação e Persuasão com ele."
+    ],
+    "senses": "visão no escuro 18 m",
+    "skills": "Enganação +6, Intuição +3",
+    "conditionImmune": "enfeitiçado",
+    "languages": "Comum"
+  },
+  {
+    "id": "giant-scorpion",
+    "name": "Escorpião gigante",
+    "english": "Giant Scorpion",
+    "type": "Besta",
+    "size": "Grande",
+    "cr": 3,
+    "ca": 15,
+    "hp": 52,
+    "speed": "12 m",
+    "abilities": [15, 13, 15, 1, 9, 3],
+    "perception": 9,
+    "attacks": [
+      {
+        "name": "Garra",
+        "bonus": 4,
+        "damage": "1d8+2",
+        "type": "contundente",
+        "reach": "1,5 m",
+        "text": "agarra (escapa com CD 12)"
+      },
+      {
+        "name": "Ferrão",
+        "bonus": 4,
+        "damage": "1d10+2",
+        "type": "perfurante",
+        "reach": "1,5 m",
+        "text": "Constituição CD 12 ou 4d10 de veneno, metade se passar"
+      }
+    ],
+    "traits": ["Ataques Múltiplos. Duas garras e um ferrão."],
+    "senses": "percepção às cegas 18 m",
+    "beast": true
+  },
+  {
+    "id": "wight",
+    "name": "Inumano",
+    "english": "Wight",
+    "type": "Morto-vivo",
+    "size": "Médio",
+    "cr": 3,
+    "ca": 14,
+    "hp": 45,
+    "speed": "9 m",
+    "abilities": [15, 14, 16, 10, 13, 15],
+    "perception": 13,
+    "attacks": [
+      {
+        "name": "Drenar Vida",
+        "bonus": 4,
+        "damage": "1d6+2",
+        "type": "necrótico",
+        "reach": "1,5 m",
+        "text": "Constituição CD 13 ou o máximo de PV cai no mesmo tanto até um descanso longo. Humanoide morto assim levanta zumbi em 24 horas"
+      },
+      {
+        "name": "Espada longa",
+        "bonus": 4,
+        "damage": "1d8+2",
+        "type": "cortante",
+        "reach": "1,5 m",
+        "text": "1d10+2 nas duas mãos"
+      },
+      {
+        "name": "Arco longo",
+        "bonus": 4,
+        "damage": "1d8+2",
+        "type": "perfurante",
+        "reach": "45/180 m"
+      }
+    ],
+    "traits": [
+      "Sensível ao Sol. Sob o sol, desvantagem em ataques e na Percepção pela visão.",
+      "Ataques Múltiplos. Duas espadas ou dois arcos. Pode trocar uma espada por Drenar Vida."
+    ],
+    "senses": "visão no escuro 18 m",
+    "skills": "Percepção +3, Furtividade +4",
+    "resistant": "necrótico, contundente, cortante e perfurante não mágico, menos de prata",
+    "immune": "veneno",
+    "conditionImmune": "exaustão, envenenado",
+    "languages": "os que sabia em vida"
+  },
+  {
+    "id": "werewolf-hybrid",
+    "name": "Lobisomem",
+    "english": "Werewolf, Hybrid Form",
+    "type": "Humanoide",
+    "size": "Médio",
+    "cr": 3,
+    "ca": 12,
+    "hp": 58,
+    "speed": "9 m",
+    "abilities": [15, 13, 14, 10, 11, 10],
+    "perception": 14,
+    "attacks": [
+      {
+        "name": "Mordida",
+        "bonus": 4,
+        "damage": "1d8+2",
+        "type": "perfurante",
+        "reach": "1,5 m",
+        "text": "humanoide faz Constituição CD 12 ou pega licantropia"
+      },
+      { "name": "Garras", "bonus": 4, "damage": "2d4+2", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Vira lobo, híbrido ou humano.",
+      "Sentidos Aguçados. Vantagem em Percepção por audição e cheiro.",
+      "Ataques Múltiplos. Uma mordida e uma garra."
+    ],
+    "skills": "Percepção +4",
+    "immune": "contundente, cortante e perfurante não mágico, menos de prata",
+    "languages": "Comum"
+  },
+  {
+    "id": "manticore",
+    "name": "Mantícora",
+    "english": "Manticore",
+    "type": "Monstruosidade",
+    "size": "Grande",
+    "cr": 3,
+    "ca": 14,
+    "hp": 68,
+    "speed": "9 m, voo 15 m",
+    "abilities": [17, 16, 17, 7, 12, 8],
+    "perception": 11,
+    "attacks": [
+      { "name": "Mordida", "bonus": 5, "damage": "1d8+3", "type": "perfurante", "reach": "1,5 m" },
+      { "name": "Garra", "bonus": 5, "damage": "1d6+3", "type": "cortante", "reach": "1,5 m" },
+      {
+        "name": "Espinho da cauda",
+        "bonus": 5,
+        "damage": "1d8+3",
+        "type": "perfurante",
+        "reach": "30/60 m"
+      }
+    ],
+    "traits": [
+      "24 espinhos na cauda, que voltam no descanso longo.",
+      "Ataques Múltiplos. Uma mordida e duas garras, ou três espinhos."
+    ],
+    "senses": "visão no escuro 18 m",
+    "flies": true
+  },
+  {
+    "id": "minotaur",
+    "name": "Minotauro",
+    "english": "Minotaur",
+    "type": "Monstruosidade",
+    "size": "Grande",
+    "cr": 3,
+    "ca": 14,
+    "hp": 76,
+    "speed": "12 m",
+    "abilities": [18, 11, 16, 6, 16, 9],
+    "perception": 17,
+    "attacks": [
+      {
+        "name": "Machado grande",
+        "bonus": 6,
+        "damage": "2d12+4",
+        "type": "cortante",
+        "reach": "1,5 m"
+      },
+      { "name": "Chifrada", "bonus": 6, "damage": "2d8+4", "type": "perfurante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Investida. Corre 3 m e acerta a chifrada: mais 2d8, e Força CD 14 ou é empurrado 3 m e cai.",
+      "Nunca esquece um caminho.",
+      "Imprudente. Pode ter vantagem nos ataques de perto do turno; em troca, atacam-no com vantagem."
+    ],
+    "senses": "visão no escuro 18 m",
+    "skills": "Percepção +7",
+    "languages": "Abissal"
+  },
+  {
+    "id": "mummy",
+    "name": "Múmia",
+    "english": "Mummy",
+    "type": "Morto-vivo",
+    "size": "Médio",
+    "cr": 3,
+    "ca": 11,
+    "hp": 58,
+    "speed": "6 m",
+    "abilities": [16, 8, 15, 6, 10, 12],
+    "perception": 10,
+    "attacks": [
+      {
+        "name": "Punho Podre",
+        "bonus": 5,
+        "damage": "2d6+3+3d6",
+        "type": "contundente e necrótico",
+        "reach": "1,5 m",
+        "text": "Constituição CD 12 ou podridão da múmia: não recupera PV e perde 3d6 do máximo por dia, até remover a maldição"
+      }
+    ],
+    "traits": [
+      "Ataques Múltiplos. Olhar Apavorante e um punho.",
+      "Olhar Apavorante. Alguém a até 18 m: Sabedoria CD 11 ou amedrontado até o fim do próximo turno dela. Se falhar por 5, também paralisado."
+    ],
+    "senses": "visão no escuro 18 m",
+    "saves": "SAB +2",
+    "vulnerable": "fogo",
+    "resistant": "contundente, cortante e perfurante não mágico",
+    "immune": "necrótico, veneno",
+    "conditionImmune": "enfeitiçado, exaustão, amedrontado, paralisado, envenenado",
+    "languages": "os que sabia em vida"
+  },
+  {
+    "id": "killer-whale",
+    "name": "Orca",
+    "english": "Killer Whale",
+    "type": "Besta",
+    "size": "Enorme",
+    "cr": 3,
+    "ca": 12,
+    "hp": 90,
+    "speed": "natação 18 m",
+    "abilities": [19, 10, 13, 3, 12, 7],
+    "perception": 13,
+    "attacks": [
+      { "name": "Mordida", "bonus": 6, "damage": "5d6+4", "type": "perfurante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Ecolocalização. Surdo, perde a percepção às cegas.",
+      "Prende o fôlego por 30 minutos.",
+      "Audição Aguçada. Vantagem em Percepção pelo som."
+    ],
+    "senses": "percepção às cegas 36 m",
+    "swims": true,
+    "beast": true,
+    "skills": "Percepção +3"
+  },
+  {
+    "id": "owlbear",
+    "name": "Urso-coruja",
+    "english": "Owlbear",
+    "type": "Monstruosidade",
+    "size": "Grande",
+    "cr": 3,
+    "ca": 13,
+    "hp": 59,
+    "speed": "12 m",
+    "abilities": [20, 12, 17, 3, 12, 7],
+    "perception": 13,
+    "attacks": [
+      { "name": "Bico", "bonus": 7, "damage": "1d10+5", "type": "perfurante", "reach": "1,5 m" },
+      { "name": "Garras", "bonus": 7, "damage": "2d8+5", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Sentidos Aguçados. Vantagem em Percepção por visão e cheiro.",
+      "Ataques Múltiplos. Um bico e uma garra."
+    ],
+    "senses": "visão no escuro 18 m",
+    "skills": "Percepção +3"
+  },
+  {
+    "id": "veteran",
+    "name": "Veterano",
+    "english": "Veteran",
+    "type": "Humanoide",
+    "size": "Médio",
+    "cr": 3,
+    "ca": 17,
+    "hp": 58,
+    "speed": "9 m",
+    "abilities": [16, 13, 14, 10, 11, 10],
+    "perception": 12,
+    "attacks": [
+      {
+        "name": "Espada longa",
+        "bonus": 5,
+        "damage": "1d8+3",
+        "type": "cortante",
+        "reach": "1,5 m",
+        "text": "1d10+3 nas duas mãos"
+      },
+      {
+        "name": "Espada curta",
+        "bonus": 5,
+        "damage": "1d6+3",
+        "type": "perfurante",
+        "reach": "1,5 m"
+      },
+      {
+        "name": "Besta pesada",
+        "bonus": 3,
+        "damage": "1d10+1",
+        "type": "perfurante",
+        "reach": "30/120 m"
+      }
+    ],
+    "traits": ["Ataques Múltiplos. Duas espadas longas e, se estiver sacada, uma curta."],
+    "skills": "Atletismo +5, Percepção +2",
+    "languages": "um qualquer, quase sempre Comum"
+  },
+  {
+    "id": "couatl",
+    "name": "Couatl",
+    "english": "Couatl",
+    "type": "Celestial",
+    "size": "Médio",
+    "cr": 4,
+    "ca": 19,
+    "hp": 97,
+    "speed": "9 m, voo 27 m",
+    "abilities": [16, 20, 17, 18, 20, 18],
+    "perception": 15,
+    "attacks": [
+      {
+        "name": "Mordida",
+        "bonus": 8,
+        "damage": "1d6+5",
+        "type": "perfurante",
+        "reach": "1,5 m",
+        "text": "Constituição CD 13 ou envenenado e desmaiado por 24 horas"
+      },
+      {
+        "name": "Constrição",
+        "bonus": 6,
+        "damage": "2d6+3",
+        "type": "contundente",
+        "reach": "3 m",
+        "text": "agarra (escapa com CD 15) e deixa contido"
+      }
+    ],
+    "traits": [
+      "Conjuração, CD 14. À vontade: Detectar o Bem e o Mal, Detectar Magia, Detectar Pensamentos. 3 por dia cada: Bênção, Criar Alimentos, Curar Ferimentos, Restauração Menor, Proteção contra Veneno, Santuário, Escudo Arcano. 1 por dia cada: Sonho, Restauração Maior, Vidência.",
+      "Seus ataques com arma são mágicos.",
+      "Mente Protegida. Imune a vidência e a leitura de mente ou emoção.",
+      "Mudar de Forma. Vira humanoide ou besta de ND igual ou menor."
+    ],
+    "senses": "visão verdadeira 36 m",
+    "flies": true,
+    "saves": "CON +5, SAB +7, CAR +6",
+    "resistant": "radiante",
+    "immune": "psíquico, contundente, cortante e perfurante não mágico",
+    "languages": "todos, telepatia 36 m"
+  },
+  {
+    "id": "elephant",
+    "name": "Elefante",
+    "english": "Elephant",
+    "type": "Besta",
+    "size": "Enorme",
+    "cr": 4,
+    "ca": 12,
+    "hp": 76,
+    "speed": "12 m",
+    "abilities": [22, 9, 17, 3, 11, 6],
+    "perception": 10,
+    "attacks": [
+      { "name": "Chifrada", "bonus": 8, "damage": "3d8+6", "type": "perfurante", "reach": "1,5 m" },
+      { "name": "Pisão", "bonus": 8, "damage": "3d10+6", "type": "contundente", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Atropelar. Corre 6 m em linha reta e acerta: Força CD 12 ou cai. Se cair, mais um ataque com ação bônus."
+    ],
+    "beast": true
+  },
+  {
+    "id": "ghost",
+    "name": "Fantasma",
+    "english": "Ghost",
+    "type": "Morto-vivo",
+    "size": "Médio",
+    "cr": 4,
+    "ca": 11,
+    "hp": 45,
+    "speed": "voo 12 m",
+    "abilities": [7, 13, 10, 10, 12, 17],
+    "perception": 11,
+    "attacks": [
+      {
+        "name": "Toque Definhante",
+        "bonus": 5,
+        "damage": "4d6+3",
+        "type": "necrótico",
+        "reach": "1,5 m"
+      }
+    ],
+    "traits": [
+      "Vê o Plano Etéreo a até 18 m.",
+      "Incorpóreo. Atravessa criaturas e objetos como terreno difícil. Sofre 1d10 de força se parar dentro de um.",
+      "Forma Etérea. Entra ou sai do Plano Etéreo.",
+      "Visão Horrenda. A até 18 m: Sabedoria CD 13 ou amedrontado por 1 minuto. Se falhar por 5, envelhece 1d4 vezes 10 anos.",
+      "Possessão (volta com 6 no d6). Humanoide a até 1,5 m: Carisma CD 13 ou o fantasma controla o corpo."
+    ],
+    "senses": "visão no escuro 18 m",
+    "flies": true,
+    "resistant": "ácido, fogo, elétrico, trovejante, contundente, cortante e perfurante não mágico",
+    "immune": "frio, necrótico, veneno",
+    "conditionImmune": "enfeitiçado, exaustão, amedrontado, agarrado, paralisado, petrificado, envenenado, caído, contido",
+    "languages": "os que sabia em vida"
+  },
+  {
+    "id": "succubus-incubus",
+    "name": "Súcubo ou íncubo",
+    "english": "Succubus/Incubus",
+    "type": "Ínfero",
+    "size": "Médio",
+    "cr": 4,
+    "ca": 15,
+    "hp": 66,
+    "speed": "9 m, voo 18 m",
+    "abilities": [8, 17, 13, 15, 12, 20],
+    "perception": 15,
+    "attacks": [
+      { "name": "Garra", "bonus": 5, "damage": "1d6+3", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Fala por telepatia a qualquer distância com quem enfeitiçou.",
+      "Vira humanoide Pequeno ou Médio, ou volta ao normal.",
+      "Encantar. Humanoide a até 9 m: Sabedoria CD 15 ou enfeitiçado por 1 dia, obedecendo ordens.",
+      "Beijo Drenante. Em quem está enfeitiçado ou aceita: Constituição CD 15, 5d10+5 psíquico ou metade, e o máximo de PV cai no mesmo tanto.",
+      "Forma Etérea. Entra ou sai do Plano Etéreo."
+    ],
+    "senses": "visão no escuro 18 m",
+    "flies": true,
+    "skills": "Enganação +9, Intuição +5, Percepção +5, Persuasão +9, Furtividade +7",
+    "resistant": "frio, fogo, elétrico, veneno, contundente, cortante e perfurante não mágico",
+    "languages": "Abissal, Comum, Infernal, telepatia 18 m"
+  },
+  {
+    "id": "wraith",
+    "name": "Aparição",
+    "english": "Wraith",
+    "type": "Morto-vivo",
+    "size": "Médio",
+    "cr": 5,
+    "ca": 13,
+    "hp": 67,
+    "speed": "voo 18 m",
+    "abilities": [6, 16, 16, 12, 14, 15],
+    "perception": 12,
+    "attacks": [
+      {
+        "name": "Drenar Vida",
+        "bonus": 6,
+        "damage": "4d8+3",
+        "type": "necrótico",
+        "reach": "1,5 m",
+        "text": "Constituição CD 14 ou o máximo de PV cai no mesmo tanto até um descanso longo"
+      }
+    ],
+    "traits": [
+      "Incorpóreo. Atravessa criaturas e objetos como terreno difícil. Sofre 1d10 de força se parar dentro de um.",
+      "Sensível ao Sol. Sob o sol, desvantagem em ataques e na Percepção pela visão.",
+      "Criar Espectro. Humanoide morto com violência há até 1 minuto, a até 3 m, vira espectro sob seu comando. Até sete."
+    ],
+    "senses": "visão no escuro 18 m",
+    "flies": true,
+    "resistant": "ácido, frio, fogo, elétrico, trovejante, contundente, cortante e perfurante não mágico, menos de prata",
+    "immune": "necrótico, veneno",
+    "conditionImmune": "enfeitiçado, exaustão, agarrado, paralisado, petrificado, envenenado, caído, contido",
+    "languages": "os que sabia em vida"
+  },
+  {
+    "id": "vampire-spawn",
+    "name": "Cria vampírica",
+    "english": "Vampire Spawn",
+    "type": "Morto-vivo",
+    "size": "Médio",
+    "cr": 5,
+    "ca": 15,
+    "hp": 82,
+    "speed": "9 m",
+    "abilities": [16, 16, 16, 11, 10, 12],
+    "perception": 13,
+    "attacks": [
+      {
+        "name": "Mordida",
+        "bonus": 6,
+        "damage": "1d6+3+2d6",
+        "type": "perfurante e necrótico",
+        "reach": "1,5 m",
+        "text": "o máximo de PV do alvo cai no valor necrótico, e o vampiro cura o mesmo"
+      },
+      {
+        "name": "Garras",
+        "bonus": 6,
+        "damage": "2d4+3",
+        "type": "cortante",
+        "reach": "1,5 m",
+        "text": "no lugar do dano, pode agarrar (CD 13)"
+      }
+    ],
+    "traits": [
+      "Regeneração. 10 PV por turno, se tiver ao menos 1 e não estiver no sol ou em água corrente. Dano radiante ou água benta para por um turno.",
+      "Escala qualquer superfície, até o teto, sem teste.",
+      "Fraquezas. Não entra sem convite, água corrente dá 20 de ácido, estaca no coração o destrói no repouso, e o sol dá 20 radiante por turno e desvantagem.",
+      "Ataques Múltiplos. Dois ataques, só um pode ser mordida."
+    ],
+    "senses": "visão no escuro 18 m",
+    "skills": "Percepção +3, Furtividade +6",
+    "saves": "DES +6, SAB +3",
+    "resistant": "necrótico, contundente, cortante e perfurante não mágico",
+    "languages": "os que sabia em vida"
+  },
+  {
+    "id": "giant-crocodile",
+    "name": "Crocodilo gigante",
+    "english": "Giant Crocodile",
+    "type": "Besta",
+    "size": "Enorme",
+    "cr": 5,
+    "ca": 14,
+    "hp": 85,
+    "speed": "9 m, natação 15 m",
+    "abilities": [21, 9, 17, 2, 10, 7],
+    "perception": 10,
+    "attacks": [
+      {
+        "name": "Mordida",
+        "bonus": 8,
+        "damage": "3d10+5",
+        "type": "perfurante",
+        "reach": "1,5 m",
+        "text": "agarra (escapa com CD 16) e deixa contido"
+      },
+      {
+        "name": "Cauda",
+        "bonus": 8,
+        "damage": "2d8+5",
+        "type": "contundente",
+        "reach": "3 m",
+        "text": "Força CD 16 ou cai"
+      }
+    ],
+    "traits": ["Prende o fôlego por 30 minutos.", "Ataques Múltiplos. Uma mordida e uma cauda."],
+    "swims": true,
+    "beast": true,
+    "skills": "Furtividade +5"
+  },
+  {
+    "id": "earth-elemental",
+    "name": "Elemental da terra",
+    "english": "Earth Elemental",
+    "type": "Elemental",
+    "size": "Grande",
+    "cr": 5,
+    "ca": 17,
+    "hp": 126,
+    "speed": "9 m, escavar 9 m",
+    "abilities": [20, 8, 20, 5, 10, 5],
+    "perception": 10,
+    "attacks": [
+      { "name": "Pancada", "bonus": 8, "damage": "2d8+5", "type": "contundente", "reach": "3 m" }
+    ],
+    "traits": [
+      "Nadar na Terra. Escava terra e pedra comuns sem deixar túnel.",
+      "Dobro de dano em objetos e construções.",
+      "Ataques Múltiplos. Duas pancadas."
+    ],
+    "senses": "visão no escuro 18 m, sentido sísmico 18 m",
+    "vulnerable": "trovejante",
+    "resistant": "contundente, cortante e perfurante não mágico",
+    "immune": "veneno",
+    "conditionImmune": "exaustão, paralisado, petrificado, envenenado, inconsciente",
+    "languages": "Terran"
+  },
+  {
+    "id": "water-elemental",
+    "name": "Elemental da água",
+    "english": "Water Elemental",
+    "type": "Elemental",
+    "size": "Grande",
+    "cr": 5,
+    "ca": 14,
+    "hp": 114,
+    "speed": "9 m, natação 27 m",
+    "abilities": [18, 14, 18, 5, 10, 8],
+    "perception": 10,
+    "attacks": [
+      { "name": "Pancada", "bonus": 7, "damage": "2d8+4", "type": "contundente", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Corpo de Água. Entra no espaço dos outros e passa por frestas de 2,5 cm.",
+      "Congelar. Dano de frio tira 6 m do deslocamento até o fim do próximo turno.",
+      "Ataques Múltiplos. Duas pancadas.",
+      "Engolfar (volta com 4 a 6 no d6). Todos no espaço dele: Força CD 15 ou 2d8+4 contundente, e quem é Grande ou menor fica agarrado (CD 14), contido e sem ar. Se passar, é empurrado para fora."
+    ],
+    "senses": "visão no escuro 18 m",
+    "swims": true,
+    "resistant": "ácido, contundente, cortante e perfurante não mágico",
+    "immune": "veneno",
+    "conditionImmune": "exaustão, agarrado, paralisado, petrificado, envenenado, caído, contido, inconsciente",
+    "languages": "Aquan"
+  },
+  {
+    "id": "air-elemental",
+    "name": "Elemental do ar",
+    "english": "Air Elemental",
+    "type": "Elemental",
+    "size": "Grande",
+    "cr": 5,
+    "ca": 15,
+    "hp": 90,
+    "speed": "voo 27 m",
+    "abilities": [14, 20, 14, 6, 10, 6],
+    "perception": 10,
+    "attacks": [
+      { "name": "Pancada", "bonus": 8, "damage": "2d8+5", "type": "contundente", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Corpo de Ar. Entra no espaço dos outros e passa por frestas de 2,5 cm.",
+      "Ataques Múltiplos. Duas pancadas.",
+      "Redemoinho (volta com 4 a 6 no d6). Todos no espaço dele: Força CD 13 ou 3d8+2 contundente, arremesso de 6 m e caem. Se passar, metade e nada mais."
+    ],
+    "senses": "visão no escuro 18 m",
+    "flies": true,
+    "resistant": "elétrico, trovejante, contundente, cortante e perfurante não mágico",
+    "immune": "veneno",
+    "conditionImmune": "exaustão, agarrado, paralisado, petrificado, envenenado, caído, contido, inconsciente",
+    "languages": "Auran"
+  },
+  {
+    "id": "fire-elemental",
+    "name": "Elemental do fogo",
+    "english": "Fire Elemental",
+    "type": "Elemental",
+    "size": "Grande",
+    "cr": 5,
+    "ca": 13,
+    "hp": 102,
+    "speed": "15 m",
+    "abilities": [10, 17, 16, 6, 10, 7],
+    "perception": 10,
+    "attacks": [
+      {
+        "name": "Toque",
+        "bonus": 6,
+        "damage": "2d6+3",
+        "type": "fogo",
+        "reach": "1,5 m",
+        "text": "o alvo pega fogo, 1d10 por turno até apagar com uma ação"
+      }
+    ],
+    "traits": [
+      "Corpo de Fogo. Passa por frestas de 2,5 cm e entra no espaço dos outros. Quem encosta, bate de perto ou é invadido sofre 1d10 de fogo.",
+      "Luz em 9 m e mais 9 m de penumbra.",
+      "Fraqueza à Água. 1 de frio a cada 1,5 m na água ou 4 litros jogados nele.",
+      "Ataques Múltiplos. Dois toques."
+    ],
+    "senses": "visão no escuro 18 m",
+    "resistant": "contundente, cortante e perfurante não mágico",
+    "immune": "fogo, veneno",
+    "conditionImmune": "exaustão, agarrado, paralisado, petrificado, envenenado, caído, contido, inconsciente",
+    "languages": "Ignan"
+  },
+  {
+    "id": "hill-giant",
+    "name": "Gigante da colina",
+    "english": "Hill Giant",
+    "type": "Gigante",
+    "size": "Enorme",
+    "cr": 5,
+    "ca": 13,
+    "hp": 105,
+    "speed": "12 m",
+    "abilities": [21, 8, 19, 5, 9, 6],
+    "perception": 12,
+    "attacks": [
+      {
+        "name": "Clava grande",
+        "bonus": 8,
+        "damage": "3d8+5",
+        "type": "contundente",
+        "reach": "3 m"
+      },
+      { "name": "Pedra", "bonus": 8, "damage": "3d10+5", "type": "contundente", "reach": "18/72 m" }
+    ],
+    "traits": ["Ataques Múltiplos. Duas clavas."],
+    "skills": "Percepção +2",
+    "languages": "Gigante"
+  },
+  {
+    "id": "gladiator",
+    "name": "Gladiador",
+    "english": "Gladiator",
+    "type": "Humanoide",
+    "size": "Médio",
+    "cr": 5,
+    "ca": 16,
+    "hp": 112,
+    "speed": "9 m",
+    "abilities": [18, 15, 16, 10, 12, 15],
+    "perception": 11,
+    "attacks": [
+      {
+        "name": "Lança",
+        "bonus": 7,
+        "damage": "2d6+4",
+        "type": "perfurante",
+        "reach": "1,5 m ou 6/18 m",
+        "text": "2d8+4 nas duas mãos"
+      },
+      {
+        "name": "Golpe de escudo",
+        "bonus": 7,
+        "damage": "2d4+4",
+        "type": "contundente",
+        "reach": "1,5 m",
+        "text": "Força CD 15 ou cai"
+      }
+    ],
+    "traits": [
+      "Bravura. Vantagem contra amedrontar.",
+      "Ataques Múltiplos. Três ataques de perto ou dois à distância.",
+      "Aparar. Reação: +3 na CA contra um ataque de perto."
+    ],
+    "skills": "Atletismo +10, Intimidação +5",
+    "saves": "FOR +7, DES +5, CON +6",
+    "languages": "um qualquer, quase sempre Comum"
+  },
+  {
+    "id": "flesh-golem",
+    "name": "Golem de carne",
+    "english": "Flesh Golem",
+    "type": "Constructo",
+    "size": "Médio",
+    "cr": 5,
+    "ca": 9,
+    "hp": 93,
+    "speed": "9 m",
+    "abilities": [19, 9, 18, 6, 10, 5],
+    "perception": 10,
+    "attacks": [
+      { "name": "Pancada", "bonus": 7, "damage": "2d8+4", "type": "contundente", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Descontrole. Com 40 PV ou menos, role d6 no turno: com 6, ataca o mais próximo. O criador acalma com Persuasão CD 15.",
+      "Medo de Fogo. Dano de fogo dá desvantagem em ataques e testes por um turno.",
+      "Imune ao que mudaria sua forma.",
+      "Absorver Raios. Dano elétrico cura em vez de ferir.",
+      "Resistência à Magia. Vantagem em resistências contra magias.",
+      "Seus ataques com arma são mágicos.",
+      "Ataques Múltiplos. Duas pancadas."
+    ],
+    "senses": "visão no escuro 18 m",
+    "immune": "elétrico, veneno, contundente, cortante e perfurante não mágico, menos de adamante",
+    "conditionImmune": "enfeitiçado, exaustão, amedrontado, paralisado, petrificado, envenenado",
+    "languages": "entende o criador, mas não fala"
+  },
+  {
+    "id": "salamander",
+    "name": "Salamandra",
+    "english": "Salamander",
+    "type": "Elemental",
+    "size": "Grande",
+    "cr": 5,
+    "ca": 15,
+    "hp": 90,
+    "speed": "9 m",
+    "abilities": [18, 14, 15, 11, 10, 12],
+    "perception": 10,
+    "attacks": [
+      {
+        "name": "Lança",
+        "bonus": 7,
+        "damage": "2d6+4+1d6",
+        "type": "perfurante e fogo",
+        "reach": "1,5 m ou 6/18 m",
+        "text": "2d8+4 nas duas mãos"
+      },
+      {
+        "name": "Cauda",
+        "bonus": 7,
+        "damage": "2d6+4+2d6",
+        "type": "contundente e fogo",
+        "reach": "3 m",
+        "text": "agarra (escapa com CD 14) e deixa contido"
+      }
+    ],
+    "traits": [
+      "Corpo Ardente. Quem encosta ou bate de perto sofre 2d6 de fogo.",
+      "Ataques Múltiplos. Uma lança e uma cauda."
+    ],
+    "senses": "visão no escuro 18 m",
+    "vulnerable": "frio",
+    "resistant": "contundente, cortante e perfurante não mágico",
+    "immune": "fogo",
+    "languages": "Ignan"
+  },
+  {
+    "id": "triceratops",
+    "name": "Tricerátopo",
+    "english": "Triceratops",
+    "type": "Besta",
+    "size": "Enorme",
+    "cr": 5,
+    "ca": 13,
+    "hp": 95,
+    "speed": "15 m",
+    "abilities": [22, 9, 17, 2, 11, 5],
+    "perception": 10,
+    "attacks": [
+      { "name": "Chifrada", "bonus": 9, "damage": "4d8+6", "type": "perfurante", "reach": "1,5 m" },
+      { "name": "Pisão", "bonus": 9, "damage": "3d10+6", "type": "contundente", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Atropelar. Corre 6 m em linha reta e acerta: Força CD 13 ou cai. Se cair, mais um ataque com ação bônus."
+    ],
+    "beast": true
+  },
+  {
+    "id": "troll",
+    "name": "Troll",
+    "english": "Troll",
+    "type": "Gigante",
+    "size": "Grande",
+    "cr": 5,
+    "ca": 15,
+    "hp": 84,
+    "speed": "9 m",
+    "abilities": [18, 13, 20, 7, 9, 7],
+    "perception": 12,
+    "attacks": [
+      { "name": "Mordida", "bonus": 7, "damage": "1d6+4", "type": "perfurante", "reach": "1,5 m" },
+      { "name": "Garra", "bonus": 7, "damage": "2d6+4", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Faro Aguçado. Vantagem em Percepção pelo cheiro.",
+      "Regeneração. 10 PV por turno. Ácido ou fogo para por um turno, e ele só morre se começar o turno com 0 PV sem regenerar.",
+      "Ataques Múltiplos. Uma mordida e duas garras."
+    ],
+    "senses": "visão no escuro 18 m",
+    "skills": "Percepção +2",
+    "languages": "Gigante"
+  },
+  {
+    "id": "giant-shark",
+    "name": "Tubarão gigante",
+    "english": "Giant Shark",
+    "type": "Besta",
+    "size": "Enorme",
+    "cr": 5,
+    "ca": 13,
+    "hp": 126,
+    "speed": "natação 15 m",
+    "abilities": [23, 11, 21, 1, 10, 5],
+    "perception": 13,
+    "attacks": [
+      { "name": "Mordida", "bonus": 9, "damage": "3d10+6", "type": "perfurante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Frenesi de Sangue. Vantagem corpo a corpo contra quem está ferido.",
+      "Respira só embaixo da água."
+    ],
+    "senses": "percepção às cegas 18 m",
+    "swims": true,
+    "beast": true,
+    "skills": "Percepção +3"
+  },
+  {
+    "id": "unicorn",
+    "name": "Unicórnio",
+    "english": "Unicorn",
+    "type": "Celestial",
+    "size": "Grande",
+    "cr": 5,
+    "ca": 12,
+    "hp": 67,
+    "speed": "15 m",
+    "abilities": [18, 14, 15, 11, 17, 16],
+    "perception": 13,
+    "attacks": [
+      { "name": "Cascos", "bonus": 7, "damage": "2d6+4", "type": "contundente", "reach": "1,5 m" },
+      { "name": "Chifre", "bonus": 7, "damage": "1d8+4", "type": "perfurante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Investida. Corre 6 m e acerta o chifre: mais 2d8, e Força CD 15 ou cai.",
+      "Conjuração, CD 14. À vontade: Detectar o Bem e o Mal, Arte Druídica, Passos sem Pegadas. 1 por dia cada: Acalmar Emoções, Dissipar o Bem e o Mal, Enredar.",
+      "Resistência à Magia. Vantagem em resistências contra magias.",
+      "Seus ataques com arma são mágicos.",
+      "Ataques Múltiplos. Um casco e um chifre.",
+      "Toque Curativo (3 por dia). Cura 2d8+2 PV, doenças e venenos.",
+      "Teleporte (1 por dia). Ele e até três criaturas vão a um lugar conhecido, até 1,5 km.",
+      "Lendárias, 3 por rodada. Casco. Escudo Cintilante (custa 2): +2 na CA de alguém a até 18 m. Curar-se (custa 3): 2d8+2 PV."
+    ],
+    "senses": "visão no escuro 18 m",
+    "immune": "veneno",
+    "conditionImmune": "enfeitiçado, paralisado, envenenado",
+    "languages": "Celestial, Élfico, Silvestre, telepatia 18 m"
+  },
+  {
+    "id": "xorn",
+    "name": "Xorn",
+    "english": "Xorn",
+    "type": "Elemental",
+    "size": "Médio",
+    "cr": 5,
+    "ca": 19,
+    "hp": 73,
+    "speed": "6 m, escavar 6 m",
+    "abilities": [17, 10, 22, 11, 10, 11],
+    "perception": 16,
+    "attacks": [
+      { "name": "Mordida", "bonus": 6, "damage": "3d6+3", "type": "perfurante", "reach": "1,5 m" },
+      { "name": "Garra", "bonus": 6, "damage": "1d6+3", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Nadar na Terra. Escava terra e pedra comuns sem deixar túnel.",
+      "Vantagem em Furtividade em terreno rochoso.",
+      "Faro para Tesouro. Sente metais e pedras preciosas a até 18 m.",
+      "Ataques Múltiplos. Três garras e uma mordida."
+    ],
+    "senses": "visão no escuro 18 m, sentido sísmico 18 m",
+    "skills": "Percepção +6, Furtividade +3",
+    "resistant": "contundente, cortante e perfurante não mágico, menos de adamante",
+    "languages": "Terran"
+  },
+  {
+    "id": "young-white-dragon",
+    "name": "Dragão branco jovem",
+    "english": "Young White Dragon",
+    "type": "Dragão",
+    "size": "Grande",
+    "cr": 6,
+    "ca": 17,
+    "hp": 133,
+    "speed": "12 m, escavar 6 m, voo 24 m, natação 12 m",
+    "abilities": [18, 10, 18, 6, 11, 12],
+    "perception": 16,
+    "attacks": [
+      {
+        "name": "Mordida",
+        "bonus": 7,
+        "damage": "2d10+4+1d8",
+        "type": "perfurante e frio",
+        "reach": "3 m"
+      },
+      { "name": "Garra", "bonus": 7, "damage": "2d6+4", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Andar no Gelo. Gelo e neve não atrapalham.",
+      "Ataques Múltiplos. Uma mordida e duas garras.",
+      "Sopro Gélido (volta com 5 ou 6 no d6). Cone de 9 m: Constituição CD 15, 10d8 de frio ou metade."
+    ],
+    "senses": "visão no escuro 36 m, percepção às cegas 9 m",
+    "flies": true,
+    "swims": true,
+    "skills": "Percepção +6, Furtividade +3",
+    "saves": "DES +3, CON +7, SAB +3, CAR +4",
+    "immune": "frio",
+    "languages": "Comum, Dracônico"
+  },
+  {
+    "id": "mage",
+    "name": "Mago",
+    "english": "Mage",
+    "type": "Humanoide",
+    "size": "Médio",
+    "cr": 6,
+    "ca": 12,
+    "hp": 40,
+    "speed": "9 m",
+    "abilities": [9, 14, 11, 17, 12, 11],
+    "perception": 11,
+    "attacks": [
+      {
+        "name": "Adaga",
+        "bonus": 5,
+        "damage": "1d4+2",
+        "type": "perfurante",
+        "reach": "1,5 m ou 6/18 m"
+      }
+    ],
+    "traits": [
+      "Conjuração, CD 14, ataque +6. Truques: Raio de Fogo, Luz, Mãos Mágicas, Prestidigitação. 1º (4): Detectar Magia, Armadura Arcana, Mísseis Mágicos, Escudo Arcano. 2º (3): Passo Nebuloso, Sugestão. 3º (3): Contramágica, Bola de Fogo, Voo. 4º (3): Invisibilidade Maior, Tempestade de Gelo. 5º (1): Cone de Frio."
+    ],
+    "skills": "Arcanismo +6, História +6",
+    "saves": "INT +6, SAB +4",
+    "languages": "quatro quaisquer"
+  },
+  {
+    "id": "mammoth",
+    "name": "Mamute",
+    "english": "Mammoth",
+    "type": "Besta",
+    "size": "Enorme",
+    "cr": 6,
+    "ca": 13,
+    "hp": 126,
+    "speed": "12 m",
+    "abilities": [24, 9, 21, 3, 11, 6],
+    "perception": 10,
+    "attacks": [
+      { "name": "Chifrada", "bonus": 10, "damage": "4d8+7", "type": "perfurante", "reach": "3 m" },
+      { "name": "Pisão", "bonus": 10, "damage": "4d10+7", "type": "contundente", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Atropelar. Corre 6 m em linha reta e acerta: Força CD 18 ou cai. Se cair, mais um ataque com ação bônus."
+    ],
+    "beast": true
+  },
+  {
+    "id": "medusa",
+    "name": "Medusa",
+    "english": "Medusa",
+    "type": "Monstruosidade",
+    "size": "Médio",
+    "cr": 6,
+    "ca": 15,
+    "hp": 127,
+    "speed": "9 m",
+    "abilities": [10, 15, 16, 12, 13, 15],
+    "perception": 14,
+    "attacks": [
+      {
+        "name": "Cabelo de cobras",
+        "bonus": 5,
+        "damage": "1d4+2+4d6",
+        "type": "perfurante e veneno",
+        "reach": "1,5 m"
+      },
+      {
+        "name": "Espada curta",
+        "bonus": 5,
+        "damage": "1d6+2",
+        "type": "perfurante",
+        "reach": "1,5 m"
+      },
+      {
+        "name": "Arco longo",
+        "bonus": 5,
+        "damage": "1d8+2+2d6",
+        "type": "perfurante e veneno",
+        "reach": "45/180 m"
+      }
+    ],
+    "traits": [
+      "Olhar Petrificante. Quem começa o turno a até 9 m e vê os olhos: Constituição CD 14 ou contido, virando pedra; falhou de novo, petrificado. Se falhar por 5, vira na hora. Desviar os olhos evita.",
+      "Ataques Múltiplos. Um cabelo de cobras e duas espadas, ou dois arcos."
+    ],
+    "senses": "visão no escuro 18 m",
+    "skills": "Enganação +5, Intuição +4, Percepção +4, Furtividade +5",
+    "languages": "Comum"
+  },
+  {
+    "id": "invisible-stalker",
+    "name": "Perseguidor invisível",
+    "english": "Invisible Stalker",
+    "type": "Elemental",
+    "size": "Médio",
+    "cr": 6,
+    "ca": 14,
+    "hp": 104,
+    "speed": "15 m, voo 15 m",
+    "abilities": [16, 19, 14, 10, 15, 11],
+    "perception": 18,
+    "attacks": [
+      { "name": "Pancada", "bonus": 6, "damage": "2d6+3", "type": "contundente", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Está sempre invisível.",
+      "Rastreador Perfeito. Sabe a direção e a distância da presa que o conjurador indicou, no mesmo plano.",
+      "Ataques Múltiplos. Duas pancadas."
+    ],
+    "senses": "visão no escuro 18 m",
+    "flies": true,
+    "skills": "Percepção +8, Furtividade +10",
+    "resistant": "contundente, cortante e perfurante não mágico",
+    "immune": "veneno",
+    "conditionImmune": "exaustão, agarrado, paralisado, petrificado, envenenado, caído, contido, inconsciente",
+    "languages": "entende Comum e Auran, mas não fala"
+  },
+  {
+    "id": "chimera",
+    "name": "Quimera",
+    "english": "Chimera",
+    "type": "Monstruosidade",
+    "size": "Grande",
+    "cr": 6,
+    "ca": 14,
+    "hp": 114,
+    "speed": "9 m, voo 18 m",
+    "abilities": [19, 11, 19, 3, 14, 10],
+    "perception": 18,
+    "attacks": [
+      { "name": "Mordida", "bonus": 7, "damage": "2d6+4", "type": "perfurante", "reach": "1,5 m" },
+      {
+        "name": "Chifres",
+        "bonus": 7,
+        "damage": "1d12+4",
+        "type": "contundente",
+        "reach": "1,5 m"
+      },
+      { "name": "Garras", "bonus": 7, "damage": "2d6+4", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Ataques Múltiplos. Uma mordida, uma chifrada e uma garra. O sopro pode trocar mordida ou chifres.",
+      "Sopro de Fogo (volta com 5 ou 6 no d6). Cone de 4,5 m: Destreza CD 15, 7d8 de fogo ou metade."
+    ],
+    "senses": "visão no escuro 18 m",
+    "flies": true,
+    "skills": "Percepção +8",
+    "languages": "entende Dracônico, mas não fala"
+  },
+  {
+    "id": "vrock",
+    "name": "Vrock",
+    "english": "Vrock",
+    "type": "Ínfero",
+    "size": "Grande",
+    "cr": 6,
+    "ca": 15,
+    "hp": 104,
+    "speed": "12 m, voo 18 m",
+    "abilities": [17, 15, 18, 8, 13, 8],
+    "perception": 11,
+    "attacks": [
+      { "name": "Bico", "bonus": 6, "damage": "2d6+3", "type": "perfurante", "reach": "1,5 m" },
+      { "name": "Garras", "bonus": 6, "damage": "2d10+3", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Resistência à Magia. Vantagem em resistências contra magias.",
+      "Ataques Múltiplos. Um bico e uma garra.",
+      "Esporos (volta com 6 no d6). Raio de 4,5 m: Constituição CD 14 ou envenenado, com 1d10 de veneno por turno, até passar no teste.",
+      "Grito Atordoante (1 por dia). A até 6 m, menos demônios: Constituição CD 14 ou atordoado até o fim do próximo turno dele."
+    ],
+    "senses": "visão no escuro 36 m",
+    "flies": true,
+    "saves": "DES +5, SAB +4, CAR +2",
+    "resistant": "frio, fogo, elétrico, contundente, cortante e perfurante não mágico",
+    "immune": "veneno",
+    "conditionImmune": "envenenado",
+    "languages": "Abissal, telepatia 36 m"
+  },
+  {
+    "id": "wyvern",
+    "name": "Wyvern",
+    "english": "Wyvern",
+    "type": "Dragão",
+    "size": "Grande",
+    "cr": 6,
+    "ca": 13,
+    "hp": 110,
+    "speed": "6 m, voo 24 m",
+    "abilities": [19, 10, 16, 5, 12, 6],
+    "perception": 14,
+    "attacks": [
+      { "name": "Mordida", "bonus": 7, "damage": "2d6+4", "type": "perfurante", "reach": "3 m" },
+      { "name": "Garras", "bonus": 7, "damage": "2d8+4", "type": "cortante", "reach": "1,5 m" },
+      {
+        "name": "Ferrão",
+        "bonus": 7,
+        "damage": "2d6+4",
+        "type": "perfurante",
+        "reach": "3 m",
+        "text": "Constituição CD 15 ou 7d6 de veneno, metade se passar"
+      }
+    ],
+    "traits": ["Ataques Múltiplos. Uma mordida e um ferrão. Voando, troca um por garras."],
+    "senses": "visão no escuro 18 m",
+    "flies": true,
+    "skills": "Percepção +4"
+  },
+  {
+    "id": "young-black-dragon",
+    "name": "Dragão negro jovem",
+    "english": "Young Black Dragon",
+    "type": "Dragão",
+    "size": "Grande",
+    "cr": 7,
+    "ca": 18,
+    "hp": 127,
+    "speed": "12 m, voo 24 m, natação 12 m",
+    "abilities": [19, 14, 17, 12, 11, 15],
+    "perception": 16,
+    "attacks": [
+      {
+        "name": "Mordida",
+        "bonus": 7,
+        "damage": "2d10+4+1d8",
+        "type": "perfurante e ácido",
+        "reach": "3 m"
+      },
+      { "name": "Garra", "bonus": 7, "damage": "2d6+4", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Respira no ar e na água.",
+      "Ataques Múltiplos. Uma mordida e duas garras.",
+      "Sopro Ácido (volta com 5 ou 6 no d6). Linha de 1,5 por 9 m: Destreza CD 14, 11d8 de ácido ou metade."
+    ],
+    "senses": "visão no escuro 36 m, percepção às cegas 9 m",
+    "flies": true,
+    "swims": true,
+    "skills": "Percepção +6, Furtividade +5",
+    "saves": "DES +5, CON +6, SAB +3, CAR +5",
+    "immune": "ácido",
+    "languages": "Comum, Dracônico"
+  },
+  {
+    "id": "stone-giant",
+    "name": "Gigante de pedra",
+    "english": "Stone Giant",
+    "type": "Gigante",
+    "size": "Enorme",
+    "cr": 7,
+    "ca": 17,
+    "hp": 126,
+    "speed": "12 m",
+    "abilities": [23, 15, 20, 10, 12, 9],
+    "perception": 14,
+    "attacks": [
+      {
+        "name": "Clava grande",
+        "bonus": 9,
+        "damage": "3d8+6",
+        "type": "contundente",
+        "reach": "4,5 m"
+      },
+      {
+        "name": "Pedra",
+        "bonus": 9,
+        "damage": "4d10+6",
+        "type": "contundente",
+        "reach": "18/72 m",
+        "text": "Força CD 17 ou cai"
+      }
+    ],
+    "traits": [
+      "Vantagem em Furtividade em terreno rochoso.",
+      "Ataques Múltiplos. Duas clavas.",
+      "Apanhar Rocha. Reação a uma pedra jogada nele: Destreza CD 10 e não sofre dano."
+    ],
+    "senses": "visão no escuro 18 m",
+    "skills": "Atletismo +12, Percepção +4",
+    "saves": "DES +5, CON +8, SAB +4",
+    "languages": "Gigante"
+  },
+  {
+    "id": "giant-ape",
+    "name": "Macaco gigante",
+    "english": "Giant Ape",
+    "type": "Besta",
+    "size": "Enorme",
+    "cr": 7,
+    "ca": 12,
+    "hp": 157,
+    "speed": "12 m, escalada 12 m",
+    "abilities": [23, 14, 18, 7, 12, 7],
+    "perception": 14,
+    "attacks": [
+      { "name": "Punho", "bonus": 9, "damage": "3d10+6", "type": "contundente", "reach": "3 m" },
+      { "name": "Pedra", "bonus": 9, "damage": "7d6+6", "type": "contundente", "reach": "15/30 m" }
+    ],
+    "traits": ["Ataques Múltiplos. Dois punhos."],
+    "beast": true,
+    "skills": "Atletismo +9, Percepção +4"
+  },
+  {
+    "id": "assassin",
+    "name": "Assassino",
+    "english": "Assassin",
+    "type": "Humanoide",
+    "size": "Médio",
+    "cr": 8,
+    "ca": 15,
+    "hp": 78,
+    "speed": "9 m",
+    "abilities": [11, 16, 14, 13, 11, 10],
+    "perception": 13,
+    "attacks": [
+      {
+        "name": "Espada curta",
+        "bonus": 6,
+        "damage": "1d6+3",
+        "type": "perfurante",
+        "reach": "1,5 m",
+        "text": "Constituição CD 15 ou 7d6 de veneno, metade se passar"
+      },
+      {
+        "name": "Besta leve",
+        "bonus": 6,
+        "damage": "1d8+3",
+        "type": "perfurante",
+        "reach": "24/96 m",
+        "text": "Constituição CD 15 ou 7d6 de veneno, metade se passar"
+      }
+    ],
+    "traits": [
+      "Assassinar. No primeiro turno, vantagem em quem ainda não agiu, e acerto em surpreso é crítico.",
+      "Evasão. Em área com Destreza para metade, não sofre nada se passar e metade se falhar.",
+      "Ataque Furtivo. Uma vez por turno, mais 4d6 com vantagem ou aliado a até 1,5 m do alvo.",
+      "Ataques Múltiplos. Duas espadas curtas."
+    ],
+    "skills": "Acrobacia +6, Enganação +3, Percepção +3, Furtividade +9",
+    "saves": "DES +6, INT +4",
+    "resistant": "veneno",
+    "languages": "Gíria de Ladrão e dois quaisquer"
+  },
+  {
+    "id": "young-green-dragon",
+    "name": "Dragão verde jovem",
+    "english": "Young Green Dragon",
+    "type": "Dragão",
+    "size": "Grande",
+    "cr": 8,
+    "ca": 18,
+    "hp": 136,
+    "speed": "12 m, voo 24 m, natação 12 m",
+    "abilities": [19, 12, 17, 16, 13, 15],
+    "perception": 17,
+    "attacks": [
+      {
+        "name": "Mordida",
+        "bonus": 7,
+        "damage": "2d10+4+2d6",
+        "type": "perfurante e veneno",
+        "reach": "3 m"
+      },
+      { "name": "Garra", "bonus": 7, "damage": "2d6+4", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Respira no ar e na água.",
+      "Ataques Múltiplos. Uma mordida e duas garras.",
+      "Sopro Venenoso (volta com 5 ou 6 no d6). Cone de 9 m: Constituição CD 14, 12d6 de veneno ou metade."
+    ],
+    "senses": "visão no escuro 36 m, percepção às cegas 9 m",
+    "flies": true,
+    "swims": true,
+    "skills": "Enganação +5, Percepção +7, Furtividade +4",
+    "saves": "DES +4, CON +6, SAB +4, CAR +5",
+    "immune": "veneno",
+    "conditionImmune": "envenenado",
+    "languages": "Comum, Dracônico"
+  },
+  {
+    "id": "hezrou",
+    "name": "Hezrou",
+    "english": "Hezrou",
+    "type": "Ínfero",
+    "size": "Grande",
+    "cr": 8,
+    "ca": 16,
+    "hp": 136,
+    "speed": "9 m",
+    "abilities": [19, 17, 20, 5, 12, 13],
+    "perception": 11,
+    "attacks": [
+      { "name": "Mordida", "bonus": 7, "damage": "2d10+4", "type": "perfurante", "reach": "1,5 m" },
+      { "name": "Garras", "bonus": 7, "damage": "2d6+4", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Resistência à Magia. Vantagem em resistências contra magias.",
+      "Fedor. Quem começa o turno a até 3 m: Constituição CD 14 ou envenenado até o próximo turno.",
+      "Ataques Múltiplos. Uma mordida e duas garras."
+    ],
+    "senses": "visão no escuro 36 m",
+    "saves": "FOR +7, CON +8, SAB +4",
+    "resistant": "frio, fogo, elétrico, contundente, cortante e perfurante não mágico",
+    "immune": "veneno",
+    "conditionImmune": "envenenado",
+    "languages": "Abissal, telepatia 36 m"
+  },
+  {
+    "id": "hydra",
+    "name": "Hidra",
+    "english": "Hydra",
+    "type": "Monstruosidade",
+    "size": "Enorme",
+    "cr": 8,
+    "ca": 15,
+    "hp": 172,
+    "speed": "9 m, natação 9 m",
+    "abilities": [20, 12, 20, 2, 10, 7],
+    "perception": 16,
+    "attacks": [
+      { "name": "Mordida", "bonus": 8, "damage": "1d10+5", "type": "perfurante", "reach": "3 m" }
+    ],
+    "traits": [
+      "Prende o fôlego por 1 hora.",
+      "Várias Cabeças. São cinco. 25 de dano num turno mata uma, e nascem duas no fim do turno se não sofreu fogo, com 10 PV por cabeça nova.",
+      "Uma reação a mais por cabeça além da primeira, só para ataque de oportunidade.",
+      "Ataques Múltiplos. Uma mordida por cabeça."
+    ],
+    "senses": "visão no escuro 18 m",
+    "swims": true,
+    "skills": "Percepção +6"
+  },
+  {
+    "id": "tyrannosaurus-rex",
+    "name": "Tiranossauro",
+    "english": "Tyrannosaurus Rex",
+    "type": "Besta",
+    "size": "Enorme",
+    "cr": 8,
+    "ca": 13,
+    "hp": 136,
+    "speed": "15 m",
+    "abilities": [25, 10, 19, 2, 12, 9],
+    "perception": 14,
+    "attacks": [
+      {
+        "name": "Mordida",
+        "bonus": 10,
+        "damage": "4d12+7",
+        "type": "perfurante",
+        "reach": "3 m",
+        "text": "agarra (escapa com CD 17) e deixa contido"
+      },
+      { "name": "Cauda", "bonus": 10, "damage": "3d8+7", "type": "contundente", "reach": "3 m" }
+    ],
+    "traits": ["Ataques Múltiplos. Uma mordida e uma cauda, em alvos diferentes."],
+    "beast": true,
+    "skills": "Percepção +4"
+  },
+  {
+    "id": "young-blue-dragon",
+    "name": "Dragão azul jovem",
+    "english": "Young Blue Dragon",
+    "type": "Dragão",
+    "size": "Grande",
+    "cr": 9,
+    "ca": 18,
+    "hp": 152,
+    "speed": "12 m, escavar 6 m, voo 24 m",
+    "abilities": [21, 10, 19, 14, 13, 17],
+    "perception": 19,
+    "attacks": [
+      {
+        "name": "Mordida",
+        "bonus": 9,
+        "damage": "2d10+5+1d10",
+        "type": "perfurante e elétrico",
+        "reach": "3 m"
+      },
+      { "name": "Garra", "bonus": 9, "damage": "2d6+5", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Ataques Múltiplos. Uma mordida e duas garras.",
+      "Sopro Elétrico (volta com 5 ou 6 no d6). Linha de 1,5 por 18 m: Destreza CD 16, 10d10 elétrico ou metade."
+    ],
+    "senses": "visão no escuro 36 m, percepção às cegas 9 m",
+    "flies": true,
+    "skills": "Percepção +9, Furtividade +4",
+    "saves": "DES +4, CON +8, SAB +5, CAR +7",
+    "immune": "elétrico",
+    "languages": "Comum, Dracônico"
+  },
+  {
+    "id": "treant",
+    "name": "Ente",
+    "english": "Treant",
+    "type": "Planta",
+    "size": "Enorme",
+    "cr": 9,
+    "ca": 16,
+    "hp": 138,
+    "speed": "9 m",
+    "abilities": [23, 8, 21, 12, 16, 12],
+    "perception": 13,
+    "attacks": [
+      {
+        "name": "Pancada",
+        "bonus": 10,
+        "damage": "3d6+6",
+        "type": "contundente",
+        "reach": "1,5 m"
+      },
+      {
+        "name": "Pedra",
+        "bonus": 10,
+        "damage": "4d10+6",
+        "type": "contundente",
+        "reach": "18/54 m"
+      }
+    ],
+    "traits": [
+      "Parado, parece um objeto ou planta comum.",
+      "Dobro de dano em objetos e construções.",
+      "Ataques Múltiplos. Duas pancadas.",
+      "Animar Árvores (1 por dia). Uma ou duas árvores a até 18 m lutam como entes por 1 dia."
+    ],
+    "vulnerable": "fogo",
+    "resistant": "contundente, perfurante",
+    "languages": "Comum, Druídico, Élfico, Silvestre"
+  },
+  {
+    "id": "fire-giant",
+    "name": "Gigante do fogo",
+    "english": "Fire Giant",
+    "type": "Gigante",
+    "size": "Enorme",
+    "cr": 9,
+    "ca": 18,
+    "hp": 162,
+    "speed": "9 m",
+    "abilities": [25, 9, 23, 10, 14, 13],
+    "perception": 16,
+    "attacks": [
+      {
+        "name": "Espada grande",
+        "bonus": 11,
+        "damage": "6d6+7",
+        "type": "cortante",
+        "reach": "3 m"
+      },
+      {
+        "name": "Pedra",
+        "bonus": 11,
+        "damage": "4d10+7",
+        "type": "contundente",
+        "reach": "18/72 m"
+      }
+    ],
+    "traits": ["Ataques Múltiplos. Duas espadas."],
+    "skills": "Atletismo +11, Percepção +6",
+    "saves": "DES +3, CON +10, CAR +5",
+    "immune": "fogo",
+    "languages": "Gigante"
+  },
+  {
+    "id": "glabrezu",
+    "name": "Glabrezu",
+    "english": "Glabrezu",
+    "type": "Ínfero",
+    "size": "Grande",
+    "cr": 9,
+    "ca": 17,
+    "hp": 157,
+    "speed": "12 m",
+    "abilities": [20, 15, 21, 19, 17, 16],
+    "perception": 13,
+    "attacks": [
+      {
+        "name": "Pinça",
+        "bonus": 9,
+        "damage": "2d10+5",
+        "type": "contundente",
+        "reach": "3 m",
+        "text": "agarra (escapa com CD 15)"
+      },
+      { "name": "Punho", "bonus": 9, "damage": "2d4+2", "type": "contundente", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Conjuração, CD 16. À vontade: Escuridão, Detectar Magia, Dissipar Magia. 1 por dia cada: Confusão, Voo, Palavra de Poder Atordoar.",
+      "Resistência à Magia. Vantagem em resistências contra magias.",
+      "Ataques Múltiplos. Duas pinças e dois punhos, ou duas pinças e uma magia."
+    ],
+    "senses": "visão verdadeira 36 m",
+    "saves": "FOR +9, CON +9, SAB +7, CAR +7",
+    "resistant": "frio, fogo, elétrico, contundente, cortante e perfurante não mágico",
+    "immune": "veneno",
+    "conditionImmune": "envenenado",
+    "languages": "Abissal, telepatia 36 m"
+  },
+  {
+    "id": "aboleth",
+    "name": "Aboleth",
+    "english": "Aboleth",
+    "type": "Aberração",
+    "size": "Grande",
+    "cr": 10,
+    "ca": 17,
+    "hp": 135,
+    "speed": "3 m, natação 12 m",
+    "abilities": [21, 9, 15, 18, 15, 18],
+    "perception": 20,
+    "attacks": [
+      {
+        "name": "Tentáculo",
+        "bonus": 9,
+        "damage": "2d6+5+1d12",
+        "type": "contundente e ácido",
+        "reach": "3 m",
+        "text": "Constituição CD 14 ou doença: em 1 minuto a pele vira muco, só recupera PV na água e sofre 1d12 de ácido a cada 10 minutos fora dela"
+      },
+      { "name": "Cauda", "bonus": 9, "damage": "3d6+5", "type": "contundente", "reach": "3 m" }
+    ],
+    "traits": [
+      "Respira no ar e na água.",
+      "Nuvem de Muco. Na água, quem encosta ou bate de perto: Constituição CD 14 ou só respira na água por 1d4 horas.",
+      "Quem fala com ele por telepatia revela o maior desejo.",
+      "Ataques Múltiplos. Três tentáculos.",
+      "Escravizar (3 por dia). Alguém a até 9 m: Sabedoria CD 14 ou enfeitiçado e sob seu controle. Repete ao sofrer dano.",
+      "Lendárias, 3 por rodada. Detectar: Percepção. Cauda. Drenar Mente (custa 2): enfeitiçado sofre 3d6 psíquico, e ele cura o mesmo."
+    ],
+    "senses": "visão no escuro 36 m",
+    "swims": true,
+    "skills": "História +12, Percepção +10",
+    "saves": "CON +6, INT +8, SAB +6",
+    "languages": "Dialeto Profundo, telepatia 36 m"
+  },
+  {
+    "id": "deva",
+    "name": "Deva",
+    "english": "Deva",
+    "type": "Celestial",
+    "size": "Médio",
+    "cr": 10,
+    "ca": 17,
+    "hp": 136,
+    "speed": "9 m, voo 27 m",
+    "abilities": [18, 18, 18, 17, 20, 20],
+    "perception": 19,
+    "attacks": [
+      {
+        "name": "Maça",
+        "bonus": 8,
+        "damage": "1d6+4+4d8",
+        "type": "contundente e radiante",
+        "reach": "1,5 m"
+      }
+    ],
+    "traits": [
+      "Armas Angelicais. As armas são mágicas e somam 4d8 radiante, já no ataque.",
+      "Conjuração, CD 17. À vontade: Detectar o Bem e o Mal. 1 por dia cada: Comunhão, Reviver os Mortos.",
+      "Resistência à Magia. Vantagem em resistências contra magias.",
+      "Ataques Múltiplos. Dois ataques de perto.",
+      "Toque Curativo (3 por dia). Cura 4d8+2 PV, maldição, doença, veneno, cegueira e surdez.",
+      "Mudar de Forma. Vira humanoide ou besta de ND igual ou menor."
+    ],
+    "senses": "visão no escuro 36 m",
+    "flies": true,
+    "skills": "Intuição +9, Percepção +9",
+    "saves": "SAB +9, CAR +9",
+    "resistant": "radiante, contundente, cortante e perfurante não mágico",
+    "conditionImmune": "enfeitiçado, exaustão, amedrontado",
+    "languages": "todos, telepatia 36 m"
+  },
+  {
+    "id": "young-red-dragon",
+    "name": "Dragão vermelho jovem",
+    "english": "Young Red Dragon",
+    "type": "Dragão",
+    "size": "Grande",
+    "cr": 10,
+    "ca": 18,
+    "hp": 178,
+    "speed": "12 m, escalada 12 m, voo 24 m",
+    "abilities": [23, 10, 21, 14, 11, 19],
+    "perception": 18,
+    "attacks": [
+      {
+        "name": "Mordida",
+        "bonus": 10,
+        "damage": "2d10+6+1d6",
+        "type": "perfurante e fogo",
+        "reach": "3 m"
+      },
+      { "name": "Garra", "bonus": 10, "damage": "2d6+6", "type": "cortante", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Ataques Múltiplos. Uma mordida e duas garras.",
+      "Sopro de Fogo (volta com 5 ou 6 no d6). Cone de 9 m: Destreza CD 17, 16d6 de fogo ou metade."
+    ],
+    "senses": "visão no escuro 36 m, percepção às cegas 9 m",
+    "flies": true,
+    "skills": "Percepção +8, Furtividade +4",
+    "saves": "DES +4, CON +9, SAB +4, CAR +8",
+    "immune": "fogo",
+    "languages": "Comum, Dracônico"
+  },
+  {
+    "id": "stone-golem",
+    "name": "Golem de pedra",
+    "english": "Stone Golem",
+    "type": "Constructo",
+    "size": "Grande",
+    "cr": 10,
+    "ca": 17,
+    "hp": 178,
+    "speed": "9 m",
+    "abilities": [22, 9, 20, 3, 11, 1],
+    "perception": 10,
+    "attacks": [
+      { "name": "Pancada", "bonus": 10, "damage": "3d8+6", "type": "contundente", "reach": "1,5 m" }
+    ],
+    "traits": [
+      "Imune ao que mudaria sua forma.",
+      "Resistência à Magia. Vantagem em resistências contra magias.",
+      "Seus ataques com arma são mágicos.",
+      "Ataques Múltiplos. Duas pancadas.",
+      "Lentidão (volta com 5 ou 6 no d6). A até 3 m: Sabedoria CD 17 ou, por 1 minuto, sem reação, metade do deslocamento, um ataque só, e ação ou ação bônus."
+    ],
+    "senses": "visão no escuro 36 m",
+    "immune": "veneno, psíquico, contundente, cortante e perfurante não mágico, menos de adamante",
+    "conditionImmune": "enfeitiçado, exaustão, amedrontado, paralisado, petrificado, envenenado",
+    "languages": "entende o criador, mas não fala"
+  },
+  {
+    "id": "djinni",
+    "name": "Djinn",
+    "english": "Djinni",
+    "type": "Elemental",
+    "size": "Grande",
+    "cr": 11,
+    "ca": 17,
+    "hp": 161,
+    "speed": "9 m, voo 27 m",
+    "abilities": [21, 15, 22, 15, 16, 20],
+    "perception": 13,
+    "attacks": [
+      {
+        "name": "Cimitarra",
+        "bonus": 9,
+        "damage": "2d6+5",
+        "type": "cortante",
+        "reach": "1,5 m",
+        "text": "mais 1d6 elétrico ou trovejante, à escolha dele"
+      }
+    ],
+    "traits": [
+      "Ao morrer, vira brisa.",
+      "Conjuração, CD 17, ataque +9. À vontade: Detectar o Bem e o Mal, Detectar Magia, Onda Trovejante. 3 por dia cada: Criar Alimentos, Idiomas, Caminhar no Vento. 1 por dia cada: Conjurar Elemental (ar), Criação, Forma Gasosa, Invisibilidade, Imagem Maior, Viagem Planar.",
+      "Ataques Múltiplos. Três cimitarras.",
+      "Criar Redemoinho. Cilindro de 1,5 m de raio e 9 m de altura a até 36 m, com concentração: Força CD 18 ou contido. Move-o 18 m com uma ação."
+    ],
+    "senses": "visão no escuro 36 m",
+    "flies": true,
+    "saves": "DES +6, SAB +7, CAR +9",
+    "immune": "elétrico, trovejante",
+    "languages": "Auran"
+  },
+  {
+    "id": "efreeti",
+    "name": "Ifriti",
+    "english": "Efreeti",
+    "type": "Elemental",
+    "size": "Grande",
+    "cr": 11,
+    "ca": 17,
+    "hp": 200,
+    "speed": "12 m, voo 18 m",
+    "abilities": [22, 12, 24, 16, 15, 16],
+    "perception": 12,
+    "attacks": [
+      {
+        "name": "Cimitarra",
+        "bonus": 10,
+        "damage": "2d6+6+2d6",
+        "type": "cortante e fogo",
+        "reach": "1,5 m"
+      },
+      { "name": "Arremessar Chama", "bonus": 7, "damage": "5d6", "type": "fogo", "reach": "36 m" }
+    ],
+    "traits": [
+      "Ao morrer, vira fogo e fumaça.",
+      "Conjuração, CD 15, ataque +7. À vontade: Detectar Magia. 3 por dia: Aumentar/Reduzir, Idiomas. 1 por dia cada: Conjurar Elemental (fogo), Forma Gasosa, Invisibilidade, Imagem Maior, Viagem Planar, Muralha de Fogo.",
+      "Ataques Múltiplos. Duas cimitarras ou duas chamas."
+    ],
+    "senses": "visão no escuro 36 m",
+    "flies": true,
+    "saves": "INT +7, SAB +6, CAR +7",
+    "immune": "fogo",
+    "languages": "Ignan"
+  },
+  {
+    "id": "adult-red-dragon",
+    "name": "Dragão vermelho adulto",
+    "english": "Adult Red Dragon",
+    "type": "Dragão",
+    "size": "Enorme",
+    "cr": 17,
+    "ca": 19,
+    "hp": 256,
+    "speed": "12 m, escalada 12 m, voo 24 m",
+    "abilities": [27, 10, 25, 16, 13, 21],
+    "perception": 23,
+    "attacks": [
+      {
+        "name": "Mordida",
+        "bonus": 14,
+        "damage": "2d10+8+2d6",
+        "type": "perfurante e fogo",
+        "reach": "3 m"
+      },
+      { "name": "Garra", "bonus": 14, "damage": "2d6+8", "type": "cortante", "reach": "1,5 m" },
+      { "name": "Cauda", "bonus": 14, "damage": "2d8+8", "type": "contundente", "reach": "4,5 m" }
+    ],
+    "traits": [
+      "Resistência Lendária (3 por dia). Se falhar numa resistência, pode passar.",
+      "Ataques Múltiplos. Presença Apavorante, uma mordida e duas garras.",
+      "Presença Apavorante. A até 36 m: Sabedoria CD 19 ou amedrontado por 1 minuto, repetindo o teste por turno.",
+      "Sopro de Fogo (volta com 5 ou 6 no d6). Cone de 18 m: Destreza CD 21, 18d6 de fogo ou metade.",
+      "Lendárias, 3 por rodada. Detectar: Percepção. Cauda. Asas (custa 2): a até 3 m, Destreza CD 22 ou 2d6+8 contundente e cai; depois voa metade."
+    ],
+    "senses": "visão no escuro 36 m, percepção às cegas 18 m",
+    "flies": true,
+    "skills": "Percepção +13, Furtividade +6",
+    "saves": "DES +6, CON +13, SAB +7, CAR +11",
+    "immune": "fogo",
+    "languages": "Comum, Dracônico"
+  },
+  {
+    "id": "balor",
+    "name": "Balor",
+    "english": "Balor",
+    "type": "Ínfero",
+    "size": "Enorme",
+    "cr": 19,
+    "ca": 19,
+    "hp": 262,
+    "speed": "12 m, voo 24 m",
+    "abilities": [26, 15, 22, 20, 16, 22],
+    "perception": 13,
+    "attacks": [
+      {
+        "name": "Espada longa",
+        "bonus": 14,
+        "damage": "3d8+8+3d8",
+        "type": "cortante e elétrico",
+        "reach": "3 m",
+        "text": "no crítico, rola os dados três vezes"
+      },
+      {
+        "name": "Chicote",
+        "bonus": 14,
+        "damage": "2d6+8+3d6",
+        "type": "cortante e fogo",
+        "reach": "9 m",
+        "text": "Força CD 20 ou é puxado até 7,5 m"
+      }
+    ],
+    "traits": [
+      "Agonia Final. Ao morrer, explode em 9 m: Destreza CD 20, 20d6 de fogo ou metade.",
+      "Aura de Fogo. No começo do turno dele, 3d6 de fogo em quem está a até 1,5 m. O mesmo em quem encosta ou bate de perto.",
+      "Resistência à Magia. Vantagem em resistências contra magias.",
+      "Seus ataques com arma são mágicos.",
+      "Ataques Múltiplos. Uma espada e um chicote.",
+      "Teleporte. Até 36 m."
+    ],
+    "senses": "visão verdadeira 36 m",
+    "flies": true,
+    "saves": "FOR +14, CON +12, SAB +9, CAR +12",
+    "resistant": "frio, elétrico, contundente, cortante e perfurante não mágico",
+    "immune": "fogo, veneno",
+    "conditionImmune": "envenenado",
+    "languages": "Abissal, telepatia 36 m"
+  },
+  {
+    "id": "lich",
+    "name": "Lich",
+    "english": "Lich",
+    "type": "Morto-vivo",
+    "size": "Médio",
+    "cr": 21,
+    "ca": 17,
+    "hp": 135,
+    "speed": "9 m",
+    "abilities": [11, 16, 16, 20, 14, 16],
+    "perception": 19,
+    "attacks": [
+      {
+        "name": "Toque Paralisante",
+        "bonus": 12,
+        "damage": "3d6",
+        "type": "frio",
+        "reach": "1,5 m",
+        "text": "Constituição CD 18 ou paralisado por 1 minuto, repetindo o teste por turno"
+      }
+    ],
+    "traits": [
+      "Resistência Lendária (3 por dia). Se falhar numa resistência, pode passar.",
+      "Renascer. Com a filactéria inteira, volta em 1d10 dias.",
+      "Conjuração, CD 20, ataque +12. Truques: Mãos Mágicas, Prestidigitação, Raio de Gelo. 1º (4): Mísseis Mágicos, Escudo Arcano, Onda Trovejante. 2º (3): Flecha Ácida, Invisibilidade, Reflexos. 3º (3): Animar os Mortos, Contramágica, Dissipar Magia, Bola de Fogo. 4º (3): Praga, Porta Dimensional. 5º (3): Névoa Mortal, Vidência. 6º (1): Desintegrar, Globo de Invulnerabilidade. 7º (1): Dedo da Morte, Viagem Planar. 8º (1): Dominar Monstro, Palavra de Poder Atordoar. 9º (1): Palavra de Poder Matar.",
+      "Vantagem contra Expulsar.",
+      "Lendárias, 3 por rodada. Truque. Toque (custa 2). Olhar (custa 2): a até 3 m, Sabedoria CD 18 ou amedrontado por 1 minuto. Romper Vida (custa 3): vivos a até 6 m, Constituição CD 18, 6d6 necrótico ou metade."
+    ],
+    "senses": "visão verdadeira 36 m",
+    "skills": "Arcanismo +18, História +12, Intuição +9, Percepção +9",
+    "saves": "CON +10, INT +12, SAB +9",
+    "resistant": "frio, elétrico, necrótico",
+    "immune": "veneno, contundente, cortante e perfurante não mágico",
+    "conditionImmune": "enfeitiçado, exaustão, amedrontado, paralisado, envenenado",
+    "languages": "Comum e até cinco outros"
+  },
+  {
+    "id": "tarrasque",
+    "name": "Tarrasque",
+    "english": "Tarrasque",
+    "type": "Monstruosidade",
+    "size": "Imenso",
+    "cr": 30,
+    "ca": 25,
+    "hp": 676,
+    "speed": "12 m",
+    "abilities": [30, 11, 30, 3, 11, 11],
+    "perception": 10,
+    "attacks": [
+      {
+        "name": "Mordida",
+        "bonus": 19,
+        "damage": "4d12+10",
+        "type": "perfurante",
+        "reach": "3 m",
+        "text": "agarra (escapa com CD 20) e deixa contido"
+      },
+      { "name": "Garra", "bonus": 19, "damage": "4d8+10", "type": "cortante", "reach": "4,5 m" },
+      { "name": "Chifres", "bonus": 19, "damage": "4d10+10", "type": "perfurante", "reach": "3 m" },
+      {
+        "name": "Cauda",
+        "bonus": 19,
+        "damage": "4d6+10",
+        "type": "contundente",
+        "reach": "6 m",
+        "text": "Força CD 20 ou cai"
+      }
+    ],
+    "traits": [
+      "Resistência Lendária (3 por dia). Se falhar numa resistência, pode passar.",
+      "Resistência à Magia. Vantagem em resistências contra magias.",
+      "Carapaça Refletora. Mísseis Mágicos, magia em linha ou de ataque à distância falha. Com 6 no d6, volta em quem lançou.",
+      "Dobro de dano em objetos e construções.",
+      "Ataques Múltiplos. Presença Apavorante e cinco ataques: mordida, duas garras, chifres e cauda.",
+      "Presença Apavorante. A até 36 m: Sabedoria CD 17 ou amedrontado por 1 minuto.",
+      "Engolir. Morde quem agarrou, até Grande: cego, contido e 16d6 de ácido por turno. 60 de dano num turno por dentro faz Constituição CD 20 ou vomita.",
+      "Lendárias, 3 por rodada. Garra ou cauda. Andar metade. Morder ou engolir (custa 2)."
+    ],
+    "senses": "percepção às cegas 36 m",
+    "saves": "INT +5, SAB +9, CAR +9",
+    "immune": "fogo, veneno, contundente, cortante e perfurante não mágico",
+    "conditionImmune": "enfeitiçado, amedrontado, paralisado, envenenado"
+  }
+]

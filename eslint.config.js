@@ -34,6 +34,19 @@ export default tseslint.config(
     rules: reactHooks.configs.recommended.rules,
   },
   {
+    // As fichas de Oliver vieram prontas, no jeito de escrever dela: aqui valem só as regras de erro.
+    files: ['packages/{segunda-ordem,chamado-de-cthulhu,delta-verde}/**/*.{ts,tsx}'],
+    languageOptions: { globals: globals.browser },
+    rules: {
+      '@typescript-eslint/no-non-null-assertion': 'off',
+      '@typescript-eslint/no-unused-expressions': 'off',
+      '@typescript-eslint/no-dynamic-delete': 'off',
+      'no-empty': 'off',
+      'no-useless-assignment': 'off',
+      'prefer-const': 'off',
+    },
+  },
+  {
     files: ['*.{js,cjs}', 'scripts/**/*.mjs', 'tools/*/scripts/**/*.mjs'],
     languageOptions: { globals: globals.node },
   },

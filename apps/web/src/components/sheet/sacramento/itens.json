@@ -1,0 +1,1662 @@
+[
+  {
+    "id": "revolver",
+    "name": "Revólver",
+    "section": "Armas",
+    "price": [15, 25],
+    "slots": 1,
+    "damage": "1 Vida",
+    "note": "6 balas. Recarga: 2 ações",
+    "weapon": true,
+    "count": "bala",
+    "load": 6,
+    "range": "Médio, 30 m",
+    "suggested": true,
+    "text": "O ganha-pão do Oeste. Cabe no coldre, sai rápido e não pede desculpa.",
+    "reserve": "rr"
+  },
+  {
+    "id": "fuzil",
+    "name": "Fuzil",
+    "section": "Armas",
+    "price": [25, 40],
+    "slots": 3,
+    "damage": "3 Vida",
+    "note": "5 balas. Recarga: 2 ações",
+    "weapon": true,
+    "count": "bala",
+    "load": 5,
+    "range": "Longo, 90 m",
+    "suggested": true,
+    "text": "Comprido e certeiro. Resolve a conversa antes de ela chegar perto.",
+    "reserve": "rf"
+  },
+  {
+    "id": "espingarda",
+    "name": "Espingarda",
+    "section": "Armas",
+    "price": [25, 40],
+    "slots": 2,
+    "damage": "1/2 Vida",
+    "note": "2 balas. Recarga: 1 ação. 1 de longe, 2 de perto",
+    "weapon": true,
+    "count": "bala",
+    "load": 2,
+    "range": "Perto 2 de Vida, longe 1",
+    "text": "Dois canos e pouca paciência. Quanto mais perto, maior o estrago.",
+    "reserve": "re"
+  },
+  {
+    "id": "garrucha",
+    "name": "Garrucha",
+    "section": "Armas",
+    "price": [10, 20],
+    "slots": 1,
+    "damage": "2 Vida",
+    "note": "1 bala. Recarga: 2 ações. Só de perto",
+    "weapon": true,
+    "count": "bala",
+    "load": 1,
+    "range": "Curto, 9 m",
+    "text": "Um tiro só. Escolha bem em quem.",
+    "reserve": "rr"
+  },
+  {
+    "id": "zarabatana",
+    "name": "Zarabatana",
+    "section": "Armas",
+    "price": [3, 10],
+    "slots": 1,
+    "damage": "1 Dor",
+    "note": "Leva veneno",
+    "weapon": true,
+    "count": "flecha",
+    "load": 6,
+    "range": "Curto, 9 m",
+    "suggested": true,
+    "text": "Um sopro e ninguém ouviu nada. O veneno faz o resto."
+  },
+  {
+    "id": "estilingue",
+    "name": "Estilingue",
+    "section": "Armas",
+    "price": [1, 5],
+    "slots": 1,
+    "damage": "2 Dor",
+    "weapon": true,
+    "count": "pedra",
+    "load": 10,
+    "range": "Curto, 9 m",
+    "suggested": true,
+    "text": "Coisa de menino, até acertar a testa."
+  },
+  {
+    "id": "boleadeira",
+    "name": "Boleadeira",
+    "section": "Armas",
+    "price": [1, 1],
+    "slots": 1,
+    "damage": "3 Dor",
+    "weapon": true,
+    "count": "pedra",
+    "load": 1,
+    "range": "Curto, 9 m",
+    "suggested": true,
+    "text": "Pedra e corda para derrubar bicho ou gente em fuga."
+  },
+  {
+    "id": "arco-e-flecha",
+    "name": "Arco e flecha",
+    "section": "Armas",
+    "price": [25, 25],
+    "slots": 1,
+    "damage": "1 Vida",
+    "weapon": true,
+    "count": "flecha",
+    "load": 12,
+    "range": "Médio, 30 m",
+    "suggested": true,
+    "text": "Silencioso e mais velho que qualquer cidade daqui."
+  },
+  {
+    "id": "faca",
+    "name": "Faca",
+    "section": "Armas",
+    "price": [1, 5],
+    "slots": 0,
+    "damage": "3 Dor",
+    "note": "Uma faca não conta no limite de armas. Na mochila, ocupa meia linha",
+    "weapon": true,
+    "range": "Corpo a corpo",
+    "text": "Corta corda, carne e conversa fiada."
+  },
+  {
+    "id": "sabre-espada",
+    "name": "Sabre (Espada)",
+    "section": "Armas",
+    "price": [5, 25],
+    "slots": 0,
+    "damage": "1 Vida",
+    "weapon": true,
+    "range": "Corpo a corpo",
+    "text": "Lembrança de guerra que ainda corta."
+  },
+  {
+    "id": "lanca",
+    "name": "Lança",
+    "section": "Armas",
+    "price": [15, 25],
+    "slots": 0,
+    "damage": "1 Vida",
+    "weapon": true,
+    "range": "Corpo a corpo",
+    "text": "Mantém o problema a uma vara de distância."
+  },
+  {
+    "id": "machadinha",
+    "name": "Machadinha",
+    "section": "Armas",
+    "price": [5, 10],
+    "slots": 1,
+    "damage": "1 Vida",
+    "weapon": true,
+    "count": "lamina",
+    "load": 1,
+    "range": "Na mão ou 9 m",
+    "suggested": true,
+    "text": "Racha lenha e teimosia."
+  },
+  {
+    "id": "machado-de-lenha",
+    "name": "Machado de lenha",
+    "section": "Armas",
+    "price": [1, 2],
+    "slots": 2,
+    "damage": "2 Vida",
+    "weapon": true,
+    "range": "Corpo a corpo",
+    "text": "Pesado e lento. Quando chega, chega."
+  },
+  {
+    "id": "martelo-de-mao",
+    "name": "Martelo de mão",
+    "section": "Armas",
+    "price": [5, 10],
+    "slots": 1,
+    "damage": "1 Vida",
+    "weapon": true,
+    "range": "Corpo a corpo",
+    "text": "Bate prego e bate em quem precisar."
+  },
+  {
+    "id": "pistola-automatica",
+    "name": "Pistola automática",
+    "section": "Raras",
+    "price": [1000, 2000],
+    "slots": 1,
+    "damage": "1 Vida",
+    "note": "11 balas. Recarga: 2 ações. 1 tiro extra por Ação de Combate",
+    "weapon": true,
+    "count": "bala",
+    "load": 11,
+    "range": "Médio, 30 m",
+    "suggested": true,
+    "text": "Novidade que cospe bala sem engatilhar.",
+    "reserve": "rr"
+  },
+  {
+    "id": "magnum-de-cano-alongado",
+    "name": "Magnum de cano alongado",
+    "section": "Raras",
+    "price": [2000, 4000],
+    "slots": 1,
+    "damage": "2 Vida",
+    "note": "6 balas. Recarga: 2 ações",
+    "weapon": true,
+    "count": "bala",
+    "load": 6,
+    "range": "Médio, 30 m",
+    "suggested": true,
+    "text": "Cano comprido e coice de mula.",
+    "reserve": "rr"
+  },
+  {
+    "id": "mauser-c69",
+    "name": "Mauser C69",
+    "section": "Raras",
+    "price": [2000, 4000],
+    "slots": 1,
+    "damage": "1 Vida",
+    "note": "15 balas. Recarga: 1 ação",
+    "weapon": true,
+    "count": "bala",
+    "load": 15,
+    "range": "Médio, 30 m",
+    "suggested": true,
+    "text": "Quinze tiros. Dá tempo de se arrepender no meio.",
+    "reserve": "rr"
+  },
+  {
+    "id": "carabina-de-repeticao",
+    "name": "Carabina de repetição",
+    "section": "Raras",
+    "price": [1000, 2000],
+    "slots": 2,
+    "damage": "2 Vida",
+    "note": "7 balas. Recarga: 2 ações. 1 tiro extra na primeira Ação do turno, com −1 em Violência",
+    "weapon": true,
+    "count": "bala",
+    "load": 7,
+    "range": "Médio a longo",
+    "text": "Puxou a alavanca, tem outra pronta.",
+    "reserve": "rf"
+  },
+  {
+    "id": "derringer",
+    "name": "Derringer",
+    "section": "Raras",
+    "price": [300, 300],
+    "slots": 1,
+    "damage": "1 Vida",
+    "note": "2 balas. Recarga: 1 ação. Escondida na manga, vale para Ataque Sacana",
+    "weapon": true,
+    "count": "bala",
+    "load": 2,
+    "range": "Curto, 9 m",
+    "suggested": true,
+    "text": "Mora na manga e aparece quando ninguém espera.",
+    "reserve": "rr"
+  },
+  {
+    "id": "espingarda-de-cano-serrado",
+    "name": "Espingarda de cano serrado",
+    "section": "Raras",
+    "price": [50, 150],
+    "slots": 2,
+    "damage": "3 Vida",
+    "note": "2 balas. Recarga: 2 ações. Alcance curto, cabe no coldre",
+    "weapon": true,
+    "count": "bala",
+    "load": 2,
+    "range": "Curto, 9 m",
+    "suggested": true,
+    "text": "Menos alcance, mais barulho, muito mais dano.",
+    "reserve": "re"
+  },
+  {
+    "id": "canhao-de-cavalaria",
+    "name": "Canhão de cavalaria",
+    "section": "Raras",
+    "slots": 0,
+    "damage": "6 Vida",
+    "note": "1 bala. Recarga: 2 turnos. Área de 3 m, com Teste de Violência NA 7. Se errar, o tiro cai a 3 m do alvo",
+    "weapon": true,
+    "count": "bala",
+    "load": 1,
+    "range": "Área de 3 m",
+    "text": "Se você está carregando isto, a conversa já acabou."
+  },
+  {
+    "id": "metralhadora-montada",
+    "name": "Metralhadora montada",
+    "section": "Raras",
+    "slots": 0,
+    "damage": "3 Vida",
+    "note": "Causa 3 de Vida por Ação e por Movimento gastos e acerta todos na linha, aliados também. Recarga: 2 turnos",
+    "weapon": true,
+    "range": "Tudo em linha",
+    "text": "Não mira em ninguém. Acerta todo mundo."
+  },
+  {
+    "id": "explosivos-tnt-dinamite",
+    "name": "Explosivos (TNT/Dinamite)",
+    "section": "Raras",
+    "price": [30, 40],
+    "slots": 0.5,
+    "damage": "5 Vida",
+    "note": "Área de 1,5 m. Acender e jogar custa 1 Movimento e 1 Ação. Se um dado cair em 1, teste Velocidade ou explode na mão. Recarga: 3 ações"
+  },
+  {
+    "id": "bainha",
+    "name": "Bainha",
+    "section": "Munição",
+    "price": [3, 10],
+    "slots": 0,
+    "note": "Leva 1 faca, espada ou lâmina parecida"
+  },
+  {
+    "id": "bandoleira",
+    "name": "Bandoleira",
+    "section": "Munição",
+    "price": [5, 20],
+    "slots": 0,
+    "note": "Leva 1 fuzil ou espingarda e até 24 balas. No máximo duas"
+  },
+  {
+    "id": "coldre",
+    "name": "Coldre",
+    "section": "Munição",
+    "price": [4, 15],
+    "slots": 0,
+    "note": "Leva 1 revólver e até 36 balas"
+  },
+  {
+    "id": "municao-de-revolver-caixa-com-12",
+    "name": "Munição de revólver (caixa com 12)",
+    "section": "Munição",
+    "price": [3, 8],
+    "slots": 1
+  },
+  {
+    "id": "municao-de-espingarda-caixa-com-6",
+    "name": "Munição de espingarda (caixa com 6)",
+    "section": "Munição",
+    "price": [7, 10],
+    "slots": 1
+  },
+  {
+    "id": "municao-de-fuzil-caixa-com-6",
+    "name": "Munição de fuzil (caixa com 6)",
+    "section": "Munição",
+    "price": [6, 12],
+    "slots": 1
+  },
+  {
+    "id": "sobretudo",
+    "name": "Sobretudo",
+    "section": "Proteção",
+    "price": [50, 70],
+    "slots": 0,
+    "note": "Reduz 1 de dano, quebra em 2. −1 Ação de Combate",
+    "armor": [1, 2, 1, 0]
+  },
+  {
+    "id": "colete-de-couro-reforcado",
+    "name": "Colete de couro reforçado",
+    "section": "Proteção",
+    "price": [100, 200],
+    "slots": 0,
+    "note": "Reduz 1 de dano, quebra em 3. −1 Movimento",
+    "armor": [1, 3, 0, 1]
+  },
+  {
+    "id": "colete-de-couro-com-madeira",
+    "name": "Colete de couro com madeira",
+    "section": "Proteção",
+    "price": [150, 250],
+    "slots": 0,
+    "note": "Reduz 2 de dano, quebra em 4. −1 Ação de Combate e −1 Movimento",
+    "armor": [2, 4, 1, 1]
+  },
+  {
+    "id": "ombreiras-de-ferro",
+    "name": "Ombreiras de ferro",
+    "section": "Proteção",
+    "price": [400, 500],
+    "slots": 0,
+    "note": "Reduz 2 de dano, quebra em 4. −2 Movimentos",
+    "armor": [2, 4, 0, 2]
+  },
+  {
+    "id": "placas-de-metal",
+    "name": "Placas de metal",
+    "section": "Proteção",
+    "price": [100, 400],
+    "slots": 0,
+    "note": "Reduz 3 de dano, quebra em 5. −2 Movimentos e −1 Ação de Combate",
+    "armor": [3, 5, 1, 2]
+  },
+  {
+    "id": "panelas-chumbadas",
+    "name": "Panelas chumbadas",
+    "section": "Proteção",
+    "price": [200, 400],
+    "slots": 0,
+    "note": "Reduz 3 de dano, quebra em 4. −1 Movimento e −2 Ações de Combate",
+    "armor": [3, 4, 2, 1]
+  },
+  {
+    "id": "apicultura",
+    "name": "Apicultura",
+    "section": "Montaria e transporte",
+    "price": [5, 10],
+    "slots": 0
+  },
+  {
+    "id": "bodes-cabras-unidade",
+    "name": "Bodes/cabras (unidade)",
+    "section": "Montaria e transporte",
+    "price": [10, 100],
+    "slots": 0
+  },
+  {
+    "id": "bolsa-de-montaria",
+    "name": "Bolsa de montaria",
+    "section": "Montaria e transporte",
+    "price": [2, 10],
+    "slots": 0,
+    "note": "+10 de espaço no cavalo"
+  },
+  {
+    "id": "bovino",
+    "name": "Bovino",
+    "section": "Montaria e transporte",
+    "price": [10, 300],
+    "slots": 0
+  },
+  {
+    "id": "canoa",
+    "name": "Canoa",
+    "section": "Montaria e transporte",
+    "price": [20, 50],
+    "slots": 0
+  },
+  {
+    "id": "carroca",
+    "name": "Carroça",
+    "section": "Montaria e transporte",
+    "price": [15, 30],
+    "slots": 0,
+    "note": "+30 de espaço"
+  },
+  {
+    "id": "carro",
+    "name": "Carro",
+    "section": "Montaria e transporte",
+    "price": [1, 25],
+    "slots": 0,
+    "note": "+20 de espaço"
+  },
+  {
+    "id": "cavalo",
+    "name": "Cavalo",
+    "section": "Montaria e transporte",
+    "price": [1, 250],
+    "slots": 0,
+    "note": "Leva 15 de espaço. Montado, cada Movimento anda 10 m em vez de 3 m"
+  },
+  {
+    "id": "curral-dia-semana",
+    "name": "Curral (dia/semana)",
+    "section": "Montaria e transporte",
+    "price": [1, 2],
+    "slots": 0,
+    "note": "Banho, comida e cuidado para a montaria"
+  },
+  {
+    "id": "galinhas",
+    "name": "Galinhas",
+    "section": "Montaria e transporte",
+    "price": [1, 3],
+    "slots": 0
+  },
+  {
+    "id": "mulas-burricos",
+    "name": "Mulas/Burricos",
+    "section": "Montaria e transporte",
+    "price": [1, 100],
+    "slots": 0
+  },
+  {
+    "id": "ovelhas-cordeiros",
+    "name": "Ovelhas/Cordeiros",
+    "section": "Montaria e transporte",
+    "price": [5, 5],
+    "slots": 0
+  },
+  {
+    "id": "sela",
+    "name": "Sela",
+    "section": "Montaria e transporte",
+    "price": [3, 10],
+    "slots": 0
+  },
+  {
+    "id": "suinos",
+    "name": "Suínos",
+    "section": "Montaria e transporte",
+    "price": [10, 30],
+    "slots": 0
+  },
+  {
+    "id": "acucar-meio-kg",
+    "name": "Açúcar (½ kg)",
+    "section": "Mercearia",
+    "price": [1, 2],
+    "slots": 0.5
+  },
+  {
+    "id": "alcacuz-doces",
+    "name": "Alcaçuz (doces)",
+    "section": "Mercearia",
+    "price": [0.5, 1],
+    "slots": 0
+  },
+  {
+    "id": "atum-lata",
+    "name": "Atum (lata)",
+    "section": "Mercearia",
+    "price": [0.1, 0.5],
+    "slots": 0.5
+  },
+  {
+    "id": "azeite-garrafa",
+    "name": "Azeite (garrafa)",
+    "section": "Mercearia",
+    "price": [2, 2],
+    "slots": 1
+  },
+  {
+    "id": "biscoitos",
+    "name": "Biscoitos",
+    "section": "Mercearia",
+    "price": [0.5, 1],
+    "slots": 0
+  },
+  {
+    "id": "carne-seca-1-kg",
+    "name": "Carne seca (1 kg)",
+    "section": "Mercearia",
+    "price": [1, 2],
+    "slots": 1
+  },
+  {
+    "id": "cafe-lata",
+    "name": "Café (lata)",
+    "section": "Mercearia",
+    "price": [0.5, 1],
+    "slots": 1,
+    "note": "Cabem até 3 por linha"
+  },
+  {
+    "id": "cenouras-5",
+    "name": "Cenouras (5)",
+    "section": "Mercearia",
+    "price": [0.05, 0.25],
+    "slots": 1
+  },
+  {
+    "id": "cerveja-garrafa",
+    "name": "Cerveja (garrafa)",
+    "section": "Mercearia",
+    "price": [0.25, 1],
+    "slots": 1
+  },
+  {
+    "id": "chocolate-barra",
+    "name": "Chocolate (barra)",
+    "section": "Mercearia",
+    "price": [1, 4],
+    "slots": 0
+  },
+  {
+    "id": "conhaque-fino-garrafa",
+    "name": "Conhaque fino (garrafa)",
+    "section": "Mercearia",
+    "price": [40, 60],
+    "slots": 0.5
+  },
+  {
+    "id": "ervilhas-lata",
+    "name": "Ervilhas (lata)",
+    "section": "Mercearia",
+    "price": [3, 15],
+    "slots": 0.5
+  },
+  {
+    "id": "erva-medicinal-meio-kg",
+    "name": "Erva medicinal (½ kg)",
+    "section": "Mercearia",
+    "price": [5, 50],
+    "slots": 0.5
+  },
+  {
+    "id": "farinha-meio-kg",
+    "name": "Farinha (½ kg)",
+    "section": "Mercearia",
+    "price": [1, 2],
+    "slots": 0.5
+  },
+  {
+    "id": "feijao-lata",
+    "name": "Feijão (lata)",
+    "section": "Mercearia",
+    "price": [0.5, 2],
+    "slots": 1
+  },
+  {
+    "id": "folhas-de-cha-meio-kg",
+    "name": "Folhas de chá (½ kg)",
+    "section": "Mercearia",
+    "price": [1, 2],
+    "slots": 1
+  },
+  {
+    "id": "fosforos-10",
+    "name": "Fósforos (10)",
+    "section": "Mercearia",
+    "price": [0.05, 0.1],
+    "slots": 0
+  },
+  {
+    "id": "jornal",
+    "name": "Jornal",
+    "section": "Mercearia",
+    "price": [0.25, 0.25],
+    "slots": 0
+  },
+  {
+    "id": "leite-meio-litro",
+    "name": "Leite (½ litro)",
+    "section": "Mercearia",
+    "price": [3, 5],
+    "slots": 1
+  },
+  {
+    "id": "maca-3",
+    "name": "Maçã (3)",
+    "section": "Mercearia",
+    "price": [0.1, 0.1],
+    "slots": 0
+  },
+  {
+    "id": "martelo",
+    "name": "Martelo",
+    "section": "Mercearia",
+    "price": [0.5, 1],
+    "slots": 1
+  },
+  {
+    "id": "milho-lata",
+    "name": "Milho (lata)",
+    "section": "Mercearia",
+    "price": [0.1, 0.5],
+    "slots": 0.5
+  },
+  {
+    "id": "mochila",
+    "name": "Mochila",
+    "section": "Mercearia",
+    "price": [1, 1],
+    "slots": 0,
+    "note": "10 linhas de espaço"
+  },
+  {
+    "id": "oleo-lanterna",
+    "name": "Óleo (lanterna)",
+    "section": "Mercearia",
+    "price": [0.25, 0.5],
+    "slots": 0.5
+  },
+  {
+    "id": "ovos-6",
+    "name": "Ovos (6)",
+    "section": "Mercearia",
+    "price": [1, 2.5],
+    "slots": 0.5
+  },
+  {
+    "id": "paierinho-5",
+    "name": "Paierinho (5)",
+    "section": "Mercearia",
+    "price": [0.5, 1],
+    "slots": 0
+  },
+  {
+    "id": "pinga-garrafa",
+    "name": "Pinga (garrafa)",
+    "section": "Mercearia",
+    "price": [0.25, 1],
+    "slots": 1
+  },
+  {
+    "id": "pao-de-queijo-10",
+    "name": "Pão de queijo (10)",
+    "section": "Mercearia",
+    "price": [1, 2],
+    "slots": 0.5
+  },
+  {
+    "id": "sardinha-lata",
+    "name": "Sardinha (lata)",
+    "section": "Mercearia",
+    "price": [0.1, 0.25],
+    "slots": 0.5
+  },
+  {
+    "id": "sabao-barra",
+    "name": "Sabão (barra)",
+    "section": "Mercearia",
+    "price": [0.1, 0.25],
+    "slots": 0.5
+  },
+  {
+    "id": "sopa",
+    "name": "Sopa",
+    "section": "Mercearia",
+    "price": [0.5, 2],
+    "slots": 0.5
+  },
+  {
+    "id": "queijo-meio-kg",
+    "name": "Queijo (½ kg)",
+    "section": "Mercearia",
+    "price": [3, 6],
+    "slots": 0.5
+  },
+  {
+    "id": "tabaco-meio-kg",
+    "name": "Tabaco (½ kg)",
+    "section": "Mercearia",
+    "price": [2, 5],
+    "slots": 0.5
+  },
+  {
+    "id": "tabua-de-lavar",
+    "name": "Tábua de lavar",
+    "section": "Mercearia",
+    "price": [1, 3],
+    "slots": 1
+  },
+  {
+    "id": "tonico-capilar-frasco",
+    "name": "Tônico capilar (frasco)",
+    "section": "Mercearia",
+    "price": [10, 15],
+    "slots": 0.5
+  },
+  {
+    "id": "vinho-garrafa",
+    "name": "Vinho (garrafa)",
+    "section": "Mercearia",
+    "price": [5, 10],
+    "slots": 1
+  },
+  {
+    "id": "unguento-frasco",
+    "name": "Unguento (frasco)",
+    "section": "Mercearia",
+    "price": [5, 10],
+    "slots": 1
+  },
+  {
+    "id": "uisque-garrafa",
+    "name": "Uísque (garrafa)",
+    "section": "Mercearia",
+    "price": [5, 10],
+    "slots": 1
+  },
+  {
+    "id": "acordeao-sanfona",
+    "name": "Acordeão (sanfona)",
+    "section": "Armazém",
+    "price": [30, 50],
+    "slots": 1
+  },
+  {
+    "id": "alicate-de-arame",
+    "name": "Alicate de arame",
+    "section": "Armazém",
+    "price": [20, 50],
+    "slots": 1
+  },
+  {
+    "id": "algemas",
+    "name": "Algemas",
+    "section": "Armazém",
+    "price": [2, 4],
+    "slots": 0.5
+  },
+  {
+    "id": "arame-10m",
+    "name": "Arame (10m)",
+    "section": "Armazém",
+    "price": [3, 5],
+    "slots": 2
+  },
+  {
+    "id": "banjo",
+    "name": "Banjo",
+    "section": "Armazém",
+    "price": [50, 100],
+    "slots": 1
+  },
+  {
+    "id": "baralho",
+    "name": "Baralho",
+    "section": "Armazém",
+    "price": [0.5, 2],
+    "slots": 0
+  },
+  {
+    "id": "barraca",
+    "name": "Barraca",
+    "section": "Armazém",
+    "price": [7, 12],
+    "slots": 1
+  },
+  {
+    "id": "berimbau",
+    "name": "Berimbau",
+    "section": "Armazém",
+    "price": [1, 2],
+    "slots": 1
+  },
+  {
+    "id": "binoculo",
+    "name": "Binóculo",
+    "section": "Armazém",
+    "price": [25, 40],
+    "slots": 0.5
+  },
+  {
+    "id": "brinquedo",
+    "name": "Brinquedo",
+    "section": "Armazém",
+    "price": [10, 20],
+    "slots": 0.5
+  },
+  {
+    "id": "bussola",
+    "name": "Bússola",
+    "section": "Armazém",
+    "price": [1, 5],
+    "slots": 0
+  },
+  {
+    "id": "cadeado",
+    "name": "Cadeado",
+    "section": "Armazém",
+    "price": [0.5, 1],
+    "slots": 0.5
+  },
+  {
+    "id": "cantil",
+    "name": "Cantil",
+    "section": "Armazém",
+    "price": [3, 5],
+    "slots": 0
+  },
+  {
+    "id": "corrente-2m",
+    "name": "Corrente (2m)",
+    "section": "Armazém",
+    "price": [10, 25],
+    "slots": 1
+  },
+  {
+    "id": "corda-5m",
+    "name": "Corda (5m)",
+    "section": "Armazém",
+    "price": [1, 5],
+    "slots": 1
+  },
+  {
+    "id": "dados-3",
+    "name": "Dados (3)",
+    "section": "Armazém",
+    "price": [0.5, 1],
+    "slots": 0
+  },
+  {
+    "id": "detonador",
+    "name": "Detonador",
+    "section": "Armazém",
+    "price": [3, 5],
+    "slots": 1
+  },
+  {
+    "id": "foice",
+    "name": "Foice",
+    "section": "Armazém",
+    "price": [10, 25],
+    "slots": 1
+  },
+  {
+    "id": "forcado",
+    "name": "Forcado",
+    "section": "Armazém",
+    "price": [10, 25],
+    "slots": 1
+  },
+  {
+    "id": "fosforos",
+    "name": "Fósforos",
+    "section": "Armazém",
+    "price": [0.05, 0.1],
+    "slots": 0
+  },
+  {
+    "id": "flauta",
+    "name": "Flauta",
+    "section": "Armazém",
+    "price": [2, 100],
+    "slots": 1
+  },
+  {
+    "id": "gaita-harmonica",
+    "name": "Gaita (harmônica)",
+    "section": "Armazém",
+    "price": [15, 25],
+    "slots": 1
+  },
+  {
+    "id": "ganza-chocalho",
+    "name": "Ganzá (chocalho)",
+    "section": "Armazém",
+    "price": [5, 10],
+    "slots": 1
+  },
+  {
+    "id": "gazuas-20",
+    "name": "Gazuas (20)",
+    "section": "Armazém",
+    "price": [0.5, 1],
+    "slots": 1
+  },
+  {
+    "id": "graxa-pote",
+    "name": "Graxa (pote)",
+    "section": "Armazém",
+    "price": [1, 2],
+    "slots": 0.5
+  },
+  {
+    "id": "isqueiro",
+    "name": "Isqueiro",
+    "section": "Armazém",
+    "price": [5, 30],
+    "slots": 0
+  },
+  {
+    "id": "lanterna",
+    "name": "Lanterna",
+    "section": "Armazém",
+    "price": [5, 10],
+    "slots": 1
+  },
+  {
+    "id": "linha-e-agulha",
+    "name": "Linha e agulha",
+    "section": "Armazém",
+    "price": [0.5, 1],
+    "slots": 0
+  },
+  {
+    "id": "lona-2m",
+    "name": "Lona (2m)",
+    "section": "Armazém",
+    "price": [20, 30],
+    "slots": 2
+  },
+  {
+    "id": "machado",
+    "name": "Machado",
+    "section": "Armazém",
+    "price": [10, 25],
+    "slots": 1
+  },
+  {
+    "id": "marreta",
+    "name": "Marreta",
+    "section": "Armazém",
+    "price": [10, 25],
+    "slots": 1
+  },
+  {
+    "id": "oculos",
+    "name": "Óculos",
+    "section": "Armazém",
+    "price": [20, 50],
+    "slots": 0.5
+  },
+  {
+    "id": "oleo-lata",
+    "name": "Óleo (lata)",
+    "section": "Armazém",
+    "price": [1, 2],
+    "slots": 1
+  },
+  {
+    "id": "pa",
+    "name": "Pá",
+    "section": "Armazém",
+    "price": [1, 2],
+    "slots": 1
+  },
+  {
+    "id": "pandeiro",
+    "name": "Pandeiro",
+    "section": "Armazém",
+    "price": [60, 80],
+    "slots": 1
+  },
+  {
+    "id": "panela",
+    "name": "Panela",
+    "section": "Armazém",
+    "price": [3, 10],
+    "slots": 1
+  },
+  {
+    "id": "pavio-10m",
+    "name": "Pavio (10m)",
+    "section": "Armazém",
+    "price": [10, 15],
+    "slots": 2
+  },
+  {
+    "id": "pe-de-cabra",
+    "name": "Pé de cabra",
+    "section": "Armazém",
+    "price": [5, 10],
+    "slots": 1
+  },
+  {
+    "id": "pregos-20",
+    "name": "Pregos (20)",
+    "section": "Armazém",
+    "price": [0.5, 1],
+    "slots": 1,
+    "note": "Cabem até 20 por linha"
+  },
+  {
+    "id": "pederneira",
+    "name": "Pederneira",
+    "section": "Armazém",
+    "price": [0.5, 1],
+    "slots": 0.5
+  },
+  {
+    "id": "picareta",
+    "name": "Picareta",
+    "section": "Armazém",
+    "price": [10, 25],
+    "slots": 2
+  },
+  {
+    "id": "relogio-de-bolso",
+    "name": "Relógio de bolso",
+    "section": "Armazém",
+    "price": [25, 50],
+    "slots": 0.5
+  },
+  {
+    "id": "sabao-barra-armazem",
+    "name": "Sabão (barra)",
+    "section": "Armazém",
+    "price": [0.25, 0.5],
+    "slots": 1,
+    "note": "Cabem até 2 por linha"
+  },
+  {
+    "id": "saco-de-dormir",
+    "name": "Saco de dormir",
+    "section": "Armazém",
+    "price": [0.25, 0.5],
+    "slots": 1
+  },
+  {
+    "id": "tesourao",
+    "name": "Tesourão",
+    "section": "Armazém",
+    "price": [25, 50],
+    "slots": 2
+  },
+  {
+    "id": "tamborim",
+    "name": "Tamborim",
+    "section": "Armazém",
+    "price": [10, 20],
+    "slots": 1
+  },
+  {
+    "id": "vara-de-pescar",
+    "name": "Vara de pescar",
+    "section": "Armazém",
+    "price": [3, 5],
+    "slots": 1
+  },
+  {
+    "id": "viola",
+    "name": "Viola",
+    "section": "Armazém",
+    "price": [30, 60],
+    "slots": 1
+  },
+  {
+    "id": "violao",
+    "name": "Violão",
+    "section": "Armazém",
+    "price": [30, 60],
+    "slots": 1
+  },
+  {
+    "id": "violino",
+    "name": "Violino",
+    "section": "Armazém",
+    "price": [50, 100],
+    "slots": 1
+  },
+  {
+    "id": "zabumba",
+    "name": "Zabumba",
+    "section": "Armazém",
+    "price": [30, 50],
+    "slots": 2
+  },
+  {
+    "id": "adrenalina-seringa",
+    "name": "Adrenalina (seringa)",
+    "section": "Farmácia",
+    "price": [400, 500],
+    "slots": 0.5,
+    "note": "1 Ação: recupera 3 de Vida na hora. Depois, −1 Ação e −1 Movimento até descansar. Doses seguidas acumulam só a perda e podem matar"
+  },
+  {
+    "id": "alcool-frasco",
+    "name": "Álcool (frasco)",
+    "section": "Farmácia",
+    "price": [3, 5],
+    "slots": 0.5,
+    "note": "Desinfeta ferida"
+  },
+  {
+    "id": "arsenico-frasco",
+    "name": "Arsênico (frasco)",
+    "section": "Farmácia",
+    "price": [2, 4],
+    "slots": 0.5,
+    "note": "Enfraquece peçonha e veneno"
+  },
+  {
+    "id": "babosa-erva",
+    "name": "Babosa (erva)",
+    "section": "Farmácia",
+    "price": [2, 2],
+    "slots": 0.5,
+    "note": "Dor muscular e limpeza de feridas"
+  },
+  {
+    "id": "boldo-erva",
+    "name": "Boldo (erva)",
+    "section": "Farmácia",
+    "price": [2, 2],
+    "slots": 0.5,
+    "note": "Úlcera, dor de cabeça, dor muscular e insolação"
+  },
+  {
+    "id": "cavalinha-erva",
+    "name": "Cavalinha (erva)",
+    "section": "Farmácia",
+    "price": [2, 2],
+    "slots": 0.5,
+    "note": "Desintoxica de veneno e trata males do intestino"
+  },
+  {
+    "id": "canfora-pasta",
+    "name": "Cânfora (pasta)",
+    "section": "Farmácia",
+    "price": [10, 30],
+    "slots": 0.5,
+    "note": "1 Ação de Combate: cura 1 de Vida"
+  },
+  {
+    "id": "erva-doce-erva",
+    "name": "Erva-doce (erva)",
+    "section": "Farmácia",
+    "price": [2, 2],
+    "slots": 0.5,
+    "note": "Prisão de ventre e gases"
+  },
+  {
+    "id": "folha-de-salgueiro-erva",
+    "name": "Folha de salgueiro (erva)",
+    "section": "Farmácia",
+    "price": [3, 3],
+    "slots": 0.5,
+    "note": "Febre alta e dor de cabeça"
+  },
+  {
+    "id": "gengibre-raiz",
+    "name": "Gengibre (raiz)",
+    "section": "Farmácia",
+    "price": [2, 2],
+    "slots": 0.5,
+    "note": "Tosse, resfriado e febre"
+  },
+  {
+    "id": "laxante-frasco",
+    "name": "Laxante (frasco)",
+    "section": "Farmácia",
+    "price": [5, 10],
+    "slots": 0.5,
+    "note": "Constipação e inchaço"
+  },
+  {
+    "id": "mil-folhas-erva",
+    "name": "Mil-folhas (erva)",
+    "section": "Farmácia",
+    "price": [2, 2],
+    "slots": 0.5,
+    "note": "Respiração e nariz entupido"
+  },
+  {
+    "id": "morfina-ampola",
+    "name": "Morfina (ampola)",
+    "section": "Farmácia",
+    "price": [50, 100],
+    "slots": 0.5,
+    "note": "Analgésico forte, dá sono e delírio. Serve de anestesia"
+  },
+  {
+    "id": "pomada-de-cavalo-pasta",
+    "name": "Pomada de cavalo (pasta)",
+    "section": "Farmácia",
+    "price": [5, 10],
+    "slots": 0.5,
+    "note": "A montaria cura 3 no descanso"
+  },
+  {
+    "id": "tonico-milagroso-frasco",
+    "name": "Tônico milagroso (frasco)",
+    "section": "Farmácia",
+    "price": [10, 50],
+    "slots": 0.5,
+    "note": "Puxe uma carta: preta cura 3 de Vida, vermelha não cura e envenena"
+  },
+  {
+    "id": "unguento-pasta",
+    "name": "Unguento (pasta)",
+    "section": "Farmácia",
+    "price": [5, 10],
+    "slots": 0.5,
+    "note": "Cura 1 de Vida no descanso"
+  },
+  {
+    "id": "xarope-de-tosse-frasco",
+    "name": "Xarope de tosse (frasco)",
+    "section": "Farmácia",
+    "price": [2, 5],
+    "slots": 0.5,
+    "note": "Tosse e doença do pulmão"
+  },
+  {
+    "id": "anel-latao-a-diamante",
+    "name": "Anel (latão a diamante)",
+    "section": "Roupas",
+    "price": [1, 1500],
+    "slots": 0
+  },
+  {
+    "id": "avental-de-medico",
+    "name": "Avental de médico",
+    "section": "Roupas",
+    "price": [2, 5],
+    "slots": 0
+  },
+  {
+    "id": "batina",
+    "name": "Batina",
+    "section": "Roupas",
+    "price": [1, 2],
+    "slots": 0
+  },
+  {
+    "id": "bengala",
+    "name": "Bengala",
+    "section": "Roupas",
+    "price": [1, 2],
+    "slots": 0
+  },
+  {
+    "id": "boina",
+    "name": "Boina",
+    "section": "Roupas",
+    "price": [0.5, 1],
+    "slots": 0
+  },
+  {
+    "id": "bolsa-de-mao",
+    "name": "Bolsa de mão",
+    "section": "Roupas",
+    "price": [10, 20],
+    "slots": 0
+  },
+  {
+    "id": "botas",
+    "name": "Botas",
+    "section": "Roupas",
+    "price": [5, 10],
+    "slots": 0
+  },
+  {
+    "id": "blusa-de-inverno",
+    "name": "Blusa de inverno",
+    "section": "Roupas",
+    "price": [10, 30],
+    "slots": 0
+  },
+  {
+    "id": "blusa-de-verao",
+    "name": "Blusa de verão",
+    "section": "Roupas",
+    "price": [1, 5],
+    "slots": 0
+  },
+  {
+    "id": "brincos-latao-a-diamantes",
+    "name": "Brincos (latão a diamantes)",
+    "section": "Roupas",
+    "price": [5, 1500],
+    "slots": 0
+  },
+  {
+    "id": "broche-latao-a-prata",
+    "name": "Broche (latão a prata)",
+    "section": "Roupas",
+    "price": [2, 500],
+    "slots": 0
+  },
+  {
+    "id": "calca",
+    "name": "Calça",
+    "section": "Roupas",
+    "price": [2, 8],
+    "slots": 0
+  },
+  {
+    "id": "camisa",
+    "name": "Camisa",
+    "section": "Roupas",
+    "price": [2, 5],
+    "slots": 0
+  },
+  {
+    "id": "camisola",
+    "name": "Camisola",
+    "section": "Roupas",
+    "price": [10, 25],
+    "slots": 0
+  },
+  {
+    "id": "cartola",
+    "name": "Cartola",
+    "section": "Roupas",
+    "price": [15, 20],
+    "slots": 0
+  },
+  {
+    "id": "casaco",
+    "name": "Casaco",
+    "section": "Roupas",
+    "price": [2, 15],
+    "slots": 0
+  },
+  {
+    "id": "ceroulas",
+    "name": "Ceroulas",
+    "section": "Roupas",
+    "price": [1, 2],
+    "slots": 0
+  },
+  {
+    "id": "chapeu",
+    "name": "Chapéu",
+    "section": "Roupas",
+    "price": [5, 100],
+    "slots": 0
+  },
+  {
+    "id": "cinto",
+    "name": "Cinto",
+    "section": "Roupas",
+    "price": [1, 5],
+    "slots": 0
+  },
+  {
+    "id": "colar-ferro-a-perolas",
+    "name": "Colar (ferro a pérolas)",
+    "section": "Roupas",
+    "price": [2, 2500],
+    "slots": 0
+  },
+  {
+    "id": "colete",
+    "name": "Colete",
+    "section": "Roupas",
+    "price": [3, 15],
+    "slots": 0
+  },
+  {
+    "id": "echarpe",
+    "name": "Echarpe",
+    "section": "Roupas",
+    "price": [1, 2],
+    "slots": 0
+  },
+  {
+    "id": "estetoscopio",
+    "name": "Estetoscópio",
+    "section": "Roupas",
+    "price": [10, 50],
+    "slots": 0
+  },
+  {
+    "id": "lenco-de-pescoco",
+    "name": "Lenço de pescoço",
+    "section": "Roupas",
+    "price": [0.5, 1],
+    "slots": 0
+  },
+  {
+    "id": "leque",
+    "name": "Leque",
+    "section": "Roupas",
+    "price": [1, 3],
+    "slots": 0
+  },
+  {
+    "id": "lingerie",
+    "name": "Lingerie",
+    "section": "Roupas",
+    "price": [3, 100],
+    "slots": 0
+  },
+  {
+    "id": "luvas",
+    "name": "Luvas",
+    "section": "Roupas",
+    "price": [0.25, 1],
+    "slots": 0
+  },
+  {
+    "id": "gargantilha",
+    "name": "Gargantilha",
+    "section": "Roupas",
+    "price": [0.5, 1],
+    "slots": 0
+  },
+  {
+    "id": "gravata",
+    "name": "Gravata",
+    "section": "Roupas",
+    "price": [1, 5],
+    "slots": 0
+  },
+  {
+    "id": "jaqueta",
+    "name": "Jaqueta",
+    "section": "Roupas",
+    "price": [10, 300],
+    "slots": 0
+  },
+  {
+    "id": "oculos-moda",
+    "name": "Óculos (moda)",
+    "section": "Roupas",
+    "price": [5, 25],
+    "slots": 0
+  },
+  {
+    "id": "macacao-jeans",
+    "name": "Macacão jeans",
+    "section": "Roupas",
+    "price": [0.5, 3],
+    "slots": 0
+  },
+  {
+    "id": "meias",
+    "name": "Meias",
+    "section": "Roupas",
+    "price": [0.1, 0.25],
+    "slots": 0
+  },
+  {
+    "id": "paleto",
+    "name": "Paletó",
+    "section": "Roupas",
+    "price": [20, 50],
+    "slots": 0
+  },
+  {
+    "id": "perneiras",
+    "name": "Perneiras",
+    "section": "Roupas",
+    "price": [10, 15],
+    "slots": 0
+  },
+  {
+    "id": "pijamas",
+    "name": "Pijamas",
+    "section": "Roupas",
+    "price": [1, 30],
+    "slots": 0
+  },
+  {
+    "id": "poncho",
+    "name": "Poncho",
+    "section": "Roupas",
+    "price": [1, 50],
+    "slots": 0
+  },
+  {
+    "id": "pulseira-lata-a-diamante",
+    "name": "Pulseira (lata a diamante)",
+    "section": "Roupas",
+    "price": [2, 2000],
+    "slots": 0
+  },
+  {
+    "id": "saia",
+    "name": "Saia",
+    "section": "Roupas",
+    "price": [1, 15],
+    "slots": 0
+  },
+  {
+    "id": "sapatos",
+    "name": "Sapatos",
+    "section": "Roupas",
+    "price": [2, 100],
+    "slots": 0
+  },
+  {
+    "id": "sobretudo-roupa",
+    "name": "Sobretudo (roupa)",
+    "section": "Roupas",
+    "price": [10, 200],
+    "slots": 0
+  },
+  {
+    "id": "sombrero",
+    "name": "Sombrero",
+    "section": "Roupas",
+    "price": [5, 20],
+    "slots": 0
+  },
+  {
+    "id": "suspensorios",
+    "name": "Suspensórios",
+    "section": "Roupas",
+    "price": [1, 5],
+    "slots": 0
+  },
+  {
+    "id": "vestido-trabalho-a-gala",
+    "name": "Vestido (trabalho a gala)",
+    "section": "Roupas",
+    "price": [2, 150],
+    "slots": 0
+  },
+  {
+    "id": "tuxedo",
+    "name": "Tuxedo",
+    "section": "Roupas",
+    "price": [10, 50],
+    "slots": 0
+  },
+  {
+    "id": "xale-de-la",
+    "name": "Xale de lã",
+    "section": "Roupas",
+    "price": [1, 2],
+    "slots": 0
+  },
+  {
+    "id": "coldre-de-ombro",
+    "name": "Coldre de ombro",
+    "section": "Munição",
+    "price": [20, 20],
+    "slots": 0,
+    "note": "Fica escondido no paletó"
+  },
+  {
+    "id": "cinturao-de-bala",
+    "name": "Cinturão de bala",
+    "section": "Munição",
+    "price": [15, 15],
+    "slots": 0
+  },
+  {
+    "id": "coche-elegante",
+    "name": "Coche elegante",
+    "section": "Montaria e transporte",
+    "price": [400, 400],
+    "slots": 0,
+    "note": "Para chegar sendo visto"
+  },
+  {
+    "id": "navalha",
+    "name": "Navalha",
+    "section": "Armas",
+    "price": [10, 10],
+    "slots": 0,
+    "note": "Lâmina fácil de esconder. O livro não traz o dano dela",
+    "weapon": true,
+    "range": "Corpo a corpo",
+    "text": "Fina, discreta e sempre à mão."
+  },
+  {
+    "id": "bule-de-cafe",
+    "name": "Bule de café",
+    "section": "Mercearia",
+    "price": [3, 3],
+    "slots": 1
+  },
+  {
+    "id": "camera-fotografica",
+    "name": "Câmera fotográfica",
+    "section": "Raras",
+    "price": [3000, 3000],
+    "slots": 1,
+    "note": "Novidade do estrangeiro. O livro não traz o espaço que ela ocupa"
+  },
+  {
+    "id": "chave-inglesa",
+    "name": "Chave inglesa",
+    "section": "Armazém",
+    "price": [5, 5],
+    "slots": 1
+  }
+]

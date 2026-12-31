@@ -1,6 +1,7 @@
 import type { Creature, SystemTemplate } from '@tabula/domain';
 import type { ComponentType, ReactNode } from 'react';
 import type { GlyphName } from './parts';
+import type { People } from './person';
 import type { Theme } from './themes';
 
 /** O pedido ao gerador. O que vem vazio é sorteado. */
@@ -33,13 +34,23 @@ export interface EditorProps {
   extra: ReactNode;
 }
 
+export interface Noun {
+  one: string;
+  many: string;
+}
+export const MONSTER: Noun = { one: 'monstro', many: 'monstros' };
+
 /** O que cada jogo diz à área de monstros. */
 export interface MonsterSystem {
   id: string;
   label: string;
   themes: readonly Theme[];
   /** A letra dos títulos. */
-  letter?: 'painel';
+  letter?: 'painel' | 'cartaz';
+  /** Como o jogo chama quem o Mestre cria, onde não são monstros. */
+  /** O desenho da galeria vazia. */
+  empty?: GlyphName;
+  noun?: Noun;
   credits: string;
   /** Como o gerador funciona, em uma ou duas frases. */
   about: string;
@@ -63,6 +74,8 @@ export interface MonsterSystem {
   randomName: (kind: string) => string;
   generate: (wish: Wish) => Creature;
   blank: (wish: Wish) => Creature;
+  /** Os NPCs, onde a área é de monstros. */
+  people?: People;
   /** As versões mais forte e mais fraca, onde o jogo as tem. */
   adjust?: (creature: Creature, version: Version) => Creature;
   /** Um monstro de um arquivo da Eclipse; `null` se não é deste jogo. */
@@ -75,7 +88,8 @@ export interface MonsterSystem {
     startGrade: string;
     /** Quanto a criatura pesa para este grupo. */
     weight: (level: number, group: Group) => number;
-    describe: (total: number, group: Group) => { name: string; text: string };
+    /** `count` é quantas criaturas há, onde a multidão pesa. */
+    describe: (total: number, group: Group, count: number) => { name: string; text: string };
     draw: (
       pool: readonly { level: number; kind: string; creature: Creature }[],
       grade: string,
@@ -84,6 +98,8 @@ export interface MonsterSystem {
   };
   /** O nível do grupo que está na mesa. */
   tableLevel: (sheets: readonly { values: Record<string, unknown> }[]) => number;
+  /** Quantas cartas a criatura puxa, onde a iniciativa sai do baralho. */
+  cards?: (creature: Creature) => number;
   /** A iniciativa que o app rola para a criatura. */
   initiativeDice: (creature: Creature) => string;
   template: SystemTemplate | undefined;

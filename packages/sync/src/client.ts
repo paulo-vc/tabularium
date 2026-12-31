@@ -23,6 +23,8 @@ import {
   type Mural,
   type Ship,
   type PublicTracker,
+  type DuelAction,
+  type DuelView,
   type TurnAction,
   type RollEntry,
   type RollRequest,
@@ -46,6 +48,7 @@ import {
   encodeMural,
   encodeShip,
   encodeAction,
+  encodeDuelAction,
   encodeReplies,
   encodeTrackRequest,
   encodeSeal,
@@ -119,6 +122,8 @@ export interface ClientCallbacks {
   onDates?: (dates: SessionDates) => void;
   /** O calendário do mundo como a mesa o vê (`null`: o Mestre não tem ou apagou). */
   onWorld?: (calendar: WorldCalendar | null) => void;
+  /** O duelo mudou, começou ou acabou (`null`). */
+  onDuel?: (duel: DuelView | null) => void;
   /** A ordem de turno do combate mudou (`null`: o Mestre encerrou o combate). */
   onTurnOrder?: (tracker: PublicTracker | null) => void;
   /** O Mestre compartilhou (ou alterou) uma entrada do diário. */
@@ -363,6 +368,11 @@ export class SessionClient {
   /** No combate: as ações gastas no turno, ou que ele terminou. */
   act(action: TurnAction): void {
     if (this.gmPeer !== null) this.transport.send(this.gmPeer, encodeAction(action));
+  }
+
+  /** Joga no duelo, ou pede um. */
+  duel(action: DuelAction): void {
+    if (this.gmPeer !== null) this.transport.send(this.gmPeer, encodeDuelAction(action));
   }
 
   private sendReplies(): void {
@@ -741,6 +751,11 @@ export class SessionClient {
 
     if (message.type === 'world') {
       this.callbacks.onWorld?.(message.calendar);
+      return;
+    }
+
+    if (message.type === 'duel') {
+      this.callbacks.onDuel?.(message.duel);
       return;
     }
 

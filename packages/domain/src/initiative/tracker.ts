@@ -7,6 +7,8 @@ import {
   woundCondition,
   type CreatureOrigin,
 } from '../bestiary/schema';
+import { CardSchema } from '../duel/duel';
+import { cardRank, compareCards, LAST_CARD } from './cards';
 import { IdSchema, LabelSchema } from '../schema/primitives';
 import { FRESH_TURN, TurnSpentSchema, type TurnSpent } from './turn';
 
@@ -28,6 +30,10 @@ export const CombatantSchema = z.object({
   id: IdSchema,
   name: LabelSchema,
   initiative: InitiativeSchema,
+  /** A carta que deu a iniciativa, nos sistemas que a tiram do baralho. */
+  card: CardSchema.optional(),
+  /** A carta foi gasta por um bônus: age por último. */
+  cardSpent: z.boolean().optional(),
   /** Jogador da mesa (com a ficha na sessão) ou criatura controlada pelo Mestre. */
   kind: z.enum(['jogador', 'npc']),
   /** Do jogador: assim ele reconhece a própria vez. */
@@ -183,11 +189,21 @@ export function followSheets(
   return combatants === tracker.combatants ? tracker : { ...tracker, combatants, activeId };
 }
 
-/** Ordem de ação: maior iniciativa primeiro; empate mantém a ordem em que entraram. */
-export function turnOrder<T extends { initiative: number }>(combatants: readonly T[]): T[] {
+/**
+ * Ordem de ação: maior iniciativa primeiro. No empate, a carta maior (e, na mesma carta, o
+ * naipe); sem cartas, a ordem em que entraram.
+ */
+export function turnOrder<T extends { initiative: number; card?: string | undefined }>(
+  combatants: readonly T[],
+): T[] {
   return combatants
     .map((combatant, index) => ({ combatant, index }))
-    .sort((a, b) => b.combatant.initiative - a.combatant.initiative || a.index - b.index)
+    .sort(
+      (a, b) =>
+        b.combatant.initiative - a.combatant.initiative ||
+        compareCards(b.combatant.card, a.combatant.card) ||
+        a.index - b.index,
+    )
     .map(({ combatant }) => combatant);
 }
 
@@ -204,8 +220,55 @@ export function updateCombatant(
 ): Tracker {
   return {
     ...tracker,
-    combatants: tracker.combatants.map((c) => (c.id === id ? { ...c, ...changes } : c)),
+    combatants: tracker.combatants.map((c) => {
+      if (c.id !== id) return c;
+      if (changes.initiative === undefined) return { ...c, ...changes };
+      // Escrita à mão, a iniciativa não é mais a da carta.
+      const { card: _card, cardSpent: _spent, ...rest } = c;
+      return { ...rest, ...changes };
+    }),
   };
+}
+
+/** Dá uma carta a alguém: a iniciativa sai dela. Gasta por um bônus, ele age por último. */
+export function dealCard(tracker: Tracker, id: string, card: string, spent = false): Tracker {
+  return {
+    ...tracker,
+    combatants: tracker.combatants.map((c) =>
+      c.id === id ? { ...c, ...cardInitiative(card, spent) } : c,
+    ),
+  };
+}
+/** A iniciativa que uma carta dá. */
+export const cardInitiative = (card: string, spent = false) => ({
+  card,
+  cardSpent: spent,
+  initiative: spent ? LAST_CARD : cardRank(card),
+});
+/** As cartas que já estão na mesa: ninguém tira a mesma. */
+export const cardsOnTable = (tracker: { combatants: readonly { card?: string | undefined }[] }) =>
+  tracker.combatants.flatMap(({ card }) => (card ? [card] : []));
+
+/**
+ * Se ainda dá para trocar a carta: na preparação, ou quem entrou depois e está sem. Gastar a
+ * que tem vale também na primeira rodada, antes da vez dele: depois, ele agiria duas vezes.
+ */
+export function canPlayCard(
+  tracker: Pick<PublicTracker, 'phase' | 'round' | 'activeId'> & {
+    combatants: readonly { id: string; initiative: number; card?: string | undefined }[];
+  },
+  id: string,
+  spending = false,
+): boolean {
+  const order = turnOrder(tracker.combatants);
+  const at = order.findIndex((one) => one.id === id);
+  const one = order[at];
+  if (!one) return false;
+  if (tracker.phase === 'preparando' || one.initiative === 0) return true;
+  if (!spending || !one.card || one.initiative === LAST_CARD || tracker.round > 1) return false;
+  // Sem ninguém à vista na vez, é a vez de um oculto: o Mestre confere.
+  const now = order.findIndex(({ id }) => id === tracker.activeId);
+  return at > now;
 }
 
 /**

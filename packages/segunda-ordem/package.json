@@ -1,0 +1,64 @@
+{
+  "name": "@tabula/segunda-ordem",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A ficha \"Segunda Ordem\", de Oliver: as folhas, o criador e a mesa do Mestre.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./tipos.d.ts",
+      "default": "./src/index.tsx"
+    },
+    "./arte": {
+      "types": "./arte.d.ts",
+      "default": "./src/arte.ts"
+    },
+    "./capa": {
+      "types": "./capa.d.ts",
+      "default": "./src/capa.ts"
+    },
+    "./loja": {
+      "types": "./loja.d.ts",
+      "default": "./src/loja.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/alegreya-sans": "^6.0.0",
+    "@fontsource/alegreya-sans-sc": "^6.0.1",
+    "@fontsource/barlow": "^6.0.0",
+    "@fontsource/belleza": "^6.0.0",
+    "@fontsource/cinzel": "^6.0.0",
+    "@fontsource/el-messiri": "^6.0.0",
+    "@fontsource/federo": "^6.0.0",
+    "@fontsource/gupter": "^6.0.0",
+    "@fontsource/im-fell-english": "^6.0.0",
+    "@fontsource/im-fell-english-sc": "^6.0.0",
+    "@fontsource/krona-one": "^6.0.0",
+    "@fontsource/metamorphous": "^6.0.0",
+    "@fontsource/philosopher": "^6.0.0",
+    "@fontsource/shippori-mincho": "^6.0.0",
+    "@fontsource/special-elite": "^6.0.0",
+    "@fontsource/ultra": "^6.0.0",
+    "@fontsource/unifrakturcook": "^6.0.0",
+    "@fontsource/vt323": "^6.0.1"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^30.1.1",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "typescript": "~6.0.3",
+    "vite": "^8.3.2",
+    "vitest": "^5.0.3"
+  }
+}

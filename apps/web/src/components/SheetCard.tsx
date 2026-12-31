@@ -17,9 +17,21 @@ import { MysteriumEmblem, MysteriumScene } from '@/components/sheet/mysterium/My
 import { resolveAccent, themeById, themeVars } from '@/components/sheet/mysterium/themes';
 import { Engraving, SeaScene } from '@/components/sheet/one-piece/OnePieceArt';
 import { ONE_PIECE_TEMPLATE_ID, textOf } from '@/components/sheet/one-piece/rules';
+import { lookOf as pathfinderLook } from '@/components/sheet/pathfinder/look';
+import { ClassCard } from '@/components/sheet/pathfinder/icons';
+import { classOf } from '@/components/sheet/pathfinder/rules';
+import { ClassIcon, classIdOf } from '@/components/sheet/dnd/ClassIcon';
+import { lookOf as dndLook } from '@/components/sheet/dnd/look';
+import { DND_TEMPLATE_ID } from '@/components/sheet/dnd/template-id';
+import { PATHFINDER_TEMPLATE_ID } from '@/components/sheet/pathfinder/rules';
 import { lookOf as vacuoLook } from '@/components/sheet/vacuo/look';
 import { Helmet, Scanner } from '@/components/sheet/vacuo/parts';
 import { VACUO_TEMPLATE_ID } from '@/components/sheet/vacuo/rules';
+import { lookOf as sacramentoLook } from '@/components/sheet/sacramento/look';
+import { SACRAMENTO_TEMPLATE_ID } from '@/components/sheet/sacramento/template-id';
+import { useCthulhuCover } from '@/components/sheet/chamado-de-cthulhu/use-cover';
+import { useDeltaVerdeCover } from '@/components/sheet/delta-verde/use-cover';
+import { useSegundaOrdemCover } from '@/components/sheet/segunda-ordem/use-cover';
 import { ResourceSummary } from '@/components/live/PlayerCard';
 import { useLiveSession } from '@/components/live/use-live-session';
 import {
@@ -99,7 +111,12 @@ export function useSheetAtTable(): string | undefined {
 }
 
 /** A aparência do cartão é a da ficha que ele abre, com o tema escolhido nela. */
-function cardLook(sheet: PosterSheet) {
+function cardLook(
+  sheet: PosterSheet,
+  cover: ReturnType<typeof useSegundaOrdemCover>,
+  /** A cor, a letra e o fundo de quem joga Chamado de Cthulhu ou Delta Verde. */
+  era: ReturnType<typeof useCthulhuCover>,
+) {
   const { src } = sheet.portrait ?? {};
   const image = src && <img src={src} alt="" loading="lazy" />;
   if (sheet.templateRef.id === ONE_PIECE_TEMPLATE_ID) {
@@ -132,6 +149,45 @@ function cardLook(sheet: PosterSheet) {
       ),
     };
   }
+  if (sheet.templateRef.id === PATHFINDER_TEMPLATE_ID) {
+    const look = pathfinderLook(sheet.values);
+    return {
+      className: 'dark pf-cores',
+      theme: look['data-tema'],
+      style: look.style,
+      figure: (
+        <span data-retrato className="cartao-retrato">
+          {image || <ClassCard id={classOf(sheet.values)?.id ?? ''} />}
+        </span>
+      ),
+    };
+  }
+  if (sheet.templateRef.id === SACRAMENTO_TEMPLATE_ID) {
+    const look = sacramentoLook(sheet.values);
+    return {
+      className: 'dark sac-cores',
+      theme: look['data-tema'],
+      style: look.style,
+      figure: (
+        <span data-retrato className="cartao-retrato">
+          {image || <Hat />}
+        </span>
+      ),
+    };
+  }
+  if (sheet.templateRef.id === DND_TEMPLATE_ID) {
+    const look = dndLook(sheet.values);
+    return {
+      className: 'dark dnd-cores',
+      theme: look['data-tema'],
+      style: look.style,
+      figure: (
+        <span data-retrato className="cartao-retrato">
+          {image || <ClassIcon id={classIdOf(textOf(sheet.values, 'classe'))} size={96} />}
+        </span>
+      ),
+    };
+  }
   if (sheet.templateRef.id === 'ordem-paranormal-2-mysterium') {
     const theme = themeById(textOf(sheet.values, 'tema'));
     const accent = resolveAccent(theme, textOf(sheet.values, 'cor_tema'));
@@ -148,17 +204,53 @@ function cardLook(sheet: PosterSheet) {
       ),
     };
   }
-  return {
-    figure: (
-      <span data-retrato className="cartao-retrato">
-        {image || (
-          <span className="cartao-inicial selo-hex">
-            {(sheet.name.trim()[0] ?? '?').toLocaleUpperCase('pt-BR')}
-          </span>
-        )}
-      </span>
-    ),
-  };
+  const portrait = (
+    <span data-retrato className="cartao-retrato">
+      {image || (
+        <span className="cartao-inicial selo-hex">
+          {(sheet.name.trim()[0] ?? '?').toLocaleUpperCase('pt-BR')}
+        </span>
+      )}
+    </span>
+  );
+  if (cover) {
+    return {
+      className: 'dark cartao-segunda',
+      style: {
+        '--so-cor': cover.cor,
+        '--so-letra': `'${cover.letra}'`,
+        '--so-peso': cover.peso,
+      } as CSSProperties,
+      figure: (
+        <>
+          <span
+            className="cartao-cena"
+            data-tinge={cover.tinge || undefined}
+            style={{ backgroundImage: `url("${cover.fundo}")` }}
+          />
+          {portrait}
+        </>
+      ),
+    };
+  }
+  if (era) {
+    return {
+      className: 'dark cartao-epoca',
+      style: {
+        '--ct-cor': era.cor,
+        '--ct-letra': era.letra,
+        '--ct-h': era.matiz,
+        '--ct-s': era.forca,
+      } as CSSProperties,
+      figure: (
+        <>
+          <span className="cartao-cena" style={{ background: era.fundo, opacity: era.opacidade }} />
+          {portrait}
+        </>
+      ),
+    };
+  }
+  return { figure: portrait };
 }
 
 /** O personagem na cena do sistema, com o nome; embaixo, os recursos e o que vier em `children`. */
@@ -181,7 +273,9 @@ export function SheetPoster({
   href?: string | undefined;
   children: ReactNode;
 }) {
-  const look = cardLook(sheet);
+  const cthulhu = useCthulhuCover(sheet);
+  const delta = useDeltaVerdeCover(sheet);
+  const look = cardLook(sheet, useSegundaOrdemCover(sheet), cthulhu ?? delta);
   return (
     <article
       {...systemTheme(template)}
@@ -282,3 +376,10 @@ export function SheetCard({
     </>
   );
 }
+
+/** O chapéu de Sacramento, enquanto não há retrato. */
+const Hat = () => (
+  <svg viewBox="0 0 512 512" width={96} height={96} fill="currentColor" aria-hidden>
+    <path d="M199.117 111.268c-2.435.007-4.816.524-7.117 1.675c-18.365 9.194-38.59 129.65-50.16 164.987c45.64 13.262 87.106 16.556 115.314 16.425c28.21-.13 68.652-3.635 112.97-16.49C358.53 242.48 338.34 122.123 320 112.943c-21.065-10.53-48.73 31.998-64 32c-13.6.002-37.05-33.734-56.883-33.675M224 160c11.53 40.5 9.107 74.724 0 96s-32 11.235-32 0c25.333-6.927 26.21-35.5 32-96m64 0c5.79 60.5 6.667 89.073 32 96c0 11.235-22.893 21.276-32 0s-11.53-55.5 0-96M46.79 263.127c-17.5.4-24.138 17.83-14.79 40.873c11.088 30.345 58.972 96.774 112 96c24.103-.352 31.438-15.483 112-16s87.88 15.648 112 16c53.017.774 100.907-65.655 112-96c13.006-32.066-4.934-53.25-40.016-32.84c-21.85 11.926-44.06 17.898-65.984 24.48c-.02 0-.044.024-.064.024v-.006c-45.8 13.756-87.924 17.486-116.754 17.615c-28.83.13-72.027-3.357-119.145-17.548c-21.897-6.618-44.09-12.59-66.027-24.565c-9.866-5.74-18.374-8.19-25.22-8.033" />
+  </svg>
+);

@@ -281,6 +281,20 @@ describe('DexieDeviceRepository', () => {
     expect(await device.getSoundSettings()).toEqual(DEFAULT_SOUND_SETTINGS);
   });
 
+  it('guarda o que é das fichas próprias, sem misturar com as preferências', async () => {
+    const device = new DexieDeviceRepository(db);
+    await device.setKept('a:um', '1');
+    await device.setKept('a:dois', '2');
+    await device.setKept('b:um', '3');
+    expect(await device.listKept('a:')).toEqual([
+      ['a:dois', '2'],
+      ['a:um', '1'],
+    ]);
+    await device.setKept('a:um', null);
+    expect(await device.listKept('a:')).toEqual([['a:dois', '2']]);
+    expect(await device.listKept('sons')).toEqual([]);
+  });
+
   it('cria o ID do dispositivo uma vez e o reutiliza', async () => {
     let calls = 0;
     const device = new DexieDeviceRepository(db, () => `id-${++calls}`);

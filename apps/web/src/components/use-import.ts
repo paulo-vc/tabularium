@@ -27,6 +27,9 @@ export function useImport() {
     if (result.kind === 'template') {
       toast.success(`Sistema "${result.template.name}" instalado`);
       navigate('/sistemas');
+    } else if (result.total) {
+      toast.success(`${result.total} fichas importadas`);
+      navigate('/fichas');
     } else {
       toast.success(`Ficha "${result.sheet.name}" importada`, {
         description: result.installedTemplate

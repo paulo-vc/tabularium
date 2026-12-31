@@ -1,0 +1,292 @@
+import type { Ocupacao } from './tipos';
+import { EPOCA_DO_BICHO } from './criaturas';
+import { ARMAS_BRANCAS, ARMAS_DE_FOGO, ARMAS_PESADAS, LUTA } from './pericias';
+
+const SIGLAS: Record<string, string> = {
+  co: 'Contabilidade',
+  al: 'Alerta',
+  an: 'Antropologia',
+  aq: 'Arqueologia',
+  at: 'Atletismo',
+  bu: 'Burocracia',
+  cp: 'Computação',
+  cr: 'Criminologia',
+  de: 'Demolições',
+  df: 'Disfarce',
+  es: 'Esquiva',
+  di: 'Dirigir',
+  af: ARMAS_DE_FOGO,
+  ps: 'Primeiros Socorros',
+  fo: 'Perícia Forense',
+  mq: 'Maquinário Pesado',
+  ap: ARMAS_PESADAS,
+  hi: 'História',
+  le: 'Ler Pessoas',
+  dr: 'Direito',
+  me: 'Medicina',
+  ab: ARMAS_BRANCAS,
+  na: 'Navegação',
+  oc: 'Ocultismo',
+  pe: 'Persuasão',
+  fa: 'Farmácia',
+  pt: 'Psicoterapia',
+  ca: 'Cavalgar',
+  bs: 'Busca',
+  si: 'Sinais',
+  fu: 'Furtividade',
+  ci: 'Cirurgia',
+  so: 'Sobrevivência',
+  nt: 'Natação',
+  ld: LUTA,
+  bio: 'Ciência (Biologia)',
+  qui: 'Ciência (Química)',
+  fis: 'Ciência (Física)',
+  mat: 'Ciência (Matemática)',
+  geo: 'Ciência (Geologia)',
+  ele: 'Ofício (Eletricista)',
+  mec: 'Ofício (Mecânico)',
+  eln: 'Ofício (Eletrônica)',
+  cha: 'Ofício (Chaveiro)',
+  cft: 'Ofício (CFTV e alarmes)',
+  arm: 'Ofício (Armeiro)',
+  mt: 'Ciência Militar (Terra)',
+  mm: 'Ciência Militar (Mar)',
+  ma: 'Ciência Militar (Ar)',
+  esc: 'Arte (Escrita)',
+  fot: 'Arte (Fotografia)',
+  atu: 'Arte (Atuação)',
+  av: 'Pilotar (Avião)',
+  he: 'Pilotar (Helicóptero)',
+  ba: 'Pilotar (Barco)',
+  dn: 'Pilotar (Drone)',
+  l1: 'Língua (Inglês)',
+  l2: 'Língua (Espanhol)',
+  l3: 'Língua (Árabe)',
+};
+
+/** De `al:50 bu:40` para as perícias com o valor delas. */
+const leSiglas = (siglas: string): [string, number][] =>
+  siglas
+    .split(' ')
+    .filter(Boolean)
+    .map((item) => {
+      const [sigla, valor] = item.split(':');
+      return [SIGLAS[sigla], +valor];
+    });
+
+/** `l` são os laços e `q` é quantas escolhe entre as de `op`. */
+const ocupacao = (
+  n: string,
+  l: number,
+  sk: string,
+  q: number,
+  op: string,
+  x: string,
+  e = '*',
+): Ocupacao => ({ n, l, sk: leSiglas(sk), q, op: leSiglas(op), x, e });
+
+export const OCUPACOES: Ocupacao[] = [
+  ocupacao(
+    'Agente federal',
+    3,
+    'al:50 bu:40 cr:50 di:50 af:50 fo:30 le:60 dr:30 pe:50 bs:50 ld:60',
+    1,
+    'co:60 cp:50 l1:50 l2:50 ap:50 fa:50',
+    'Distintivo de verdade e uma agenda que o chefe não vê.',
+  ),
+  ocupacao(
+    'Operador especial',
+    2,
+    'al:60 at:60 de:40 af:60 ap:50 ab:50 mt:60 na:50 fu:50 so:50 nt:50 ld:60',
+    0,
+    '',
+    'Entra primeiro. Dorme pouco.',
+  ),
+  ocupacao(
+    'Médico',
+    3,
+    'bu:50 ps:60 me:60 pe:40 fa:50 bio:60 bs:40',
+    2,
+    'fo:50 pt:60 qui:50 ci:50',
+    'Assina a causa da morte que combinaram.',
+  ),
+  ocupacao(
+    'Cientista',
+    4,
+    'bu:40 cp:40 bio:60 qui:50 fis:50',
+    3,
+    'co:50 eln:40 l1:40 fo:40 dr:40 fa:40 mat:40',
+    'Queria publicar. Assinou um termo no lugar.',
+  ),
+  ocupacao(
+    'Antropólogo ou historiador',
+    4,
+    'an:50 bu:40 l1:50 l2:30 hi:60 oc:40 pe:40',
+    2,
+    'aq:40 le:50 na:50 ca:50 bs:60 so:50',
+    'Reconheceu o símbolo. Devia ter ficado calado.',
+  ),
+  ocupacao(
+    'Engenheiro ou programador',
+    3,
+    'cp:60 ele:30 mec:30 eln:40 mat:40 si:40',
+    4,
+    'co:50 bu:50 l1:40 mq:50 dr:40 fis:40',
+    'Achou o padrão no ruído.',
+  ),
+  ocupacao(
+    'Policial',
+    3,
+    'al:60 bu:40 cr:40 di:50 af:40 ps:30 le:50 dr:30 ab:50 pe:40 bs:40 ld:60',
+    1,
+    'fo:50 mq:60 ap:50 ca:60',
+    'Atendeu a ocorrência que não constava no sistema.',
+  ),
+  ocupacao(
+    'Perito criminal',
+    4,
+    'bu:40 cr:50 fo:60 fot:40 qui:40 bio:40 bs:60 dr:30',
+    1,
+    'cp:50 me:40 fa:50 af:40',
+    'O laudo dele tem duas versões.',
+  ),
+  ocupacao(
+    'Bombeiro',
+    3,
+    'al:50 at:60 de:50 di:50 ps:50 fo:40 mq:50 na:50 bs:40',
+    0,
+    '',
+    'Já entrou onde todo mundo saiu correndo.',
+  ),
+  ocupacao(
+    'Enfermeiro ou socorrista',
+    4,
+    'al:40 bu:40 ps:60 le:40 me:40 pe:40 fa:40 bio:40',
+    2,
+    'di:60 fo:40 na:50 pt:50 bs:60',
+    'Viu o que o paciente tinha embaixo do lençol.',
+  ),
+  ocupacao(
+    'Soldado',
+    4,
+    'al:50 at:50 bu:30 di:40 af:40 ps:40 mt:40 na:40 pe:30 ld:50',
+    3,
+    'ap:40 l1:40 mq:50 le:50 so:50 arm:40 si:40 de:40',
+    'Assinou por quatro anos. Faz onze.',
+  ),
+  ocupacao(
+    'Piloto ou marinheiro',
+    3,
+    'al:60 bu:30 ele:30 mec:40 na:50 av:60 nt:40',
+    2,
+    'he:50 ba:60 ap:50 l1:50 ma:50 mm:50',
+    'O voo não estava no plano. A pista também não.',
+  ),
+  ocupacao(
+    'Analista de inteligência',
+    3,
+    'an:40 bu:50 cp:40 cr:40 l3:50 l1:50 hi:40 le:50 si:40',
+    0,
+    '',
+    'Lê relatório o dia inteiro e notou que faltava um.',
+  ),
+  ocupacao(
+    'Oficial de inteligência',
+    2,
+    'al:50 bu:40 cr:50 df:50 di:40 af:40 l3:50 l1:40 le:60 pe:60 si:40 fu:50 ld:50',
+    0,
+    '',
+    'Já foi seis pessoas diferentes.',
+  ),
+  ocupacao(
+    'Advogado ou executivo',
+    4,
+    'co:50 bu:50 le:40 pe:60',
+    4,
+    'cp:50 cr:60 l1:50 dr:50 hi:50 an:40',
+    'Resolve por telefone o que os outros resolvem com pá.',
+  ),
+  ocupacao(
+    'Jornalista',
+    4,
+    'an:40 bu:50 cr:40 esc:60 le:40 pe:50 hi:40',
+    3,
+    'fot:50 cp:40 oc:50 dr:40 l1:40 bs:50 fu:40',
+    'Tem a matéria da vida. Não vai publicar.',
+  ),
+  ocupacao(
+    'Criminoso',
+    4,
+    'al:50 cr:60 es:40 di:50 af:40 dr:40 ab:40 pe:50 fu:50 ld:50',
+    2,
+    'at:50 df:50 fa:40 cha:50 co:50 l2:40 de:40',
+    'Deve um favor. Está pagando este.',
+  ),
+  ocupacao(
+    'Diplomata',
+    3,
+    'co:40 an:40 bu:60 l1:50 l2:50 l3:40 hi:40 le:50 dr:40 pe:50',
+    0,
+    '',
+    'Sorri para todo mundo e lembra de tudo.',
+  ),
+  ocupacao(
+    'Psicólogo ou psiquiatra',
+    4,
+    'bu:40 le:60 pe:50 pt:60 an:40 bs:30',
+    2,
+    'me:50 fa:50 cr:50 oc:40 hi:40',
+    'Trata o grupo. Ninguém trata ele.',
+  ),
+  ocupacao(
+    'Religioso',
+    5,
+    'an:40 bu:30 hi:50 le:50 oc:50 pe:60 pt:40',
+    2,
+    'l1:50 ps:40 co:40 di:40',
+    'Reza, por garantia, em mais de uma língua.',
+  ),
+  ocupacao(
+    'Gerente de projeto',
+    4,
+    'co:60 bu:60 cp:50 cr:30 l1:50 hi:40 dr:40 pe:50',
+    1,
+    'an:30 fis:30 qui:30 mt:30',
+    'Autoriza a compra de cal sem perguntar.',
+  ),
+  ocupacao(
+    'Técnico de segurança eletrônica',
+    4,
+    'al:40 at:40 cft:60 ele:50 eln:50 cha:40 bs:40 pe:40 di:40',
+    2,
+    'cp:50 si:40 dn:40 af:40',
+    'Viu na gravação alguém sair de uma sala sem porta.',
+    'hoje br n90 fora',
+  ),
+  ocupacao(
+    'Agente ambiental ou mateiro',
+    3,
+    'al:50 at:40 di:40 af:40 ps:40 na:60 bio:40 so:60 bs:50 fu:40',
+    1,
+    'ba:50 l1:40 ca:50 an:40',
+    'O bicho morto não tinha marca de bicho.',
+  ),
+  ocupacao(
+    'Trabalhador comum',
+    5,
+    'al:40 at:40 di:40 pe:40 mec:40 ps:30 le:40',
+    3,
+    'mq:50 co:50 ele:40 cp:40 ab:50 oc:40 ca:40',
+    'Estava no lugar errado. Ficou.',
+  ),
+];
+
+export const existeEm = (epocas: string, epoca: string) =>
+  epocas === '*' || epocas.split(' ').includes(epoca);
+
+/** Se uma criatura do bestiário cabe na época. */
+export function serveNaEpoca(epocas: string, epoca: string) {
+  const partes = epocas.split(' ');
+  const dela = EPOCA_DO_BICHO[epoca] ?? epoca;
+  return !partes.includes(`-${dela}`) && (partes.includes('*') || partes.includes(dela));
+}

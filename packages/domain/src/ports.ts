@@ -108,6 +108,10 @@ export interface DeviceRepository {
   /** Preferências de som (as padrão, se nunca foram salvas ou estão inválidas). */
   getSoundSettings(): Promise<SoundSettings>;
   setSoundSettings(settings: SoundSettings): Promise<void>;
+  /** O que uma ficha própria guarda neste aparelho (criações, mesa do Mestre), por prefixo da chave. */
+  listKept(prefix: string): Promise<[key: string, value: string][]>;
+  /** Guarda um texto da ficha própria; `null` apaga. */
+  setKept(key: string, value: string | null): Promise<void>;
 }
 
 /**

@@ -1,0 +1,25 @@
+/* As letras das folhas. */
+import '@fontsource/belleza/latin-400.css';
+import '@fontsource/gupter/latin-700.css';
+import '@fontsource/special-elite/latin-400.css';
+import '@fontsource/krona-one/latin-400.css';
+import '@fontsource/philosopher/latin-700.css';
+import '@fontsource/federo/latin-400.css';
+import '@fontsource/alegreya-sans/latin-400.css';
+import '@fontsource/alegreya-sans/latin-500.css';
+import '@fontsource/alegreya-sans/latin-800.css';
+import '@fontsource/im-fell-english-sc/latin-400.css';
+import '@fontsource/alegreya-sans-sc/latin-700.css';
+import '@fontsource/alegreya-sans-sc/latin-900.css';
+import '@fontsource/barlow/latin-400.css';
+import '@fontsource/barlow/latin-700.css';
+import '@fontsource/cinzel/latin-400.css';
+import '@fontsource/shippori-mincho/latin-700.css';
+import '@fontsource/shippori-mincho/latin-800.css';
+import '@fontsource/unifrakturcook/latin-700.css';
+import '@fontsource/metamorphous/latin-400.css';
+import '@fontsource/el-messiri/latin-600.css';
+import '@fontsource/el-messiri/latin-700.css';
+import '@fontsource/ultra/latin-400.css';
+import '@fontsource/vt323/latin-400.css';
+import '@fontsource/im-fell-english/latin-400.css';

@@ -1,0 +1,1525 @@
+{
+  "id": "sacramento-fan",
+  "version": "1.0.0",
+  "name": "Sacramento (fã)",
+  "description": "Ficha de fãs, não oficial, para jogar Sacramento RPG, com papel, tinta e uma loja em livro. O guia monta o personagem em seis passos, e a folha faz as contas: Vida, Ações, Defesa, balas no tambor, montaria, Redenção e a iniciativa nas cartas. O duelo pode ser ao vivo, entre o Juiz e um jogador. Para o Juiz, traz fichas de NPC.\n\nOs textos são resumos, com palavras próprias: para jogar, é preciso ter o livro. Sem ligação com a editora ou com os autores do jogo.\n\nÍcones dos NPCs: game-icons.net, CC BY 3.0.",
+  "author": "Tabularium",
+  "accent": "vermelho",
+  "headingFont": "serifa",
+  "style": "medieval",
+  "license": "Conteúdo de fãs, não oficial",
+  "language": "pt-BR",
+  "tags": ["faroeste", "brasil", "fã"],
+  "source": "community",
+  "checkDice": "1d6",
+  "minAppVersion": "1.5.0",
+  "fields": [
+    {
+      "id": "conceito",
+      "key": "conceito",
+      "label": "Conceito",
+      "type": "text"
+    },
+    {
+      "id": "nivel",
+      "key": "nivel",
+      "label": "Nível",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "default": 1
+    },
+    {
+      "id": "xp",
+      "key": "xp",
+      "label": "XP",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "default": 0
+    },
+    {
+      "id": "recompensa",
+      "key": "recompensa",
+      "label": "Recompensa",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "default": 0
+    },
+    {
+      "id": "reis",
+      "key": "reis",
+      "label": "Réis",
+      "type": "number",
+      "integer": false,
+      "min": 0,
+      "default": 200
+    },
+    {
+      "id": "sina",
+      "key": "sina",
+      "label": "Sina",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "default": 0,
+      "max": 2
+    },
+    {
+      "id": "vida",
+      "key": "vida",
+      "label": "Vida",
+      "type": "resource",
+      "max": "@vida_max",
+      "default": 6,
+      "color": "vermelho"
+    },
+    {
+      "id": "vida_max",
+      "key": "vida_max",
+      "label": "Vida máxima",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "default": 6
+    },
+    {
+      "id": "dor",
+      "key": "dor",
+      "label": "Dor",
+      "type": "resource",
+      "max": "6",
+      "default": 0,
+      "color": "violeta"
+    },
+    {
+      "id": "acoes",
+      "key": "acoes",
+      "label": "Ações",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "default": 1
+    },
+    {
+      "id": "movimentos",
+      "key": "movimentos",
+      "label": "Movimentos",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "default": 1
+    },
+    {
+      "id": "defesa",
+      "key": "defesa",
+      "label": "Defesa",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "default": 5
+    },
+    {
+      "id": "iniciativa",
+      "key": "iniciativa",
+      "label": "Carta da iniciativa",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "default": 0
+    },
+    {
+      "id": "fisico",
+      "key": "fisico",
+      "label": "Físico",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "default": 0
+    },
+    {
+      "id": "velocidade",
+      "key": "velocidade",
+      "label": "Velocidade",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "default": 0
+    },
+    {
+      "id": "intelecto",
+      "key": "intelecto",
+      "label": "Intelecto",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "default": 0
+    },
+    {
+      "id": "coragem",
+      "key": "coragem",
+      "label": "Coragem",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "default": 0
+    },
+    {
+      "id": "atencao",
+      "key": "atencao",
+      "label": "Atenção",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "default": 0
+    },
+    {
+      "id": "medicina",
+      "key": "medicina",
+      "label": "Medicina",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "default": 0
+    },
+    {
+      "id": "montaria",
+      "key": "montaria",
+      "label": "Montaria",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "default": 0
+    },
+    {
+      "id": "negocios",
+      "key": "negocios",
+      "label": "Negócios",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "default": 0
+    },
+    {
+      "id": "roubo",
+      "key": "roubo",
+      "label": "Roubo",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "default": 0
+    },
+    {
+      "id": "suor",
+      "key": "suor",
+      "label": "Suor",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "default": 0
+    },
+    {
+      "id": "tradicao",
+      "key": "tradicao",
+      "label": "Tradição",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "default": 0
+    },
+    {
+      "id": "violencia",
+      "key": "violencia",
+      "label": "Violência",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "default": 0
+    },
+    {
+      "id": "armamento",
+      "key": "armamento",
+      "label": "Armas",
+      "type": "text"
+    },
+    {
+      "id": "poderes",
+      "key": "poderes",
+      "label": "Habilidades",
+      "type": "text"
+    },
+    {
+      "id": "trilha",
+      "key": "trilha",
+      "label": "Trilha de Redenção",
+      "type": "text"
+    },
+    {
+      "id": "montaria_nome",
+      "key": "montaria_nome",
+      "label": "Nome da montaria",
+      "type": "text"
+    },
+    {
+      "id": "historia",
+      "key": "historia",
+      "label": "História",
+      "type": "longtext"
+    },
+    {
+      "id": "redencao",
+      "key": "redencao",
+      "label": "Anotações da Redenção",
+      "type": "longtext"
+    },
+    {
+      "id": "rola_na_mesa",
+      "key": "rola_na_mesa",
+      "label": "Rola com dados de verdade",
+      "type": "boolean"
+    },
+    {
+      "id": "tema",
+      "key": "tema",
+      "label": "Tema",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "tema_cor",
+      "key": "tema_cor",
+      "label": "Cor de destaque",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "tema_papel",
+      "key": "tema_papel",
+      "label": "Cor do papel",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "tema_fundo",
+      "key": "tema_fundo",
+      "label": "Paisagem",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "tema_letra",
+      "key": "tema_letra",
+      "label": "Letras",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "montaria_foto",
+      "key": "montaria_foto",
+      "label": "Foto da montaria",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "personagem",
+      "key": "personagem",
+      "label": "Dados do personagem",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "equipamento",
+      "key": "equipamento",
+      "label": "Dados do equipamento",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "equipamento_2",
+      "key": "equipamento_2",
+      "label": "Dados do equipamento, parte 2",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "criacoes",
+      "key": "criacoes",
+      "label": "Criações",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "criacoes_2",
+      "key": "criacoes_2",
+      "label": "Criações, parte 2",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "criacoes_3",
+      "key": "criacoes_3",
+      "label": "Criações, parte 3",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "criacoes_4",
+      "key": "criacoes_4",
+      "label": "Criações, parte 4",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "criacoes_5",
+      "key": "criacoes_5",
+      "label": "Criações, parte 5",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "criacoes_6",
+      "key": "criacoes_6",
+      "label": "Criações, parte 6",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    }
+  ],
+  "layouts": {
+    "full": [
+      {
+        "kind": "section",
+        "title": "Personagem",
+        "columns": 3,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "conceito"
+          },
+          {
+            "kind": "field",
+            "fieldId": "nivel"
+          },
+          {
+            "kind": "field",
+            "fieldId": "xp"
+          },
+          {
+            "kind": "field",
+            "fieldId": "recompensa"
+          },
+          {
+            "kind": "field",
+            "fieldId": "reis"
+          },
+          {
+            "kind": "field",
+            "fieldId": "sina"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Combate",
+        "columns": 3,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "vida"
+          },
+          {
+            "kind": "field",
+            "fieldId": "vida_max"
+          },
+          {
+            "kind": "field",
+            "fieldId": "dor"
+          },
+          {
+            "kind": "field",
+            "fieldId": "acoes"
+          },
+          {
+            "kind": "field",
+            "fieldId": "movimentos"
+          },
+          {
+            "kind": "field",
+            "fieldId": "defesa"
+          },
+          {
+            "kind": "field",
+            "fieldId": "iniciativa"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Atributos",
+        "columns": 2,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "fisico"
+          },
+          {
+            "kind": "field",
+            "fieldId": "velocidade"
+          },
+          {
+            "kind": "field",
+            "fieldId": "intelecto"
+          },
+          {
+            "kind": "field",
+            "fieldId": "coragem"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Antecedentes",
+        "columns": 2,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "atencao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "medicina"
+          },
+          {
+            "kind": "field",
+            "fieldId": "montaria"
+          },
+          {
+            "kind": "field",
+            "fieldId": "negocios"
+          },
+          {
+            "kind": "field",
+            "fieldId": "roubo"
+          },
+          {
+            "kind": "field",
+            "fieldId": "suor"
+          },
+          {
+            "kind": "field",
+            "fieldId": "tradicao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "violencia"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Resumo",
+        "columns": 1,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "armamento"
+          },
+          {
+            "kind": "field",
+            "fieldId": "poderes"
+          },
+          {
+            "kind": "field",
+            "fieldId": "trilha"
+          },
+          {
+            "kind": "field",
+            "fieldId": "montaria_nome"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "História",
+        "columns": 1,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "historia"
+          },
+          {
+            "kind": "field",
+            "fieldId": "redencao"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Folha própria",
+        "columns": 2,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "rola_na_mesa"
+          },
+          {
+            "kind": "field",
+            "fieldId": "tema"
+          },
+          {
+            "kind": "field",
+            "fieldId": "tema_cor"
+          },
+          {
+            "kind": "field",
+            "fieldId": "tema_papel"
+          },
+          {
+            "kind": "field",
+            "fieldId": "tema_fundo"
+          },
+          {
+            "kind": "field",
+            "fieldId": "tema_letra"
+          },
+          {
+            "kind": "field",
+            "fieldId": "montaria_foto"
+          },
+          {
+            "kind": "field",
+            "fieldId": "personagem"
+          },
+          {
+            "kind": "field",
+            "fieldId": "equipamento"
+          },
+          {
+            "kind": "field",
+            "fieldId": "equipamento_2"
+          },
+          {
+            "kind": "field",
+            "fieldId": "criacoes"
+          },
+          {
+            "kind": "field",
+            "fieldId": "criacoes_2"
+          },
+          {
+            "kind": "field",
+            "fieldId": "criacoes_3"
+          },
+          {
+            "kind": "field",
+            "fieldId": "criacoes_4"
+          },
+          {
+            "kind": "field",
+            "fieldId": "criacoes_5"
+          },
+          {
+            "kind": "field",
+            "fieldId": "criacoes_6"
+          }
+        ]
+      }
+    ],
+    "gmSummary": ["vida", "dor", "defesa", "nivel", "violencia", "atencao", "armamento"],
+    "side": ["Atributos"]
+  },
+  "creatureStats": [
+    "Fama",
+    "Defesa",
+    "Ações",
+    "Movimentos",
+    "Recompensa",
+    "Atenção",
+    "Medicina",
+    "Montaria",
+    "Negócios",
+    "Roubo",
+    "Suor",
+    "Tradição",
+    "Violência"
+  ],
+  "bestiaryForPlayers": false,
+  "bestiary": [
+    {
+      "id": "pistoleiro-de-estrada",
+      "name": "Pistoleiro de estrada",
+      "hp": 4,
+      "stats": [
+        {
+          "label": "Fama",
+          "value": "1"
+        },
+        {
+          "label": "Defesa",
+          "value": "5"
+        },
+        {
+          "label": "Ações",
+          "value": "1"
+        },
+        {
+          "label": "Movimentos",
+          "value": "1"
+        },
+        {
+          "label": "Montaria",
+          "value": "+1"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "ataque-1",
+          "name": "Revólver",
+          "roll": "1d6",
+          "damage": "1"
+        }
+      ],
+      "kind": "Fora da lei",
+      "text": "Entrou na gangue semana passada.\n\n## Jeito\nLenço no rosto e bota furada.\n\n## O que quer\nDinheiro fácil. Se ficar difícil, ele corre.\n\n## Papel\nEquilibrado"
+    },
+    {
+      "id": "capanga",
+      "name": "Capanga",
+      "hp": 9,
+      "stats": [
+        {
+          "label": "Fama",
+          "value": "2"
+        },
+        {
+          "label": "Defesa",
+          "value": "5"
+        },
+        {
+          "label": "Ações",
+          "value": "1"
+        },
+        {
+          "label": "Movimentos",
+          "value": "2"
+        },
+        {
+          "label": "Recompensa",
+          "value": "Rs 50"
+        },
+        {
+          "label": "Suor",
+          "value": "+1"
+        },
+        {
+          "label": "Violência",
+          "value": "+1"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "ataque-1",
+          "name": "Espingarda",
+          "roll": "1d6+1",
+          "damage": "2",
+          "notes": "De longe, 1 Vida."
+        },
+        {
+          "id": "ataque-2",
+          "name": "Soco",
+          "roll": "1d6+1",
+          "damage": "1",
+          "notes": "Dor."
+        },
+        {
+          "id": "habilidade-parrudo",
+          "type": "passiva",
+          "name": "Parrudeza",
+          "notes": "+2Vida, já somados na ficha. Pode ser escolhida mais de uma vez."
+        }
+      ],
+      "kind": "Fora da lei",
+      "text": "Trabalha para quem paga. Já trabalhou para os dois lados na mesma semana.\n\n## Jeito\nFala pouco e fica entre você e a porta.\n\n## O que quer\nReceber no fim do mês.\n\n## Papel\nCasca-grossa"
+    },
+    {
+      "id": "batedora",
+      "name": "Batedora",
+      "hp": 5,
+      "stats": [
+        {
+          "label": "Fama",
+          "value": "2"
+        },
+        {
+          "label": "Defesa",
+          "value": "6"
+        },
+        {
+          "label": "Ações",
+          "value": "1"
+        },
+        {
+          "label": "Movimentos",
+          "value": "3"
+        },
+        {
+          "label": "Recompensa",
+          "value": "Rs 50"
+        },
+        {
+          "label": "Atenção",
+          "value": "+1"
+        },
+        {
+          "label": "Montaria",
+          "value": "+1"
+        },
+        {
+          "label": "Violência",
+          "value": "+1"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "ataque-1",
+          "name": "Carabina",
+          "roll": "1d6+1",
+          "damage": "1",
+          "notes": "Longo alcance."
+        },
+        {
+          "id": "habilidade-galope",
+          "type": "passiva",
+          "name": "Galope Certeiro",
+          "notes": "No seu próprio cavalo, Testes de Montaria usam 2d6, ficando com o melhor. Montaria estranha não dá penalidade."
+        }
+      ],
+      "kind": "Fora da lei",
+      "text": "Conhece cada curva entre a serra e a linha do trem.\n\n## Jeito\nNão desce do cavalo nem para conversar.\n\n## O que quer\nAvisar o bando antes de vocês chegarem.\n\n## Papel\nLigeiro"
+    },
+    {
+      "id": "tiao-navalha",
+      "name": "Tião Navalha",
+      "hp": 6,
+      "stats": [
+        {
+          "label": "Fama",
+          "value": "3"
+        },
+        {
+          "label": "Defesa",
+          "value": "5"
+        },
+        {
+          "label": "Ações",
+          "value": "2"
+        },
+        {
+          "label": "Movimentos",
+          "value": "2"
+        },
+        {
+          "label": "Recompensa",
+          "value": "Rs 200"
+        },
+        {
+          "label": "Atenção",
+          "value": "+2"
+        },
+        {
+          "label": "Roubo",
+          "value": "+2"
+        },
+        {
+          "label": "Violência",
+          "value": "+3"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "ataque-1",
+          "name": "Revólver",
+          "roll": "1d6+3",
+          "damage": "1"
+        },
+        {
+          "id": "ataque-2",
+          "name": "Navalha",
+          "roll": "1d6+3",
+          "damage": "1",
+          "notes": "Só de perto."
+        },
+        {
+          "id": "habilidade-gatilho",
+          "type": "passiva",
+          "name": "Gatilho Furioso",
+          "notes": "Dê dois tiros na mesma Ação de Combate gastando 1 Movimento. Dá para repetir enquanto tiver Ações, Movimentos e balas."
+        },
+        {
+          "id": "habilidade-sacana",
+          "type": "passiva",
+          "name": "Ataque Sacana",
+          "notes": "Ataque surpresa com lâmina escondida causa dano extra."
+        }
+      ],
+      "kind": "Fora da lei",
+      "text": "Era barbeiro. Um freguês não pagou.\n\n## Jeito\nFaz a barba dos outros enquanto ameaça.\n\n## O que quer\nO mapa que está costurado no chapéu de um morto.\n\n## Como aliado\n+1 em Roubo enquanto estiver junto.\n\n## Papel\nBom de gatilho\n\n## Notas do mestre\nA navalha era do pai do delegado."
+    },
+    {
+      "id": "rosa-meianoite",
+      "name": "Rosa Meia-Noite",
+      "hp": 18,
+      "stats": [
+        {
+          "label": "Fama",
+          "value": "4"
+        },
+        {
+          "label": "Defesa",
+          "value": "5"
+        },
+        {
+          "label": "Ações",
+          "value": "3"
+        },
+        {
+          "label": "Movimentos",
+          "value": "3"
+        },
+        {
+          "label": "Recompensa",
+          "value": "Rs 600"
+        },
+        {
+          "label": "Atenção",
+          "value": "+2"
+        },
+        {
+          "label": "Montaria",
+          "value": "+2"
+        },
+        {
+          "label": "Negócios",
+          "value": "+2"
+        },
+        {
+          "label": "Violência",
+          "value": "+3"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "ataque-1",
+          "name": "Dois revólveres",
+          "roll": "1d6+3",
+          "damage": "1",
+          "notes": "Atira duas vezes no turno, uma com cada."
+        },
+        {
+          "id": "ataque-2",
+          "name": "Faca",
+          "roll": "1d6+3",
+          "damage": "1",
+          "notes": "Só de perto."
+        },
+        {
+          "id": "habilidade-gatilho",
+          "type": "passiva",
+          "name": "Gatilho Furioso",
+          "notes": "Dê dois tiros na mesma Ação de Combate gastando 1 Movimento. Dá para repetir enquanto tiver Ações, Movimentos e balas."
+        },
+        {
+          "id": "habilidade-manga",
+          "type": "passiva",
+          "name": "Às na Manga",
+          "notes": "Em jogos de cartas, role 2d6 e use o melhor."
+        }
+      ],
+      "kind": "Fora da lei",
+      "text": "Comanda onze pessoas e nunca perdeu uma. Diz que não vai ser você o primeiro.\n\n## Jeito\nPede por favor. Quem não atende não ouve a segunda vez.\n\n## O que quer\nTirar o irmão da cadeia antes da forca.\n\n## Como aliado\n+1 em Negócios enquanto estiver junto.\n\n## Papel\nChefe"
+    },
+    {
+      "id": "guarda-da-cadeia",
+      "name": "Guarda da cadeia",
+      "hp": 6,
+      "stats": [
+        {
+          "label": "Fama",
+          "value": "1"
+        },
+        {
+          "label": "Defesa",
+          "value": "5"
+        },
+        {
+          "label": "Ações",
+          "value": "1"
+        },
+        {
+          "label": "Movimentos",
+          "value": "1"
+        },
+        {
+          "label": "Atenção",
+          "value": "+1"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "ataque-1",
+          "name": "Cassetete",
+          "roll": "1d6",
+          "damage": "2",
+          "notes": "Dor. Só de perto."
+        }
+      ],
+      "kind": "Lei",
+      "text": "Deixa passar bilhete por uma garrafa.\n\n## Jeito\nDorme sentado, com o molho de chaves no colo.\n\n## O que quer\nChegar ao fim do turno.\n\n## Como aliado\n+1 em Atenção enquanto estiver junto.\n\n## Papel\nCasca-grossa"
+    },
+    {
+      "id": "xerife-quiteria",
+      "name": "Xerife Quitéria",
+      "hp": 8,
+      "stats": [
+        {
+          "label": "Fama",
+          "value": "3"
+        },
+        {
+          "label": "Defesa",
+          "value": "5"
+        },
+        {
+          "label": "Ações",
+          "value": "2"
+        },
+        {
+          "label": "Movimentos",
+          "value": "2"
+        },
+        {
+          "label": "Atenção",
+          "value": "+2"
+        },
+        {
+          "label": "Montaria",
+          "value": "+2"
+        },
+        {
+          "label": "Tradição",
+          "value": "+2"
+        },
+        {
+          "label": "Violência",
+          "value": "+2"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "ataque-1",
+          "name": "Revólver",
+          "roll": "1d6+2",
+          "damage": "1"
+        },
+        {
+          "id": "ataque-2",
+          "name": "Fuzil",
+          "roll": "1d6+2",
+          "damage": "2",
+          "notes": "Longo alcance."
+        },
+        {
+          "id": "habilidade-gaviao",
+          "type": "passiva",
+          "name": "Zói de Gavião",
+          "notes": "+1 em Testes de Violência com fuzil ou arco longo. Em posição vantajosa, o disparo causa dano extra."
+        }
+      ],
+      "kind": "Lei",
+      "text": "Foi eleita porque ninguém mais quis. Virou boa no serviço por teimosia.\n\n## Jeito\nLê o cartaz e olha para você. Lê de novo.\n\n## O que quer\nUma cidade sem tiro até a festa da padroeira.\n\n## Como aliado\n+1 em Atenção enquanto estiver junto.\n\n## Papel\nEquilibrado"
+    },
+    {
+      "id": "cacador-de-recompensa",
+      "name": "Caçador de recompensa",
+      "hp": 6,
+      "stats": [
+        {
+          "label": "Fama",
+          "value": "3"
+        },
+        {
+          "label": "Defesa",
+          "value": "5"
+        },
+        {
+          "label": "Ações",
+          "value": "2"
+        },
+        {
+          "label": "Movimentos",
+          "value": "2"
+        },
+        {
+          "label": "Atenção",
+          "value": "+2"
+        },
+        {
+          "label": "Montaria",
+          "value": "+2"
+        },
+        {
+          "label": "Tradição",
+          "value": "+2"
+        },
+        {
+          "label": "Violência",
+          "value": "+3"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "ataque-1",
+          "name": "Fuzil",
+          "roll": "1d6+3",
+          "damage": "2",
+          "notes": "Longo alcance."
+        },
+        {
+          "id": "ataque-2",
+          "name": "Laço",
+          "roll": "1d6+3",
+          "damage": "1",
+          "notes": "Dor. Prende. Suor NA 6 para sair."
+        },
+        {
+          "id": "habilidade-gaviao",
+          "type": "passiva",
+          "name": "Zói de Gavião",
+          "notes": "+1 em Testes de Violência com fuzil ou arco longo. Em posição vantajosa, o disparo causa dano extra."
+        }
+      ],
+      "kind": "Lei",
+      "text": "Cobra adiantado de quem quer fugir e depois cobra de quem quer prender.\n\n## Jeito\nCompara o seu rosto com um papel dobrado.\n\n## O que quer\nO valor do cartaz, vivo de preferência: morto pesa mais.\n\n## Como aliado\n+1 em Atenção enquanto estiver junto.\n\n## Papel\nBom de gatilho"
+    },
+    {
+      "id": "dona-cotinha",
+      "name": "Dona Cotinha",
+      "hp": 4,
+      "stats": [
+        {
+          "label": "Fama",
+          "value": "1"
+        },
+        {
+          "label": "Defesa",
+          "value": "5"
+        },
+        {
+          "label": "Ações",
+          "value": "1"
+        },
+        {
+          "label": "Movimentos",
+          "value": "1"
+        },
+        {
+          "label": "Medicina",
+          "value": "+1"
+        },
+        {
+          "label": "Negócios",
+          "value": "+2"
+        },
+        {
+          "label": "Tradição",
+          "value": "+1"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "ataque-1",
+          "name": "Espingarda do balcão",
+          "roll": "1d6",
+          "damage": "2",
+          "notes": "De perto. De longe, 1 Vida."
+        },
+        {
+          "id": "habilidade-bar",
+          "type": "passiva",
+          "name": "Briga de Bar",
+          "notes": "Objeto pequeno ou médio usado como arma causa 3Dor. Objeto grande causa 1Vida, com −1 no Teste de Violência."
+        }
+      ],
+      "kind": "Povo da cidade",
+      "text": "Viu quem matou o tabelião. Conta só se alguém lembrar de perguntar.\n\n## Jeito\nChama todo mundo de meu filho, até o juiz.\n\n## O que quer\nPaz na pensão e o aluguel em dia.\n\n## Como aliado\n+1 em Medicina enquanto estiver junto.\n\n## Papel\nBom de conversa"
+    },
+    {
+      "id": "doutora-lidia",
+      "name": "Doutora Lídia",
+      "hp": 6,
+      "stats": [
+        {
+          "label": "Fama",
+          "value": "2"
+        },
+        {
+          "label": "Defesa",
+          "value": "5"
+        },
+        {
+          "label": "Ações",
+          "value": "1"
+        },
+        {
+          "label": "Movimentos",
+          "value": "2"
+        },
+        {
+          "label": "Medicina",
+          "value": "+1"
+        },
+        {
+          "label": "Negócios",
+          "value": "+2"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "ataque-1",
+          "name": "Bisturi",
+          "roll": "1d6",
+          "damage": "1",
+          "notes": "Só de perto."
+        },
+        {
+          "id": "habilidade-chamego",
+          "type": "passiva",
+          "name": "Chamego",
+          "notes": "Para laçar, role 2d6 e use o melhor. Quem tenta se soltar do laço tem −1 no teste."
+        }
+      ],
+      "kind": "Povo da cidade",
+      "text": "Costura bandido e soldado na mesma mesa, um de cada vez.\n\n## Jeito\nLava as mãos antes e depois de cada frase importante.\n\n## O que quer\nRemédio de verdade, da capital, sem perguntas.\n\n## Como aliado\n+1 em Medicina enquanto estiver junto.\n\n## Papel\nBom de conversa"
+    },
+    {
+      "id": "padre-inacio",
+      "name": "Padre Inácio",
+      "hp": 9,
+      "stats": [
+        {
+          "label": "Fama",
+          "value": "2"
+        },
+        {
+          "label": "Defesa",
+          "value": "5"
+        },
+        {
+          "label": "Ações",
+          "value": "1"
+        },
+        {
+          "label": "Movimentos",
+          "value": "2"
+        },
+        {
+          "label": "Medicina",
+          "value": "+1"
+        },
+        {
+          "label": "Tradição",
+          "value": "+1"
+        },
+        {
+          "label": "Violência",
+          "value": "+1"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "ataque-1",
+          "name": "Castiçal",
+          "roll": "1d6+1",
+          "damage": "2",
+          "notes": "Dor. Só de perto."
+        },
+        {
+          "id": "habilidade-livra",
+          "type": "passiva",
+          "name": "Livramento",
+          "notes": "Ao perder toda a Vida, você cai e recupera 2Vida. Se cair de novo no mesmo combate, faça o Teste de Morte."
+        }
+      ],
+      "kind": "Povo da cidade",
+      "text": "Antes da batina, foi outra coisa. O Tião Navalha se lembra dele.\n\n## Jeito\nBenze a arma dos outros e esconde a sua.\n\n## O que quer\nQue enterrem o caixão sem abrir.\n\n## Como aliado\n+1 em Tradição enquanto estiver junto.\n\n## Papel\nCasca-grossa"
+    },
+    {
+      "id": "vaqueiro-damiao",
+      "name": "Vaqueiro Damião",
+      "hp": 6,
+      "stats": [
+        {
+          "label": "Fama",
+          "value": "2"
+        },
+        {
+          "label": "Defesa",
+          "value": "5"
+        },
+        {
+          "label": "Ações",
+          "value": "1"
+        },
+        {
+          "label": "Movimentos",
+          "value": "2"
+        },
+        {
+          "label": "Montaria",
+          "value": "+1"
+        },
+        {
+          "label": "Suor",
+          "value": "+1"
+        },
+        {
+          "label": "Tradição",
+          "value": "+1"
+        },
+        {
+          "label": "Violência",
+          "value": "+1"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "ataque-1",
+          "name": "Facão",
+          "roll": "1d6+1",
+          "damage": "2",
+          "notes": "Só de perto."
+        },
+        {
+          "id": "ataque-2",
+          "name": "Laço",
+          "roll": "1d6+1",
+          "damage": "1",
+          "notes": "Dor. Prende. Suor NA 6 para sair."
+        },
+        {
+          "id": "habilidade-galope",
+          "type": "passiva",
+          "name": "Galope Certeiro",
+          "notes": "No seu próprio cavalo, Testes de Montaria usam 2d6, ficando com o melhor. Montaria estranha não dá penalidade."
+        }
+      ],
+      "kind": "Sertão",
+      "text": "Levou gado por trinta anos e nunca perdeu uma rês. Até agora.\n\n## Jeito\nConversa com o cavalo primeiro.\n\n## O que quer\nA boiada que sumiu na lua nova.\n\n## Como aliado\n+1 em Montaria enquanto estiver junto.\n\n## Papel\nEquilibrado"
+    },
+    {
+      "id": "jurema-da-serra",
+      "name": "Jurema da serra",
+      "hp": 9,
+      "stats": [
+        {
+          "label": "Fama",
+          "value": "4"
+        },
+        {
+          "label": "Defesa",
+          "value": "6"
+        },
+        {
+          "label": "Ações",
+          "value": "2"
+        },
+        {
+          "label": "Movimentos",
+          "value": "4"
+        },
+        {
+          "label": "Atenção",
+          "value": "+2"
+        },
+        {
+          "label": "Suor",
+          "value": "+2"
+        },
+        {
+          "label": "Tradição",
+          "value": "+2"
+        },
+        {
+          "label": "Violência",
+          "value": "+3"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "ataque-1",
+          "name": "Arco e flecha",
+          "roll": "1d6+3",
+          "damage": "1",
+          "notes": "Silencioso."
+        },
+        {
+          "id": "ataque-2",
+          "name": "Facão",
+          "roll": "1d6+3",
+          "damage": "2",
+          "notes": "Só de perto."
+        },
+        {
+          "id": "habilidade-natureza",
+          "type": "passiva",
+          "name": "Armas da Natureza",
+          "notes": "Com arma rústica (faca de pedra, lança, machadinha), o ataque causa +1Vida por ponto em Físico."
+        },
+        {
+          "id": "habilidade-natural",
+          "type": "passiva",
+          "name": "Natural da Natureza",
+          "notes": "Testes de Suor com 2d6, usando o melhor. Você acha comida, erva medicinal e abrigo no mato sem precisar de teste."
+        }
+      ],
+      "kind": "Sertão",
+      "text": "Três expedições subiram a serra. Ela acompanhou as três, sem que soubessem.\n\n## Jeito\nJá estava ali quando você chegou.\n\n## O que quer\nQue a ferrovia passe longe da nascente.\n\n## Como aliado\n+1 em Tradição enquanto estiver junto.\n\n## Papel\nLigeiro"
+    },
+    {
+      "id": "coronel-vasconcelos",
+      "name": "Coronel Vasconcelos",
+      "hp": 11,
+      "stats": [
+        {
+          "label": "Fama",
+          "value": "4"
+        },
+        {
+          "label": "Defesa",
+          "value": "5"
+        },
+        {
+          "label": "Ações",
+          "value": "2"
+        },
+        {
+          "label": "Movimentos",
+          "value": "3"
+        },
+        {
+          "label": "Atenção",
+          "value": "+2"
+        },
+        {
+          "label": "Negócios",
+          "value": "+3"
+        },
+        {
+          "label": "Violência",
+          "value": "+2"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "ataque-1",
+          "name": "Pistola de marfim",
+          "roll": "1d6+2",
+          "damage": "1"
+        },
+        {
+          "id": "ataque-2",
+          "name": "Mandar um capanga",
+          "roll": "1d6+2",
+          "damage": "1",
+          "notes": "Precisa ter um por perto."
+        },
+        {
+          "id": "habilidade-manga",
+          "type": "passiva",
+          "name": "Às na Manga",
+          "notes": "Em jogos de cartas, role 2d6 e use o melhor."
+        },
+        {
+          "id": "habilidade-livra",
+          "type": "passiva",
+          "name": "Livramento",
+          "notes": "Ao perder toda a Vida, você cai e recupera 2Vida. Se cair de novo no mesmo combate, faça o Teste de Morte."
+        }
+      ],
+      "kind": "Poderosos",
+      "text": "Comprou a cidade, a ferrovia e quase todos os jurados.\n\n## Jeito\nComenta, e alguém corre para fazer.\n\n## O que quer\nAs terras do rio, por bem ou por incêndio.\n\n## Como aliado\n+1 em Negócios enquanto estiver junto.\n\n## Papel\nBom de conversa\n\n## Notas do mestre\nEstá falido. Só o contador sabe, e ele sumiu."
+    },
+    {
+      "id": "a-lenda-de-cova-rasa",
+      "name": "A Lenda de Cova Rasa",
+      "hp": 12,
+      "stats": [
+        {
+          "label": "Fama",
+          "value": "5"
+        },
+        {
+          "label": "Defesa",
+          "value": "5"
+        },
+        {
+          "label": "Ações",
+          "value": "3"
+        },
+        {
+          "label": "Movimentos",
+          "value": "3"
+        },
+        {
+          "label": "Recompensa",
+          "value": "Rs 2000"
+        },
+        {
+          "label": "Atenção",
+          "value": "+3"
+        },
+        {
+          "label": "Montaria",
+          "value": "+3"
+        },
+        {
+          "label": "Tradição",
+          "value": "+3"
+        },
+        {
+          "label": "Violência",
+          "value": "+5"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "ataque-1",
+          "name": "Revólver antigo",
+          "roll": "1d6+5",
+          "damage": "2",
+          "notes": "Se rolar 6 no dado, o alvo também perde o chapéu."
+        },
+        {
+          "id": "habilidade-gatilho",
+          "type": "passiva",
+          "name": "Gatilho Furioso",
+          "notes": "Dê dois tiros na mesma Ação de Combate gastando 1 Movimento. Dá para repetir enquanto tiver Ações, Movimentos e balas."
+        },
+        {
+          "id": "habilidade-dedo",
+          "type": "passiva",
+          "name": "Dedo Quente",
+          "notes": "+1 em Testes de Violência com revólver. Contra alvo sem cobertura, o tiro causa dano extra."
+        },
+        {
+          "id": "habilidade-nadinha",
+          "type": "passiva",
+          "name": "Não Vai Doer Nadinha",
+          "notes": "Testes de Medicina com 2d6, usando o melhor. Você também cura a mais."
+        }
+      ],
+      "kind": "Fora da lei",
+      "text": "Já foi enterrado duas vezes, e nas duas a cova amanheceu aberta.\n\n## Jeito\nTosse antes de sacar. É o único aviso.\n\n## O que quer\nAlguém que saque mais rápido, para poder parar.\n\n## Como aliado\n+1 em Atenção enquanto estiver junto.\n\n## Papel\nBom de gatilho"
+    }
+  ]
+}

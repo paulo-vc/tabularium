@@ -1,4 +1,4 @@
-import { FRESH_TURN, turnOf, type TurnSpent } from '@tabula/domain';
+import { canPlayCard, cardsOnTable, FRESH_TURN, turnOf, type TurnSpent } from '@tabula/domain';
 import { useEffect, useRef } from 'react';
 import { useServices } from '@/app/services-context';
 import { useLiveSession } from './use-live-session';
@@ -9,6 +9,15 @@ export interface SheetTurn {
   round: number;
   /** É a vez desta ficha. */
   active: boolean;
+  /** O lugar dela no combate. */
+  id: string;
+  /** A carta da iniciativa que a mesa tem dela, e se foi gasta. */
+  card: string | undefined;
+  cardSpent: boolean;
+  /** As cartas dos outros. */
+  taken: readonly string[];
+  /** Ainda dá para trocar a carta, ou gastá-la. */
+  canPlay: (spending: boolean) => boolean;
   /** De quem é a vez, ou "Mestre" quando ele não mostra. */
   who: string;
   turn: TurnSpent;
@@ -57,10 +66,19 @@ export function useSheetTurn(sheetId: string): SheetTurn | null {
   };
   const me = find();
   if (!me) return null;
+  const tracker = live.initiative;
+  const mine = tracker.combatants.find(({ id }) => id === me.id);
   const who = live.initiative.combatants.find(({ id }) => id === activeId)?.name;
   return {
     phase,
     round,
+    id: me.id,
+    card: mine?.card,
+    cardSpent: mine?.cardSpent === true,
+    taken: cardsOnTable({ combatants: tracker.combatants.filter(({ id }) => id !== me.id) }),
+    // A ficha de um jogador, aberta pelo Mestre, só acompanha.
+    canPlay: (spending) =>
+      (live.kind === 'jogador' || me.own) && canPlayCard(tracker, me.id, spending),
     active: phase === 'combate' && activeId === me.id,
     who: who ?? 'Mestre',
     turn: me.turn,

@@ -1,0 +1,51 @@
+/* Vale em qualquer folha: usa a letra, a cor e os campos dela. */
+.aliados {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+
+  > article {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid color-mix(in srgb, currentcolor 28%, transparent);
+    border-radius: 6px;
+  }
+  > article[data-longe='true'] {
+    opacity: 0.62;
+  }
+  .linha {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .linha > :first-child {
+    flex: 1;
+    min-width: 0;
+  }
+  input,
+  select,
+  textarea {
+    width: 100%;
+    min-height: 38px;
+  }
+  article :is(input, select, textarea) {
+    padding-inline: 8px;
+    border: 1px solid color-mix(in srgb, currentcolor 28%, transparent);
+    border-radius: 4px;
+  }
+  textarea {
+    resize: vertical;
+  }
+  .conta {
+    display: flex;
+    align-items: center;
+    flex: none;
+  }
+  .conta b {
+    min-width: 2.2em;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+}

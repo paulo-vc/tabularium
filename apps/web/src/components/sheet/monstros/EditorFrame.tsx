@@ -6,6 +6,8 @@ import { cn } from '@/lib/utils';
 import { CreatureSheet } from './CreatureSheet';
 import { copyImage, copyText, saveCreatures, saveImage } from './files';
 import { Glyph } from './parts';
+import { joinPerson, splitPerson } from './person';
+import { PersonEditor } from './PersonParts';
 import type { MonsterSystem, Version } from './system';
 import { useCreatureDraft } from './use-creature-draft';
 
@@ -17,6 +19,7 @@ export function EditorFrame({
   onUndo,
   onBack,
   onEncounter,
+  onFight,
   onCopy,
   onRemove,
 }: {
@@ -27,11 +30,15 @@ export function EditorFrame({
   onUndo: (undo: (() => void) | undefined) => void;
   onBack: () => void;
   onEncounter: () => void;
+  /** Põe na iniciativa. Só com a sessão aberta. */
+  onFight?: ((creature: Creature) => void) | undefined;
   onCopy: (creature: Creature, version: Version) => void;
   onRemove: () => void;
 }) {
   const draft = useCreatureDraft(campaignId, start, system.template);
   const { creature, undo } = draft;
+  const { people } = system;
+  const { person, rest } = people ? splitPerson(creature) : { person: null, rest: creature };
   // No celular cabe um de cada vez: a ficha ou os campos.
   const [writing, setWriting] = useState(false);
   const sheet = useRef<HTMLElement>(null);
@@ -70,6 +77,15 @@ export function EditorFrame({
         <button type="button" className="b" onClick={() => void draft.save().then(onEncounter)}>
           <Glyph name="espadas" size={18} /> Ao encontro
         </button>
+        {onFight && (
+          <button
+            type="button"
+            className="b"
+            onClick={() => void draft.save().then(() => onFight(creature))}
+          >
+            <Glyph name="espadas" size={18} /> Pôr no combate
+          </button>
+        )}
         <button
           type="button"
           className={cn('b', writing && 'max-lg:hidden!')}
@@ -86,8 +102,8 @@ export function EditorFrame({
       <div className="grid items-start gap-6 lg:grid-cols-2">
         <div className={cn('grid gap-5', !writing && 'max-lg:hidden')}>
           <system.Editor
-            creature={creature}
-            onChange={draft.change}
+            creature={rest}
+            onChange={(next, key) => draft.change(joinPerson(next, person), key)}
             say={(text) => toast(text, { description: 'A seta de Desfazer traz os de antes.' })}
             extra={
               system.adjust && (
@@ -102,6 +118,13 @@ export function EditorFrame({
               )
             }
           />
+          {people && (
+            <PersonEditor
+              people={people}
+              person={person}
+              onChange={(next, key) => draft.change(joinPerson(rest, next), key)}
+            />
+          )}
         </div>
         <div className={cn('grid gap-3 lg:sticky lg:top-[64px]', writing && 'max-lg:hidden')}>
           <CreatureSheet

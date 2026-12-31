@@ -1,0 +1,4443 @@
+{
+  "id": "delta-verde-fan",
+  "version": "1.0.0",
+  "name": "Delta Verde (fã)",
+  "description": "Ficha de fãs, grátis, para a nossa mesa de horror e conspiração, com regras de 1d100: seis épocas prontas, profissões, laços, motivações, Sanidade com ponto de ruptura, letalidade, quadro de investigação e a mesa do Mestre. Os textos são resumos com palavras próprias, sem trechos dos livros. Para jogar, você precisa do livro.\n\nUso particular: esta ficha não tem ligação com a editora do jogo, a Delta Green Partnership, nem foi licenciada ou aprovada por ela. Delta Green é marca e direito dela. A política dela para material de fã não permite publicar aplicativos nem material feito com IA: não publique nem cobre por esta ficha.\n\nOs desenhos das barras e dos atributos foram feitos com IA por Oliver. Ícones de game-icons.net, de Lorc, Delapouite e outros, sob CC BY 3.0, com a cor mudada.\n\nAviso: terror, violência e perda de sanidade.",
+  "author": "Oliver",
+  "accent": "verde",
+  "headingFont": "maquina",
+  "style": "sombrio",
+  "lowerIsBetter": true,
+  "license": "Conteúdo de fãs, não oficial, só para uso particular",
+  "language": "pt-BR",
+  "tags": ["terror", "investigação", "conspiração", "fã"],
+  "source": "community",
+  "checkDice": "1d100",
+  "minAppVersion": "1.5.0",
+  "codex": [
+    {
+      "id": "regras-teste",
+      "title": "Teste",
+      "category": "Regras",
+      "body": "Role 1d100. Igual ou menor que a perícia, passou. Com atributo, use o valor vezes 5. Quem tem perícia alta e tempo não precisa rolar."
+    },
+    {
+      "id": "regras-cinco-niveis",
+      "title": "Cinco níveis",
+      "category": "Regras",
+      "body": "De 96 a 100 é falha crítica. Até a metade do valor é sucesso bom, e de 01 a 05 é extremo, que dobra o dano. Quem preferir o crítico do livro, com dados iguais, liga logo acima."
+    },
+    {
+      "id": "regras-situacao",
+      "title": "Situação",
+      "category": "Regras",
+      "body": "Ajuda ou atrapalha em passos de 20, até 40."
+    },
+    {
+      "id": "regras-falhou-marca",
+      "title": "Falhou? Marca",
+      "category": "Regras",
+      "body": "Perícia que falhou ganha uma marca. No fim da sessão, cada marca vale +1."
+    },
+    {
+      "id": "regras-letalidade",
+      "title": "Letalidade",
+      "category": "Regras",
+      "body": "Arma com letalidade rola 1d100: igual ou menor, o alvo morre. Se não, soma os dois dados e isso é o dano. 0 vale 10."
+    },
+    {
+      "id": "regras-vida",
+      "title": "Vida",
+      "category": "Regras",
+      "body": "Com 2 ou menos você desmaia. Com 0, morre."
+    },
+    {
+      "id": "regras-vontade",
+      "title": "Vontade",
+      "category": "Regras",
+      "body": "Com 2 ou menos, −20 em tudo. Com 0, você desaba. Uma noite boa devolve 1d6."
+    },
+    {
+      "id": "regras-sanidade",
+      "title": "Sanidade",
+      "category": "Regras",
+      "body": "Perder 5 ou mais de uma vez traz uma crise: fugir, lutar ou ceder. Chegar ao ponto de ruptura traz um transtorno, e o ponto desce."
+    },
+    {
+      "id": "regras-descontar-em-alguem",
+      "title": "Descontar em alguém",
+      "category": "Regras",
+      "body": "Gaste 1d4 de Vontade: a perda de Sanidade cai esse tanto, e um laço seu cai o mesmo."
+    },
+    {
+      "id": "regras-adaptacao",
+      "title": "Adaptação",
+      "category": "Regras",
+      "body": "Três sustos do mesmo tipo sem crise e você se acostuma. Na violência, o CAR e os laços caem 1d6. No desamparo, o POD cai 1d6. Dali em diante, esse tipo passa sozinho."
+    },
+    {
+      "id": "regras-mirar-e-cobrir",
+      "title": "Mirar e cobrir",
+      "category": "Regras",
+      "body": "Gaste o turno mirando: +20. Cobertura absorve parte do dano."
+    },
+    {
+      "id": "crises",
+      "title": "Crises",
+      "category": "Sanidade",
+      "body": "- **Fugir.** Corre para longe, sem pensar em ninguém, até cansar ou achar abrigo.\n- **Lutar.** Ataca o que causou aquilo até um dos dois cair.\n- **Ceder.** Desliga: fica parado, mudo ou desmaia."
+    },
+    {
+      "id": "transtornos-violencia",
+      "title": "Transtornos: Violência",
+      "category": "Sanidade",
+      "body": "- **Estresse pós-traumático.** Gatilho: Um som, cheiro ou lugar parecido Efeito: Revive a cena como se fosse agora.\n- **Vício.** Gatilho: Tensão, tédio ou a substância por perto Efeito: Precisa dela para funcionar.\n- **Depressão.** Gatilho: Fracasso, silêncio, volta para casa Efeito: Nada vale o esforço, nem fugir.\n- **Explosões de raiva.** Gatilho: Ser contrariado ou encurralado Efeito: Bate primeiro e entende depois."
+    },
+    {
+      "id": "transtornos-desamparo",
+      "title": "Transtornos: Desamparo",
+      "category": "Sanidade",
+      "body": "- **Ansiedade.** Gatilho: Esperar sem poder agir Efeito: Mão treme, ar falta, decisão trava.\n- **Vício.** Gatilho: Tensão, tédio ou a substância por perto Efeito: Precisa dela para funcionar.\n- **Depressão.** Gatilho: Fracasso, silêncio, volta para casa Efeito: Nada vale o esforço, nem fugir.\n- **Fuga dissociativa.** Gatilho: Não ter saída Efeito: Vai embora e acorda em outro lugar.\n- **Compulsão.** Gatilho: Sair da rotina Efeito: Repete o ritual antes de seguir.\n- **Síndrome do pânico.** Gatilho: Lugar fechado ou multidão Efeito: O corpo acha que vai morrer."
+    },
+    {
+      "id": "transtornos-antinatural",
+      "title": "Transtornos: Antinatural",
+      "category": "Sanidade",
+      "body": "- **Amnésia.** Gatilho: Alguém citar a operação Efeito: Falta um pedaço. O mestre sabe qual.\n- **Despersonalização.** Gatilho: Espelho, foto, o próprio nome Efeito: Assiste a si mesmo de fora.\n- **Vício.** Gatilho: Tensão, tédio ou a substância por perto Efeito: Precisa dela para funcionar.\n- **Insônia.** Gatilho: Noite Efeito: Descansar não devolve Vontade.\n- **Obsessão.** Gatilho: Uma pista solta Efeito: Larga tudo para seguir aquilo.\n- **Paranoia.** Gatilho: Segredo, ordem estranha, carro repetido Efeito: Desconfia da própria célula.\n- **Transtorno alimentar.**\n- **Fobia.** Gatilho: A causa do medo por perto Efeito: Foge ou trava."
+    }
+  ],
+  "fields": [
+    {
+      "id": "jogador",
+      "key": "jogador",
+      "label": "Jogador",
+      "type": "text"
+    },
+    {
+      "id": "codinome",
+      "key": "codinome",
+      "label": "Codinome",
+      "type": "text"
+    },
+    {
+      "id": "profissao",
+      "key": "profissao",
+      "label": "Profissão",
+      "type": "text"
+    },
+    {
+      "id": "empregador",
+      "key": "empregador",
+      "label": "Para quem trabalha",
+      "type": "text"
+    },
+    {
+      "id": "epoca",
+      "key": "epoca",
+      "label": "Época",
+      "type": "text"
+    },
+    {
+      "id": "for",
+      "key": "for",
+      "label": "Força (FOR)",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "max": 99,
+      "default": 12
+    },
+    {
+      "id": "con",
+      "key": "con",
+      "label": "Constituição (CON)",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "max": 99,
+      "default": 12
+    },
+    {
+      "id": "des",
+      "key": "des",
+      "label": "Destreza (DES)",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "max": 99,
+      "default": 12
+    },
+    {
+      "id": "int",
+      "key": "int",
+      "label": "Inteligência (INT)",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "max": 99,
+      "default": 12
+    },
+    {
+      "id": "pod",
+      "key": "pod",
+      "label": "Poder (POD)",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "max": 99,
+      "default": 12
+    },
+    {
+      "id": "car",
+      "key": "car",
+      "label": "Carisma (CAR)",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "max": 99,
+      "default": 12
+    },
+    {
+      "id": "pv",
+      "key": "pv",
+      "label": "Vida",
+      "type": "resource",
+      "default": 12,
+      "color": "vermelho"
+    },
+    {
+      "id": "von",
+      "key": "von",
+      "label": "Vontade",
+      "type": "resource",
+      "default": 12,
+      "color": "cobalto"
+    },
+    {
+      "id": "san",
+      "key": "san",
+      "label": "Sanidade",
+      "type": "resource",
+      "default": 60,
+      "color": "violeta"
+    },
+    {
+      "id": "ruptura",
+      "key": "ruptura",
+      "label": "Ponto de ruptura",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "max": 99,
+      "default": 48
+    },
+    {
+      "id": "dano_extra",
+      "key": "dano_extra",
+      "label": "Dano extra",
+      "type": "text"
+    },
+    {
+      "id": "busca",
+      "key": "busca",
+      "label": "Busca",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "max": 999,
+      "default": 20
+    },
+    {
+      "id": "alerta",
+      "key": "alerta",
+      "label": "Alerta",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "max": 999,
+      "default": 20
+    },
+    {
+      "id": "ler_pessoas",
+      "key": "ler_pessoas",
+      "label": "Ler Pessoas",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "max": 999,
+      "default": 10
+    },
+    {
+      "id": "furtividade",
+      "key": "furtividade",
+      "label": "Furtividade",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "max": 999,
+      "default": 10
+    },
+    {
+      "id": "esquiva",
+      "key": "esquiva",
+      "label": "Esquiva",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "max": 999,
+      "default": 30
+    },
+    {
+      "id": "notas",
+      "key": "anotacoes",
+      "label": "Anotações",
+      "type": "longtext"
+    },
+    {
+      "id": "folha",
+      "key": "folha",
+      "label": "Dados da folha",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_2",
+      "key": "folha_2",
+      "label": "Dados da folha, parte 2",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_3",
+      "key": "folha_3",
+      "label": "Dados da folha, parte 3",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_4",
+      "key": "folha_4",
+      "label": "Dados da folha, parte 4",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_5",
+      "key": "folha_5",
+      "label": "Dados da folha, parte 5",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_6",
+      "key": "folha_6",
+      "label": "Dados da folha, parte 6",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_7",
+      "key": "folha_7",
+      "label": "Dados da folha, parte 7",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_8",
+      "key": "folha_8",
+      "label": "Dados da folha, parte 8",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_9",
+      "key": "folha_9",
+      "label": "Dados da folha, parte 9",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_10",
+      "key": "folha_10",
+      "label": "Dados da folha, parte 10",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_11",
+      "key": "folha_11",
+      "label": "Dados da folha, parte 11",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_12",
+      "key": "folha_12",
+      "label": "Dados da folha, parte 12",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_13",
+      "key": "folha_13",
+      "label": "Dados da folha, parte 13",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_14",
+      "key": "folha_14",
+      "label": "Dados da folha, parte 14",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_15",
+      "key": "folha_15",
+      "label": "Dados da folha, parte 15",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_16",
+      "key": "folha_16",
+      "label": "Dados da folha, parte 16",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_17",
+      "key": "folha_17",
+      "label": "Dados da folha, parte 17",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_18",
+      "key": "folha_18",
+      "label": "Dados da folha, parte 18",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_19",
+      "key": "folha_19",
+      "label": "Dados da folha, parte 19",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_20",
+      "key": "folha_20",
+      "label": "Dados da folha, parte 20",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_21",
+      "key": "folha_21",
+      "label": "Dados da folha, parte 21",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_22",
+      "key": "folha_22",
+      "label": "Dados da folha, parte 22",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_23",
+      "key": "folha_23",
+      "label": "Dados da folha, parte 23",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_24",
+      "key": "folha_24",
+      "label": "Dados da folha, parte 24",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_25",
+      "key": "folha_25",
+      "label": "Dados da folha, parte 25",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_26",
+      "key": "folha_26",
+      "label": "Dados da folha, parte 26",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_27",
+      "key": "folha_27",
+      "label": "Dados da folha, parte 27",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_28",
+      "key": "folha_28",
+      "label": "Dados da folha, parte 28",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_29",
+      "key": "folha_29",
+      "label": "Dados da folha, parte 29",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_30",
+      "key": "folha_30",
+      "label": "Dados da folha, parte 30",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    }
+  ],
+  "layouts": {
+    "full": [
+      {
+        "kind": "section",
+        "title": "Atributos",
+        "columns": 3,
+        "display": "compacto",
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "for"
+          },
+          {
+            "kind": "field",
+            "fieldId": "con"
+          },
+          {
+            "kind": "field",
+            "fieldId": "des"
+          },
+          {
+            "kind": "field",
+            "fieldId": "int"
+          },
+          {
+            "kind": "field",
+            "fieldId": "pod"
+          },
+          {
+            "kind": "field",
+            "fieldId": "car"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Vida e mente",
+        "columns": 3,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "pv"
+          },
+          {
+            "kind": "field",
+            "fieldId": "von"
+          },
+          {
+            "kind": "field",
+            "fieldId": "san"
+          },
+          {
+            "kind": "field",
+            "fieldId": "ruptura"
+          },
+          {
+            "kind": "field",
+            "fieldId": "dano_extra"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Quem é",
+        "columns": 3,
+        "tab": "Ficha",
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "jogador"
+          },
+          {
+            "kind": "field",
+            "fieldId": "codinome"
+          },
+          {
+            "kind": "field",
+            "fieldId": "profissao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "empregador"
+          },
+          {
+            "kind": "field",
+            "fieldId": "epoca"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Perícias que o Mestre pede",
+        "columns": 3,
+        "tab": "Ficha",
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "busca"
+          },
+          {
+            "kind": "field",
+            "fieldId": "alerta"
+          },
+          {
+            "kind": "field",
+            "fieldId": "ler_pessoas"
+          },
+          {
+            "kind": "field",
+            "fieldId": "furtividade"
+          },
+          {
+            "kind": "field",
+            "fieldId": "esquiva"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Anotações",
+        "columns": 1,
+        "tab": "Anotações",
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "notas"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Guardado pela folha",
+        "columns": 1,
+        "tab": "Anotações",
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "folha"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_2"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_3"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_4"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_5"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_6"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_7"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_8"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_9"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_10"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_11"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_12"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_13"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_14"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_15"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_16"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_17"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_18"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_19"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_20"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_21"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_22"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_23"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_24"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_25"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_26"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_27"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_28"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_29"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_30"
+          }
+        ]
+      }
+    ],
+    "gmSummary": ["pv", "von", "san", "ruptura"],
+    "side": ["Atributos", "Vida e mente"]
+  },
+  "creatureStats": [
+    "FOR",
+    "CON",
+    "DES",
+    "INT",
+    "POD",
+    "Movimento",
+    "Armadura",
+    "Perda de Sanidade"
+  ],
+  "bestiaryForPlayers": false,
+  "bestiary": [
+    {
+      "id": "eco-do-agente",
+      "name": "Eco do agente",
+      "kind": "Entidades",
+      "hp": 16,
+      "initiative": "12",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "0"
+        },
+        {
+          "label": "CON",
+          "value": "0"
+        },
+        {
+          "label": "DES",
+          "value": "12"
+        },
+        {
+          "label": "INT",
+          "value": "13"
+        },
+        {
+          "label": "POD",
+          "value": "16"
+        },
+        {
+          "label": "Movimento",
+          "value": "aparece"
+        },
+        {
+          "label": "Armadura",
+          "value": "0"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "1/1d8"
+        },
+        {
+          "label": "Dano extra",
+          "value": "0"
+        },
+        {
+          "label": "Persuasão",
+          "value": "70%"
+        },
+        {
+          "label": "Ler Pessoas",
+          "value": "65%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Toque frio (50%)",
+          "roll": "1d100",
+          "notes": "Tira 1d6 de Vontade. Dano 0."
+        },
+        {
+          "id": "h1",
+          "name": "Sem corpo",
+          "type": "passiva",
+          "notes": "Arma comum passa direto."
+        },
+        {
+          "id": "h2",
+          "name": "Laço",
+          "type": "passiva",
+          "notes": "Vai embora quando um agente usa um laço contra ele: o laço perde 1d4."
+        }
+      ],
+      "text": "*Pergunte o que só o morto não contaria. Ele responde certo, e isso é o erro.*\n\nTem o rosto de um colega que morreu em outra operação. Sabe a senha, sabe o apelido e pede para abrir a porta."
+    },
+    {
+      "id": "coisa-do-ralo",
+      "name": "Coisa do ralo",
+      "kind": "Mito",
+      "hp": 17,
+      "initiative": "11",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "18"
+        },
+        {
+          "label": "CON",
+          "value": "16"
+        },
+        {
+          "label": "DES",
+          "value": "11"
+        },
+        {
+          "label": "INT",
+          "value": "6"
+        },
+        {
+          "label": "POD",
+          "value": "10"
+        },
+        {
+          "label": "Movimento",
+          "value": "6, pelo cano 12"
+        },
+        {
+          "label": "Armadura",
+          "value": "0"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/1d6"
+        },
+        {
+          "label": "Dano extra",
+          "value": "2"
+        },
+        {
+          "label": "Furtividade",
+          "value": "70%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Puxar (55%)",
+          "roll": "1d100",
+          "damage": "1d8+2",
+          "notes": "Agarra. FOR com −20 para sair."
+        },
+        {
+          "id": "h1",
+          "name": "Mole",
+          "type": "passiva",
+          "notes": "Passa por qualquer buraco de 5 cm. Bala causa 1 de dano."
+        }
+      ],
+      "text": "*Água fervendo e soda a empurram. Fechar o registro do prédio a prende onde estiver.*\n\nCabelo, sabão e dente. Mora no encanamento do prédio e aprendeu a cantar no chuveiro."
+    },
+    {
+      "id": "hospedeiro",
+      "name": "Hospedeiro",
+      "kind": "Gente",
+      "hp": 17,
+      "initiative": "10",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "15"
+        },
+        {
+          "label": "CON",
+          "value": "18"
+        },
+        {
+          "label": "DES",
+          "value": "10"
+        },
+        {
+          "label": "INT",
+          "value": "8"
+        },
+        {
+          "label": "POD",
+          "value": "1"
+        },
+        {
+          "label": "Movimento",
+          "value": "8"
+        },
+        {
+          "label": "Armadura",
+          "value": "0"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/1d4"
+        },
+        {
+          "label": "Dano extra",
+          "value": "1"
+        },
+        {
+          "label": "Alerta",
+          "value": "60%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Agarrar (50%)",
+          "roll": "1d100",
+          "damage": "1d4+1"
+        },
+        {
+          "id": "a2",
+          "name": "Cuspir (40%)",
+          "roll": "1d100",
+          "notes": "CON com −20 ou começa a contaminação. Dano 0."
+        },
+        {
+          "id": "h1",
+          "name": "Não sente dor",
+          "type": "passiva",
+          "notes": "Não desmaia com 2 de Vida ou menos."
+        }
+      ],
+      "text": "*Na primeira semana ainda dá para salvar, com cirurgia e isolamento. Depois, só fogo.*\n\nParece gripe. Depois ele para de piscar, começa a guardar água e fala no plural."
+    },
+    {
+      "id": "homem-do-terno-cinza",
+      "name": "Homem do terno cinza",
+      "kind": "Gente",
+      "hp": 12,
+      "initiative": "12",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "11"
+        },
+        {
+          "label": "CON",
+          "value": "12"
+        },
+        {
+          "label": "DES",
+          "value": "12"
+        },
+        {
+          "label": "INT",
+          "value": "16"
+        },
+        {
+          "label": "POD",
+          "value": "16"
+        },
+        {
+          "label": "Movimento",
+          "value": "8"
+        },
+        {
+          "label": "Armadura",
+          "value": "3"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/0"
+        },
+        {
+          "label": "Dano extra",
+          "value": "0"
+        },
+        {
+          "label": "Persuasão",
+          "value": "70%"
+        },
+        {
+          "label": "Ler Pessoas",
+          "value": "60%"
+        },
+        {
+          "label": "Burocracia",
+          "value": "80%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Pistola (55%)",
+          "roll": "1d100",
+          "damage": "1d10"
+        },
+        {
+          "id": "a2",
+          "name": "Soco (50%)",
+          "roll": "1d100",
+          "damage": "1d4"
+        },
+        {
+          "id": "h1",
+          "name": "Apoio",
+          "type": "passiva",
+          "notes": "Mais quatro como ele chegam em 1d6 minutos."
+        }
+      ],
+      "text": "*Tem chefe, orçamento e medo de aparecer. Ofereça um culpado ou uma saída limpa.*\n\nChega antes da imprensa, com crachá de um órgão que existe. Quer a caixa, os nomes e o silêncio.\n\n**Armadura:** colete leve"
+    },
+    {
+      "id": "a-sala-a-mais",
+      "name": "A sala a mais",
+      "kind": "Entidades",
+      "hp": 25,
+      "initiative": "1",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "0"
+        },
+        {
+          "label": "CON",
+          "value": "0"
+        },
+        {
+          "label": "DES",
+          "value": "1"
+        },
+        {
+          "label": "INT",
+          "value": "10"
+        },
+        {
+          "label": "POD",
+          "value": "25"
+        },
+        {
+          "label": "Movimento",
+          "value": "não se move"
+        },
+        {
+          "label": "Armadura",
+          "value": "0"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "1/1d10"
+        },
+        {
+          "label": "Dano extra",
+          "value": "0"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Fechar a porta (65%)",
+          "roll": "1d100",
+          "notes": "Quem está dentro perde 1d6 horas e 1d4 de Sanidade. Dano 0."
+        },
+        {
+          "id": "h1",
+          "name": "Imóvel",
+          "type": "passiva",
+          "notes": "Bala e marreta não fazem nada. Demolir o prédio só muda o endereço dela."
+        }
+      ],
+      "text": "*Entrou? Saia andando de costas e sem conferir o relógio. Não dá para destruir, só emparedar.*\n\nA planta tem seis portas. O corredor tem sete. Lá dentro é sempre o horário em que você entrou."
+    },
+    {
+      "id": "cao-que-voltou",
+      "name": "Cão que voltou",
+      "kind": "Bichos",
+      "hp": 13,
+      "initiative": "14",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "12"
+        },
+        {
+          "label": "CON",
+          "value": "14"
+        },
+        {
+          "label": "DES",
+          "value": "14"
+        },
+        {
+          "label": "INT",
+          "value": "5"
+        },
+        {
+          "label": "POD",
+          "value": "8"
+        },
+        {
+          "label": "Movimento",
+          "value": "12"
+        },
+        {
+          "label": "Armadura",
+          "value": "0"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/1d4"
+        },
+        {
+          "label": "Dano extra",
+          "value": "0"
+        },
+        {
+          "label": "Furtividade",
+          "value": "60%"
+        },
+        {
+          "label": "Alerta",
+          "value": "75%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Mordida (55%)",
+          "roll": "1d100",
+          "damage": "1d8"
+        },
+        {
+          "id": "h1",
+          "name": "Retorna",
+          "type": "passiva",
+          "notes": "Se morrer, está no portão no dia seguinte. Queimar a coleira resolve."
+        }
+      ],
+      "text": "*Outros cães atravessam a rua para não passar perto. O dono vai defendê-lo.*\n\nO cachorro da família sumiu em março. Voltou limpo, sem cheiro e sem sombra na câmera."
+    },
+    {
+      "id": "abissal",
+      "name": "Abissal",
+      "kind": "Mito",
+      "hp": 13,
+      "initiative": "10",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "14"
+        },
+        {
+          "label": "CON",
+          "value": "11"
+        },
+        {
+          "label": "DES",
+          "value": "10"
+        },
+        {
+          "label": "INT",
+          "value": "13"
+        },
+        {
+          "label": "POD",
+          "value": "10"
+        },
+        {
+          "label": "Movimento",
+          "value": "8, nada 10"
+        },
+        {
+          "label": "Armadura",
+          "value": "1"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/1d6"
+        },
+        {
+          "label": "Dano extra",
+          "value": "1"
+        },
+        {
+          "label": "Furtividade",
+          "value": "45%"
+        },
+        {
+          "label": "Alerta",
+          "value": "50%"
+        },
+        {
+          "label": "Natação",
+          "value": "90%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Garras (45%)",
+          "roll": "1d100",
+          "damage": "1d6+1"
+        },
+        {
+          "id": "a2",
+          "name": "Arpão (40%)",
+          "roll": "1d100",
+          "damage": "1d8+1"
+        },
+        {
+          "id": "h1",
+          "name": "Respira água e ar",
+          "type": "passiva",
+          "notes": "Não se afoga nem precisa de pressa embaixo d’água."
+        }
+      ],
+      "text": "*Fora d’água por muito tempo enfraquece. Cobra dívida: quem achar o contrato da vila tem com o que negociar.*\n\nHomem que não é, com olho de peixe e pescoço que abre. Vive séculos se ninguém o matar, e faz acordo com vila de pescador pobre.\n\n**Armadura:** pele e escama"
+    },
+    {
+      "id": "hibrido-de-abissal",
+      "name": "Híbrido de abissal",
+      "kind": "Mito",
+      "hp": 11,
+      "initiative": "10",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "11"
+        },
+        {
+          "label": "CON",
+          "value": "11"
+        },
+        {
+          "label": "DES",
+          "value": "10"
+        },
+        {
+          "label": "INT",
+          "value": "11"
+        },
+        {
+          "label": "POD",
+          "value": "10"
+        },
+        {
+          "label": "Movimento",
+          "value": "7"
+        },
+        {
+          "label": "Armadura",
+          "value": "0"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/1d3"
+        },
+        {
+          "label": "Dano extra",
+          "value": "0"
+        },
+        {
+          "label": "Furtividade",
+          "value": "40%"
+        },
+        {
+          "label": "Natação",
+          "value": "60%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Soco (40%)",
+          "roll": "1d100",
+          "damage": "1d3"
+        },
+        {
+          "id": "a2",
+          "name": "Faca de limpar peixe (40%)",
+          "roll": "1d100",
+          "damage": "1d4+2"
+        }
+      ],
+      "text": "*Ainda é gente. Nome, retrato de antes e a promessa de contar a verdade podem trazê-lo para o seu lado.*\n\nMorador antigo da vila. Pisca pouco, anda curvado e muda um pouco a cada ano."
+    },
+    {
+      "id": "fungo-de-yuggoth",
+      "name": "Fungo de Yuggoth",
+      "kind": "Mito",
+      "hp": 11,
+      "initiative": "14",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "10"
+        },
+        {
+          "label": "CON",
+          "value": "11"
+        },
+        {
+          "label": "DES",
+          "value": "14"
+        },
+        {
+          "label": "INT",
+          "value": "13"
+        },
+        {
+          "label": "POD",
+          "value": "13"
+        },
+        {
+          "label": "Movimento",
+          "value": "7, voa 13"
+        },
+        {
+          "label": "Armadura",
+          "value": "0"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/1d6"
+        },
+        {
+          "label": "Dano extra",
+          "value": "0"
+        },
+        {
+          "label": "Ciência",
+          "value": "60%"
+        },
+        {
+          "label": "Furtividade",
+          "value": "60%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Pinças (45%)",
+          "roll": "1d100",
+          "damage": "1d6",
+          "notes": "No crítico, agarra e levanta voo com o alvo."
+        },
+        {
+          "id": "a2",
+          "name": "Aparelho elétrico (35%)",
+          "roll": "1d100",
+          "damage": "1d10",
+          "notes": "Alcance de 20 m. CON com −20 ou desmaia."
+        },
+        {
+          "id": "h1",
+          "name": "Corpo de fungo",
+          "type": "passiva",
+          "notes": "Arma que perfura causa só o dano mínimo."
+        },
+        {
+          "id": "h2",
+          "name": "Cilindro",
+          "type": "passiva",
+          "notes": "Com tempo e paz, separa um cérebro do corpo e o mantém falando."
+        }
+      ],
+      "text": "*Não aparece em fotografia, e detesta cachorro. Quem perturba a mineração o obriga a negociar.*\n\nCrustáceo rosado com asas de membrana e um bolo de antenas no lugar da cabeça. Fala zumbindo e vem pela mina."
+    },
+    {
+      "id": "shoggoth",
+      "name": "Shoggoth",
+      "kind": "Mito",
+      "hp": 69,
+      "initiative": "3",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "74"
+        },
+        {
+          "label": "CON",
+          "value": "63"
+        },
+        {
+          "label": "DES",
+          "value": "3"
+        },
+        {
+          "label": "INT",
+          "value": "7"
+        },
+        {
+          "label": "POD",
+          "value": "10"
+        },
+        {
+          "label": "Movimento",
+          "value": "10"
+        },
+        {
+          "label": "Armadura",
+          "value": "0"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "1d6/1d20"
+        },
+        {
+          "label": "Dano extra",
+          "value": "4"
+        },
+        {
+          "label": "Alerta",
+          "value": "60%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Esmagar (70%)",
+          "roll": "1d100",
+          "damage": "4d6+4",
+          "notes": "Letalidade 20%. Pega todos em 3 m. FOR com −40 para se soltar."
+        },
+        {
+          "id": "h1",
+          "name": "Regenera",
+          "type": "passiva",
+          "notes": "Recupera 2 de Vida por rodada."
+        },
+        {
+          "id": "h2",
+          "name": "Quase imune",
+          "type": "passiva",
+          "notes": "Fogo e eletricidade causam metade. Arma comum causa 1 de dano."
+        }
+      ],
+      "text": "*Não lute. Porta estreita não segura, mas fogo e eletricidade o fazem recuar. A ordem certa na língua dos antigos o para por uma rodada.*\n\nMassa preta que faz olho e boca conforme precisa. Foi escravo, aprendeu a imitar os donos e ainda repete a voz deles."
+    },
+    {
+      "id": "carnical",
+      "name": "Carniçal",
+      "kind": "Mito",
+      "hp": 15,
+      "initiative": "13",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "16"
+        },
+        {
+          "label": "CON",
+          "value": "13"
+        },
+        {
+          "label": "DES",
+          "value": "13"
+        },
+        {
+          "label": "INT",
+          "value": "13"
+        },
+        {
+          "label": "POD",
+          "value": "13"
+        },
+        {
+          "label": "Movimento",
+          "value": "9"
+        },
+        {
+          "label": "Armadura",
+          "value": "0"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/1d6"
+        },
+        {
+          "label": "Dano extra",
+          "value": "1"
+        },
+        {
+          "label": "Furtividade",
+          "value": "70%"
+        },
+        {
+          "label": "Alerta",
+          "value": "70%"
+        },
+        {
+          "label": "Atletismo",
+          "value": "85%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Garras (40%)",
+          "roll": "1d100",
+          "damage": "1d6+1"
+        },
+        {
+          "id": "a2",
+          "name": "Mordida (40%)",
+          "roll": "1d100",
+          "damage": "1d6+1",
+          "notes": "Prende e continua mordendo: 1d4 por rodada."
+        },
+        {
+          "id": "h1",
+          "name": "Couro duro",
+          "type": "passiva",
+          "notes": "Arma de fogo causa metade do dano."
+        }
+      ],
+      "text": "*Aceita troca: comida por informação. Já foi gente e às vezes lembra disso.*\n\nFocinho de cão, casco no pé, terra embaixo da unha. Ri baixinho e conhece todos os túneis do cemitério."
+    },
+    {
+      "id": "noturno-esguio",
+      "name": "Noturno esguio",
+      "kind": "Mito",
+      "hp": 11,
+      "initiative": "13",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "11"
+        },
+        {
+          "label": "CON",
+          "value": "10"
+        },
+        {
+          "label": "DES",
+          "value": "13"
+        },
+        {
+          "label": "INT",
+          "value": "4"
+        },
+        {
+          "label": "POD",
+          "value": "10"
+        },
+        {
+          "label": "Movimento",
+          "value": "6, voa 12"
+        },
+        {
+          "label": "Armadura",
+          "value": "2"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/1d6"
+        },
+        {
+          "label": "Dano extra",
+          "value": "0"
+        },
+        {
+          "label": "Furtividade",
+          "value": "90%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Agarrar (55%)",
+          "roll": "1d100",
+          "notes": "FOR contra 55 para se soltar. Dano 0."
+        },
+        {
+          "id": "a2",
+          "name": "Cócegas (90%)",
+          "roll": "1d100",
+          "notes": "Só em quem está agarrado: perde a próxima ação. Dano 0."
+        }
+      ],
+      "text": "*Teme luz forte e obedece a quem souber o sinal de um velho deus do abismo.*\n\nPreto, liso, com chifres e nenhum rosto. Não faz som. Carrega as pessoas e faz cócegas até elas pararem de lutar.\n\n**Armadura:** pele lisa"
+    },
+    {
+      "id": "coisa-ancestral",
+      "name": "Coisa ancestral",
+      "kind": "Mito",
+      "hp": 26,
+      "initiative": "14",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "29"
+        },
+        {
+          "label": "CON",
+          "value": "22"
+        },
+        {
+          "label": "DES",
+          "value": "14"
+        },
+        {
+          "label": "INT",
+          "value": "18"
+        },
+        {
+          "label": "POD",
+          "value": "13"
+        },
+        {
+          "label": "Movimento",
+          "value": "8, voa 10"
+        },
+        {
+          "label": "Armadura",
+          "value": "7"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/1d6"
+        },
+        {
+          "label": "Dano extra",
+          "value": "4"
+        },
+        {
+          "label": "Ciência",
+          "value": "80%"
+        },
+        {
+          "label": "Furtividade",
+          "value": "30%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Tentáculos (40%)",
+          "roll": "1d100",
+          "damage": "1d6+4",
+          "notes": "Agarra e aperta por rodada."
+        },
+        {
+          "id": "h1",
+          "name": "Anfíbio",
+          "type": "passiva",
+          "notes": "Vive em qualquer fundo de mar e no vácuo, hibernando."
+        }
+      ],
+      "text": "*É cientista, não monstro. Curioso, ferido e perdido. Dá para mostrar que você também pensa.*\n\nBarril com cinco lados e estrela no lugar da cabeça. Construiu cidade no gelo antes de haver gente, e agora acordou num mundo ocupado.\n\n**Armadura:** couro grosso"
+    },
+    {
+      "id": "viajante-de-yith",
+      "name": "Viajante de Yith",
+      "kind": "Mito",
+      "hp": 45,
+      "initiative": "7",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "49"
+        },
+        {
+          "label": "CON",
+          "value": "41"
+        },
+        {
+          "label": "DES",
+          "value": "7"
+        },
+        {
+          "label": "INT",
+          "value": "24"
+        },
+        {
+          "label": "POD",
+          "value": "18"
+        },
+        {
+          "label": "Movimento",
+          "value": "7"
+        },
+        {
+          "label": "Armadura",
+          "value": "8"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/1d6"
+        },
+        {
+          "label": "Dano extra",
+          "value": "4"
+        },
+        {
+          "label": "História",
+          "value": "95%"
+        },
+        {
+          "label": "Ciência",
+          "value": "90%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Pinça (40%)",
+          "roll": "1d100",
+          "damage": "1d6+4"
+        },
+        {
+          "id": "a2",
+          "name": "Arma de raio (30%)",
+          "roll": "1d100",
+          "damage": "1d10+6",
+          "notes": "Alcance de 25 m."
+        },
+        {
+          "id": "h1",
+          "name": "Troca de mente",
+          "type": "passiva",
+          "notes": "POD contra POD. Se vencer, a pessoa acorda no corpo de cone, a milhões de anos daqui."
+        }
+      ],
+      "text": "*Foge do que mora embaixo da cidade dele. Falar dos ventos no porão muda o rumo da conversa.*\n\nCone enrugado de três metros com pinças. Troca de mente com gente de qualquer século para estudar o tempo.\n\n**Armadura:** pele de cone"
+    },
+    {
+      "id": "polipo-voador",
+      "name": "Pólipo voador",
+      "kind": "Mito",
+      "hp": 44,
+      "initiative": "13",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "50"
+        },
+        {
+          "label": "CON",
+          "value": "38"
+        },
+        {
+          "label": "DES",
+          "value": "13"
+        },
+        {
+          "label": "INT",
+          "value": "14"
+        },
+        {
+          "label": "POD",
+          "value": "16"
+        },
+        {
+          "label": "Movimento",
+          "value": "8, voa 12"
+        },
+        {
+          "label": "Armadura",
+          "value": "4"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "1d3/1d20"
+        },
+        {
+          "label": "Dano extra",
+          "value": "4"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Tentáculos (85%)",
+          "roll": "1d100",
+          "damage": "1d10",
+          "notes": "Atravessa armadura."
+        },
+        {
+          "id": "a2",
+          "name": "Rajada (70%)",
+          "roll": "1d100",
+          "damage": "3d6",
+          "notes": "Letalidade 15%. Alcance de 20 m, derruba."
+        },
+        {
+          "id": "h1",
+          "name": "Meio invisível",
+          "type": "passiva",
+          "notes": "Ataque contra ele leva −20."
+        }
+      ],
+      "text": "*Relâmpago fere de verdade. A tampa de pedra com o selo certo ainda segura os que sobraram.*\n\nSó parte dele aparece. O vento obedece e deixa no chão pegada de cinco dedos.\n\n**Armadura:** corpo que some"
+    },
+    {
+      "id": "cao-de-tindalos",
+      "name": "Cão de Tindalos",
+      "kind": "Mito",
+      "hp": 23,
+      "initiative": "10",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "16"
+        },
+        {
+          "label": "CON",
+          "value": "30"
+        },
+        {
+          "label": "DES",
+          "value": "10"
+        },
+        {
+          "label": "INT",
+          "value": "18"
+        },
+        {
+          "label": "POD",
+          "value": "24"
+        },
+        {
+          "label": "Movimento",
+          "value": "6, voa 40"
+        },
+        {
+          "label": "Armadura",
+          "value": "2"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "1d3/1d20"
+        },
+        {
+          "label": "Dano extra",
+          "value": "1"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Pata (90%)",
+          "roll": "1d100",
+          "damage": "1d6+1",
+          "notes": "Cobre de gosma azul: 2d6 por rodada até limpar."
+        },
+        {
+          "id": "a2",
+          "name": "Língua (90%)",
+          "roll": "1d100",
+          "notes": "Tira 1d3 de POD para sempre. Dano 0."
+        },
+        {
+          "id": "h1",
+          "name": "Pelo canto",
+          "type": "passiva",
+          "notes": "Surge de qualquer ângulo de 120 graus ou menos, com fumaça antes."
+        },
+        {
+          "id": "h2",
+          "name": "Difícil de ferir",
+          "type": "passiva",
+          "notes": "Arma comum não machuca. Regenera 4 por rodada."
+        }
+      ],
+      "text": "*Só entra por ângulo. Um cômodo sem nenhum canto, tudo arredondado com gesso, o deixa do lado de fora.*\n\nMagro, faminto e fora do tempo. Achou o seu cheiro no passado e vem vindo desde então.\n\n**Armadura:** pele"
+    },
+    {
+      "id": "cor-que-caiu-do-ceu",
+      "name": "Cor que caiu do céu",
+      "kind": "Mito",
+      "hp": 6,
+      "initiative": "19",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "1"
+        },
+        {
+          "label": "CON",
+          "value": "10"
+        },
+        {
+          "label": "DES",
+          "value": "19"
+        },
+        {
+          "label": "INT",
+          "value": "12"
+        },
+        {
+          "label": "POD",
+          "value": "12"
+        },
+        {
+          "label": "Movimento",
+          "value": "12, voa 20"
+        },
+        {
+          "label": "Armadura",
+          "value": "0"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/1d4"
+        },
+        {
+          "label": "Dano extra",
+          "value": "-2"
+        },
+        {
+          "label": "Furtividade",
+          "value": "80%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Sugar a vida (70%)",
+          "roll": "1d100",
+          "damage": "1d6",
+          "notes": "O alvo perde 1d6 de FOR, CON, POD e APA junto."
+        },
+        {
+          "id": "h1",
+          "name": "Sem corpo",
+          "type": "passiva",
+          "notes": "Arma não funciona."
+        },
+        {
+          "id": "h2",
+          "name": "Enfraquecer a vontade",
+          "type": "passiva",
+          "notes": "POD contra POD. Quem perde não consegue ir embora do lugar."
+        }
+      ],
+      "text": "*Ímã forte a prende. Ela não quer ficar: precisa comer para ir embora. Tirar todos dali a deixa fraca.*\n\nUma cor sem nome que mora no poço. A fruta cresce linda, sem gosto, e a família vai ficando cinza."
+    },
+    {
+      "id": "gug",
+      "name": "Gug",
+      "kind": "Mito",
+      "hp": 61,
+      "initiative": "9",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "66"
+        },
+        {
+          "label": "CON",
+          "value": "56"
+        },
+        {
+          "label": "DES",
+          "value": "9"
+        },
+        {
+          "label": "INT",
+          "value": "11"
+        },
+        {
+          "label": "POD",
+          "value": "10"
+        },
+        {
+          "label": "Movimento",
+          "value": "10"
+        },
+        {
+          "label": "Armadura",
+          "value": "8"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/1d10"
+        },
+        {
+          "label": "Dano extra",
+          "value": "4"
+        },
+        {
+          "label": "Alerta",
+          "value": "30%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Patas (40%)",
+          "roll": "1d100",
+          "damage": "4d6+4",
+          "notes": "Letalidade 20%. Até quatro golpes."
+        },
+        {
+          "id": "a2",
+          "name": "Mordida (60%)",
+          "roll": "1d100",
+          "damage": "1d10"
+        }
+      ],
+      "text": "*Tem pavor de carniçal e dorme pesado depois de comer.*\n\nGigante peludo com a boca de pé, de alto a baixo, e braço que se divide em dois. Vive no mundo dos sonhos, embaixo de uma torre.\n\n**Armadura:** pelo e osso"
+    },
+    {
+      "id": "besta-lunar",
+      "name": "Besta lunar",
+      "kind": "Mito",
+      "hp": 16,
+      "initiative": "9",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "18"
+        },
+        {
+          "label": "CON",
+          "value": "13"
+        },
+        {
+          "label": "DES",
+          "value": "9"
+        },
+        {
+          "label": "INT",
+          "value": "14"
+        },
+        {
+          "label": "POD",
+          "value": "11"
+        },
+        {
+          "label": "Movimento",
+          "value": "7"
+        },
+        {
+          "label": "Armadura",
+          "value": "0"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/1d8"
+        },
+        {
+          "label": "Dano extra",
+          "value": "2"
+        },
+        {
+          "label": "Medicina",
+          "value": "60%"
+        },
+        {
+          "label": "Furtividade",
+          "value": "30%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Lança (40%)",
+          "roll": "1d100",
+          "damage": "1d8+1+2"
+        },
+        {
+          "id": "h1",
+          "name": "Corpo mole",
+          "type": "passiva",
+          "notes": "Arma de fogo causa dano mínimo."
+        }
+      ],
+      "text": "*O rubi é a coleira. Jogue o rubi fora antes de dormir.*\n\nSapo pálido sem olhos, com um tufo de tentáculo rosa no focinho. Navega em galera preta e compra gente com rubi."
+    },
+    {
+      "id": "verme-gigante-dos-sonhos",
+      "name": "Verme gigante dos sonhos",
+      "kind": "Mito",
+      "hp": 140,
+      "initiative": "1",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "150"
+        },
+        {
+          "label": "CON",
+          "value": "130"
+        },
+        {
+          "label": "DES",
+          "value": "1"
+        },
+        {
+          "label": "INT",
+          "value": "0"
+        },
+        {
+          "label": "POD",
+          "value": "30"
+        },
+        {
+          "label": "Movimento",
+          "value": "20"
+        },
+        {
+          "label": "Armadura",
+          "value": "10"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "1d4/1d20"
+        },
+        {
+          "label": "Dano extra",
+          "value": "4"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Engolir (80%)",
+          "roll": "1d100",
+          "damage": "10d6",
+          "notes": "Letalidade 50%. Quem é engolido morre em poucas rodadas."
+        }
+      ],
+      "text": "*Não persegue quem ficar imóvel sobre pedra. É terreno, não inimigo: atravesse e não pare.*\n\nNinguém viu inteiro. Ouve-se o ruído de ossos no vale e depois não se ouve mais nada.\n\n**Armadura:** gosma"
+    },
+    {
+      "id": "homem-serpente",
+      "name": "Homem-serpente",
+      "kind": "Mito",
+      "hp": 11,
+      "initiative": "13",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "11"
+        },
+        {
+          "label": "CON",
+          "value": "11"
+        },
+        {
+          "label": "DES",
+          "value": "13"
+        },
+        {
+          "label": "INT",
+          "value": "18"
+        },
+        {
+          "label": "POD",
+          "value": "13"
+        },
+        {
+          "label": "Movimento",
+          "value": "8"
+        },
+        {
+          "label": "Armadura",
+          "value": "1"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/1d6"
+        },
+        {
+          "label": "Dano extra",
+          "value": "0"
+        },
+        {
+          "label": "Ciência",
+          "value": "60%"
+        },
+        {
+          "label": "Disfarce",
+          "value": "80%"
+        },
+        {
+          "label": "Persuasão",
+          "value": "55%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Mordida (35%)",
+          "roll": "1d100",
+          "damage": "1d8",
+          "notes": "Veneno: CON com −40 ou mais 1d8."
+        },
+        {
+          "id": "a2",
+          "name": "Adaga (45%)",
+          "roll": "1d100",
+          "damage": "1d4+2"
+        },
+        {
+          "id": "h1",
+          "name": "Rosto falso",
+          "type": "passiva",
+          "notes": "Imita uma pessoa enquanto mantiver a ilusão. A sombra não acompanha."
+        }
+      ],
+      "text": "*Há uma frase que ele não consegue pronunciar. Peça para repetir e a máscara cai.*\n\nTeve império antes dos dinossauros. Hoje usa rosto emprestado, terno bom e fala com um S comprido demais.\n\n**Armadura:** escama"
+    },
+    {
+      "id": "coisa-rato",
+      "name": "Coisa-rato",
+      "kind": "Mito",
+      "hp": 5,
+      "initiative": "16",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "2"
+        },
+        {
+          "label": "CON",
+          "value": "7"
+        },
+        {
+          "label": "DES",
+          "value": "16"
+        },
+        {
+          "label": "INT",
+          "value": "11"
+        },
+        {
+          "label": "POD",
+          "value": "10"
+        },
+        {
+          "label": "Movimento",
+          "value": "9"
+        },
+        {
+          "label": "Armadura",
+          "value": "0"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/1d6"
+        },
+        {
+          "label": "Dano extra",
+          "value": "-2"
+        },
+        {
+          "label": "Furtividade",
+          "value": "85%"
+        },
+        {
+          "label": "Esquiva",
+          "value": "45%"
+        },
+        {
+          "label": "Alerta",
+          "value": "70%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Mordida (40%)",
+          "roll": "1d100",
+          "damage": "1d2",
+          "notes": "No escuro, mira o pulso."
+        }
+      ],
+      "text": "*Muito frágil, muito esperto. Queijo não pega, mas o nome que ele tinha em vida, sim.*\n\nRato com cara e mão de gente. Leva recado de bruxa e ri de dentro da parede."
+    },
+    {
+      "id": "grande-cthulhu",
+      "name": "Grande Cthulhu",
+      "kind": "Entidades",
+      "hp": 168,
+      "initiative": "21",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "175"
+        },
+        {
+          "label": "CON",
+          "value": "160"
+        },
+        {
+          "label": "DES",
+          "value": "21"
+        },
+        {
+          "label": "INT",
+          "value": "42"
+        },
+        {
+          "label": "POD",
+          "value": "42"
+        },
+        {
+          "label": "Movimento",
+          "value": "14, nada 12"
+        },
+        {
+          "label": "Armadura",
+          "value": "21"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "1d10/1d100"
+        },
+        {
+          "label": "Dano extra",
+          "value": "4"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Garra (100%)",
+          "roll": "1d100",
+          "damage": "11d6",
+          "notes": "Letalidade 55%. Pega até quatro pessoas por rodada."
+        },
+        {
+          "id": "h1",
+          "name": "Volta",
+          "type": "passiva",
+          "notes": "Chegando a 0 de Vida, vira névoa e se refaz em 1d10+10 minutos, com tudo."
+        },
+        {
+          "id": "h2",
+          "name": "Sonho",
+          "type": "passiva",
+          "notes": "Manda pesadelo a qualquer distância."
+        }
+      ],
+      "text": "*Não se vence, adia-se. As estrelas erram, a porta fecha, e um navio bem apontado já comprou alguns minutos.*\n\nDorme na cidade afundada. Quando se mexe, artistas do mundo inteiro acordam gritando o mesmo desenho.\n\n**Armadura:** corpo de outra matéria"
+    },
+    {
+      "id": "dagon",
+      "name": "Dagon",
+      "kind": "Entidades",
+      "hp": 56,
+      "initiative": "20",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "56"
+        },
+        {
+          "label": "CON",
+          "value": "55"
+        },
+        {
+          "label": "DES",
+          "value": "20"
+        },
+        {
+          "label": "INT",
+          "value": "20"
+        },
+        {
+          "label": "POD",
+          "value": "30"
+        },
+        {
+          "label": "Movimento",
+          "value": "10, nada 14"
+        },
+        {
+          "label": "Armadura",
+          "value": "6"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "1/1d10"
+        },
+        {
+          "label": "Dano extra",
+          "value": "4"
+        },
+        {
+          "label": "Natação",
+          "value": "100%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Garra (80%)",
+          "roll": "1d100",
+          "damage": "1d6+4"
+        }
+      ],
+      "text": "*O monolito importa mais que você. Ameaçar a pedra o faz hesitar.*\n\nPai dos abissais, grande como uma casa. Abraça o monolito à noite.\n\n**Armadura:** couro"
+    },
+    {
+      "id": "nyarlathotep-forma-humana",
+      "name": "Nyarlathotep, forma humana",
+      "kind": "Entidades",
+      "hp": 16,
+      "initiative": "19",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "12"
+        },
+        {
+          "label": "CON",
+          "value": "19"
+        },
+        {
+          "label": "DES",
+          "value": "19"
+        },
+        {
+          "label": "INT",
+          "value": "86"
+        },
+        {
+          "label": "POD",
+          "value": "100"
+        },
+        {
+          "label": "Movimento",
+          "value": "12"
+        },
+        {
+          "label": "Armadura",
+          "value": "0"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/0"
+        },
+        {
+          "label": "Dano extra",
+          "value": "0"
+        },
+        {
+          "label": "Todas as perícias",
+          "value": "95%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Mão no ombro (100%)",
+          "roll": "1d100",
+          "damage": "1d6"
+        },
+        {
+          "id": "h1",
+          "name": "Outra forma",
+          "type": "passiva",
+          "notes": "Morto o corpo, incha e revela uma forma monstruosa: Sanidade 1d10/1d100. Ela vai embora em uma rodada."
+        }
+      ],
+      "text": "*Acha graça em vocês. Isso é a única vantagem: enquanto diverte, ele não termina.*\n\nAlto, elegante, moreno como as pessoas de um Egito que não existiu. Vem à cidade mostrar aparelhos. Quem vê não dorme mais."
+    },
+    {
+      "id": "yog-sothoth-pela-fresta",
+      "name": "Yog-Sothoth, pela fresta",
+      "kind": "Entidades",
+      "hp": 90,
+      "initiative": "1",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "0"
+        },
+        {
+          "label": "CON",
+          "value": "180"
+        },
+        {
+          "label": "DES",
+          "value": "1"
+        },
+        {
+          "label": "INT",
+          "value": "20"
+        },
+        {
+          "label": "POD",
+          "value": "100"
+        },
+        {
+          "label": "Movimento",
+          "value": "surge"
+        },
+        {
+          "label": "Armadura",
+          "value": "0"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "1d10/1d100"
+        },
+        {
+          "label": "Dano extra",
+          "value": "0"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Tocar (100%)",
+          "roll": "1d100",
+          "damage": "1d10",
+          "notes": "Queima como ácido e atravessa armadura."
+        },
+        {
+          "id": "h1",
+          "name": "Fora de alcance",
+          "type": "passiva",
+          "notes": "Arma comum não o atinge. Só magia e fechar a passagem."
+        }
+      ],
+      "text": "*Só vem inteiro se abrirem. Feche: estrague o círculo, cale quem canta, tire o livro da mão.*\n\nBolhas de luz que se tocam e se separam. Conhece o portão, é o portão e guarda o portão."
+    },
+    {
+      "id": "cabra-negra-dos-bosques",
+      "name": "Cabra Negra dos Bosques",
+      "kind": "Entidades",
+      "hp": 108,
+      "initiative": "17",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "96"
+        },
+        {
+          "label": "CON",
+          "value": "120"
+        },
+        {
+          "label": "DES",
+          "value": "17"
+        },
+        {
+          "label": "INT",
+          "value": "20"
+        },
+        {
+          "label": "POD",
+          "value": "70"
+        },
+        {
+          "label": "Movimento",
+          "value": "15"
+        },
+        {
+          "label": "Armadura",
+          "value": "0"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "1d10/1d100"
+        },
+        {
+          "label": "Dano extra",
+          "value": "4"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Pisar (75%)",
+          "roll": "1d100",
+          "damage": "1d6+4"
+        },
+        {
+          "id": "a2",
+          "name": "Sugar (100%)",
+          "roll": "1d100",
+          "damage": "3d6",
+          "notes": "Letalidade 15%. Quem está preso perde também 3d6 de FOR."
+        }
+      ],
+      "text": "*Quem chamou tem que mandar embora. Sem quem cante, ela perde o interesse ao amanhecer.*\n\nNuvem com casco, teta e boca. A mata inteira dá cria quando ela passa."
+    },
+    {
+      "id": "corpo-seco",
+      "name": "Corpo-seco",
+      "kind": "Folclore e assombração",
+      "hp": 16,
+      "initiative": "10",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "15"
+        },
+        {
+          "label": "CON",
+          "value": "16"
+        },
+        {
+          "label": "DES",
+          "value": "10"
+        },
+        {
+          "label": "INT",
+          "value": "8"
+        },
+        {
+          "label": "POD",
+          "value": "12"
+        },
+        {
+          "label": "Movimento",
+          "value": "8"
+        },
+        {
+          "label": "Armadura",
+          "value": "2"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/1d6"
+        },
+        {
+          "label": "Dano extra",
+          "value": "1"
+        },
+        {
+          "label": "Furtividade",
+          "value": "55%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Unhas (45%)",
+          "roll": "1d100",
+          "damage": "1d6+1"
+        },
+        {
+          "id": "a2",
+          "name": "Abraço seco (35%)",
+          "roll": "1d100",
+          "damage": "1d4+1",
+          "notes": "Agarra e suga 1d6 de CON."
+        }
+      ],
+      "text": "*Precisa ser levado por alguém de coração limpo até uma gruta, sem olhar para trás.*\n\nTão ruim em vida que a terra devolveu. Anda agarrado em árvore e seca o mato por onde encosta.\n\n**Armadura:** pele de couro"
+    },
+    {
+      "id": "boitata",
+      "name": "Boitatá",
+      "kind": "Folclore e assombração",
+      "hp": 21,
+      "initiative": "15",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "24"
+        },
+        {
+          "label": "CON",
+          "value": "18"
+        },
+        {
+          "label": "DES",
+          "value": "15"
+        },
+        {
+          "label": "INT",
+          "value": "6"
+        },
+        {
+          "label": "POD",
+          "value": "16"
+        },
+        {
+          "label": "Movimento",
+          "value": "12"
+        },
+        {
+          "label": "Armadura",
+          "value": "0"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/1d8"
+        },
+        {
+          "label": "Dano extra",
+          "value": "2"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Dar o bote (55%)",
+          "roll": "1d100",
+          "damage": "1d8+2"
+        },
+        {
+          "id": "a2",
+          "name": "Olhar (60%)",
+          "roll": "1d100",
+          "notes": "POD com −20 ou fica cego por 1d6 rodadas. Dano 0."
+        },
+        {
+          "id": "h1",
+          "name": "Fogo que não queima mato",
+          "type": "passiva",
+          "notes": "Quem a toca sofre 1d6."
+        }
+      ],
+      "text": "*Fique parado, sem respirar, de olho fechado. Ela procura olho aberto e fogo aceso.*\n\nCobra de fogo frio que comeu os olhos dos mortos. Protege o campo de quem bota fogo nele."
+    },
+    {
+      "id": "mula-sem-cabeca",
+      "name": "Mula sem cabeça",
+      "kind": "Folclore e assombração",
+      "hp": 26,
+      "initiative": "14",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "28"
+        },
+        {
+          "label": "CON",
+          "value": "23"
+        },
+        {
+          "label": "DES",
+          "value": "14"
+        },
+        {
+          "label": "INT",
+          "value": "5"
+        },
+        {
+          "label": "POD",
+          "value": "11"
+        },
+        {
+          "label": "Movimento",
+          "value": "14"
+        },
+        {
+          "label": "Armadura",
+          "value": "1"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "1/1d8"
+        },
+        {
+          "label": "Dano extra",
+          "value": "4"
+        },
+        {
+          "label": "Atletismo",
+          "value": "60%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Coice (50%)",
+          "roll": "1d100",
+          "damage": "1d8+4"
+        },
+        {
+          "id": "a2",
+          "name": "Jato de fogo (45%)",
+          "roll": "1d100",
+          "damage": "2d6",
+          "notes": "Alcance de 3 m."
+        }
+      ],
+      "text": "*Tirar o freio de ferro ou furar com alfinete virgem desfaz a maldição. Embaixo há uma mulher assustada.*\n\nGalopa de quinta para sexta soltando fogo pelo pescoço. O relincho parece choro de gente.\n\n**Armadura:** couro"
+    },
+    {
+      "id": "capelobo",
+      "name": "Capelobo",
+      "kind": "Folclore e assombração",
+      "hp": 18,
+      "initiative": "13",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "19"
+        },
+        {
+          "label": "CON",
+          "value": "17"
+        },
+        {
+          "label": "DES",
+          "value": "13"
+        },
+        {
+          "label": "INT",
+          "value": "9"
+        },
+        {
+          "label": "POD",
+          "value": "11"
+        },
+        {
+          "label": "Movimento",
+          "value": "9"
+        },
+        {
+          "label": "Armadura",
+          "value": "1"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/1d8"
+        },
+        {
+          "label": "Dano extra",
+          "value": "2"
+        },
+        {
+          "label": "Sobrevivência",
+          "value": "60%"
+        },
+        {
+          "label": "Alerta",
+          "value": "65%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Abraço (50%)",
+          "roll": "1d100",
+          "damage": "1d8+2",
+          "notes": "Prende e aperta por rodada."
+        },
+        {
+          "id": "a2",
+          "name": "Língua (40%)",
+          "roll": "1d100",
+          "damage": "1d6",
+          "notes": "Só em quem está preso."
+        }
+      ],
+      "text": "*O umbigo é o ponto fraco: um golpe ali, com ataque com −20, causa o dano máximo.*\n\nCorpo de gente, focinho de tamanduá e pé redondo. Grita na mata e abraça até quebrar.\n\n**Armadura:** pelo"
+    },
+    {
+      "id": "kappa",
+      "name": "Kappa",
+      "kind": "Folclore e assombração",
+      "hp": 13,
+      "initiative": "13",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "12"
+        },
+        {
+          "label": "CON",
+          "value": "13"
+        },
+        {
+          "label": "DES",
+          "value": "13"
+        },
+        {
+          "label": "INT",
+          "value": "11"
+        },
+        {
+          "label": "POD",
+          "value": "12"
+        },
+        {
+          "label": "Movimento",
+          "value": "7, nada 10"
+        },
+        {
+          "label": "Armadura",
+          "value": "3"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/1d4"
+        },
+        {
+          "label": "Dano extra",
+          "value": "0"
+        },
+        {
+          "label": "Natação",
+          "value": "90%"
+        },
+        {
+          "label": "Furtividade",
+          "value": "60%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Agarrar e puxar (55%)",
+          "roll": "1d100",
+          "damage": "1d4",
+          "notes": "Leva para dentro d’água."
+        }
+      ],
+      "text": "*Faça uma reverência. Ele devolve por educação, derrama a água e perde a força.*\n\nDo tamanho de criança, bico, casco e um prato de água na cabeça. Afoga cavalo e adora pepino.\n\n**Armadura:** casco"
+    },
+    {
+      "id": "jorogumo",
+      "name": "Jorōgumo",
+      "kind": "Folclore e assombração",
+      "hp": 15,
+      "initiative": "15",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "15"
+        },
+        {
+          "label": "CON",
+          "value": "14"
+        },
+        {
+          "label": "DES",
+          "value": "15"
+        },
+        {
+          "label": "INT",
+          "value": "15"
+        },
+        {
+          "label": "POD",
+          "value": "15"
+        },
+        {
+          "label": "Movimento",
+          "value": "9"
+        },
+        {
+          "label": "Armadura",
+          "value": "2"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/1d8"
+        },
+        {
+          "label": "Dano extra",
+          "value": "1"
+        },
+        {
+          "label": "Persuasão",
+          "value": "75%"
+        },
+        {
+          "label": "Furtividade",
+          "value": "65%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Patas (50%)",
+          "roll": "1d100",
+          "damage": "1d6+1"
+        },
+        {
+          "id": "a2",
+          "name": "Teia (55%)",
+          "roll": "1d100",
+          "notes": "Prende: FOR com −20 para sair. Dano 0."
+        },
+        {
+          "id": "a3",
+          "name": "Mordida (45%)",
+          "roll": "1d100",
+          "damage": "1d4",
+          "notes": "Veneno: CON ou mais 2d6."
+        }
+      ],
+      "text": "*O reflexo na água mostra a aranha. Queimar a teia a obriga a sair.*\n\nMoça que toca biwa na cachoeira. A música é boa e a sala está cheia de fio.\n\n**Armadura:** carapaça"
+    },
+    {
+      "id": "tengu-da-montanha",
+      "name": "Tengu da montanha",
+      "kind": "Folclore e assombração",
+      "hp": 16,
+      "initiative": "17",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "17"
+        },
+        {
+          "label": "CON",
+          "value": "14"
+        },
+        {
+          "label": "DES",
+          "value": "17"
+        },
+        {
+          "label": "INT",
+          "value": "14"
+        },
+        {
+          "label": "POD",
+          "value": "16"
+        },
+        {
+          "label": "Movimento",
+          "value": "9, voa 14"
+        },
+        {
+          "label": "Armadura",
+          "value": "1"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/1d6"
+        },
+        {
+          "label": "Dano extra",
+          "value": "2"
+        },
+        {
+          "label": "Esquiva",
+          "value": "55%"
+        },
+        {
+          "label": "Persuasão",
+          "value": "60%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Espada (65%)",
+          "roll": "1d100",
+          "damage": "1d8+1+2"
+        },
+        {
+          "id": "a2",
+          "name": "Leque de vento (60%)",
+          "roll": "1d100",
+          "damage": "1d6",
+          "notes": "Joga longe quem estiver em 10 m."
+        }
+      ],
+      "text": "*Aceita duelo justo e cumpre o combinado. Trapacear é o que o torna perigoso.*\n\nNariz comprido, asa de corvo e orgulho de mestre. Some com monge arrogante.\n\n**Armadura:** penas"
+    },
+    {
+      "id": "yurei",
+      "name": "Yūrei",
+      "kind": "Folclore e assombração",
+      "hp": 17,
+      "initiative": "12",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "0"
+        },
+        {
+          "label": "CON",
+          "value": "0"
+        },
+        {
+          "label": "DES",
+          "value": "12"
+        },
+        {
+          "label": "INT",
+          "value": "10"
+        },
+        {
+          "label": "POD",
+          "value": "17"
+        },
+        {
+          "label": "Movimento",
+          "value": "8"
+        },
+        {
+          "label": "Armadura",
+          "value": "0"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "1/1d8"
+        },
+        {
+          "label": "Dano extra",
+          "value": "0"
+        },
+        {
+          "label": "Furtividade",
+          "value": "90%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Rancor (60%)",
+          "roll": "1d100",
+          "notes": "POD contra POD. Quem perde sofre 1d6 de Sanidade e gela. Dano 0."
+        },
+        {
+          "id": "h1",
+          "name": "Sem corpo",
+          "type": "passiva",
+          "notes": "Arma não funciona. A Vida dela é o POD."
+        }
+      ],
+      "text": "*Resolva o que a prendeu. Um ofuda na porta segura até o amanhecer.*\n\nCabelo no rosto, branco de enterro e um rancor com endereço certo."
+    },
+    {
+      "id": "morto-que-anda",
+      "name": "Morto que anda",
+      "kind": "Folclore e assombração",
+      "hp": 16,
+      "initiative": "7",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "16"
+        },
+        {
+          "label": "CON",
+          "value": "16"
+        },
+        {
+          "label": "DES",
+          "value": "7"
+        },
+        {
+          "label": "INT",
+          "value": "0"
+        },
+        {
+          "label": "POD",
+          "value": "1"
+        },
+        {
+          "label": "Movimento",
+          "value": "6"
+        },
+        {
+          "label": "Armadura",
+          "value": "0"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/1d8"
+        },
+        {
+          "label": "Dano extra",
+          "value": "1"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Mordida (30%)",
+          "roll": "1d100",
+          "damage": "1d3+1"
+        },
+        {
+          "id": "a2",
+          "name": "Pancada (35%)",
+          "roll": "1d100",
+          "damage": "1d6+1"
+        },
+        {
+          "id": "h1",
+          "name": "Não sente",
+          "type": "passiva",
+          "notes": "Arma que perfura causa 1 de dano, menos na cabeça."
+        }
+      ],
+      "text": "*Cabeça ou quem o comanda. Perna e braço cortados só o atrasam.*\n\nAlguém o levantou e deu uma ordem simples. Ele ainda está cumprindo."
+    },
+    {
+      "id": "vampiro",
+      "name": "Vampiro",
+      "kind": "Folclore e assombração",
+      "hp": 20,
+      "initiative": "15",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "24"
+        },
+        {
+          "label": "CON",
+          "value": "16"
+        },
+        {
+          "label": "DES",
+          "value": "15"
+        },
+        {
+          "label": "INT",
+          "value": "16"
+        },
+        {
+          "label": "POD",
+          "value": "16"
+        },
+        {
+          "label": "Movimento",
+          "value": "9"
+        },
+        {
+          "label": "Armadura",
+          "value": "0"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/1d6"
+        },
+        {
+          "label": "Dano extra",
+          "value": "2"
+        },
+        {
+          "label": "Persuasão",
+          "value": "70%"
+        },
+        {
+          "label": "Furtividade",
+          "value": "80%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Garras (60%)",
+          "roll": "1d100",
+          "damage": "1d4+1+2"
+        },
+        {
+          "id": "a2",
+          "name": "Mordida (50%)",
+          "roll": "1d100",
+          "damage": "1d4",
+          "notes": "Suga 1d10 de FOR por rodada."
+        },
+        {
+          "id": "h1",
+          "name": "Olhar",
+          "type": "passiva",
+          "notes": "POD contra POD. Quem perde obedece a uma ordem."
+        },
+        {
+          "id": "h2",
+          "name": "Refaz-se",
+          "type": "passiva",
+          "notes": "Regenera 1 por rodada e vira névoa em vez de morrer."
+        }
+      ],
+      "text": "*Sol, fogo, estaca e a terra de onde veio. Precisa de convite para entrar.*\n\nBem-educado, muito velho, com fome. Convida para jantar e não come."
+    },
+    {
+      "id": "lobisomem",
+      "name": "Lobisomem",
+      "kind": "Folclore e assombração",
+      "hp": 21,
+      "initiative": "15",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "23"
+        },
+        {
+          "label": "CON",
+          "value": "18"
+        },
+        {
+          "label": "DES",
+          "value": "15"
+        },
+        {
+          "label": "INT",
+          "value": "9"
+        },
+        {
+          "label": "POD",
+          "value": "10"
+        },
+        {
+          "label": "Movimento",
+          "value": "11"
+        },
+        {
+          "label": "Armadura",
+          "value": "1"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/1d8"
+        },
+        {
+          "label": "Dano extra",
+          "value": "2"
+        },
+        {
+          "label": "Sobrevivência",
+          "value": "80%"
+        },
+        {
+          "label": "Alerta",
+          "value": "70%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Mordida (50%)",
+          "roll": "1d100",
+          "damage": "1d8+2"
+        },
+        {
+          "id": "a2",
+          "name": "Garras (45%)",
+          "roll": "1d100",
+          "damage": "1d6+2"
+        },
+        {
+          "id": "h1",
+          "name": "Refaz-se",
+          "type": "passiva",
+          "notes": "Regenera 1 por rodada, menos de prata."
+        }
+      ],
+      "text": "*Prata e fogo. Em casa, uma corrente no porão mostra que ele também tenta se segurar.*\n\nSétimo filho, ferida que não fecha, cerca quebrada. De dia é um vizinho cansado.\n\n**Armadura:** pelo"
+    },
+    {
+      "id": "mumia",
+      "name": "Múmia",
+      "kind": "Folclore e assombração",
+      "hp": 21,
+      "initiative": "8",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "22"
+        },
+        {
+          "label": "CON",
+          "value": "20"
+        },
+        {
+          "label": "DES",
+          "value": "8"
+        },
+        {
+          "label": "INT",
+          "value": "11"
+        },
+        {
+          "label": "POD",
+          "value": "14"
+        },
+        {
+          "label": "Movimento",
+          "value": "6"
+        },
+        {
+          "label": "Armadura",
+          "value": "2"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "1/1d8"
+        },
+        {
+          "label": "Dano extra",
+          "value": "2"
+        },
+        {
+          "label": "Furtividade",
+          "value": "50%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Punho (55%)",
+          "roll": "1d100",
+          "damage": "1d6+2",
+          "notes": "CON ou pega uma doença lenta."
+        }
+      ],
+      "text": "*Fogo pega bem. Devolver o que levaram encerra a perseguição.*\n\nGuarda uma sala, um nome e uma maldição. Dois de três foram roubados.\n\n**Armadura:** pele seca"
+    },
+    {
+      "id": "esqueleto",
+      "name": "Esqueleto",
+      "kind": "Folclore e assombração",
+      "hp": 6,
+      "initiative": "13",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "11"
+        },
+        {
+          "label": "CON",
+          "value": "0"
+        },
+        {
+          "label": "DES",
+          "value": "13"
+        },
+        {
+          "label": "INT",
+          "value": "0"
+        },
+        {
+          "label": "POD",
+          "value": "1"
+        },
+        {
+          "label": "Movimento",
+          "value": "8"
+        },
+        {
+          "label": "Armadura",
+          "value": "0"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/1d6"
+        },
+        {
+          "label": "Dano extra",
+          "value": "0"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Espada velha (45%)",
+          "roll": "1d100",
+          "damage": "1d6+1"
+        },
+        {
+          "id": "h1",
+          "name": "Desmonta",
+          "type": "passiva",
+          "notes": "Dano maior que FOR ÷ 10 o derruba. Perfuração erra os vãos: metade do dano."
+        }
+      ],
+      "text": "*Pancada quebra, faca não. Um golpe bom desmonta.*\n\nOsso amarrado por vontade alheia. Range."
+    },
+    {
+      "id": "assombracao-da-casa",
+      "name": "Assombração da casa",
+      "kind": "Folclore e assombração",
+      "hp": 14,
+      "initiative": "10",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "0"
+        },
+        {
+          "label": "CON",
+          "value": "0"
+        },
+        {
+          "label": "DES",
+          "value": "10"
+        },
+        {
+          "label": "INT",
+          "value": "8"
+        },
+        {
+          "label": "POD",
+          "value": "14"
+        },
+        {
+          "label": "Movimento",
+          "value": "7"
+        },
+        {
+          "label": "Armadura",
+          "value": "0"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/1d6"
+        },
+        {
+          "label": "Dano extra",
+          "value": "0"
+        },
+        {
+          "label": "Furtividade",
+          "value": "85%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Arremessar móvel (45%)",
+          "roll": "1d100",
+          "damage": "1d6"
+        },
+        {
+          "id": "h1",
+          "name": "Sem corpo",
+          "type": "passiva",
+          "notes": "Arma não funciona."
+        }
+      ],
+      "text": "*Repete uma cena. Entender a cena e terminar o gesto a liberta.*\n\nPasso na escada, frio num canto, porta que abre às 3h12."
+    },
+    {
+      "id": "cao-bravo",
+      "name": "Cão bravo",
+      "kind": "Bichos",
+      "hp": 10,
+      "initiative": "13",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "8"
+        },
+        {
+          "label": "CON",
+          "value": "12"
+        },
+        {
+          "label": "DES",
+          "value": "13"
+        },
+        {
+          "label": "INT",
+          "value": "2"
+        },
+        {
+          "label": "POD",
+          "value": "7"
+        },
+        {
+          "label": "Movimento",
+          "value": "12"
+        },
+        {
+          "label": "Armadura",
+          "value": "0"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/0"
+        },
+        {
+          "label": "Dano extra",
+          "value": "-1"
+        },
+        {
+          "label": "Alerta",
+          "value": "75%"
+        },
+        {
+          "label": "Sobrevivência",
+          "value": "80%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Mordida (45%)",
+          "roll": "1d100",
+          "damage": "1d6"
+        }
+      ],
+      "text": "*Comida, barulho alto ou subir em algo.*\n\nTreinado, solto ou com fome."
+    },
+    {
+      "id": "lobo",
+      "name": "Lobo",
+      "kind": "Bichos",
+      "hp": 12,
+      "initiative": "14",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "12"
+        },
+        {
+          "label": "CON",
+          "value": "12"
+        },
+        {
+          "label": "DES",
+          "value": "14"
+        },
+        {
+          "label": "INT",
+          "value": "3"
+        },
+        {
+          "label": "POD",
+          "value": "9"
+        },
+        {
+          "label": "Movimento",
+          "value": "12"
+        },
+        {
+          "label": "Armadura",
+          "value": "1"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/0"
+        },
+        {
+          "label": "Dano extra",
+          "value": "0"
+        },
+        {
+          "label": "Sobrevivência",
+          "value": "70%"
+        },
+        {
+          "label": "Furtividade",
+          "value": "55%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Mordida (45%)",
+          "roll": "1d100",
+          "damage": "1d8"
+        }
+      ],
+      "text": "*Fogo. Derrubar o líder dispersa o resto.*\n\nNunca está sozinho.\n\n**Armadura:** pelo"
+    },
+    {
+      "id": "onca-pintada",
+      "name": "Onça-pintada",
+      "kind": "Bichos",
+      "hp": 16,
+      "initiative": "18",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "18"
+        },
+        {
+          "label": "CON",
+          "value": "13"
+        },
+        {
+          "label": "DES",
+          "value": "18"
+        },
+        {
+          "label": "INT",
+          "value": "3"
+        },
+        {
+          "label": "POD",
+          "value": "10"
+        },
+        {
+          "label": "Movimento",
+          "value": "12"
+        },
+        {
+          "label": "Armadura",
+          "value": "1"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/0"
+        },
+        {
+          "label": "Dano extra",
+          "value": "2"
+        },
+        {
+          "label": "Furtividade",
+          "value": "80%"
+        },
+        {
+          "label": "Atletismo",
+          "value": "70%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Mordida (50%)",
+          "roll": "1d100",
+          "damage": "1d10+2"
+        },
+        {
+          "id": "a2",
+          "name": "Garras (45%)",
+          "roll": "1d100",
+          "damage": "1d6+2"
+        }
+      ],
+      "text": "*Encare, faça barulho e recue sem correr.*\n\nVocê passou por ela há dez minutos.\n\n**Armadura:** couro"
+    },
+    {
+      "id": "urso",
+      "name": "Urso",
+      "kind": "Bichos",
+      "hp": 20,
+      "initiative": "11",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "23"
+        },
+        {
+          "label": "CON",
+          "value": "16"
+        },
+        {
+          "label": "DES",
+          "value": "11"
+        },
+        {
+          "label": "INT",
+          "value": "3"
+        },
+        {
+          "label": "POD",
+          "value": "10"
+        },
+        {
+          "label": "Movimento",
+          "value": "12"
+        },
+        {
+          "label": "Armadura",
+          "value": "3"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/0"
+        },
+        {
+          "label": "Dano extra",
+          "value": "2"
+        },
+        {
+          "label": "Sobrevivência",
+          "value": "60%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Garras (45%)",
+          "roll": "1d100",
+          "damage": "1d8+2"
+        },
+        {
+          "id": "a2",
+          "name": "Mordida (35%)",
+          "roll": "1d100",
+          "damage": "1d10+2"
+        }
+      ],
+      "text": "*Não corra. Filhote por perto explica tudo.*\n\nDe pé, tem dois metros e meio.\n\n**Armadura:** pelo e gordura"
+    },
+    {
+      "id": "cobra-venenosa",
+      "name": "Cobra venenosa",
+      "kind": "Bichos",
+      "hp": 4,
+      "initiative": "14",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "3"
+        },
+        {
+          "label": "CON",
+          "value": "4"
+        },
+        {
+          "label": "DES",
+          "value": "14"
+        },
+        {
+          "label": "INT",
+          "value": "1"
+        },
+        {
+          "label": "POD",
+          "value": "7"
+        },
+        {
+          "label": "Movimento",
+          "value": "6"
+        },
+        {
+          "label": "Armadura",
+          "value": "0"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/0"
+        },
+        {
+          "label": "Dano extra",
+          "value": "-2"
+        },
+        {
+          "label": "Furtividade",
+          "value": "80%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Bote (45%)",
+          "roll": "1d100",
+          "damage": "1d2",
+          "notes": "Veneno: CON com −40 ou 2d6. Passando, metade."
+        }
+      ],
+      "text": "*Avisa antes. Escute.*\n\nEmbaixo da pedra em que você vai pôr a mão."
+    },
+    {
+      "id": "jacare-ou-crocodilo",
+      "name": "Jacaré ou crocodilo",
+      "kind": "Bichos",
+      "hp": 18,
+      "initiative": "7",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "20"
+        },
+        {
+          "label": "CON",
+          "value": "15"
+        },
+        {
+          "label": "DES",
+          "value": "7"
+        },
+        {
+          "label": "INT",
+          "value": "1"
+        },
+        {
+          "label": "POD",
+          "value": "8"
+        },
+        {
+          "label": "Movimento",
+          "value": "6, nada 8"
+        },
+        {
+          "label": "Armadura",
+          "value": "5"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/0"
+        },
+        {
+          "label": "Dano extra",
+          "value": "2"
+        },
+        {
+          "label": "Furtividade",
+          "value": "70%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Mordida (50%)",
+          "roll": "1d100",
+          "damage": "1d10+2",
+          "notes": "Prende e gira: 1d10 por rodada."
+        }
+      ],
+      "text": "*Em terra vira devagar. Fique do lado, não na frente.*\n\nUm tronco que mudou de lugar.\n\n**Armadura:** couro"
+    },
+    {
+      "id": "enxame-de-insetos",
+      "name": "Enxame de insetos",
+      "kind": "Bichos",
+      "hp": 5,
+      "initiative": "16",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "0"
+        },
+        {
+          "label": "CON",
+          "value": "10"
+        },
+        {
+          "label": "DES",
+          "value": "16"
+        },
+        {
+          "label": "INT",
+          "value": "0"
+        },
+        {
+          "label": "POD",
+          "value": "2"
+        },
+        {
+          "label": "Movimento",
+          "value": "6, voa 8"
+        },
+        {
+          "label": "Armadura",
+          "value": "0"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/1d3"
+        },
+        {
+          "label": "Dano extra",
+          "value": "0"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Cobrir (60%)",
+          "roll": "1d100",
+          "damage": "1d4",
+          "notes": "Atrapalha: −20 enquanto estiver coberto."
+        },
+        {
+          "id": "h1",
+          "name": "Sem alvo",
+          "type": "passiva",
+          "notes": "Só dano em área funciona."
+        }
+      ],
+      "text": "*Fumaça, fogo e água. Tiro não adianta.*\n\nUma nuvem que faz curva."
+    },
+    {
+      "id": "cultista",
+      "name": "Cultista",
+      "kind": "Gente",
+      "hp": 11,
+      "initiative": "11",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "11"
+        },
+        {
+          "label": "CON",
+          "value": "11"
+        },
+        {
+          "label": "DES",
+          "value": "11"
+        },
+        {
+          "label": "INT",
+          "value": "10"
+        },
+        {
+          "label": "POD",
+          "value": "10"
+        },
+        {
+          "label": "Movimento",
+          "value": "8"
+        },
+        {
+          "label": "Armadura",
+          "value": "0"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/0"
+        },
+        {
+          "label": "Dano extra",
+          "value": "0"
+        },
+        {
+          "label": "Ocultismo",
+          "value": "30%"
+        },
+        {
+          "label": "Furtividade",
+          "value": "40%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Faca (40%)",
+          "roll": "1d100",
+          "damage": "1d4+2"
+        },
+        {
+          "id": "a2",
+          "name": "Porrete (40%)",
+          "roll": "1d100",
+          "damage": "1d6"
+        }
+      ],
+      "text": "*Tem família, dívida ou dúvida. Um deles vai falar.*\n\nPadeiro de dia. À noite, segura a vela."
+    },
+    {
+      "id": "lider-do-culto",
+      "name": "Líder do culto",
+      "kind": "Gente",
+      "hp": 11,
+      "initiative": "12",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "10"
+        },
+        {
+          "label": "CON",
+          "value": "12"
+        },
+        {
+          "label": "DES",
+          "value": "12"
+        },
+        {
+          "label": "INT",
+          "value": "16"
+        },
+        {
+          "label": "POD",
+          "value": "18"
+        },
+        {
+          "label": "Movimento",
+          "value": "8"
+        },
+        {
+          "label": "Armadura",
+          "value": "0"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/0"
+        },
+        {
+          "label": "Dano extra",
+          "value": "0"
+        },
+        {
+          "label": "Mythos de Cthulhu",
+          "value": "25%"
+        },
+        {
+          "label": "Persuasão",
+          "value": "70%"
+        },
+        {
+          "label": "Ocultismo",
+          "value": "70%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Adaga ritual (50%)",
+          "roll": "1d100",
+          "damage": "1d4+2"
+        },
+        {
+          "id": "h1",
+          "name": "Murchar",
+          "type": "passiva",
+          "notes": "Gasta magia: o alvo perde 1d6 de Vida e um membro escurece. POD com −20 evita."
+        },
+        {
+          "id": "h2",
+          "name": "Escudo de carne",
+          "type": "passiva",
+          "notes": "Troca de lugar com um fiel ao alcance da mão."
+        }
+      ],
+      "text": "*O livro, a sucessora impaciente e o ego. Nessa ordem.*\n\nFala baixo e ninguém interrompe. Já viu o que vem e está do lado de lá."
+    },
+    {
+      "id": "capanga-armado",
+      "name": "Capanga armado",
+      "kind": "Gente",
+      "hp": 13,
+      "initiative": "12",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "13"
+        },
+        {
+          "label": "CON",
+          "value": "12"
+        },
+        {
+          "label": "DES",
+          "value": "12"
+        },
+        {
+          "label": "INT",
+          "value": "9"
+        },
+        {
+          "label": "POD",
+          "value": "9"
+        },
+        {
+          "label": "Movimento",
+          "value": "8"
+        },
+        {
+          "label": "Armadura",
+          "value": "0"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/0"
+        },
+        {
+          "label": "Dano extra",
+          "value": "1"
+        },
+        {
+          "label": "Persuasão",
+          "value": "45%"
+        },
+        {
+          "label": "Esquiva",
+          "value": "30%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Soco (50%)",
+          "roll": "1d100",
+          "damage": "1d3+1"
+        },
+        {
+          "id": "a2",
+          "name": "Arma de fogo (40%)",
+          "roll": "1d100",
+          "damage": "1d10",
+          "notes": "Alcance de 15 m."
+        }
+      ],
+      "text": "*Quer voltar vivo. Mostre o caixote.*\n\nPago por noite. Não perguntou o que tem no caixote."
+    },
+    {
+      "id": "soldado",
+      "name": "Soldado",
+      "kind": "Gente",
+      "hp": 13,
+      "initiative": "12",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "12"
+        },
+        {
+          "label": "CON",
+          "value": "13"
+        },
+        {
+          "label": "DES",
+          "value": "12"
+        },
+        {
+          "label": "INT",
+          "value": "11"
+        },
+        {
+          "label": "POD",
+          "value": "10"
+        },
+        {
+          "label": "Movimento",
+          "value": "8"
+        },
+        {
+          "label": "Armadura",
+          "value": "1"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/0"
+        },
+        {
+          "label": "Dano extra",
+          "value": "0"
+        },
+        {
+          "label": "Busca",
+          "value": "45%"
+        },
+        {
+          "label": "Furtividade",
+          "value": "40%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Fuzil (50%)",
+          "roll": "1d100",
+          "damage": "2d6+2",
+          "notes": "Alcance de 100 m."
+        },
+        {
+          "id": "a2",
+          "name": "Baioneta (40%)",
+          "roll": "1d100",
+          "damage": "1d8+1"
+        }
+      ],
+      "text": "*Ordem com carimbo, senha certa ou um superior falando alto.*\n\nDezenove anos e um fuzil.\n\n**Armadura:** capacete e equipamento"
+    },
+    {
+      "id": "agente-do-governo",
+      "name": "Agente do governo",
+      "kind": "Gente",
+      "hp": 12,
+      "initiative": "13",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "11"
+        },
+        {
+          "label": "CON",
+          "value": "12"
+        },
+        {
+          "label": "DES",
+          "value": "13"
+        },
+        {
+          "label": "INT",
+          "value": "14"
+        },
+        {
+          "label": "POD",
+          "value": "12"
+        },
+        {
+          "label": "Movimento",
+          "value": "8"
+        },
+        {
+          "label": "Armadura",
+          "value": "0"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/0"
+        },
+        {
+          "label": "Dano extra",
+          "value": "0"
+        },
+        {
+          "label": "Ler Pessoas",
+          "value": "60%"
+        },
+        {
+          "label": "Busca",
+          "value": "60%"
+        },
+        {
+          "label": "Direito",
+          "value": "45%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Pistola (60%)",
+          "roll": "1d100",
+          "damage": "1d10",
+          "notes": "Alcance de 15 m."
+        },
+        {
+          "id": "a2",
+          "name": "Imobilizar (55%)",
+          "roll": "1d100",
+          "damage": "1d3"
+        }
+      ],
+      "text": "*Também não sabe tudo, e isso o incomoda.*\n\nPede as fitas com educação. Já tem cópia."
+    },
+    {
+      "id": "automato-de-seguranca",
+      "name": "Autômato de segurança",
+      "kind": "Gente",
+      "hp": 19,
+      "initiative": "12",
+      "stats": [
+        {
+          "label": "FOR",
+          "value": "20"
+        },
+        {
+          "label": "CON",
+          "value": "18"
+        },
+        {
+          "label": "DES",
+          "value": "12"
+        },
+        {
+          "label": "INT",
+          "value": "8"
+        },
+        {
+          "label": "POD",
+          "value": "0"
+        },
+        {
+          "label": "Movimento",
+          "value": "9"
+        },
+        {
+          "label": "Armadura",
+          "value": "6"
+        },
+        {
+          "label": "Perda de Sanidade",
+          "value": "0/0"
+        },
+        {
+          "label": "Dano extra",
+          "value": "2"
+        },
+        {
+          "label": "Busca",
+          "value": "70%"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "a1",
+          "name": "Pinça (55%)",
+          "roll": "1d100",
+          "damage": "1d8+2"
+        },
+        {
+          "id": "a2",
+          "name": "Pistola de pulso (50%)",
+          "roll": "1d100",
+          "damage": "1d10+2",
+          "notes": "Alcance de 20 m."
+        },
+        {
+          "id": "h1",
+          "name": "Máquina",
+          "type": "passiva",
+          "notes": "Não sente dor, medo nem sono."
+        }
+      ],
+      "text": "*Crachá válido, comando de manutenção ou pulso elétrico.*\n\nSegue o protocolo. O protocolo foi alterado às 3h12.\n\n**Armadura:** blindagem"
+    }
+  ]
+}

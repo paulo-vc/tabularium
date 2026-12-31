@@ -107,7 +107,7 @@ function Dock({ live }: { live: Exclude<LiveSession, { kind: 'nenhuma' }> }) {
   if (!open) {
     return (
       <Button
-        className="fixed right-4 bottom-[calc(1rem+var(--barra-polegar,0px))] z-40 shadow-lg"
+        className="fixed right-4 bottom-[calc(1rem+var(--barra-polegar,0px)+var(--rodape-ficha,0px))] z-40 shadow-lg"
         aria-label={unread > 0 ? `Abrir chat (${unread} novas)` : 'Abrir chat'}
         onClick={() => setOpen(true)}
       >

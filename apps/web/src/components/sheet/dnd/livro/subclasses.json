@@ -1,0 +1,368 @@
+[
+  {
+    "id": "barbaro/furioso",
+    "class": "barbaro",
+    "name": "Caminho do Furioso",
+    "features": [
+      {
+        "level": 3,
+        "name": "Frenesi",
+        "text": "Ao entrar em fúria, você pode entrar em frenesi: um ataque corpo a corpo com ação bônus em cada turno depois deste. Quando a fúria acaba, você ganha 1 nível de exaustão."
+      },
+      {
+        "level": 6,
+        "name": "Fúria Irracional",
+        "text": "Em fúria, você não pode ser enfeitiçado nem amedrontado. Se já estava, o efeito fica suspenso."
+      },
+      {
+        "level": 10,
+        "name": "Presença Intimidante",
+        "text": "Com uma ação, amedronte alguém a até 9 m que vê ou ouve você: resistência de Sabedoria, CD 8 + proficiência + Carisma. Dura até o fim do seu próximo turno; estenda com uma ação por turno. Se passar, fica imune por 24 horas."
+      },
+      {
+        "level": 14,
+        "name": "Retaliação",
+        "text": "Reação: ataque corpo a corpo contra uma criatura a até 1,5 m que feriu você."
+      }
+    ]
+  },
+  {
+    "id": "bardo/conhecimento",
+    "class": "bardo",
+    "name": "Colégio do Conhecimento",
+    "features": [
+      {
+        "level": 3,
+        "name": "Proficiências Bônus",
+        "text": "Você ganha proficiência em três perícias à sua escolha."
+      },
+      {
+        "level": 3,
+        "name": "Palavras Cortantes",
+        "text": "Reação: gaste uma Inspiração quando alguém a até 18 m rolar ataque, teste ou dano. Subtraia o dado do resultado. Não funciona em quem não ouve ou é imune a enfeitiçado."
+      },
+      {
+        "level": 6,
+        "name": "Segredos Mágicos Adicionais",
+        "text": "Aprenda duas magias de qualquer classe, de um círculo que você conjura. Não contam no limite de conhecidas."
+      },
+      {
+        "level": 14,
+        "name": "Habilidade Inigualável",
+        "text": "Gaste uma Inspiração para somar o dado num teste de atributo seu, depois de ver o d20."
+      }
+    ]
+  },
+  {
+    "id": "clerigo/vida",
+    "class": "clerigo",
+    "name": "Domínio da Vida",
+    "features": [
+      { "level": 1, "name": "Proficiência Bônus", "text": "Você sabe usar armadura pesada." },
+      {
+        "level": 1,
+        "name": "Discípulo da Vida",
+        "text": "Suas magias de cura de 1º círculo ou maior recuperam 2 + o círculo da magia em PV a mais."
+      },
+      {
+        "level": 2,
+        "name": "Preservar a Vida",
+        "text": "Canalizar Divindade, 1 ação: divida 5 PV por nível de clérigo entre criaturas a até 9 m. Ninguém passa da metade do máximo. Não vale para mortos-vivos nem constructos."
+      },
+      {
+        "level": 6,
+        "name": "Curandeiro Abençoado",
+        "text": "Quando você cura outra pessoa com magia de 1º círculo ou maior, recupera 2 + o círculo em PV."
+      },
+      {
+        "level": 8,
+        "name": "Golpe Divino",
+        "text": "Uma vez por turno, um ataque seu com arma causa mais 1d8 radiante. São 2d8 no 14º nível."
+      },
+      {
+        "level": 17,
+        "name": "Cura Suprema",
+        "text": "Suas curas com magia dão sempre o valor máximo dos dados."
+      }
+    ],
+    "spells": {
+      "1": ["bless", "cure-wounds"],
+      "3": ["lesser-restoration", "spiritual-weapon"],
+      "5": ["beacon-of-hope", "revivify"],
+      "7": ["death-ward"],
+      "9": ["mass-cure-wounds", "raise-dead"]
+    }
+  },
+  {
+    "id": "druida/terra",
+    "class": "druida",
+    "name": "Círculo da Terra",
+    "features": [
+      { "level": 2, "name": "Truque Bônus", "text": "Você aprende mais um truque de druida." },
+      {
+        "level": 2,
+        "name": "Recuperação Natural",
+        "text": "Uma vez por dia, num descanso curto, recupere espaços de magia que somem até metade do seu nível de druida, arredondado para cima. Nenhum de 6º círculo ou maior."
+      },
+      {
+        "level": 3,
+        "name": "Magias de Círculo",
+        "text": "O terreno onde você virou druida dá magias sempre preparadas nos níveis 3, 5, 7 e 9. Não contam no limite."
+      },
+      {
+        "level": 6,
+        "name": "Passo da Terra",
+        "text": "Terreno difícil comum não custa movimento extra, e plantas não o ferem nem atrasam. Vantagem em resistências contra plantas mágicas que prendem."
+      },
+      {
+        "level": 10,
+        "name": "Proteção da Natureza",
+        "text": "Imune a veneno e doença. Elementais e fadas não o enfeitiçam nem amedrontam."
+      },
+      {
+        "level": 14,
+        "name": "Santuário da Natureza",
+        "text": "Besta ou planta que atacar você faz resistência de Sabedoria. Se falhar, escolhe outro alvo ou erra. Se passar, fica imune por 24 horas."
+      }
+    ]
+  },
+  {
+    "id": "guerreiro/campeao",
+    "class": "guerreiro",
+    "name": "Campeão",
+    "features": [
+      {
+        "level": 3,
+        "name": "Crítico Aprimorado",
+        "text": "Seus ataques com arma são críticos com 19 ou 20."
+      },
+      {
+        "level": 7,
+        "name": "Atleta Extraordinário",
+        "text": "Some metade da proficiência, para cima, em testes de Força, Destreza e Constituição que ainda não a usam. O salto com corrida aumenta 30 cm por ponto de Força."
+      },
+      {
+        "level": 10,
+        "name": "Estilo de Luta Adicional",
+        "text": "Escolha um segundo estilo de luta."
+      },
+      {
+        "level": 15,
+        "name": "Crítico Superior",
+        "text": "Seus ataques com arma são críticos com 18 a 20."
+      },
+      {
+        "level": 18,
+        "name": "Sobrevivente",
+        "text": "No começo de cada turno, recupere 5 + Constituição em PV se estiver com metade ou menos, e acima de 0."
+      }
+    ]
+  },
+  {
+    "id": "ladino/ladrao",
+    "class": "ladino",
+    "name": "Ladrão",
+    "features": [
+      {
+        "level": 3,
+        "name": "Mãos Rápidas",
+        "text": "A Ação Ardilosa também serve para Prestidigitação, ferramentas de ladrão em armadilha ou fechadura e Usar um Objeto."
+      },
+      {
+        "level": 3,
+        "name": "Andarilho de Telhados",
+        "text": "Escalar não custa movimento extra. O salto com corrida aumenta 30 cm por ponto de Destreza."
+      },
+      {
+        "level": 9,
+        "name": "Furtividade Suprema",
+        "text": "Vantagem em Furtividade se andar até metade do deslocamento no turno."
+      },
+      {
+        "level": 13,
+        "name": "Usar Instrumento Mágico",
+        "text": "Você ignora exigências de classe, raça e nível para usar itens mágicos."
+      },
+      {
+        "level": 17,
+        "name": "Reflexos de Ladrão",
+        "text": "Na primeira rodada do combate, você tem dois turnos: um na sua iniciativa e outro em iniciativa menos 10. Não vale se for surpreendido."
+      }
+    ]
+  },
+  {
+    "id": "mago/evocacao",
+    "class": "mago",
+    "name": "Escola de Evocação",
+    "features": [
+      {
+        "level": 2,
+        "name": "Sábio em Evocação",
+        "text": "Copiar magias de evocação no grimório custa metade do tempo e do ouro."
+      },
+      {
+        "level": 2,
+        "name": "Esculpir Magias",
+        "text": "Ao conjurar uma evocação que afeta outros, escolha até 1 + o círculo da magia em criaturas que vê. Elas passam na resistência e não sofrem o dano que seria metade."
+      },
+      {
+        "level": 6,
+        "name": "Truque Potente",
+        "text": "Quem passa na resistência contra um truque seu de dano ainda sofre metade."
+      },
+      {
+        "level": 10,
+        "name": "Evocação Potencializada",
+        "text": "Some Inteligência a uma rolagem de dano das suas evocações de mago."
+      },
+      {
+        "level": 14,
+        "name": "Sobrecarga",
+        "text": "Uma magia sua de 1º a 5º círculo que cause dano causa o máximo. A primeira vez entre descansos longos é de graça; depois, você sofre 2d12 necrótico por círculo, e mais 1d12 por círculo a cada novo uso."
+      }
+    ]
+  },
+  {
+    "id": "monge/mao-aberta",
+    "class": "monge",
+    "name": "Caminho da Mão Aberta",
+    "features": [
+      {
+        "level": 3,
+        "name": "Técnica da Mão Aberta",
+        "text": "Cada golpe da Rajada que acertar pode: derrubar (resistência de Destreza), empurrar 4,5 m (resistência de Força) ou tirar as reações até o fim do seu próximo turno."
+      },
+      {
+        "level": 6,
+        "name": "Integridade Corporal",
+        "text": "Com uma ação, recupere 3 vezes o nível de monge em PV. Uma vez por descanso longo."
+      },
+      {
+        "level": 11,
+        "name": "Tranquilidade",
+        "text": "No fim de um descanso longo, você fica sob Santuário até o próximo. CD 8 + Sabedoria + proficiência."
+      },
+      {
+        "level": 17,
+        "name": "Palma Vibrante",
+        "text": "3 chi ao acertar desarmado: deixe uma vibração no corpo por até o seu nível de monge em dias. Com uma ação, encerre: resistência de Constituição ou cai a 0 PV; se passar, sofre 10d10 necrótico. Um alvo por vez."
+      }
+    ]
+  },
+  {
+    "id": "paladino/devocao",
+    "class": "paladino",
+    "name": "Juramento da Devoção",
+    "features": [
+      {
+        "level": 3,
+        "name": "Arma Sagrada",
+        "text": "Canalizar Divindade, 1 ação: por 1 minuto, some Carisma (mínimo +1) nos ataques de uma arma. Ela vira mágica e ilumina 6 m, mais 6 m de penumbra."
+      },
+      {
+        "level": 3,
+        "name": "Expulsar o Profano",
+        "text": "Canalizar Divindade, 1 ação: ínfero ou morto-vivo a até 9 m que ouve você faz resistência de Sabedoria. Se falhar, foge por 1 minuto ou até sofrer dano."
+      },
+      {
+        "level": 7,
+        "name": "Aura de Devoção",
+        "text": "Você e aliados a até 3 m não podem ser enfeitiçados, se você estiver consciente. No 18º nível, 9 m."
+      },
+      {
+        "level": 15,
+        "name": "Pureza de Espírito",
+        "text": "Você está sempre sob Proteção contra o Bem e o Mal."
+      },
+      {
+        "level": 20,
+        "name": "Halo Sagrado",
+        "text": "Com uma ação, brilhe por 1 minuto: luz plena em 9 m. Inimigo que começa o turno nela sofre 10 radiante. Vantagem em resistências contra magias de ínferos e mortos-vivos. Uma vez por descanso longo."
+      }
+    ],
+    "spells": {
+      "3": ["protection-from-evil-and-good", "sanctuary"],
+      "5": ["lesser-restoration", "zone-of-truth"],
+      "9": ["beacon-of-hope", "dispel-magic"],
+      "13": ["freedom-of-movement", "guardian-of-faith"],
+      "17": ["commune", "flame-strike"]
+    }
+  },
+  {
+    "id": "patrulheiro/cacador",
+    "class": "patrulheiro",
+    "name": "Caçador",
+    "features": [
+      { "level": 3, "name": "Presa do Caçador", "text": "Escolha uma tática ofensiva." },
+      { "level": 7, "name": "Táticas Defensivas", "text": "Escolha uma defesa." },
+      { "level": 11, "name": "Ataque Múltiplo", "text": "Escolha um ataque em área." },
+      { "level": 15, "name": "Defesa Superior do Caçador", "text": "Escolha uma defesa final." }
+    ]
+  },
+  {
+    "id": "feiticeiro/draconica",
+    "class": "feiticeiro",
+    "name": "Linhagem Dracônica",
+    "features": [
+      {
+        "level": 1,
+        "name": "Ancestral Dracônico",
+        "text": "Escolha um dragão. Você fala dracônico e dobra a proficiência em testes de Carisma com dragões."
+      },
+      {
+        "level": 1,
+        "name": "Resiliência Dracônica",
+        "text": "Seu máximo de PV sobe 1 por nível de feiticeiro. Sem armadura, sua CA é 13 + Destreza."
+      },
+      {
+        "level": 6,
+        "name": "Afinidade Elemental",
+        "text": "Some Carisma a uma rolagem de dano de magias do tipo do seu dragão. Com 1 ponto de feitiçaria, ganhe resistência a esse tipo por 1 hora."
+      },
+      {
+        "level": 14,
+        "name": "Asas de Dragão",
+        "text": "Ação bônus: asas dão voo igual ao seu deslocamento. Precisa de roupa adaptada, e não funciona com armadura que não seja."
+      },
+      {
+        "level": 18,
+        "name": "Presença Dracônica",
+        "text": "5 pontos, 1 ação: aura de 18 m por 1 minuto, com concentração. Inimigos fazem resistência de Sabedoria ou ficam enfeitiçados ou amedrontados, à sua escolha. Quem passar fica imune por 24 horas."
+      }
+    ]
+  },
+  {
+    "id": "bruxo/infero",
+    "class": "bruxo",
+    "name": "O Ínfero",
+    "features": [
+      {
+        "level": 1,
+        "name": "Bênção do Tenebroso",
+        "text": "Ao reduzir um inimigo a 0 PV, ganhe Carisma + nível de bruxo em PV temporários (mínimo 1)."
+      },
+      {
+        "level": 6,
+        "name": "A Própria Sorte do Tenebroso",
+        "text": "Some 1d10 a um teste de atributo ou resistência, depois de ver o d20. Uma vez por descanso curto ou longo."
+      },
+      {
+        "level": 10,
+        "name": "Resiliência Ínfera",
+        "text": "No fim de um descanso, escolha um tipo de dano: você tem resistência a ele até trocar. Armas mágicas ou de prata ignoram."
+      },
+      {
+        "level": 14,
+        "name": "Lançar no Inferno",
+        "text": "Ao acertar um ataque, mande o alvo pelos planos inferiores até o fim do seu próximo turno. Se não for ínfero, sofre 10d10 psíquico. Uma vez por descanso longo."
+      }
+    ],
+    "spells": {
+      "1": ["burning-hands", "command"],
+      "3": ["blindness-deafness", "scorching-ray"],
+      "5": ["fireball", "stinking-cloud"],
+      "7": ["fire-shield", "wall-of-fire"],
+      "9": ["flame-strike", "hallow"]
+    }
+  }
+]

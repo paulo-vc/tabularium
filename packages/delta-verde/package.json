@@ -1,0 +1,45 @@
+{
+  "name": "@tabula/delta-verde",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A ficha \"Delta Verde\", de Oliver: a folha, o criador e a mesa do mestre.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./tipos.d.ts",
+      "default": "./src/index.tsx"
+    },
+    "./capa": {
+      "types": "./capa.d.ts",
+      "default": "./src/capa.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/abril-fatface": "^6.0.0",
+    "@fontsource/atkinson-hyperlegible": "^6.0.0",
+    "@fontsource/barlow-semi-condensed": "^6.0.0",
+    "@fontsource/black-ops-one": "^6.0.0",
+    "@fontsource/courier-prime": "^6.0.0",
+    "@fontsource/im-fell-english-sc": "^6.0.0",
+    "@fontsource/orbitron": "^6.0.0",
+    "@fontsource/source-serif-4": "^6.0.0",
+    "@fontsource/special-elite": "^6.0.0"
+  },
+  "peerDependencies": {
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "typescript": "~6.0.3",
+    "vite": "^8.3.2",
+    "vitest": "^5.0.3"
+  }
+}

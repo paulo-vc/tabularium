@@ -3,7 +3,7 @@ import { CameraIcon, Trash2Icon } from 'lucide-react';
 import { useState } from 'react';
 import { CreatureSheet, useFileUrl, usePhotoPicker } from './CreatureSheet';
 import { Field, Glyph, Section, Select } from './parts';
-import type { MonsterSystem } from './system';
+import { MONSTER, type MonsterSystem } from './system';
 
 /** Gera um monstro. O que fica vazio é sorteado. */
 export function Creator({
@@ -12,6 +12,7 @@ export function Creator({
   startLevel,
   full,
   onKeep,
+  onFight,
 }: {
   system: MonsterSystem;
   campaignId: string;
@@ -19,6 +20,8 @@ export function Creator({
   /** O bestiário da campanha está no limite. */
   full: boolean;
   onKeep: (creature: Creature, portrait: File | undefined) => Promise<void>;
+  /** Guarda e já põe na iniciativa. Só com a sessão aberta. */
+  onFight?: ((creature: Creature, portrait: File | undefined) => Promise<void>) | undefined;
 }) {
   const [level, setLevel] = useState(startLevel);
   const [kind, setKind] = useState('');
@@ -30,10 +33,10 @@ export function Creator({
   const picker = usePhotoPicker(setPortrait);
   const url = useFileUrl(portrait);
   const wish = () => ({ id: crypto.randomUUID(), level, kind, role, name });
-  const keep = async (creature: Creature) => {
+  const run = async (creature: Creature, act: typeof onKeep) => {
     setBusy(true);
     try {
-      await onKeep(creature, portrait);
+      await act(creature, portrait);
     } finally {
       setBusy(false);
     }
@@ -121,14 +124,14 @@ export function Creator({
             type="button"
             className="b"
             disabled={full || busy}
-            onClick={() => void keep(system.blank(wish()))}
+            onClick={() => void run(system.blank(wish()), onKeep)}
           >
             Começar em branco
           </button>
         </div>
         <p className="dim mt-4 text-[.93rem]">
           {full
-            ? 'O bestiário da campanha está cheio. Apague um monstro para guardar outro.'
+            ? `O bestiário da campanha está cheio. Apague um ${(system.noun ?? MONSTER).one} para guardar outro.`
             : system.about}
         </p>
       </Section>
@@ -141,14 +144,31 @@ export function Creator({
             file={portrait}
             onPhoto={setPortrait}
           />
-          <button
-            type="button"
-            className="b p mt-3 w-full"
-            disabled={full || busy}
-            onClick={() => void keep(drawn)}
-          >
-            Ficar com este
-          </button>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button
+              type="button"
+              className="b p flex-[1_1_180px]"
+              disabled={full || busy}
+              onClick={() => void run(drawn, onKeep)}
+            >
+              Ficar com este
+            </button>
+            {onFight && (
+              <button
+                type="button"
+                className="b flex-[1_1_180px]"
+                disabled={full || busy}
+                onClick={() => void run(drawn, onFight)}
+              >
+                <Glyph name="espadas" size={18} /> Pôr no combate
+              </button>
+            )}
+          </div>
+          <p className="dim mt-2 text-[.93rem]">
+            {onFight
+              ? 'No combate ele entra com a iniciativa já tirada, e fica guardado na galeria.'
+              : 'Com a sessão aberta, dá para mandar direto para a iniciativa.'}
+          </p>
         </div>
       ) : (
         <div className="pan grid justify-items-center gap-4 !py-16 text-center">

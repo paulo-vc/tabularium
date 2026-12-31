@@ -45,6 +45,9 @@ import {
   type CSSProperties,
   type ReactNode,
 } from 'react';
+import { BonusAllies } from '../Allies';
+import type { AllyGives } from '../ally';
+import { BonusContext } from '../Bonuses';
 import { formatNumber } from '../format';
 import { PortraitPicker } from '../Portrait';
 import { turnKitOf } from '@/components/live/turn-kit';
@@ -52,9 +55,10 @@ import { useInitiativeRoll } from '@/components/live/use-initiative-roll';
 import { useSheetTurn } from '@/components/live/use-sheet-turn';
 import { RollContext } from '../roll-context';
 import { SheetBar } from '../SheetBar';
+import { useBoarding } from '../use-boarding';
 import { GEAR, PLACES, TALENTS, WEAPONS } from './catalog';
 import { CreatorDialog } from './CreatorDialog';
-import { CrewShip, useBoarding } from './CrewShip';
+import { CrewShip } from './CrewShip';
 import { lookOf } from './look';
 import { Cells, Heartbeat, Helmet, Measure, Panel, Stepper, TextLine } from './parts';
 import { RollCard, type Shown, type TestResult } from './RollCard';
@@ -202,6 +206,12 @@ const PICKERS = {
 } as const;
 const UNARMED_DAMAGE = 1;
 
+const ALLY_GIVES: AllyGives = [
+  ['Perícias', SKILLS.map(([id, name]) => [id, name] as const)],
+  ['Atributos', ATTRIBUTES.map(([id, name]) => [`${id}_total`, name] as const)],
+  ['Outros', [['armadura', 'Armadura']]],
+];
+
 export function VacuoSheet({
   sheetId,
   sheetName,
@@ -253,6 +263,7 @@ export function VacuoSheet({
     latest.current = { values, derived };
   });
 
+  const effects = useContext(BonusContext);
   const table = useSheetTurn(sheetId);
   const rollInitiative = useInitiativeRoll();
 
@@ -813,7 +824,8 @@ export function VacuoSheet({
   const skill = (id: SkillId) => {
     const Icon = SKILL_ICONS[id];
     const label = skillName(id);
-    const value = numberOf(values, id);
+    const helped = effects.get(id)?.total ?? 0;
+    const value = numberOf(values, id) + (editing ? 0 : helped);
     const penalty = modifiersOf(values, id).reduce(
       (sum, modifier) => sum + (modifier.optional ? 0 : modifier.value),
       0,
@@ -1080,6 +1092,12 @@ export function VacuoSheet({
     </Panel>
   );
 
+  const allies = (
+    <Panel title="Aliados">
+      <BonusAllies gives={ALLY_GIVES} button={() => 'vc-bt vc-curto'} />
+    </Panel>
+  );
+
   const relations = (
     <Panel title="Meta e relações">
       {text('meta', 'Meta pessoal, em segredo', { rows: 3 })}
@@ -1329,6 +1347,7 @@ export function VacuoSheet({
                       {talents}
                       {progress}
                       {relations}
+                      {allies}
                     </div>
                   </div>
                   <div className="vc-botoes vc-fim">

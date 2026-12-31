@@ -13,6 +13,8 @@ import {
   LabelSchema,
   LOG_CATCH_UP,
   PublicTrackerSchema,
+  DuelActionSchema,
+  DuelViewSchema,
   TurnActionSchema,
   CutsceneSchema,
   IMAGE_CHUNK_BYTES,
@@ -32,6 +34,8 @@ import {
   type Mural,
   type Ship,
   type PublicTracker,
+  type DuelAction,
+  type DuelView,
   type TurnAction,
   RollEntrySchema,
   type RollEntry,
@@ -92,6 +96,8 @@ import { SealedWhisperSchema, WhisperKeySchema, type SealedWhisper } from './whi
  *   REPLIES         [27][json]        se o jogador vai às sessões marcadas
  *   WORLD           [28][json]        calendário do mundo, só com o que a mesa vê (ou nenhum)
  *   ACTION          [29][json]        no combate, o que o jogador gastou no turno, ou que ele terminou
+ *   DUEL            [30][json]        o duelo de cartas como este jogador o vê (ou nenhum)
+ *   DUEL_ACTION     [31][json]        o que o jogador faz no duelo, ou que ele quer um
  *
  * Topologia em estrela: jogadores só conversam com o Mestre; cada ficha é um documento
  * separado, sincronizado apenas entre o dono e o Mestre (jogadores não recebem as fichas
@@ -133,6 +139,8 @@ const MessageType = {
   Replies: 27,
   World: 28,
   Action: 29,
+  Duel: 30,
+  DuelAction: 31,
 } as const;
 
 const base = {
@@ -192,6 +200,8 @@ export type IncomingMessage =
   | { type: 'log'; entries: RollEntry[] }
   | { type: 'turn'; tracker: PublicTracker | null }
   | { type: 'action'; action: TurnAction }
+  | { type: 'duel'; duel: DuelView | null }
+  | { type: 'duel-action'; action: DuelAction }
   | { type: 'bye' }
   | { type: 'journal-put'; entry: JournalEntry }
   | { type: 'journal-keep'; ids: string[] }
@@ -468,6 +478,14 @@ export function encodeAction(action: TurnAction): Uint8Array {
   return encodeJson(MessageType.Action, action);
 }
 
+const DuelMessageSchema = z.object({ duel: DuelViewSchema.nullable() });
+
+/** Só o que este jogador pode ver sai do aparelho do Mestre. Versões antigas ignoram as duas. */
+export const encodeDuel = (duel: DuelView | null): Uint8Array =>
+  encodeJson(MessageType.Duel, { duel });
+export const encodeDuelAction = (action: DuelAction): Uint8Array =>
+  encodeJson(MessageType.DuelAction, action);
+
 /** Pedido do sistema da campanha (quem ainda não o tem instalado, nem ficha). */
 export const TemplateRequestSchema = z.object({
   protocol: z.literal(PROTOCOL_VERSION),
@@ -653,6 +671,14 @@ export function decodeMessage(data: Uint8Array): IncomingMessage | null {
       case MessageType.Turn: {
         const turn = TurnSchema.safeParse(parseJson(decoding.readVarString(decoder)));
         return turn.success ? { type: 'turn', tracker: turn.data.tracker } : null;
+      }
+      case MessageType.Duel: {
+        const message = DuelMessageSchema.safeParse(parseJson(decoding.readVarString(decoder)));
+        return message.success ? { type: 'duel', duel: message.data.duel } : null;
+      }
+      case MessageType.DuelAction: {
+        const action = DuelActionSchema.safeParse(parseJson(decoding.readVarString(decoder)));
+        return action.success ? { type: 'duel-action', action: action.data } : null;
       }
       case MessageType.Action: {
         const action = TurnActionSchema.safeParse(parseJson(decoding.readVarString(decoder)));

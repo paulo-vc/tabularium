@@ -6,6 +6,7 @@ import {
   CHAT_LIMIT,
   documentsForPlayer,
   EMPTY_MURAL,
+  duelView,
   EMPTY_SHIP,
   isEmptyShip,
   mergeShip,
@@ -28,6 +29,8 @@ import {
   type Mural,
   type Ship,
   type PublicTracker,
+  type DuelAction,
+  type LiveDuel,
   type TurnAction,
   type RollEntry,
   type RollRequest,
@@ -55,6 +58,7 @@ import {
   encodeLog,
   encodeReject,
   encodeTemplate,
+  encodeDuel,
   encodeTurn,
   encodeBye,
   encodeChat,
@@ -191,6 +195,8 @@ export class SessionHost {
   private readonly templateSent = new Set<string>();
   private readonly listeners = new Set<() => void>();
   private readonly acting = new RateLimiter(MURAL_LIMIT.max, MURAL_LIMIT.windowMs);
+  private duel: LiveDuel | null = null;
+  private readonly duelListeners = new Set<(sheetId: string, action: DuelAction) => void>();
   private readonly actionListeners = new Set<(sheetId: string, action: TurnAction) => void>();
   private readonly rollListeners = new Set<(entry: RollEntry) => void>();
   private readonly chatListeners = new Set<(message: ChatMessage) => void>();
@@ -599,6 +605,21 @@ export class SessionHost {
     for (const peerId of this.sheetOfPeer.keys()) this.send(peerId, message);
   }
 
+  /** O duelo em curso (`null`: nenhum). Cada jogador recebe só o que pode ver dele. */
+  setDuel(duel: LiveDuel | null): void {
+    if (this.stopped) return;
+    this.duel = duel;
+    for (const [peerId, sheetId] of this.sheetOfPeer) {
+      this.send(peerId, encodeDuel(duel && duelView(duel, sheetId)));
+    }
+  }
+
+  /** O que os jogadores fazem no duelo, com a ficha de quem mandou. */
+  onDuel(listener: (sheetId: string, action: DuelAction) => void): () => void {
+    this.duelListeners.add(listener);
+    return () => this.duelListeners.delete(listener);
+  }
+
   /** O que os jogadores fazem no turno deles, com a ficha de quem mandou. */
   onAction(listener: (sheetId: string, action: TurnAction) => void): () => void {
     this.actionListeners.add(listener);
@@ -967,6 +988,10 @@ export class SessionHost {
       const sheetId = this.sheetOfPeer.get(peerId);
       if (sheetId === undefined || !this.acting.allow(peerId)) return;
       for (const listener of this.actionListeners) listener(sheetId, message.action);
+    } else if (message.type === 'duel-action') {
+      const sheetId = this.sheetOfPeer.get(peerId);
+      if (sheetId === undefined || !this.acting.allow(peerId)) return;
+      for (const listener of this.duelListeners) listener(sheetId, message.action);
     } else if (message.type === 'replies') {
       this.receiveReplies(peerId, message.replies);
     } else if (message.type === 'image-request') {
@@ -1080,6 +1105,10 @@ export class SessionHost {
     if (firstHello && this.dates) this.send(peerId, encodeDates(this.dates));
     if (firstHello && this.world) this.send(peerId, this.world);
     if (firstHello && this.turnOrder) this.send(peerId, encodeTurn(this.turnOrder));
+    // Sempre, mesmo nenhum: o duelo pode ter acabado enquanto ele esteve fora.
+    if (firstHello) {
+      this.send(peerId, encodeDuel(this.duel && duelView(this.duel, hello.sheetId)));
+    }
     if (firstHello && this.cutscene) this.send(peerId, encodeCutscene(this.cutscene.info));
     if (firstHello && this.music) this.send(peerId, encodeMusic(this.music.state));
     if (firstHello) {

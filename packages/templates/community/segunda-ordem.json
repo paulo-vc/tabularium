@@ -1,0 +1,2863 @@
+{
+  "id": "segunda-ordem-fan",
+  "version": "1.0.0",
+  "name": "Segunda Ordem (fã)",
+  "description": "Este é um conteúdo não oficial, publicado sob a Licença da Comunidade de Ordem Paranormal. Contém material gerado por inteligência artificial.\n\nFicha de fãs, grátis, para o playtest da segunda edição do jogo: três atributos, dados de passo, PV, PD e Ímpeto. O Códice traz resumos das regras, habilidades, itens e 156 rituais, com palavras próprias e criações da casa. Os sete elementos do Umbral são de Oliver. Para jogar, é preciso ter o material oficial.\n\nAviso: terror, violência e morte.\n\nSem ligação com os autores, a editora ou os donos da marca. Licença: ordemparanormal.com.br/licenca (versão 1.0).",
+  "author": "Oliver",
+  "accent": "vermelho",
+  "style": "sombrio",
+  "license": "Licença da Comunidade de Ordem Paranormal 1.0",
+  "language": "pt-BR",
+  "tags": ["terror", "investigação", "fã"],
+  "source": "community",
+  "checkDice": "1d6+1d6",
+  "minAppVersion": "1.5.0",
+  "codex": [
+    {
+      "id": "regras-o-teste",
+      "title": "O teste",
+      "category": "Regras",
+      "body": "## O teste\nRole o dado da perícia com o dado do atributo e some. Chegou na dificuldade, passou. A dificuldade comum é 7.\n\n## Dados\nA escada é d4, d6, d8, d10, d12. Vantagem sobe um passo, desvantagem desce um.\n\n## Maior e menor\nRA é o maior número que saiu. RB é o menor. O dano usa um deles.\n\n## Crítico\nDois dados iguais, com 6 ou mais. Passa, seja qual for a dificuldade. Num ataque, o dano soma os ***dois maiores dados*** e o bônus da arma. Exemplo: saiu 6, 6 e 2 com uma arma +2, e o dano é 14.\n\n## Falha crítica\nTodos os dados em 1. Role 1d8 na tabela.\n\n## Dado de Pavor\nUm d6 a mais em cena de horror. Todo dado menor que ele é anulado. Se anular tudo, é falha crítica.\n\n## Relações\nUma vez por missão, chame alguém importante para você e some +d6 com 1 ponto, +d8 com 2 ou +d12 com 3. Com 2 ou mais, também dá para motivar a pessoa: ela recupera 2d4 PD com 2 pontos e 2d8 com 3. Você tem metade do dado de Emoção em pontos.\n\n## Limite dos dados\nPerícias vão até d6 nos níveis 1 e 2, d8 do 3 ao 5, d10 do 6 ao 8 e d12 no 9 e 10. Atributos vão até d10, e d12 a partir do 6.\n\n## Tabela da falha crítica\n\n| 1d8 | O que acontece |\n|---|---|\n| 1 | **Vexame.** Você passa vergonha. Só narração. |\n| 2 | **Machucado.** Um atributo desce um passo até o fim da cena. |\n| 3 | **Desatenção.** Um atributo desce um passo até o fim da cena. |\n| 4 | **Irritação.** Um atributo desce um passo até o fim da cena. |\n| 5 | **Acidente.** Perde 1d4 de PV. |\n| 6 | **Frustração.** Perde 1d4 de PD. |\n| 7 | **Perda.** Algo quebra, cai ou some. |\n| 8 | **Sorte.** Nada acontece desta vez. |"
+    },
+    {
+      "id": "regras-combate",
+      "title": "Combate",
+      "category": "Regras",
+      "body": "## Rodada\nNão tem iniciativa. Primeiro as ações gerais, depois ataques à distância, depois corpo a corpo.\n\n## Atacar\nLuta de perto, Pontaria de longe. Dano: RA mais o bônus da arma. Desarmado usa RB. Longe demais: +3 na dificuldade.\n\n## Crítico\nDois dados iguais, com 6 ou mais. Passa, seja qual for a dificuldade. Num ataque, o dano soma os ***dois maiores dados*** e o bônus da arma. Exemplo: saiu 6, 6 e 2 com uma arma +2, e o dano é 14.\n\n## Manobras\nAgarrar, desarmar ou derrubar no lugar do ataque. Passando por 5 ou mais, vem um efeito extra.\n\n## Armadura\nQuando levar dano, gaste 1 ponto de armadura para tirar 10 dele. O ponto não volta na missão.\n\n## Zerou\nPV em 0: teste de Vigor. PD em 0: teste de Disciplina. A dificuldade começa em 7 e sobe 3 a cada teste da cena.\n\n## O dano da fase\nQuem age na mesma fase age ao mesmo tempo. O dano só entra no fim dela: se dois se acertam, os dois acertam, mesmo que um caia."
+    },
+    {
+      "id": "regras-investigar-pistas",
+      "title": "Investigar pistas",
+      "category": "Regras",
+      "body": "## Investigar\nEscolha um ponto e uma perícia: o mestre dá tudo que o seu dado alcança, sem rolar. Depois, ou você observa com outra perícia, também sem rolar, ou examina, rolando a mesma. Se examinar e não vier nada novo, perde 1 PD.\n\n## Sobrecarga\nInvestigar cansa. Num lugar normal, as três primeiras rodadas não cobram nada, a quarta cobra 1 PD e dali em diante 1d4. Lugares piores cobram antes e mais.\n\n## Quanto a sobrecarga cobra\n\n| Lugar | 1ª | 2ª | 3ª | 4ª | 5ª em diante |\n|---|---|---|---|---|---|\n| **Normal** (Escritório, laboratório) | 0 | 0 | 0 | 1 | 1d4 |\n| **Desagradável** (Beco, açougue) | 0 | 0 | 1 | 1d4 | 1d6 |\n| **Perturbador** (Esgoto, necrotério) | 0 | 1 | 1d4 | 1d6 | 2d4 |\n| **Abominável** (Local de massacre, Membrana fina) | 1d4 | 1d6 | 1d10 | 2d4 | 2d8 |"
+    },
+    {
+      "id": "regras-carga-e-riqueza",
+      "title": "Carga e riqueza",
+      "category": "Regras",
+      "body": "## Carga\nO número do dado de Físico diz quantos espaços você leva sem problema. Até o dobro, fica lento.\n\n## Riqueza\nQuantos itens de cada preço dá para levar por missão.\n\n| Categoria | I | II | III | IV | V | VI |\n|---|---|---|---|---|---|---|\n| **Pé-rapado.** Comida e roupa simples, e só. Anda a pé. | 2 | 0 | 0 | 0 | 0 | 0 |\n| **Humilde.** Pouco dinheiro. Com esforço, compra algo especial. | 4 | 2 | 0 | 0 | 0 | 0 |\n| **Classe média.** Renda estável, sem sufoco. | 6 | 3 | 1 | 0 | 0 | 0 |\n| **Confortável.** Carreira firme e veículo próprio. | 8 | 3 | 2 | 1 | 0 | 0 |\n| **Abastado.** Patrimônio e dinheiro guardado. | 10 | 3 | 3 | 2 | 1 | 0 |\n| **Rico.** Tem o que quer. | à vontade | 3 | 3 | 3 | 2 | 1 |\n| **Magnata.** Já não quer mais nada. | à vontade | 3 | 3 | 3 | 3 | 2 |"
+    },
+    {
+      "id": "regras-pericias",
+      "title": "Perícias",
+      "category": "Regras",
+      "body": "## Acrobacia\n*Físico.* Saltar um vão, cair sem se machucar, passar por um muro estreito, escapar de um agarrão ou sair da frente de um golpe.\n\n## Aptidão\n*Mente.* Um campo de estudo que você domina, como Exatas, Humanas ou Folclore. Dá para ter mais de uma, cada uma com a área dela.\n\n## Atletismo\n*Físico.* Correr, escalar, nadar, empurrar um armário, segurar uma porta. É a força em movimento.\n\n## Crime\n*Físico.* Abrir fechadura, bater carteira, desligar um alarme, esconder um objeto no corpo.\n\n## Disciplina\n*Emoção.* Manter a cabeça no lugar diante do horror. É o teste de quando os seus PD chegam a zero.\n\n## Enganação\n*Emoção.* Mentir com cara séria, se passar por outra pessoa, falsificar um papel, criar uma distração.\n\n## Furtividade\n*Físico.* Andar sem barulho, seguir alguém, se esconder. Quem procura testa Percepção contra você.\n\n## Intimidar\n*Emoção.* Fazer alguém obedecer por medo ou respeito, com palavra, tamanho ou uma arma na mesa.\n\n## Intuição\n*Emoção.* Perceber que a pessoa mente, sentir o clima da sala, desconfiar na hora certa.\n\n## Luta\n*Físico.* Atacar e se defender de perto, com arma ou com o corpo. Também derruba, agarra e desarma.\n\n## Máquinas\n*Mente.* Consertar motor, dirigir em fuga, operar guindaste, entender como uma máquina funciona.\n\n## Medicina\n*Mente.* Estancar sangue, tratar lesão, dizer do que a pessoa morreu e há quanto tempo.\n\n## Ocultismo\n*Mente.* Reconhecer símbolos, rituais, elementos e criaturas do Outro Lado ou do Umbral.\n\n## Percepção\n*Mente.* Ver, ouvir e cheirar o que está fora do lugar. É a perícia que mais acha pista.\n\n## Persuasão ou Carisma\n*Emoção.* Convencer, acalmar, pedir um favor, ganhar a confiança de quem não quer falar.\n\n## Pesquisar ou Inspecionar\n*Mente.* Revirar gavetas, ler arquivos e examinar uma cena com método, parte por parte.\n\n## Pontaria\n*Físico.* Atacar de longe: arma de fogo, arco, faca arremessada.\n\n## Sobrevivência\n*Mente.* Seguir rastros, achar água e abrigo, prever o tempo, não se perder na mata.\n\n## Tecnologia\n*Mente.* Usar computador, câmera, rádio. Recuperar um arquivo, rastrear um sinal, invadir um sistema.\n\n## Vigor\n*Físico.* Aguentar dor, veneno, frio e cansaço. É o teste de quando os seus PV chegam a zero.\n\n## Animais\n*Emoção.* Acalmar um cão bravo, montar a cavalo, treinar um bicho, entender o que ele sente.\n\n## Ofício\n*Mente.* Um trabalho feito com as mãos: forja, carpintaria, cozinha, costura. Cada Ofício tem o seu.\n\n## Bruxaria\n*Mente.* Lidar com forças antigas e sem nome. Preparar, invocar, desfazer. Rara, e quem tem costuma esconder."
+    },
+    {
+      "id": "regras-areas-de-aptidao",
+      "title": "Áreas de Aptidão",
+      "category": "Regras",
+      "body": "## Moderno\n- **Artes.** Música, pintura, escrita, dança, cinema.\n- **Atualidades.** Notícias, cultura pop, internet, gente famosa.\n- **Biológicas.** Corpo, bichos, plantas, doenças.\n- **Burocracia.** Leis, contas, papelada, repartição.\n- **Exatas.** Matemática, física, química, engenharia.\n- **Humanas.** História, línguas, povos, filosofia.\n- **Tática.** Estratégia, segurança, operação militar.\n- **Ofício.** Uma profissão e as ferramentas dela.\n\n## Medieval\n- **Artes.** Música, dança, escrita, pintura, atuação.\n- **Erudição.** Contas, geometria e astros. Só com d6 ou mais a pessoa sabe ler.\n- **Folclore.** Costumes, tradições, lendas do povo, ciclos da vida.\n- **Guerra.** Estratégia e educação militar.\n- **Nobreza.** Etiqueta, leis, brasões, linhagens.\n- **Religião.** Deuses, mitos, profecias, cerimônias.\n\n## Higan\n- **Artes.** Música, dança, escrita, pintura, caligrafia, atuação.\n- **Erudição.** Matemática, história, literatura, estudo de escola.\n- **Folclore.** Costumes, lendas urbanas, mitos antigos, yōkai e ritos do povo.\n- **Guerra.** Treino marcial, estratégia, história militar.\n- **Sociedade.** Etiqueta, leis, linhagens de família, protocolo.\n- **Religião.** Xintoísmo, budismo, ritos de templo, kami e cerimônias."
+    },
+    {
+      "id": "condicoes-agarrado",
+      "title": "Agarrado",
+      "category": "Condições",
+      "body": "Não sai do lugar e só ataca com arma pequena. Um passo a menos para atacar."
+    },
+    {
+      "id": "condicoes-caido",
+      "title": "Caído",
+      "category": "Condições",
+      "body": "Um passo a menos para atacar de perto. Quem ataca você de perto tem um passo a mais."
+    },
+    {
+      "id": "condicoes-lento",
+      "title": "Lento",
+      "category": "Condições",
+      "body": "Dois passos a menos em Acrobacia, Atletismo e Luta."
+    },
+    {
+      "id": "condicoes-paralisado",
+      "title": "Paralisado",
+      "category": "Condições",
+      "body": "Só faz o que depende da mente. Quem ataca você soma d10."
+    },
+    {
+      "id": "condicoes-indefeso",
+      "title": "Indefeso",
+      "category": "Condições",
+      "body": "Quem ataca você soma d10."
+    },
+    {
+      "id": "condicoes-atordoado",
+      "title": "Atordoado",
+      "category": "Condições",
+      "body": "Não age."
+    },
+    {
+      "id": "condicoes-confuso",
+      "title": "Confuso",
+      "category": "Condições",
+      "body": "No começo da rodada, role d6. 1: fica parado. 2: ajuda um inimigo. 3: derruba o que segura. 4: anda sem rumo. 5: ataca quem estiver perto. 6: passou."
+    },
+    {
+      "id": "condicoes-distraido",
+      "title": "Distraído",
+      "category": "Condições",
+      "body": "Não age, e tem dois passos a menos em Percepção. Passa se alguém atacar ou sacudir você."
+    },
+    {
+      "id": "condicoes-dominado",
+      "title": "Dominado",
+      "category": "Condições",
+      "body": "Quem causou isso decide o que você faz."
+    },
+    {
+      "id": "condicoes-influenciado",
+      "title": "Influenciado",
+      "category": "Condições",
+      "body": "Vê com bons olhos quem causou isso."
+    },
+    {
+      "id": "condicoes-alquebrado",
+      "title": "Alquebrado",
+      "category": "Condições",
+      "body": "Toda vez que perde PD, perde mais 1."
+    },
+    {
+      "id": "condicoes-cego",
+      "title": "Cego",
+      "category": "Condições",
+      "body": "Dois passos a menos para atacar e em Acrobacia, Atletismo e Percepção."
+    },
+    {
+      "id": "condicoes-ofuscado",
+      "title": "Ofuscado",
+      "category": "Condições",
+      "body": "Um passo a menos para atacar e em Percepção."
+    },
+    {
+      "id": "condicoes-surdo",
+      "title": "Surdo",
+      "category": "Condições",
+      "body": "Dois passos a menos em Percepção."
+    },
+    {
+      "id": "condicoes-invisivel",
+      "title": "Invisível",
+      "category": "Condições",
+      "body": "Os outros têm dois passos a menos para atacar ou perceber você."
+    },
+    {
+      "id": "condicoes-enfraquecido",
+      "title": "Enfraquecido",
+      "category": "Condições",
+      "body": "Um atributo desce um passo."
+    },
+    {
+      "id": "condicoes-debilitado",
+      "title": "Debilitado",
+      "category": "Condições",
+      "body": "Um atributo desce dois passos."
+    },
+    {
+      "id": "condicoes-fatigado",
+      "title": "Fatigado",
+      "category": "Condições",
+      "body": "Físico desce um passo, e você tem dois dados de fôlego a menos."
+    },
+    {
+      "id": "condicoes-exausto",
+      "title": "Exausto",
+      "category": "Condições",
+      "body": "Físico desce dois passos, e você fica sem fôlego."
+    },
+    {
+      "id": "condicoes-fustigado",
+      "title": "Fustigado",
+      "category": "Condições",
+      "body": "Perde 1d6 PV no fim de cada rodada: fogo, veneno, ácido."
+    },
+    {
+      "id": "condicoes-envenenado",
+      "title": "Envenenado",
+      "category": "Condições",
+      "body": "O efeito depende do veneno."
+    },
+    {
+      "id": "condicoes-doente",
+      "title": "Doente",
+      "category": "Condições",
+      "body": "O efeito depende da doença."
+    },
+    {
+      "id": "condicoes-inconsciente",
+      "title": "Inconsciente",
+      "category": "Condições",
+      "body": "Caído, indefeso e sem agir. Acorda se recuperar 1 PV."
+    },
+    {
+      "id": "condicoes-moribundo",
+      "title": "Moribundo",
+      "category": "Condições",
+      "body": "Testa Vigor no fim de cada rodada."
+    },
+    {
+      "id": "personagem-perfis-e-natureza",
+      "title": "Perfis e natureza",
+      "category": "Personagem",
+      "body": "## Perfis\n- **Executor.** Age primeiro e insiste depois de falhar.\n- **Analista.** Observa, prepara e age com precisão.\n- **Vigilante.** Fica atento e reage rápido.\n\n## Natureza\nO PV soma o dado de Físico, e o PD soma o de Emoção.\n- **Física.** 4 PV e 2 PD por nível.\n- **Emocional.** 2 PV e 4 PD por nível.\n- **Equilibrada.** 3 PV e 3 PD por nível.\n- **Livre.** Você escolhe quanto ganha."
+    },
+    {
+      "id": "personagem-ocupacoes",
+      "title": "Ocupações",
+      "category": "Personagem",
+      "body": "Atributos, PV e PD do nível 1. As perícias da lista começam em d6.\n\n## Artista\nMúsica, palco, pintura, texto, vídeo.\n- Físico d6, Mente d6, Emoção d10\n- 9 PV e 13 PD\n- Persuasão ou Carisma, Enganação, Intuição, Ocultismo, Percepção\n- Aptidão: Artes\n\n## Atleta\nVive de levar o corpo ao limite.\n- Físico d8, Mente d6, Emoção d8\n- 12 PV e 10 PD\n- Acrobacia, Atletismo, Disciplina, Luta, Percepção, Vigor\n\n## Cientista\nPesquisa, laboratório, sala de aula.\n- Físico d6, Mente d10, Emoção d6\n- 8 PV e 10 PD\n- Disciplina, Pesquisar ou Inspecionar, Intimidar, Intuição, Medicina\n- Aptidão: Exatas, Humanas, Burocracia\n\n## Criminoso\nEntra sem ser visto e sai sem deixar rastro.\n- Físico d8, Mente d8, Emoção d6\n- 11 PV e 9 PD\n- Atletismo, Crime, Enganação, Furtividade, Intimidar, Máquinas, Tecnologia\n\n## Desgarrado\nAndarilho, ermitão, explorador.\n- Físico d8, Mente d6, Emoção d8\n- 11 PV e 11 PD\n- Atletismo, Disciplina, Pesquisar ou Inspecionar, Percepção, Sobrevivência, Vigor\n\n## Espiritualista\nFé, meditação, cartas, reza.\n- Físico d6, Mente d6, Emoção d10\n- 8 PV e 14 PD\n- Persuasão ou Carisma, Disciplina, Enganação, Intuição, Medicina, Ocultismo\n\n## Estudante\nEscola ou faculdade, tudo pela frente.\n- Físico d6, Mente d8, Emoção d8\n- 9 PV e 11 PD\n- Acrobacia, Persuasão ou Carisma, Disciplina, Pesquisar ou Inspecionar, Intuição, Vigor\n- Aptidão: Atualidades\n\n## Lutador\nArte marcial, ringue ou rua.\n- Físico d10, Mente d6, Emoção d6\n- 13 PV e 9 PD\n- Atletismo, Disciplina, Intimidar, Luta, Percepção, Vigor\n\n## Médico\nQualquer trabalho da saúde.\n- Físico d6, Mente d10, Emoção d6\n- 9 PV e 9 PD\n- Persuasão ou Carisma, Disciplina, Pesquisar ou Inspecionar, Intuição, Medicina, Tecnologia\n- Aptidão: Burocracia, Exatas\n\n## Militar\nSoldado, policial, segurança armada.\n- Físico d8, Mente d8, Emoção d6\n- 12 PV e 8 PD\n- Atletismo, Intimidar, Máquinas, Percepção, Pontaria, Vigor\n- Aptidão: Tática\n\n## Operário\nTrabalho pesado, de braço.\n- Físico d10, Mente d6, Emoção d6\n- 14 PV e 8 PD\n- Atletismo, Pesquisar ou Inspecionar, Intimidar, Luta, Máquinas, Vigor\n\n## Profissional de escritório\nComputador, planilha, projeto.\n- Físico d6, Mente d8, Emoção d8\n- 8 PV e 12 PD\n- Persuasão ou Carisma, Disciplina, Pesquisar ou Inspecionar, Máquinas, Tecnologia\n- Aptidão: Atualidades, Burocracia"
+    },
+    {
+      "id": "personagem-vocacoes",
+      "title": "Vocações",
+      "category": "Personagem",
+      "body": "## Cativante\nFaz amigos com facilidade.\n- **Iniciante.** Você tem **+1** ponto de **relação**, e pode começar com um já gasto.\n- **Veterano.** Você tem **+2** pontos de **relação**, e pode começar com um já gasto.\n- **Elite.** Você tem **+3** pontos de **relação**, e pode começar com um já gasto.\n- **Lenda.** Você tem **+4** pontos de **relação**, e pode começar com um já gasto.\n\n## Curandeiro\nCura melhor.\n- **Iniciante.** Quando você **cura** PV ou PD de alguém, a pessoa recupera **+2**.\n- **Veterano.** Quando você **cura** PV ou PD de alguém, a pessoa recupera **+3**.\n- **Elite.** Quando você **cura** PV ou PD de alguém, a pessoa recupera **+4**.\n- **Lenda.** Quando você **cura** PV ou PD de alguém, a pessoa recupera **+5**.\n\n## Focado\nBônus em um atributo.\n- **Iniciante.** Em um **teste do atributo** que você escolheu, gaste **2** PD para somar +d4.\n- **Veterano.** Em um **teste do atributo** que você escolheu, gaste **3** PD para somar +d6.\n- **Elite.** Em um **teste do atributo** que você escolheu, gaste **4** PD para somar +d8.\n- **Lenda.** Em um **teste do atributo** que você escolheu, gaste **5** PD para somar +d10.\n\n## Marcial\nBate melhor.\n- **Iniciante.** Em um **teste de ataque**, gaste **2** PD para somar +d6. Você também sabe usar armas **históricas** ou **táticas**, à sua escolha.\n- **Veterano.** Em um **teste de ataque**, gaste **3** PD para somar +d8. Você também sabe usar armas **históricas** ou **táticas**, à sua escolha.\n- **Elite.** Em um **teste de ataque**, gaste **4** PD para somar +d10. Você também sabe usar armas **históricas** ou **táticas**, à sua escolha.\n- **Lenda.** Em um **teste de ataque**, gaste **5** PD para somar +d12. Você também sabe usar armas **históricas** ou **táticas**, à sua escolha.\n\n## Mentor\nAjuda melhor.\n- **Iniciante.** Quando **ajuda** alguém, faça um teste da mesma perícia (DT 7). Se passar, a pessoa pode trocar **um dado** dela pelo **maior** que você tirou.\n- **Veterano.** Quando **ajuda** alguém, faça um teste da mesma perícia (DT 7). Se passar, a pessoa pode trocar **um dado** dela pelo **maior** que você tirou. E se ela passar, você recupera **1** PD.\n- **Elite.** Quando **ajuda** alguém, faça um teste da mesma perícia (DT 7). Se passar, a pessoa pode trocar **um dado** dela pelo **maior** que você tirou. E se ela passar, você recupera **2** PD.\n- **Lenda.** Quando **ajuda** alguém, faça um teste da mesma perícia (DT 7). Se passar, a pessoa pode trocar **um dado** dela pelo **maior** que você tirou. E se ela passar, você recupera **3** PD.\n\n## Observador\nInvestiga melhor.\n- **Iniciante.** Quando **investiga**, escolha **duas perícias** da lista. Se **examinar**, some +d4.\n- **Veterano.** Quando **investiga**, escolha **duas perícias** da lista. Se **examinar**, some +d6.\n- **Elite.** Quando **investiga**, escolha **duas perícias** da lista. Se **examinar**, some +d8.\n- **Lenda.** Quando **investiga**, escolha **duas perícias** da lista. Se **examinar**, some +d10.\n\n## Perito\nExcelente em uma perícia.\n- **Iniciante.** Uma **perícia** que você escolhe vira d8, mesmo acima do limite do seu nível. Suba na aba Perícias.\n- **Veterano.** Uma **perícia** que você escolhe vira d10, mesmo acima do limite do seu nível. Suba na aba Perícias.\n- **Elite.** Uma **perícia** que você escolhe vira d12, mesmo acima do limite do seu nível. Suba na aba Perícias.\n- **Lenda.** Uma **perícia** que você escolhe vira d12, e ainda soma **1**, mesmo acima do limite do seu nível. Suba na aba Perícias.\n\n## Resoluto\nMais PD.\n- **Iniciante.** Você tem **+3** PD. Já está somado na ficha.\n- **Veterano.** Você tem **+6** PD. Já está somado na ficha.\n- **Elite.** Você tem **+9** PD. Já está somado na ficha.\n- **Lenda.** Você tem **+12** PD. Já está somado na ficha.\n\n## Robusto\nMais PV.\n- **Iniciante.** Você tem **+3 PV**. Já está somado na ficha.\n- **Veterano.** Você tem **+6 PV**. Já está somado na ficha.\n- **Elite.** Você tem **+9 PV**. Já está somado na ficha.\n- **Lenda.** Você tem **+12 PV**. Já está somado na ficha.\n\n## Talentoso\nGanha um poder geral.\n- **Iniciante.** Você tem **um poder geral** à sua escolha. A lista ainda não saiu: combine com o mestre.\n- **Veterano.** Você tem **um poder geral** à sua escolha. A lista ainda não saiu: combine com o mestre.\n- **Elite.** Você tem **dois poderes gerais** à sua escolha. A lista ainda não saiu: combine com o mestre.\n- **Lenda.** Você tem **dois poderes gerais** à sua escolha. A lista ainda não saiu: combine com o mestre."
+    },
+    {
+      "id": "habilidades-higan",
+      "title": "Higan",
+      "category": "Habilidades",
+      "body": "### Ímpeto\n*Executor.* Você tem uma **barra de ímpeto** com três **espaços**. Quando **falha** em um **teste**, enche um espaço.\nApague espaços para:\n- 1 espaço: somar +d4 por espaço em um **teste**.\n- 3 espaços: fazer uma **ação extra** no turno.\n\n### Avaliação\n*Analista, Ação.* Gaste **uma ação e 2 PD** para observar um inimigo, um objeto ou um lugar. Você ganha **2 marcadores** 2d4 para somar em testes ligados ao que analisou, até o fim da **cena**.\n\n### Prontidão\n*Vigilante, Reação.* Gaste **2 PD** para:\n- agir **fora da ordem** e interromper uma ameaça.\n- você ou um aliado perto rolar de novo **um dado** que não caiu em 1."
+    },
+    {
+      "id": "habilidades-ato-i",
+      "title": "Ato I",
+      "category": "Habilidades",
+      "body": "### Ímpeto\n*Executor.* Você tem uma **barra de ímpeto** com três **espaços**. Quando **falha** em um **teste**, enche um espaço.\nEsvazie espaços para:\n- 1 espaço: somar +d4 em um **teste**.\n- 3 espaços: subir um **atributo** em um **passo** até a cena acabar.\n\n### Avaliação\n*Analista, Ação.* Gaste **uma ação e 2 PD** para estudar alguém ou um lugar. Você guarda 2d4 para testes ligados a esse alvo: os dois de uma vez ou um em cada teste. O máximo guardado é dois.\n\n### Prontidão\n*Vigilante.* Quando um **conflito começa**, gaste **3 PD** para agir uma rodada **antes de todo mundo**.\n\n### Foco Mental\n*Cientista.* Em um **teste mental**, gaste **2 PD** para somar +d4.\n\n### Foco Emocional\n*Artista.* Em um **teste emocional**, gaste **2 PD** para somar +d4.\n\n### Esforço e Suor\n*Operário, Passiva.* Uma **perícia física** que você escolhe sobe **um passo**. O aumento já está na ficha.\n\n### Conhecimento Técnico\n*Profissional de Escritório, Passiva.* Uma **perícia mental** que você escolhe sobe **um passo**. O aumento já está na ficha.\n\n### Mentoria\n*Professor.* Para **ajudar** alguém, faça um teste da mesma perícia (DT 7). Se passar, a pessoa pode trocar **um dado** dela pelo **maior dado** que você tirou."
+    },
+    {
+      "id": "habilidades-ato-ii",
+      "title": "Ato II",
+      "category": "Habilidades",
+      "body": "### Ímpeto\n*Executor.* Sua **barra de ímpeto** tem **cinco espaços**. Cada teste que **falha** enche um. No fim da cena, ela esvazia.\nEsvazie espaços para:\n- 1 espaço: somar +d4 em um **teste**.\n- 2 espaços: somar +d10 em um **teste**.\n- 3 espaços: subir um **atributo** em um **passo** até a cena acabar.\n- 5 espaços: fazer **mais uma ação** na rodada.\n\n### Análise\n*Analista, Ação.* Gaste **uma ação** para ganhar **2 marcadores**. Dá para guardar **até 4**. Depois de rolar um teste, gaste quantos quiser: cada um muda **um dado em 1**, para mais ou para menos. No fim da cena, eles somem.\n\n### Prontidão\n*Vigilante.* No **começo de um conflito**, gaste **3 PD** para ter uma rodada só sua, **antes de todos**.\n\n### Foco Mental\n*Cientista.* Em um **teste de Mente**, gaste **4** PD para somar +d8.\n\n### Focado\n*Vocação.* Em um **teste de Físico**, gaste **4** PD para somar +d8.\n\n### Olhar Infalível\n*Cientista.* Em um teste para **examinar** alguma coisa, gaste **2** PD para rolar **um dos dados** de novo.\n\n### Amor pela Descoberta\n*Professor, Passiva.* Quando descobre **algo novo** ao examinar uma cena, você recupera **1** PD.\n\n### Incansável\n*Policial, Ação livre.* **Uma vez por conflito**, perca **5 PV** para fazer **mais uma ação** na rodada.\n\n### Linha de Tiro\n*Policial.* Você sabe usar **armas de fogo**. Quando ataca com uma, gaste **4** PD para somar +d10.\n\n### Estoico\n*Militar, Passiva.* Você soma +d6 em **testes de trauma**. No primeiro da cena, recupera **9** PD.\n\n### Para Bellum\n*Militar, Passiva.* Você sabe usar **armas de fogo**, e as suas causam **+2** de dano.\n\n### Técnica Medicinal\n*Médico, Passiva.* Quando você cura alguém, a pessoa recupera **+1 PV**. Se a cura rola dados, é **+1 por dado**.\n\n### Varredura Ampla\n*Médico.* Quando **investiga** um ponto de interesse, escolha **duas perícias**. Você recebe a informação das duas.\n\n### Ímpeto\n*Executor.* Sua **barra de ímpeto** tem **três espaços**. Cada **teste** que **falha** enche um.\nEsvazie espaços para:\n- 1 espaço: somar +d4 em um **teste**.\n- 3 espaços: subir um **atributo** em um **passo** até a cena acabar."
+    },
+    {
+      "id": "habilidades-krampus",
+      "title": "Krampus",
+      "category": "Habilidades",
+      "body": "### Ímpeto\n*Executor.* Sua **barra de ímpeto** tem **três espaços**. Cada teste que **falha** enche um. Como **ação livre**, esvazie:\n- 1 espaço para somar +d4 em um **teste**.\n- 3 espaços para subir um **atributo** em um **passo** até a cena acabar.\nNo fim da cena, a barra esvazia.\n\n### Análise\n*Analista, Ação.* Gaste **uma ação** para ganhar **2 marcadores**, até **4**. Depois de rolar, cada marcador gasto muda **um dado em 1**, sem passar do máximo dele. No fim da cena, eles somem.\n\n### Prontidão\n*Vigilante.* **Uma vez por rodada**, quando você ou alguém em **alcance curto** faz um teste, gaste **2** PD para que **um dos dados** role de novo. Não vale para dado que caiu em **1**."
+    },
+    {
+      "id": "habilidades-vigilia",
+      "title": "Vigília",
+      "category": "Habilidades",
+      "body": "### Ímpeto\n*Executor.* Você tem uma **barra de ímpeto** com **cinco espaços**. Sempre que **falha em um teste**, enche um. Como **ação livre**, gaste espaços para:\n- **1 espaço.** Somar +d4 em um teste.\n- **3 espaços.** Subir **um atributo** em um passo até o fim da cena.\n- **3 espaços.** Em conflito, fazer **uma ação extra**.\nNo fim da cena, a barra esvazia.\n\n### Análise\n*Analista, Ação.* Gaste **uma ação** para ganhar **2 marcadores**, até o máximo de **4**. Depois de rolar, cada marcador gasto muda **um dado em 1**, para mais ou para menos, e pode virar **crítico**. No fim da cena, eles somem.\n\n### Prontidão\n*Vigilante, Reação.* **Uma vez por rodada**, quando você ou alguém em **alcance curto** faz um teste, gaste **2 PD** para que **um dos dados** seja rolado de novo. Não vale para dado que caiu em **1**.\nEm **combate**, você pode agir **na sua fase ou em uma depois**, mesmo que os outros já tenham rolado.\n\n### Ímpeto Fervilhante\n*Explorador, Passiva.* No **começo de cada cena**, você enche **um espaço** da sua barra de ímpeto.\n\n### Arsenal de Herborista\n*Herborista.* Você começa com três preparados. Cada um serve **uma vez**.\n- **Tônico de urtiga-feroz.** Sobe o **Físico** de quem bebe em um passo até o fim da cena.\n- **Bálsamo de confrei.** Recupera 2d4 **PV**.\n- **Pote de vespas.** Ataque à distância com **Sobrevivência**, dano **RA+1**. Quem continuar de pé **perde a próxima ação**.\n\n### Antecipação Tática\n*Viking.* No **começo de um combate**, gaste **2 PD** para ganhar **uma rodada** em que só você age, **antes de todo mundo**.\n\n### Sorrateiro\n*Viking.* Em testes de **Crime ou Furtividade**, gaste **3 PD** para somar +d8.\n\n### Herança\n*Aristocrata, Passiva.* Sua **categoria de riqueza** é **uma acima** da normal. Você começa com **itens melhores**.\n\n### Plano Estratégico\n*Aristocrata, Ação.* Gaste **uma ação e 3 PD** para montar um plano e teste **Aptidão (Guerra)**, DT 7. Se passar, você e seus aliados ganham d6, e +d6 a cada **3 pontos** acima da dificuldade. Usem em **qualquer teste** até o fim da cena.\n\n### Leitura de Combate\n*Analista, Passiva.* Quando gasta **uma ação para se defender**, você ganha **1 marcador** de Análise.\n\n### Segredo do Aço\n*Ferreira, Passiva.* Você sabe usar **armas e armaduras de guerra**. A armadura que veste dá **+1 ponto de armadura**.\n\n### Guardiã\n*Talentosa, Reação.* Você tem **+1 PV por patamar**, já somado. **Uma vez por rodada**, quando alguém em **alcance curto** é atacado, gaste **2 PD** para **tomar o lugar** dessa pessoa no ataque.\n\n### Instinto de Sobrevivência\n*Talentosa, Passiva.* Com **metade dos PV ou menos**, você sobe **um passo** em **todos os testes**.\n\n### Tratar Feridas\n*Professor, Ação.* Gaste **uma ação e 2 PD** e teste **Medicina** (DT 7). Se passar, a pessoa recupera PV igual à sua **RA**. Só **uma vez por cena** em cada um.\n\n### Mentoria\n*Professor.* Quando **ajuda** alguém, faça um teste da mesma perícia (DT 7). Se passar, a pessoa pode trocar **um dado** dela pela sua **RA**.\n\n### Esquiva\n*Adestrador, Ação livre.* **Uma vez por rodada**, quando você é atacado, teste **Acrobacia** contra o ataque. Se vencer, **escapa** do golpe.\n\n### Espectro, o Lobo\n*Adestrador.* Um **lobo** luta do seu lado e soma +d6 nos seus **ataques corpo a corpo**. Se o dado dele cair em **1**, ele se **machuca** e não ajuda mais até o fim da **cena**.\n\n### Herbalista\n*Apotecária, Ação.* Se tiver os **ingredientes**, gaste **uma ação** para fabricar:\n- **Pomada de mel.** Recupera **PV**.\n- **Elixir calmante.** Recupera **PD**.\n- **Tônico fortificante.** Um atributo sobe **um passo** até o fim da cena.\nO quanto recupera, o mestre decide.\n\n### Apotecária\n*Apotecária, Passiva.* Toda cura de **PV ou PD** que você faz recupera **+3**.\n\n### Dedicado\n*Dedicado, Passiva.* Você é mestre em **uma perícia** a mais: ela vira d10, mesmo acima do limite do seu nível. Suba na aba Perícias.\n\n### Flechas Flamejantes\n*Vigilante.* Gaste **2 PD** para pôr **fogo** nas suas flechas. O dano delas passa a ser de fogo.\n\n### Arremessar Abelhas\n*Dedicado, Ação.* Jogue um **jarro de abelhas** em alguém. A pessoa leva dano das picadas e pode **perder a próxima ação** tentando se livrar delas.\n\n### Chamado\n*Resoluto.* **Uma vez por cena**, gaste **2 PD** e sinta um **chamado misterioso**. O mestre diz de onde vem.\n\n### Resoluto\n*Resoluto, Passiva.* Você tem **+6 PD**. Some na aba PV e PD.\n\n### Casca Grossa\n*Inquebrável, Reação.* Quando leva **dano físico**, gaste **3 PD** para tirar **5** dele.\n\n### Inquebrável\n*Inquebrável, Passiva.* Você soma +d8 em **testes de lesão e de trauma**."
+    },
+    {
+      "id": "habilidades-habilidades-da-casa",
+      "title": "Habilidades da casa",
+      "category": "Habilidades",
+      "body": "Criadas para esta ficha. Não são do jogo.\n\n### Foco Físico\n*Qualquer um.* Em um **teste físico**, gaste **2 PD** para somar +d4.\n\n### Mão de Obra\n*Operário, Passiva.* Com uma **ferramenta** na mão, consertos e arrombamentos levam **metade do tempo**, e você nunca quebra o que tentou abrir.\n\n### Fonte Segura\n*Jornalista, Ação.* Uma vez por missão, ligue para **alguém que sabe**. Faça uma pergunta. O mestre responde a **verdade**, mas não toda.\n\n### Primeiros Socorros\n*Médico, Ação.* Gaste **2 PD** e uma ação e teste **Medicina** (DT 7). Se passar, alguém perto recupera PV igual à **RA**. Uma vez por pessoa em cada cena.\n\n### Última Bala\n*Qualquer um, Passiva.* Quando estiver com **metade do PV ou menos**, seus ataques somam +d4.\n\n### Sangue Frio\n*Qualquer um, Reação.* Gaste **3 PD** para ignorar o **Dado de Pavor** em um teste.\n\n### Já Vi Isso Antes\n*Qualquer um, Passiva.* Na primeira vez que encontrar uma **criatura**, faça **Ocultismo** sem gastar ação. Se passar, saiba uma **fraqueza**.\n\n### Escudo Humano\n*Qualquer um, Reação.* Quando um aliado ao seu lado levar dano, gaste **2 PD** para **levar no lugar dele**.\n\n### Olho Clínico\n*Médico, Passiva.* Você percebe **mentira nervosa**. Pergunte ao mestre se alguém está escondendo algo, uma vez por cena.\n\n### Faro de Caçador\n*Caçador, Passiva.* Um rastro visto por você **nunca some**. Se seguir algo que **sangra**, o teste sobe **um passo**.\n\n### Canção da Fogueira\n*Bardo, Ação.* Durante um descanso, cante ou conte algo. Cada pessoa que ouvir recupera d4 **PD**.\n\n### Juramento\n*Qualquer um, Passiva.* Escolha **uma pessoa** da mesa. Em testes para **protegê-la**, some +d4."
+    },
+    {
+      "id": "rituais-sangue",
+      "title": "Sangue",
+      "category": "Rituais",
+      "body": "A entidade dos sentimentos no limite: fome, dor, amor, ódio, paixão e obsessão. Quanto mais intenso, mais ela gosta.\n\n## 1º círculo\n\n### Arma Atroz\n*2 PD · Uma arma corpo a corpo · Uma cena · Arma*\nVeias e dentes crescem na lâmina. **Uma vez por rodada**, quando ela fere, causa mais d4 de dano.\n- Versão maior (4 PD): O dano extra vira d8.\n\n### Armadura de Sangue\n*2 PD · Você · Uma cena · Proteção*\nSeu sangue sai pelos poros e endurece em placas. Você leva **2 a menos** de todo dano físico.\n- Versão maior (4 PD): Leva **4 a menos**.\n\n### Fortalecimento Sensorial\n*2 PD · Você · Uma cena · Fortalecer*\nVocê ouve o coração dos outros e sente cheiro de medo. Some +d6 em **Percepção** e **Sobrevivência**.\n- Versão maior (4 PD): Também soma +d4 em **Luta** e **Pontaria**.\n\n### Distorcer Aparência\n*2 PD · Você · Uma cena · Truque*\nO osso muda de lugar sob a pele. Você troca de rosto, altura, voz e cabelo, mas não de roupa. Some +d6 em **Enganação** para sustentar o disfarce.\n- Versão maior (4 PD): Fica **igual a uma pessoa** que você já viu de perto.\n\n### Ódio Incontrolável\n*2 PD · Quem você toca · 3 rodadas · Fortalecer*\nA pessoa só enxerga o inimigo. Ela soma +d4 em **Luta** e causa **2 a mais** de dano de perto, mas tem que atacar **toda rodada** e não pode conversar nem conjurar.\n\n## 2º círculo\n\n### Aprimorar Físico\n*4 PD · Quem você toca · Uma cena · Fortalecer*\nO músculo incha e a veia salta. O **Físico** da pessoa sobe **um passo**. No fim, ela fica **fatigada**.\n- Versão maior (7 PD): Sobe **dois passos**.\n\n### Hemofagia\n*4 PD · Quem você toca · Na hora · Dano*\nVocê arranca o sangue do alvo pela pele. Ele sofre dano, e você recupera **metade**. A cura só vale uma vez por alvo em cada cena.\n- Dano: **RA+5**\n\n### Descarnar\n*4 PD · Quem você toca · Na hora · Dano*\nA pele se abre sozinha, em tiras. O alvo sofre dano e **sangra**: perde 2 PV no fim de cada rodada, até alguém tratar. Se resistir, só não sangra.\n- Dano: **RA+6**. Vigor resiste\n\n### Transfusão Vital\n*4 PD · Outra pessoa, que você toca · Na hora · Cura*\nA vida passa de você para ela. Ela recupera PV, e você **perde metade** disso. Uma vez por pessoa em cada cena.\n- Cura: **RA+3**\n- Versão maior (7 PD): RA+7.\n\n## 3º círculo\n\n### Ferver Sangue\n*7 PD · Alcance curto · Na hora · Dano*\nO sangue do alvo ferve dentro dele. Ele sofre dano e tem **um passo a menos em Físico** por 2 rodadas. Se resistir, sofre metade.\n- Dano: **RA+11**. Vigor resiste\n\n### Forma Monstruosa\n*7 PD · Você · 3 rodadas · Fortalecer*\nVocê vira um bicho. O **Físico** sobe **dois passos**, suas garras causam **RA+5**, e você leva **3 a menos** de dano. Você não fala, não usa arma e não conjura.\n\n## 4º círculo\n\n### Vínculo de Sangue\n*11 PD · Alcance médio · Uma cena · Controlar*\nO seu corpo e o do alvo viram um só. **Metade** de todo dano que você sofrer passa para ele. Se um dos dois cair, acaba. Uma vez por missão.\n- Vigor resiste"
+    },
+    {
+      "id": "rituais-morte",
+      "title": "Morte",
+      "category": "Rituais",
+      "body": "> Tudo tem um começo e um fim.\n\nCuida para que toda história termine. Vive em volta de si mesma e se alimenta do tempo que as pessoas ainda iam viver.\n\n## 1º círculo\n\n### Cicatrização\n*2 PD · Quem você toca · Na hora · Cura*\nO tempo corre só na ferida. A pessoa recupera PV e **envelhece um ano**. Uma vez por pessoa em cada cena.\n- Cura: **RA**\n- Versão maior (4 PD): RA+2.\n\n### Amaldiçoar Arma: Morte\n*2 PD · Uma arma · Uma cena · Arma*\nUm lodo preto escorre pelo fio. **Uma vez por rodada**, quando ela fere, causa mais d4 de dano, e o alvo não recupera PV até o fim da próxima rodada.\n- Versão maior (4 PD): O dano extra vira d8.\n\n### Decadência\n*2 PD · Quem você toca · Na hora · Dano*\nA carne seca e escurece onde a sua mão encosta. Se resistir, o alvo sofre metade.\n- Dano: **RA+7**. Vigor resiste\n- Versão maior (4 PD): RA+9.\n\n### Consumir Manancial\n*2 PD · Você · Uma cena · Proteção*\nA grama seca e os insetos caem mortos em volta. Você ganha **PV extra** igual à **RA** do teste. O dano gasta esses primeiro. Só funciona onde existe algo vivo.\n- Versão maior (4 PD): Ganha **RA+4**, e pode passar para outra pessoa.\n\n### Espirais da Perdição\n*2 PD · Alcance curto · 2 rodadas · Controlar*\nEspirais surgem na pele do alvo e pesam cada gesto. Ele tem **um passo a menos** para atacar.\n- Disciplina resiste\n- Versão maior (4 PD): Dura a **cena inteira**.\n\n### Nuvem de Cinzas\n*2 PD · Uma área em alcance curto · Uma cena · Truque*\nA cinza tapa tudo. Quem está nela só é visto **de perto**, e tiro que entra ou sai tem **um passo a menos**. Vale para os dois lados.\n- Versão maior (4 PD): Você e quem escolher **enxergam** através dela.\n\n## 2º círculo\n\n### Eco Espiral\n*4 PD · Alcance curto · 2 rodadas · Dano*\nUma cópia do alvo feita de cinza aparece na sua mão. No fim da **próxima rodada**, ele sofre outra vez **metade do dano** que levou nesse tempo, até o máximo indicado.\n- Dano: **RA+9**\n\n### Miasma Entrópico\n*4 PD · Uma área em alcance médio · Na hora · Dano*\nUma névoa de coisa podre estoura. Todos na área sofrem dano e perdem a **reação** até o fim da próxima rodada. Se resistir, só sofre o dano.\n- Dano: **RB+5**. Vigor resiste\n\n### Velocidade Mortal\n*4 PD · Quem você toca · 2 rodadas · Fortalecer*\nO tempo dela corre mais rápido que o do mundo. A pessoa ganha **uma ação a mais** por rodada. Essa ação não pode ser ataque nem ritual.\n- Versão maior (7 PD): Dura **4 rodadas**.\n\n### Desacelerar Impacto\n*4 PD · Alguém em alcance curto, como reação · Na hora · Proteção*\nA bala fica parada no ar por um instante. Tire **10** do dano de **um tiro, um golpe ou uma queda** que acabou de acertar.\n- Versão maior (7 PD): Tira **20**.\n\n## 3º círculo\n\n### Tentáculos de Lodo\n*7 PD · Uma área em alcance médio · 3 rodadas · Controlar*\nBraços de lodo saem do chão. Quem está na área fica **agarrado** e perde d6 PV no fim de cada rodada. Soltar-se gasta a ação e pede o mesmo teste.\n- Atletismo resiste\n\n### Âncora Temporal\n*7 PD · Alcance curto · 3 rodadas · Controlar*\nUma aura em espiral prende o alvo a um ponto no tempo. No fim de cada rodada, ele **volta para onde estava** quando você conjurou.\n- Disciplina resiste\n\n### Ruína Inexorável\n*7 PD · O que você toca · Na hora · Dano*\nMil anos passam em um segundo. Porta, corrente ou arma **vira pó**. Uma pessoa ou criatura sofre dano, ou metade se resistir.\n- Dano: **RA+13**. Vigor resiste\n\n## 4º círculo\n\n### Distorção Temporal\n*11 PD · Você · Na hora · Mover*\nO mundo para, menos você. Você age **três vezes seguidas**. Nada do que fizer pode ferir nem tocar outra pessoa. Uma vez por missão."
+    },
+    {
+      "id": "rituais-conhecimento",
+      "title": "Conhecimento",
+      "category": "Rituais",
+      "body": "> Saber tudo é perder tudo.\n\nQuer descobrir, lembrar e registrar. O medo escrito em texto, palavra ou sigilo deixa essa entidade mais forte.\n\n## 1º círculo\n\n### Compreensão Paranormal\n*2 PD · Você · Uma cena · Descobrir*\nTodo texto e toda fala fazem sentido, em qualquer língua. Tocando um objeto, você sabe **para que ele foi feito**.\n- Versão maior (4 PD): Outra pessoa que você tocar também entende.\n\n### Amaldiçoar Arma: Conhecimento\n*2 PD · Uma arma · Uma cena · Arma*\nSímbolos dourados se escrevem no metal. **Uma vez por rodada**, quando ela fere, causa mais d4 de dano, e o dano **ignora 1 ponto** de redução.\n- Versão maior (4 PD): O dano extra vira d8 e ignora 3.\n\n### Terceiro Olho\n*2 PD · Você · Uma cena · Descobrir*\nUm olho dourado se abre na sua testa. Você vê **aura paranormal** em alcance médio: de quem é, qual elemento e se é forte ou fraca. Criatura disfarçada aparece.\n- Versão maior (4 PD): Também vê o que está **invisível**.\n\n### Ouvir os Sussurros\n*2 PD · Você · Na hora · Descobrir*\nVozes de quem já sabe. Pergunte sobre algo que vai fazer **nesta cena**. O mestre responde **sim**, **não** ou **os dois**. Uma vez por cena.\n- Versão maior (4 PD): Pode perguntar sobre qualquer coisa que vá acontecer **hoje**.\n\n### Enfeitiçar\n*2 PD · Uma pessoa em alcance curto · Uma cena · Controlar*\nEla passa a ver você como um **velho amigo**. Some +d6 em **Persuasão** com ela. Acaba se alguém do seu grupo a machucar. Depois, ela lembra de tudo.\n- Disciplina resiste\n- Versão maior (4 PD): Ela também faz **um favor** que não ponha a vida dela em risco.\n\n### Perturbação\n*2 PD · Alcance curto · 1 rodada · Controlar*\nVocê diz **uma palavra**, e o alvo obedece na próxima ação: **Largue, Fuja, Pare, Sente** ou **Venha**. Não serve para fazer ele se ferir.\n- Disciplina resiste\n- Versão maior (4 PD): Vale para **duas pessoas**.\n\n### Tecer Ilusão\n*2 PD · Alcance médio · Uma cena · Truque*\nVocê cria **uma imagem ou um som** do tamanho de uma pessoa. Parece real até alguém tocar ou resistir. Não causa dano.\n- Percepção resiste\n- Versão maior (4 PD): Imagem **e** som, do tamanho de um carro, e que se mexe.\n\n## 2º círculo\n\n### Aprimorar Mente\n*4 PD · Quem você toca · Uma cena · Fortalecer*\nA pessoa enxerga ligação em tudo. A **Mente** dela sobe **um passo**. No fim, perde 2 PD.\n- Versão maior (7 PD): Sobe **dois passos**.\n\n### Detecção de Ameaças\n*4 PD · Você · Uma cena · Proteção*\nUma percepção que não é sua fica de vigia. Você **não pode ser surpreendido**, sabe de onde vem o perigo e **soma +d4** em todo teste para escapar de golpe ou armadilha.\n\n### Esconder dos Olhos\n*4 PD · Você · 2 rodadas · Proteção*\nOs olhos dos outros escorregam por você. Você fica **invisível**. Acaba quando ataca ou conjura.\n- Versão maior (7 PD): Pode ser em **outra pessoa**, e dura a cena.\n\n### Invadir Mente\n*4 PD · Alcance médio · Na hora · Dano*\nVocê empurra coisa demais para dentro da cabeça do alvo. Ele **perde PD**. Se resistir, perde metade.\n- Tira PD: **RA+3**. Disciplina resiste\n\n## 3º círculo\n\n### Alterar Memória\n*7 PD · Alguém que você toca · Para sempre · Controlar*\nVocê reescreve **até uma hora** da memória da pessoa. Só vale para o último dia. Se algo provar que é mentira, ela pode testar de novo.\n- Disciplina resiste\n\n### Mergulho Mental\n*7 PD · Alguém que você toca · 3 rodadas · Descobrir*\nVocê entra na mente dela e fica **indefeso**. A cada rodada, faz **uma pergunta**, e ela responde com a verdade, sem falar.\n- Disciplina resiste\n\n## 4º círculo\n\n### A Pergunta\n*11 PD · Você · Na hora · Descobrir*\nFaça **uma pergunta** ao Outro Lado. O mestre responde **a verdade inteira**. Alguma coisa agora sabe quem perguntou. Uma vez por missão.\n\n### Inexistir\n*11 PD · Quem você toca · Na hora · Dano*\nVocê apaga o alvo, parte por parte. Ele sofre dano, ou metade se resistir. Se cair por isso, **nunca existiu**: só quem estava ali lembra. Uma vez por missão.\n- Dano: **RA+16**. Disciplina resiste"
+    },
+    {
+      "id": "rituais-energia",
+      "title": "Energia",
+      "category": "Rituais",
+      "body": "> O Caos é inevitável.\n\nTudo o que não dá para controlar nem prever. Não segue padrão, e parece só querer se divertir, custe o que custar.\n\n## 1º círculo\n\n### Eletrocussão\n*2 PD · Alcance curto · Na hora · Dano*\nUm raio sai da sua mão. Quem está **molhado ou segurando metal** sofre 2 a mais.\n- Dano: **RA+5**\n- Versão maior (4 PD): RB+5. Pega **todos em uma linha**.\n\n### Amaldiçoar Arma: Energia\n*2 PD · Uma arma · Uma cena · Arma*\nA arma estala e troca de cor. **Uma vez por rodada**, quando ela fere, causa mais d4 de dano. Se sair **4**, role de novo e some.\n- Versão maior (4 PD): O dano extra vira d8, e repete no **8**.\n\n### Amaldiçoar Tecnologia\n*2 PD · Um aparelho ou ferramenta · Uma cena · Fortalecer*\nO aparelho faz mais do que deveria. Quem usar soma +d6 no teste em que ele ajuda. No fim da cena, ele **queima**.\n- Versão maior (4 PD): Não queima.\n\n### Embaralhar\n*2 PD · Você · Uma cena · Proteção*\n**Uma cópia** sua surge e se mistura com você. O próximo golpe que acertaria você acerta a **cópia**, que some.\n- Versão maior (4 PD): São **duas cópias**.\n\n### Coincidência Forçada\n*2 PD · Alguém em alcance curto · Uma cena · Fortalecer*\nO acaso toma partido. **Uma vez** até o fim da cena, a pessoa pode **rolar todos os dados de novo** e ficar com o melhor resultado.\n- Versão maior (4 PD): Duas vezes.\n\n### Polarização Caótica\n*2 PD · Alcance médio · Na hora · Truque*\nEscolha. **Atrair:** uma arma ou objeto de metal vem para a sua mão, mesmo que alguém segure. **Repelir:** o próximo golpe de metal contra você nesta rodada causa **5 a menos**.\n- Atletismo resiste\n- Versão maior (4 PD): Atrai ou empurra algo do **peso de uma pessoa**.\n\n## 2º círculo\n\n### Chamas do Caos\n*4 PD · Alcance médio · Na hora · Dano*\nFogo de uma cor que muda. O alvo sofre dano e **pega fogo**: perde d4 PV no fim de cada rodada, até gastar a ação para apagar.\n- Dano: **RA+6**\n\n### Sopro do Caos\n*4 PD · Uma área na sua frente · Na hora · Controlar*\nO vento vem de dentro de você. Todos na área são **empurrados até alcance médio** e **caem**.\n- Atletismo resiste\n\n### Tela de Ruído\n*4 PD · Você · Uma cena · Proteção*\nUma película chiada cobre o seu corpo. Ela **absorve dano** no seu lugar, até **RA+4** pontos, e depois estoura.\n- Versão maior (7 PD): Pode ser em **outra pessoa**, e absorve **RA+9**.\n\n### Contenção Fantasmagórica\n*4 PD · Alcance médio · 3 rodadas · Controlar*\nTrês laços de luz prendem o alvo. Ele **não anda nem usa os braços**. Gastando a ação, testa de novo para se soltar.\n- Acrobacia resiste\n\n## 3º círculo\n\n### Salto Fantasma\n*7 PD · Você e até uma pessoa que você toca · Na hora · Mover*\nVocês viram luz e aparecem em outro ponto, até **alcance longo**. Atravessa parede e chão. Você precisa ver o lugar ou já ter estado nele.\n\n### Raio Engarrafado\n*7 PD · Uma linha até alcance longo · Na hora · Dano*\nO que você guardou no peito sai pela mão. Pega **todos na linha**, amigo ou não. Se resistir, sofre metade.\n- Dano: **RB+10**. Acrobacia resiste\n\n## 4º círculo\n\n### Apagão\n*11 PD · Um quarteirão · Uma cena · Truque*\nTudo que usa energia **morre**: luz, carro, celular, alarme. Criatura de Energia tem **um passo a menos em Físico**. Uma vez por missão.\n\n### Alterar Destino\n*11 PD · Alguém que você vê, como reação · Na hora · Fortalecer*\nVocê viu esta cena acabar de outro jeito. Escolha **um teste que acabou de ser rolado**: ele vira **sucesso** ou **falha**, como você quiser. Uma vez por missão."
+    },
+    {
+      "id": "rituais-medo",
+      "title": "Medo",
+      "category": "Rituais",
+      "body": "> O Medo é infinito.\n\nA entidade do próprio Outro Lado, e a mais misteriosa. Toda manifestação paranormal nasce dele, e ele dá propósito às outras.\n\n## 1º círculo\n\n### Arrepio\n*2 PD · Alcance curto · 1 rodada · Controlar*\nAlgo respira na nuca do alvo. Ele **perde PD** e, até o fim da próxima rodada, **não dá as costas**: não foge, não ajuda ninguém e perde a reação. Se resistir, só perde metade dos PD.\n- Tira PD: **RA**. Disciplina resiste\n- Versão maior (4 PD): RB. Pega **todos em alcance curto** que você escolher.\n\n### Rosto Errado\n*2 PD · Você · Uma cena · Truque*\nSeu rosto se **distorce**: olho fora do lugar, boca que não para. Ninguém consegue descrever nem reconhecer você, e câmera só pega um borrão. Quem ataca você **de perto pela primeira vez** tem **um passo a menos**.\n- Versão maior (4 PD): Mostre o rosto inteiro a alguém: **Disciplina** contra o seu total, ou a pessoa ganha um **dado de pavor**.\n\n### Cinerária\n*2 PD · Uma área em alcance curto · 3 rodadas · Fortalecer*\nUma névoa cheia de sussurros sobe do chão. Todo ritual feito dentro dela soma +d4 no **teste de conjurar**. Vale para qualquer um, até para o inimigo.\n- Versão maior (4 PD): Ritual feito ali também causa **4 a mais** de dano.\n\n## 2º círculo\n\n### O Que Está Atrás\n*4 PD · Alcance curto · 2 rodadas · Controlar*\nO alvo tem **certeza** de que há alguém atrás dele. Ele **perde PD** e testa tudo com um **dado de pavor**. Se resistir, só perde metade dos PD.\n- Tira PD: **RA+2**. Disciplina resiste\n\n### Proteção contra Rituais\n*4 PD · Quem você toca · Uma cena · Proteção*\nO paranormal desvia da pessoa. Ela leva **5 a menos** de dano de ritual e soma +d4 para resistir a eles.\n- Versão maior (7 PD): Vale para **três pessoas**.\n\n### Engolir o Medo\n*4 PD · Outra pessoa, que você toca · Na hora · Cura*\nVocê puxa o pavor dela para dentro. Ela **recupera PD** e perde o **dado de pavor**. Você fica com ele até o fim da cena. Uma vez por pessoa em cada cena.\n- PD: **RB+1**\n\n## 3º círculo\n\n### Dissipar Ritual\n*7 PD · Um ritual em alcance médio · Na hora · Truque*\nVocê nega o que o outro fez. O seu total precisa ser **maior que o total de quem conjurou**, ou 12 se ninguém souber. Se for, o ritual acaba na hora. Também para o que alguém **está conjurando agora**.\n\n### Quarto Sem Porta\n*7 PD · Alcance médio · 3 rodadas · Controlar*\nO alvo está preso num quarto que só ele vê. Ele **não sai do lugar** e **não enxerga** ninguém de fora. Acaba se for ferido, ou se alguém gastar a ação para sacudir.\n- Disciplina resiste\n\n## 4º círculo\n\n### Lâmina do Medo\n*11 PD · Quem você toca · Na hora · Dano*\nUma lâmina que não reflete nada aparece na sua mão. O alvo sofre dano e fica **apavorado**: perde a próxima ação e foge de você. Se resistir, sofre metade. Uma vez por missão.\n- Dano: **RA+16**. Disciplina resiste\n\n### Abrir a Fresta\n*11 PD · Onde você está · Uma cena · Descobrir*\nA Membrana se rasga. Todos veem **tudo o que está escondido** ali, e **tudo vê todos**. Cada pessoa perde PD, até você. Uma vez por missão.\n- Tira PD: **RB+8**"
+    },
+    {
+      "id": "rituais-do-umbral-hemogeia",
+      "title": "Hemogeia",
+      "category": "Rituais do Umbral",
+      "body": "> Nada vive. Tudo circula.\n\nA vida como fluxo. O corpo é só um cano por onde algo passa, e a carne não sabe descansar.\n\n## 1º círculo\n\n### Couraça Carmesim\n*2 PD · Você · Uma cena · Proteção*\nO sangue endurece em placas sobre a pele. Você leva **2 a menos** de todo dano.\n- Versão maior (4 PD): Quem bater em você **de perto** também perde 2 PV.\n\n### Carne e Osso\n*2 PD · Uma arma · Uma cena · Arma*\nA arma cria veias e bocas pequenas. **Uma vez por rodada**, quando ela fere, causa mais d4 de dano, e você recupera **1 PV**.\n- Versão maior (4 PD): Recupera **metade do dano extra**, que vira d6.\n\n### Sentir Ferimentos\n*2 PD · Alguém vivo em alcance médio · Na hora · Descobrir*\nAs feridas brilham como brasa sob a pele. Você sabe **quanto PV** a pessoa ou criatura tem, onde dói, e se tem veneno ou doença.\n- Versão maior (4 PD): Também descobre o **ponto fraco** físico, se existir.\n\n### Instinto Predatório\n*2 PD · Você · Uma cena · Fortalecer*\nO cheiro de sangue fica impossível de ignorar. Some +d4 em **Luta** e **Percepção** contra quem já está **ferido**.\n- Versão maior (4 PD): Uma vez por rodada, ferir alguém machucado devolve **2 PV**.\n\n## 2º círculo\n\n### Sede Rubra\n*4 PD · Quem você toca · Na hora · Dano*\nA palma da sua mão abre como uma boca. O alvo sofre dano, e você recupera **metade**. A cura só vale uma vez por alvo em cada cena. Não funciona em quem não tem sangue.\n- Dano: **RA+5**\n\n### Parasitismo de Rejeição\n*4 PD · Quem você toca · Na hora · Cura*\nFios vermelhos costuram a ferida por dentro. A pessoa recupera PV e **para de sangrar**. Só funciona de novo nela depois de um descanso.\n- Cura: **RA+3**\n- Versão maior (7 PD): RA+6. Também tira uma condição física: envenenado, lento ou fatigado.\n\n### Pacto de Sangue\n*4 PD · Uma pessoa que aceita · Uma cena · Proteção*\nOs corações batem juntos. Quando ela sofre dano, você pode ficar com **metade**. Acaba se um dos dois desmaiar.\n- Versão maior (7 PD): **Uma vez**, quando ela cairia, fica com 1 PV, e o dano todo vem para você.\n\n### Armadilha de Mímico\n*4 PD · Um objeto que ninguém segura · Até alguém mexer · Dano*\nA próxima pessoa que mexer no objeto é **mordida**. Quem resiste percebe antes o calor e o cheiro de sangue, e não mexe.\n- Dano: **RA+8**. Percepção resiste\n\n### Orbe de Hemogeia\n*4 PD · Uma área em alcance curto · Na hora · Dano*\nGasta **um cadáver**, que vira uma esfera do tamanho de um punho. Ela **puxa** todos na área para o centro e estoura. Se resistir, não é puxado, mas sofre o dano.\n- Dano: **RB+6**. Atletismo resiste\n\n### Memória Sanguínea\n*4 PD · Sangue derramado · Na hora · Descobrir*\nVocê respira o vapor e revive o fim dele. O mestre conta **uma coisa**: de onde veio o golpe, o cheiro, o medo ou quantos estavam ali. **Duas** se o seu total passar de 12, e **três** no crítico.\n\n### Primeiro Medo\n*4 PD · Alguém consciente em alcance curto · 1 rodada · Controlar*\nPor um instante, o seu rosto é o de um **predador**. O alvo trava: **perde a próxima ação**. Se resistir, só não consegue atacar você nessa rodada.\n- Disciplina resiste\n\n### Fluidez Mutagênica\n*4 PD · Você · Uma cena · Mover*\nO osso amolece. Você passa por **grade, fresta e algema**, e ninguém consegue agarrar você. Enquanto dura, leva **2 a mais** de dano físico.\n\n### Transplante Hemofágico\n*4 PD · Quem perdeu um membro · Uma cena · Fortalecer*\nNasce um braço, uma mão, uma perna ou um pé de carne viva. Funciona normalmente e **estica até alcance curto** para pegar, puxar ou agarrar.\n- Versão maior (7 PD): São **três tentáculos**, e a pessoa leva 2 a menos de dano.\n\n## 3º círculo\n\n### Conjurar Hemóforo\n*7 PD · Um ponto em alcance curto · Uma cena · Truque*\nGasta **sangue fresco**, seu ou de outro: 4 PV. Um **Hemóforo** com metade do PV se levanta e obedece a uma ordem simples por rodada. Só um por vez.\n\n### Chuva Quente\n*7 PD · Uma área em alcance médio · Na hora · Dano*\nChove vermelho, e ferve. Todos na área sofrem dano, ou metade se resistirem. O chão fica **escorregadio** até o fim da cena.\n- Dano: **RB+9**. Acrobacia resiste\n\n## 4º círculo\n\n### Coração de Dois\n*11 PD · Você e quem você toca · Uma cena · Proteção*\nOs dois passam a ter um coração só. **Todo dano** se divide entre os dois, e nenhum cai enquanto o outro estiver de pé. Uma vez por missão."
+    },
+    {
+      "id": "rituais-do-umbral-talasso",
+      "title": "Talasso",
+      "category": "Rituais do Umbral",
+      "body": "> Quando você olha para o abismo, o abismo olha de volta para você.\n\nA profundidade que esmaga. A natureza que não acolhe, afoga, e puxa cada um para uma consciência só.\n\n## 1º círculo\n\n### Forma da Maré\n*2 PD · Você, como reação · Na hora · Proteção*\nSeu corpo escorre em volta do golpe. Leve **RB+2 a menos** de um dano físico, **ou** se solte na hora de quem está segurando você.\n- Versão maior (4 PD): Também anda até alcance curto, passando **entre** os inimigos.\n\n### Fio da Maré\n*2 PD · Uma arma · Uma cena · Arma*\nA água corre na lâmina sem cair. **Uma vez por rodada**, quando ela fere, causa mais d4 de dano, e você pode **puxar ou empurrar** o alvo um passo.\n- Versão maior (4 PD): O dano extra vira d8.\n\n### Pele das Profundezas\n*2 PD · Você · Uma cena · Proteção*\nA pele fica preta e fria, e coisas nadam por baixo dela. Você leva **2 a menos** de dano físico e anda normal em água, lama e gelo.\n- Versão maior (4 PD): Leva **4 a menos**.\n\n### Onda Interna\n*2 PD · Quem você toca · Na hora · Cura*\nA água do corpo leva a ferida embora. A pessoa recupera PV e, até o fim da próxima rodada, **ninguém consegue agarrar** nem prender ela. Uma vez por pessoa em cada cena.\n- Cura: **RA**\n- Versão maior (4 PD): RA+3.\n\n### Névoa Passageira\n*2 PD · Uma área em alcance curto · Uma cena · Truque*\nA névoa esconde o lugar. Quem está nela tem **um passo a menos** em Percepção e ataque à distância. Você enxerga normalmente.\n- Versão maior (4 PD): Uma vez por rodada, você **some e surge** em outro ponto da névoa.\n\n### Elo Biológico\n*2 PD · Um animal pequeno · Uma cena · Controlar*\nO olho do bicho brilha azul. Ele **obedece** a pedidos simples que não ponham a vida dele em risco.\n- Versão maior (4 PD): Você também **vê e ouve** por ele, a qualquer distância.\n\n### Boca Cheia de Mar\n*2 PD · Alcance curto · Na hora · Dano*\nO alvo tosse água salgada, longe de qualquer mar. Ele sofre dano e **não consegue falar nem conjurar** até o fim da próxima rodada.\n- Dano: **RA+4**\n- Versão maior (4 PD): RA+7.\n\n## 2º círculo\n\n### Abraço de Dagon\n*4 PD · Uma área em alcance médio · 3 rodadas · Controlar*\nO chão vira mar sem fundo, até para os seus amigos. No começo de cada rodada, quem está nele resiste ou **afunda**: cai, perde d4 PV e só anda metade.\n- Atletismo resiste\n- Versão maior (7 PD): Quem afunda fica **preso** e perde d8.\n\n### Canto das Profundezas\n*4 PD · Alguém que ouve, em alcance médio · 2 rodadas · Controlar*\nUma melodia que não é voz nem instrumento. O alvo usa o movimento para **chegar perto de você** e não pode se afastar. Se for ferido, testa de novo.\n- Disciplina resiste\n- Versão maior (7 PD): Pega **três alvos**.\n\n### Eco das Profundezas\n*4 PD · Todo lugar úmido em alcance longo · Na hora · Descobrir*\nUm som de baleia atravessa a água. Você sabe **quantos** estão perto, **onde**, e quem está **ferido**. Precisa de água ou umidade. Algo mais também pode ouvir.\n\n### Água Morta\n*4 PD · Uma fonte de água · Uma cena · Dano*\nA água escurece, e algo olha de dentro. Quem **beber ou entrar** sofre dano e tem **um passo a menos em Vigor** até o fim da cena. Se resistir, sofre metade.\n- Dano: **RA+6**. Vigor resiste\n\n### Espelho de Poça\n*4 PD · Uma poça ou um espelho · Uma cena · Descobrir*\nVocê vê e ouve pelo reflexo de **outra água** que já tocou nesta missão. Quem olhar para ela também vê você.\n- Versão maior (7 PD): Pode **passar a mão** de um lado para o outro.\n\n## 3º círculo\n\n### Maré na Sala\n*7 PD · Uma área em alcance médio · Na hora · Dano*\nUma onda atravessa o lugar. Todos sofrem dano e **caem**. Se resistir, não cai. O chão fica **alagado** até o fim da cena.\n- Dano: **RB+8**. Atletismo resiste\n\n## 4º círculo\n\n### Uma Consciência Só\n*11 PD · Todos os aliados em alcance curto · Uma cena · Fortalecer*\nVocês pensam juntos. Em qualquer teste, use **a melhor perícia do grupo** no lugar da sua. Se um cai a **0 PD**, todos perdem 3 PD. Uma vez por missão."
+    },
+    {
+      "id": "rituais-do-umbral-entropia",
+      "title": "Entropia",
+      "category": "Rituais do Umbral",
+      "body": "> Tudo está se repetindo… ou se desfazendo.\n\nO tempo gasto, que gagueja. O que é sólido apodrece, e o que já aconteceu insiste em voltar.\n\n## 1º círculo\n\n### Degradação Entrópica\n*2 PD · Uma arma · Uma cena · Arma*\nA arma fica preta, com rachaduras roxas. **Uma vez por rodada**, quando ela fere, causa mais d4 de dano e deixa **um desgaste**. Com **três**, o alvo tem um passo a menos em Vigor até o fim da cena.\n- Versão maior (4 PD): O terceiro desgaste também causa d8 de dano.\n\n### Manto do Tempo Extinto\n*2 PD · Você · Uma cena · Proteção*\nUma segunda silhueta sua se move um instante depois. Você leva **2 a menos** de todo dano. **Uma vez**, ela leva o golpe por você: tire **5** desse dano.\n- Versão maior (4 PD): **Três vezes**.\n\n### Vestígio Temporal\n*2 PD · Um objeto · Na hora · Descobrir*\nO passado do objeto acontece de novo na sua frente. Você vê **uma cena** de poucos segundos, **duas** se o total passar de 12, **três** no crítico. Só mostra, não explica. Uma vez por objeto.\n- Versão maior (4 PD): Você também **ouve** e sente o que as pessoas sentiam.\n\n### Abraço de Yog-Sothoth\n*2 PD · Alcance curto · Na hora · Cura*\nO corpo atravessa um mês em segundos: a ferida fecha, o cabelo e a unha crescem. A pessoa recupera PV e **envelhece um mês**, para sempre. Uma vez por pessoa em cada cena.\n- Cura: **RA**\n- Versão maior (4 PD): RA+3. Envelhece **seis meses**.\n\n### Última Palavra\n*2 PD · Um corpo · Na hora · Descobrir*\nO morto repete **os últimos dez segundos** de fala, com a voz de antes, e responde **uma pergunta** com sim ou não. Uma vez por corpo.\n- Versão maior (4 PD): Responde **três**.\n\n### Crepúsculo Descompassado\n*2 PD · Você · Uma cena · Mover*\nA sua sombra anda antes de você. **Furtividade** sobe um passo e, uma vez por rodada, você **desliza de uma sombra para outra** em alcance curto. Luz forte impede.\n- Versão maior (4 PD): Pode se esconder **mesmo com alguém olhando**.\n\n## 2º círculo\n\n### Instante Consumido\n*4 PD · Alcance médio · Na hora · Dano*\nUma espiral negra afunda no alvo. Ele sofre dano, e a próxima vez que recuperar PV ou PD, isso só acontece **uma rodada depois**.\n- Dano: **RA+7**\n\n### Relógio Parado\n*4 PD · Alcance curto · 2 rodadas · Controlar*\nO tempo pesa em volta do alvo. Ele **age por último**, só anda metade e perde a reação.\n- Vigor resiste\n- Versão maior (7 PD): Ele também tem **um passo a menos** em ataque.\n\n## 3º círculo\n\n### Ruína Inexorável\n*7 PD · O que você toca · Na hora · Dano*\nMil anos passam em um segundo. Porta, corrente ou arma **vira pó**. Uma pessoa ou criatura sofre dano, ou metade se resistir.\n- Dano: **RA+13**. Vigor resiste\n\n## 4º círculo\n\n### Voltar Dez Segundos\n*11 PD · Todo mundo na cena · Na hora · Truque*\nA rodada que acabou **não aconteceu**. PV, PD e lugares voltam ao que eram, mas todos se lembram. Uma vez por missão."
+    },
+    {
+      "id": "rituais-do-umbral-abscondito",
+      "title": "Abscôndito",
+      "category": "Rituais do Umbral",
+      "body": "> Isso nunca esteve aqui.\n\nO que foi tirado da realidade e continua olhando. A mente prefere não ver.\n\n## 1º círculo\n\n### A Testemunha\n*2 PD · Você · Uma hora · Descobrir*\nUm símbolo que só você vê flutua do seu lado: mariposa, olho, máscara. Quando algo mexe com a sua percepção, ele **reage**. Você sabe que **algo é falso**, mas não o quê.\n- Versão maior (4 PD): Uma vez, ele **aponta** o que é falso.\n\n### Lâmina Sem Nome\n*2 PD · Uma arma · Uma cena · Arma*\nRunas douradas giram em volta da arma. **Uma vez por rodada**, quando ela fere, causa mais d4 de dano. **Uma vez por cena**, um ataque atravessa a parede e acerta quem está atrás, se você souber onde.\n- Versão maior (4 PD): O dano extra vira d8, e atravessa parede sempre.\n\n### Ferimento Reescrito\n*2 PD · Quem você toca · Na hora · Cura*\nPor um instante, ninguém sabe dizer se o golpe aconteceu. A pessoa recupera PV, **sem cicatriz nem sangue**, e ninguém reage quando ela se mexer nesta rodada. Uma vez por pessoa em cada cena.\n- Cura: **RA**\n- Versão maior (4 PD): RA+3.\n\n### Fulgor Interdito\n*2 PD · Você · Uma cena · Proteção*\nUma luz dourada vaza pelas juntas dos seus dedos. **Até três vezes**, quem acertar você de perto resiste ou é **empurrado** para longe, e perde 2 PV.\n- Disciplina resiste\n- Versão maior (4 PD): Também leva **2 a menos** de dano.\n\n### Rosto Apagado\n*2 PD · Você · Uma cena · Truque*\nQuem olha para você esquece o rosto na hora. Ninguém reconhece, descreve nem **lembra que você esteve ali** depois que a cena acaba. Câmera só pega um borrão.\n- Versão maior (4 PD): Vale para **o grupo todo**.\n\n## 2º círculo\n\n### Linha Cega\n*4 PD · Alcance curto · 2 rodadas · Controlar*\nO alvo perde um sentido, e você escolhe. **Distância:** não acerta nada longe. **Som:** não sabe de onde vem. **Movimento:** não pode usar reação.\n- Disciplina resiste\n- Versão maior (7 PD): Perde **dois**.\n\n### Nome Riscado\n*4 PD · Alguém em alcance curto · Uma cena · Controlar*\nDiga **uma coisa** em voz alta: um nome, uma ordem, uma habilidade. O alvo **esquece** isso até o fim da cena.\n- Disciplina resiste\n- Versão maior (7 PD): Esquece **para sempre**, menos habilidade.\n\n### Mão Entre Véus\n*4 PD · Uma superfície · Uma cena · Truque*\nSeu braço atravessa parede, porta ou cofre, e a mão funciona do outro lado: pega, destranca, aperta. Não atravessa nada vivo.\n- Versão maior (7 PD): Você também **vê** do outro lado.\n\n### Over the Rainbow\n*4 PD · Você · Na hora · Mover*\nVocê fecha os olhos, anda por um lugar amarelo sem chão e abre em outro ponto, até **alcance médio**, passando por pessoas e obstáculos.\n- Versão maior (7 PD): Passa por **uma parede**, e alguma coisa vê você passar: perde d4 PD.\n\n### Corte Apócrifo\n*4 PD · Alcance curto · Até ser curado · Dano*\nA ferida fica com as bordas tortas, como texto escrito por cima de outro. **Medicina e descanso não curam** esse dano, só ritual. Se resistir, cura normalmente.\n- Dano: **RA+7**. Vigor resiste\n\n## 3º círculo\n\n### Ecos de um Lugar\n*7 PD · Um cômodo fechado · Uma hora · Truque*\nO cômodo vira **a lembrança de outro lugar** que você conhece bem, do jeito que era. Dá para procurar pista nele. O que você não viu na época aparece em branco. Nada sai dali.\n\n## 4º círculo\n\n### A Resposta\n*11 PD · Você · Na hora · Descobrir*\nFaça **uma pergunta** ao Umbral. O mestre responde **a verdade inteira**. Em troca, **você esquece** uma pessoa ou um dia da sua vida, e o mestre escolhe. Uma vez por missão."
+    },
+    {
+      "id": "rituais-do-umbral-cataclise",
+      "title": "Catáclise",
+      "category": "Rituais do Umbral",
+      "body": "> Você não deveria estar vendo isso.\n\nA cor que caiu do espaço. Desfaz a matéria e refaz em um padrão que não é daqui.\n\n## 1º círculo\n\n### Cor Que Não Existe\n*2 PD · Alcance curto · Na hora · Dano*\nVocê mostra ao alvo uma cor que o olho não aguenta. Ele sofre dano e, no próximo ataque, tem **um passo a menos**.\n- Dano: **RA+4**\n- Versão maior (4 PD): RA+4. Pega **dois alvos**.\n\n### Fio Prismático\n*2 PD · Uma arma · Uma cena · Arma*\nA lâmina muda de cor a cada golpe. **Uma vez por rodada**, quando ela fere, role d4 e some no dano:\n- **1, Fogo.** O alvo perde mais 2 PV no fim da rodada.\n- **2, Frio.** Ele só anda metade.\n- **3, Ácido.** A redução de dano dele cai 1 nesta cena.\n- **4, Choque.** Ele perde a reação.\n- Versão maior (4 PD): Role **duas vezes** e use os dois.\n\n### Capa Prismática\n*2 PD · Você · Uma cena · Proteção*\nCacos de luz giram em volta do seu corpo. Quem acertar você **de perto** perde d4 PV.\n- Versão maior (4 PD): Você também leva **2 a menos** de dano.\n\n### Conservação Impossível\n*2 PD · Quem você toca · Na hora · Cura*\nA pessoa recupera PV, e a energia tem que ir para algum lugar. **Metade** vira dano em alguém perto, ou quebra um objeto. Você escolhe. Uma vez por pessoa em cada cena.\n- Cura: **RA**\n- Versão maior (4 PD): RA+3.\n\n### Reação em Cadeia\n*2 PD · Quem sofreu dano, como reação · Na hora · Dano*\n**Metade** do dano que alguém acabou de sofrer pula para outro alvo do lado. No máximo **8**.\n- Versão maior (4 PD): Pula para **dois**, e o máximo vira **15**.\n\n### Ponto de Ruptura\n*2 PD · Um objeto ou criatura em alcance médio · Uma cena · Descobrir*\nVocê enxerga a menor rachadura. O mestre diz **onde é mais frágil**. O próximo ataque ou teste contra esse ponto soma +d6 e **ignora a redução** de dano.\n- Versão maior (4 PD): Vale para **todo o grupo**, uma vez cada um.\n\n### Adaptação Reativa\n*2 PD · Quem você toca · Uma cena · Proteção*\nEscamas de cristal nascem na pele. Escolha **fogo, frio, choque ou ácido**: a pessoa leva **metade** desse dano.\n- Versão maior (4 PD): Escolha **dois**.\n\n## 2º círculo\n\n### Mutação Dirigida\n*4 PD · Quem você toca · Uma cena · Fortalecer*\nO corpo aceita uma peça nova. Escolha:\n- **Garras.** Soco causa RA+4.\n- **Olhos.** Vê no escuro total e através de fumaça.\n- **Membrana.** Plana e não sofre queda.\n- **Guelras.** Respira na água e em gás.\n- Versão maior (7 PD): Escolha **duas**. No fim, uma delas demora um dia para sumir.\n\n### Ritmo Angelical\n*4 PD · Uma área em alcance curto · 3 rodadas · Fortalecer*\nVocê marca um compasso com palmas ou voz. Escolha: **Crescendo**, e os aliados na área somam +d4 em testes de Físico. Ou **Dissonância**, e os inimigos têm um passo a menos neles.\n- Versão maior (7 PD): Troca de um para o outro **uma vez por rodada**.\n\n### Killer Queen\n*4 PD · Quem você toca · Uma cena · Dano*\nUma marca quente fica sob a pele do alvo. Na **terceira vez** que ele sofrer dano, contando a partir da **próxima rodada**, ela explode. Só uma marca por vez.\n- Dano: **RA+9**\n- Versão maior (7 PD): RA+11. A explosão pega **quem estiver do lado**, com metade.\n\n### Chuva de Prisma\n*4 PD · Uma área em alcance médio · Na hora · Dano*\nA luz quebra em mil pedaços e cai. Todos na área sofrem dano, e nada **invisível ou escondido** fica escondido ali até o fim da cena.\n- Dano: **RB+5**\n\n### Pele de Vidro\n*4 PD · Quem você toca · Uma cena · Proteção*\nA pele vira cristal. O próximo dano físico que passar de 3 é **reduzido a 3**, e o cristal racha. Vale **duas vezes**, e então ele quebra.\n- Versão maior (7 PD): **Três vezes**.\n\n## 3º círculo\n\n### Reconstruir, Destruir\n*7 PD · Alcance curto · Na hora · Dano*\nA matéria esquece a própria forma. Num alvo, causa dano e tira **um passo de Físico** por 2 rodadas, ou metade se resistir. Num **objeto quebrado**, refaz ele inteiro.\n- Dano: **RA+11**. Vigor resiste\n\n### Petrificação Viva\n*7 PD · Alcance curto · 2 rodadas · Controlar*\nO alvo vira **cristal**, consciente e parado. Ele não age e **não sofre dano**. Serve para tirar alguém da luta ou para salvar quem vai morrer.\n- Vigor resiste\n\n## 4º círculo\n\n### A Cor Que Caiu\n*11 PD · Uma área em alcance longo · Uma cena · Dano*\nO céu mostra uma cor que não é daqui. Todos na área sofrem dano, ou metade se resistirem. O lugar **fica mudado**: planta vira vidro, água brilha, e bicho nasce errado. Uma vez por missão.\n- Dano: **RB+12**. Vigor resiste"
+    },
+    {
+      "id": "rituais-do-umbral-vetor",
+      "title": "Vetor",
+      "category": "Rituais do Umbral",
+      "body": "> A existência é puro dado. O erro humano não é permitido.\n\nA realidade como conta. Direção, força e circuito, sem espaço para acaso nem sentimento.\n\n## 1º círculo\n\n### Linha de Força\n*2 PD · Alcance médio · Na hora · Dano*\nUma reta que ninguém vê atravessa o ar em ângulo certo. **Ignora cobertura** e contorna quem estiver na frente.\n- Dano: **RA+5**\n- Versão maior (4 PD): RA+7.\n\n### Imbuir Vetor\n*2 PD · Uma arma · Uma cena · Arma*\nCircuitos verdes acendem no metal. **Uma vez por rodada**, quando ela fere, causa mais d4 de dano. **Uma vez por cena**, some +d6 em um ataque: a arma corrige a sua mão.\n- Versão maior (4 PD): O dano extra vira d8, e corrige **três vezes**.\n\n### Correção de Trajetória\n*2 PD · Um ataque à distância seu, como reação · Na hora · Fortalecer*\nO tiro que errou dobra no ar. **Role de novo** e fique com o segundo resultado. Uma vez por rodada.\n- Versão maior (4 PD): Pode ser o tiro de **outra pessoa**.\n\n### Intrusão Fantasma\n*2 PD · Um sistema em alcance curto · Uma cena · Truque*\nVocê **hackeia sem tocar**: porta, câmera, celular, alarme, carro. Teste **Tecnologia** com +d6 no lugar de digitar senha. Se passar, **controla** o sistema e lê o que tem nele. Se falhar, ele avisa o dono.\n- Versão maior (4 PD): Não precisa testar, e vale em **alcance longo**.\n\n### Scanner Vetorial\n*2 PD · Todo o lugar até alcance médio · Na hora · Descobrir*\nLinhas verdes varrem as paredes. Você vê **todo aparelho, fio, câmera e sensor**, até atrás da parede, e sabe **o que cada um faz**.\n- Versão maior (4 PD): Também vê **pessoas**, como silhuetas, por 2 rodadas.\n\n### Psicofotografia\n*2 PD · Um aparelho · Para sempre · Descobrir*\nUma **lembrança sua** vira foto, áudio ou texto dentro do aparelho, com detalhes que você não tinha notado. Conta como prova. O mestre dá **uma pista nova**, se houver.\n- Versão maior (4 PD): De **outra pessoa** que você toca e que aceita.\n\n### Anular Atrito\n*2 PD · Um objeto ou um chão em alcance curto · Uma cena · Controlar*\nNada segura ali. Quem passa ou começa a rodada em cima resiste ou **cai**. Coisa pesada desliza com um empurrão.\n- Acrobacia resiste\n- Versão maior (4 PD): Cobre **uma sala inteira**.\n\n## 2º círculo\n\n### Potência Máxima\n*4 PD · Uma máquina ou aparelho · 3 rodadas · Fortalecer*\nO contrário de apagar: você dá **a sua energia** para a máquina, e ela passa do limite. O carro corre o dobro, a lanterna **cega**, a porta esmaga, o rádio alcança a cidade. Quem usa soma +d8. No fim, **gaste 2 PD por rodada** para manter, ou ela para.\n- Versão maior (7 PD): Funciona **sem bateria nem conserto**, e não gasta para manter.\n\n### Overclock\n*4 PD · Você · 3 rodadas · Fortalecer*\nVocê vê o movimento antes de ele acontecer. **Físico** sobe um passo, e você **age primeiro**. No fim, fica **fatigado**.\n- Versão maior (7 PD): Também ganha **um movimento a mais** por rodada.\n\n### Magnésio Atrativo\n*4 PD · Alcance médio · Na hora · Truque*\nEscolha:\n- **Atrair.** Um objeto de metal vem até você, mesmo que alguém segure.\n- **Repelir.** Todos do seu lado são empurrados até alcance curto.\n- **Fechar.** Alguém com 0 PV deixa de ser **moribundo**.\n- Atletismo resiste\n- Versão maior (7 PD): Faz **dois** de uma vez.\n\n### Marcos do Horizonte\n*4 PD · Uma área do tamanho de uma casa · Um dia · Proteção*\nVocê espalha pequenos marcos, e eles formam uma rede. Você sabe **na hora** quando alguém cruza, **quantos são** e **por onde**. Quem dorme dentro **não é surpreendido**.\n- Versão maior (7 PD): Quem cruza também leva **RA+5** de dano, uma vez.\n\n## 3º círculo\n\n### Linha de Corte\n*7 PD · Uma linha até alcance longo · Na hora · Dano*\nUm plano perfeito divide o ar. Corta **todos na linha**, amigo ou não, e também parede fina e poste. Se resistir, sofre metade.\n- Dano: **RB+10**. Acrobacia resiste\n\n## 4º círculo\n\n### Apagão\n*11 PD · Um quarteirão · Uma cena · Truque*\nTudo que usa energia **morre**: luz, carro, celular, alarme. Criatura de Vetor tem **um passo a menos em Físico**. Uma vez por missão."
+    },
+    {
+      "id": "rituais-do-umbral-parallax",
+      "title": "Parallax",
+      "category": "Rituais do Umbral",
+      "body": "> Um erro que trava a geometria e troca a matéria por um verde que não deveria existir.\n\nA falha do universo. Quebra a relação entre onde algo está e onde deveria estar.\n\n## 1º círculo\n\n### Sobreposição de Instâncias\n*2 PD · Uma arma · Uma cena · Arma*\nA arma existe em várias versões ao mesmo tempo. **Uma vez por rodada**, quando ela fere, causa mais d4 de dano, e o próximo ataque de **outra pessoa** no mesmo alvo causa mais **2**.\n- Versão maior (4 PD): O dano extra vira d6, e o do aliado também.\n\n### Injeção de Sintaxe\n*2 PD · Alcance médio · Na hora · Dano*\nUm pedaço do corpo do alvo aparece fora do lugar, e a realidade corrige. Ele sofre dano, e você o move **um passo** para onde quiser: para fora da cobertura, para perto do buraco.\n- Dano: **RA+5**\n- Versão maior (4 PD): RA+6. Ele também **não usa um braço ou uma perna** na próxima rodada.\n\n### Quadro Perdido\n*2 PD · Você, como reação · Na hora · Proteção*\nFalta um quadro no filme, e você estava nele. Um golpe que acertaria você causa **metade**, e você aparece do outro lado de quem atacou.\n- Versão maior (4 PD): Não causa **nada**.\n\n### Rosto Corrompido\n*2 PD · Você · Uma cena · Truque*\nSeu rosto **trava em blocos verdes**. Ninguém reconhece você, câmera dá erro, e o primeiro ataque de cada um contra você tem **um passo a menos**.\n- Versão maior (4 PD): Você aparece com **o rosto de outra pessoa** do lugar.\n\n## 2º círculo\n\n### Ajuste de FPS\n*4 PD · Alcance médio · 2 rodadas · Controlar*\nEscolha um modo.\n- **Baixo.** O alvo trava. No começo de cada rodada, ele resiste ou **perde a reação** e tem **um passo a menos no primeiro teste**. Se passar, joga normal nessa rodada.\n- **Alto.** Um aliado saca, recarrega ou levanta **uma vez por rodada** sem gastar ação.\n- Acrobacia resiste\n\n### Tela Quebrada\n*4 PD · Uma área em alcance médio · Na hora · Dano*\nO lugar racha como vidro de celular. Todos na área sofrem dano, e **trocam de lugar** entre si como você quiser.\n- Dano: **RB+4**\n\n### Cópia de Segurança\n*4 PD · Quem você toca · Uma cena · Cura*\nVocê **salva** o estado da pessoa agora. **Uma vez** nesta cena, como reação, ela volta: aparece onde estava e recupera PV, sem passar do que tinha quando você salvou.\n- Cura: **RA+3**\n\n## 3º círculo\n\n### Substituição de Instância\n*7 PD · Dois objetos parecidos que você vê · Na hora · Truque*\nOs dois **trocam de lugar**, do jeito que estão: a arma carregada continua carregada. Se alguém segura um deles, pode resistir.\n- Disciplina resiste\n\n### Exceção Fatal\n*7 PD · Alcance médio · Uma cena · Controlar*\nVocê quebra a regra de **uma habilidade** do alvo que já viu ele usar. Ela **não funciona** até o fim da cena. Em chefe, dura 2 rodadas.\n- Disciplina resiste\n\n### Quarto Sem Porta\n*7 PD · Alcance médio · 3 rodadas · Controlar*\nO alvo está preso num quarto que só ele vê. Ele **não sai do lugar** e **não enxerga** ninguém de fora. Acaba se for ferido, ou se alguém gastar a ação para sacudir.\n- Disciplina resiste\n\n## 4º círculo\n\n### Erro Crítico\n*11 PD · Um lugar · Uma cena · Truque*\nVocê muda **uma regra do lugar**: a gravidade puxa para o lado, porta não abre, ninguém ouve ninguém. Vale para todos, até para você. Uma vez por missão."
+    },
+    {
+      "id": "itens-corpo-a-corpo",
+      "title": "Corpo a corpo",
+      "category": "Itens",
+      "body": "| Item | Preço | Espaços | O que faz |\n|---|---|---|---|\n| **Faca** | I | 1 | Arma corpo a corpo, dano RA+1, corte. Pequena: +d6 para esconder. |\n| **Bastão** | I | 1 | Arma corpo a corpo, dano RA+1, impacto. |\n| **Machadinha** | I | 1 | Arma corpo a corpo, dano RA+2, corte. Dá para arremessar. |\n| **Lança** | II | 2 | Arma corpo a corpo, dano RA+3, perfuração. Alongada: um passo a mais no primeiro ataque. |\n| **Espada** | II | 1 | Arma corpo a corpo, histórica, dano RA+3, corte. |\n| **Soco inglês** | I | 1 | Arma corpo a corpo, dano RA+1, impacto. Pequena: +d6 para esconder. |\n| **Pé de cabra** | I | 2 | Arma corpo a corpo, dano RA+2, impacto. Um passo a mais para arrombar. |\n| **Canivete** | I | 1 | Arma corpo a corpo, dano RA+0, corte. Cabe em qualquer bolso. |\n| **Facão** | I | 1 | Arma corpo a corpo, dano RA+2, corte. |\n| **Taco com pregos** | I | 2 | Arma corpo a corpo, dano RA+3, perfuração. Desbalanceada: um passo a menos no ataque. |\n| **Machado de bombeiro** | II | 2 | Arma corpo a corpo, tática, dano RA+4, corte. |\n| **Motosserra** | II | 2 | Arma corpo a corpo, tática, dano RA+5, corte. Desbalanceada, e todo mundo ouve. |\n| **Bastão retrátil** | II | 1 | Arma corpo a corpo, tática, dano RA+2, impacto. Pequena: +d6 para esconder. |\n| **Katana** | III | 1 | Arma corpo a corpo, histórica, dano RA+4, corte. Certeira: crítico com dois valores iguais de 5 ou mais. |\n| **Adaga** | I | 1 | Arma corpo a corpo, dano RA+1, perfuração. Pequena: +d6 para esconder. |\n| **Porrete** | I | 1 | Arma corpo a corpo, dano RA+1, impacto. |\n| **Foice** | I | 2 | Arma corpo a corpo, dano RA+2, corte. |\n| **Martelo de guerra** | II | 2 | Arma corpo a corpo, histórica, dano RA+4, impacto. |\n| **Machado de batalha** | II | 2 | Arma corpo a corpo, histórica, dano RA+4, corte. |\n| **Espada longa** | III | 2 | Arma corpo a corpo, histórica, dano RA+4, corte. Certeira: crítico com dois valores iguais de 5 ou mais. |\n| **Mangual** | II | 1 | Arma corpo a corpo, histórica, dano RA+3, impacto. Um passo a mais para desarmar. |"
+    },
+    {
+      "id": "itens-a-distancia",
+      "title": "À distância",
+      "category": "Itens",
+      "body": "| Item | Preço | Espaços | O que faz |\n|---|---|---|---|\n| **Arco** | II | 2 | Arma à distância, histórica, dano RA+3, perfuração. Usa flechas. |\n| **Besta** | II | 2 | Arma à distância, histórica, dano RA+4, perfuração. Recarregar gasta uma ação. |\n| **Funda** | I | 1 | Arma à distância, dano RA+1, impacto. Pedra tem em todo lugar. |\n| **Revólver** | II | 1 | Arma de fogo, dano RA+3, perfuração. Seis tiros. |\n| **Pistola** | II | 1 | Arma de fogo, dano RA+3, perfuração. Dez tiros. |\n| **Pistola compacta** | II | 1 | Arma de fogo, dano RA+2, perfuração. Pequena: +d6 para esconder. |\n| **Espingarda** | III | 2 | Arma de fogo, tática, dano RA+5, impacto. Dois tiros, só de perto. |\n| **Rifle de caça** | III | 2 | Arma de fogo, tática, dano RA+5, perfuração. Ignora 5 da redução de dano. |\n| **Fuzil de assalto** | IV | 2 | Arma de fogo, tática, dano RA+4, perfuração. Rajada: gasta 10 munições. |\n| **Submetralhadora** | III | 1 | Arma de fogo, tática, dano RA+3, perfuração. Rajada: gasta 10 munições. |\n| **Sinalizador** | I | 1 | Arma de fogo, dano RA+1, fogo. Ilumina o lugar todo por uma cena. |\n| **Spray de pimenta** | I | 0.5 | Arma à distância, sem dano. Deixa cego por 1 rodada quem falhar em Vigor (DT 7). |\n| **Taser** | II | 1 | Arma à distância, dano RB, elétrico. Atordoa quem falhar em Vigor (DT 7). |"
+    },
+    {
+      "id": "itens-municao",
+      "title": "Munição",
+      "category": "Itens",
+      "body": "| Item | Preço | Espaços | O que faz |\n|---|---|---|---|\n| **Flechas** | I | 0.5 | 10 tiros de arco. |\n| **Virotes** | I | 0.5 | 10 tiros de besta. |\n| **Balas curtas** | I | 0.5 | 10 tiros de revólver ou pistola. |\n| **Balas longas** | II | 0.5 | 10 tiros de rifle ou fuzil. |\n| **Cartuchos** | I | 0.5 | 10 tiros de espingarda. |"
+    },
+    {
+      "id": "itens-protecao",
+      "title": "Proteção",
+      "category": "Itens",
+      "body": "| Item | Preço | Espaços | O que faz |\n|---|---|---|---|\n| **Jaqueta de couro** | I | 1 | 1 de armadura. 1 de armadura. |\n| **Colete leve** | II | 1 | 2 de armadura, dá para usar por baixo da roupa. 2 de armadura. |\n| **Colete tático** | III | 2 | 3 de armadura, tático. 3 de armadura. |\n| **Capacete** | I | 1 | 1 de armadura. 1 de armadura. |\n| **Luvas anticorte** | II | 1 | 1 de armadura, só contra corte. 1 de armadura. |\n| **Escudo policial** | III | 2 | 2 de armadura, ocupa uma mão. 2 de armadura. |\n| **Máscara de gás** | II | 1 | Imune a gás e fumaça. |\n| **Óculos escuros** | I | 0.5 | Um passo a mais contra quem ataca pelo olhar. |\n| **Gibão de couro** | I | 1 | 1 de armadura. 1 de armadura. |\n| **Cota de malha** | II | 2 | 2 de armadura, Furtividade desce 1 passo. 2 de armadura. |\n| **Armadura de placas** | IV | 5 | 4 de armadura, histórica. Furtividade desce 2 passos. 4 de armadura. |\n| **Escudo** | I | 1 | 1 de armadura, ocupa uma mão. 1 de armadura. |\n| **Elmo** | II | 1 | 1 de armadura. 1 de armadura. |\n| **Manto encerado** | I | 1 | Protege da chuva e do frio. |"
+    },
+    {
+      "id": "itens-cura",
+      "title": "Cura",
+      "category": "Itens",
+      "body": "| Item | Preço | Espaços | O que faz |\n|---|---|---|---|\n| **Bandagens** | I | 0.5 | Uma ação e Medicina (DT 7): recupera d4 PV. |\n| **Ervas calmantes** | I | 0.5 | Uma ação: recupera d4 PD. |\n| **Kit de primeiros socorros** | II | 1 | Uma ação e Medicina (DT 7): recupera d8 PV. Três usos. |\n| **Analgésico** | I | 0.5 | Uma ação: ignora uma lesão até o fim da cena. |\n| **Calmante** | II | 0.5 | Uma ação: recupera d6 PD. |\n| **Betabloqueador** | II | 0.5 | Até o fim da cena, corta 5 de cada dano emocional. |\n| **Adrenalina** | III | 0.5 | Uma ação: quem está com 0 PV acorda com 1. |\n| **Antídoto** | II | 0.5 | Tira um veneno comum. |\n| **Energético** | I | 0.5 | Uma vez por missão: mais d4 em um teste de Vigor. |\n| **Emplastro** | I | 0.5 | Uma ação e Medicina (DT 7): recupera d6 PV. |\n| **Poção amarga** | II | 0.5 | Uma ação: recupera d8 PV. |\n| **Vinho forte** | I | 1 | Uma ação: recupera d4 PD, e um passo a menos no próximo teste mental. |"
+    },
+    {
+      "id": "itens-geral",
+      "title": "Geral",
+      "category": "Itens",
+      "body": "| Item | Preço | Espaços | O que faz |\n|---|---|---|---|\n| **Corda** | I | 1 | 15 metros. Um passo a mais para escalar. |\n| **Mochila** | I | 1 | Leva 4 espaços a mais. |\n| **Fósforos** | 0 | 0.5 | Acende uma chama. |\n| **Cadeado** | I | 0.5 | Crime (DT 8) para abrir. |\n| **Giz** | 0 | 0.5 | Marca o caminho, ou desenha um símbolo. |\n| **Pá** | I | 2 | Cava. Também bate: arma corpo a corpo, dano RA+1. |\n| **Lanterna** | I | 1 | Ilumina um cone de 15 metros. |\n| **Celular** | II | 0.5 | Liga, filma e mostra o mapa. Isso quando pega sinal. |\n| **Rádio comunicador** | I | 1 | Par. Fala a 5 quilômetros. |\n| **Gazuas** | I | 0.5 | Um passo a mais para abrir fechaduras. |\n| **Kit de ferramentas** | II | 2 | Um passo a mais em Máquinas. |\n| **Notebook** | II | 1 | Um passo a mais em Tecnologia para pesquisar. |\n| **Algemas** | I | 0.5 | Escapar exige Acrobacia (DT 13). |\n| **Fita adesiva** | 0 | 0.5 | Conserta, prende e cala. |\n| **Binóculo** | II | 1 | Um passo a mais em Percepção de longe. |\n| **Carro usado** | III | 0 | Leva cinco pessoas. |\n| **Carro novo** | IV | 0 | Leva cinco pessoas, com conforto. |\n| **Tocha** | 0 | 1 | Ilumina 9 metros por uma cena. |\n| **Lampião a óleo** | I | 1 | Ilumina 9 metros, e o vento não apaga. |\n| **Odre** | 0 | 1 | Água para um dia. |\n| **Ração de viagem** | I | 0.5 | Comida para três dias. |\n| **Ferramentas de ofício** | II | 2 | Um passo a mais em Ofício. |\n| **Barraca** | II | 2 | Abriga quatro pessoas. |\n| **Mula** | III | 0 | Carrega 20 espaços. |\n| **Cavalo** | IV | 0 | Dobra o quanto se anda num dia. |"
+    },
+    {
+      "id": "itens-investigacao",
+      "title": "Investigação",
+      "category": "Itens",
+      "body": "| Item | Preço | Espaços | O que faz |\n|---|---|---|---|\n| **Câmera** | II | 1 | Fotografa a cena. Revê um ponto de interesse depois. |\n| **Gravador** | I | 0.5 | Grava conversas. Às vezes grava mais do que isso. |\n| **Lanterna ultravioleta** | I | 0.5 | Mostra sangue e digitais. |\n| **Pó revelador** | I | 0.5 | Revela digitais e pegadas. Três usos. |\n| **Luvas e sacos de prova** | I | 0.5 | Guarda uma prova sem estragar. |\n| **Kit de disfarce** | II | 1 | Um passo a mais em Enganação para se passar por outra pessoa. |\n| **Lupa** | I | 0.5 | Um passo a mais para examinar algo pequeno. |\n| **Caderno e lápis** | 0 | 0.5 | Recapitular fica um passo mais fácil. |"
+    },
+    {
+      "id": "itens-paranormal",
+      "title": "Paranormal",
+      "category": "Itens",
+      "body": "| Item | Preço | Espaços | O que faz |\n|---|---|---|---|\n| **Amuleto** | III | 0.5 | Uma vez por missão, ignore um dado de Pavor. |\n| **Vela negra** | II | 0.5 | Acesa, apaga sozinha quando algo do Outro Lado chega perto. |\n| **Sal grosso** | I | 0.5 | Um círculo segura uma criatura fraca por 1 rodada. |\n| **Diário de um ocultista** | III | 1 | Um passo a mais em Ocultismo sobre um elemento. |\n| **Lâmina de prata** | IV | 1 | Arma corpo a corpo, dano RA+3, corte. Conta como paranormal. |\n| **Medidor de campo** | III | 1 | Apita quando há paranormal no mesmo cômodo. |\n| **Máscara espelhada** | IV | 1 | Um passo a mais contra quem ataca pelo olhar. |\n| **Fio espiralado** | III | 1 | Prende uma criatura que falhar em Físico (DT 10) por 1 rodada. |"
+    },
+    {
+      "id": "itens-servico",
+      "title": "Serviço",
+      "category": "Itens",
+      "body": "| Item | Preço | Espaços | O que faz |\n|---|---|---|---|\n| **Suborno** | II | 0 | Um passo a mais em Carisma ou Persuasão com uma pessoa. |\n| **Noite de descanso** | I | 0 | Cama, banho e comida quente. |\n| **Passagem de ônibus** | I | 0 | Leva a outra cidade. |\n| **Passagem de avião** | II | 0 | Leva a outro estado no mesmo dia. |\n| **Consulta com um especialista** | II | 0 | Responde uma pergunta de Aptidão que você não tem. |"
+    },
+    {
+      "id": "itens-itens-anomalos",
+      "title": "Itens anômalos",
+      "category": "Itens",
+      "body": "## Hemogeia\n- **Lenço que Não Seca** (Menor). Molhe com o sangue de alguém. Até o fim da missão, ele fica **morno** na direção da pessoa, e gela se ela cair a 0 PV. *Cobra:* O sangue tem que ser fresco. Quem dá perde 1 PV.\n- **Agulha de Osso** (Médio). Uma ação e Medicina (DT 7): a ferida fecha, e a pessoa recupera a **RA** em PV. Uma vez por pessoa em cada cena. *Cobra:* O fio sai de quem costura: perde 2 PV.\n- **Cutelo do Açougue Velho** (Maior). arma corpo a corpo, dano RA+4, corte. Quando derruba alguém, quem segura recupera d6 PV. *Cobra:* Se um conflito acaba e ele não cortou ninguém, corta você: perde 2 PV.\n\n## Talasso\n- **Concha do Ouvido Errado** (Menor). Uma vez por cena, encoste no ouvido: você ouve o que falam perto da **água** mais próxima, até um quilômetro. *Cobra:* Ela também escuta. O mestre guarda uma frase sua para usar depois.\n- **Cantil do Afogado** (Médio). Uma vez por missão, derrame no chão: a água sobe até o joelho no cômodo inteiro, por uma cena. Quem não é do grupo fica **lento**. *Cobra:* Quem derrama tosse água salgada: perde 2 PD.\n- **Máscara da Mergulhadora** (Maior). Com ela, você respira debaixo d'água e enxerga no escuro. Soma +d6 em Vigor e Disciplina contra Talasso. *Cobra:* Para tirar, passe em Disciplina (DT 9). Se falhar, perde 2 PD e continua com ela.\n\n## Entropia\n- **Relógio Atrasado** (Menor). Uma vez por missão, dê corda logo depois de falhar: role o teste **de novo**. *Cobra:* O segundo resultado vale, mesmo se for pior. Um item comum seu enferruja e quebra.\n- **Prego de Caixão** (Médio). Uma vez por cena, crave em porta, corda ou metal: aquilo **apodrece** na hora. Em uma criatura, causa RB+5. *Cobra:* Até o descanso, toda cura em você devolve 1 a menos.\n- **Sino do Último Dia** (Maior). Uma vez por missão, toque: **a última rodada não aconteceu**. PV, PD e posições voltam a ser como eram. *Cobra:* Só quem tocou se lembra, e fica com um **trauma**.\n\n## Abscôndito\n- **Envelope Sem Dono** (Menor). O que estiver guardado nele **ninguém percebe**, nem revistando você. Aparece quando alguém abre. *Cobra:* Você também esquece o que guardou, até abrir.\n- **Medalhão da Foto Virada** (Médio). Uma vez por cena, feche na mão: ninguém lembra que você está ali. Você **não pode ser alvo** até o fim da rodada, ou até atacar. *Cobra:* Alguém do grupo esquece uma coisa sobre você. Vocês escolhem o quê.\n- **Chave de Porta Nenhuma** (Maior). Uma vez por missão, use em qualquer parede: abre um quarto **que não existia**. O grupo cabe, e nada entra por uma cena. *Cobra:* Quando saem, um item de vocês ficou lá dentro. O mestre escolhe.\n\n## Catáclise\n- **Fósforos de Cor Errada** (Menor). São três. Riscado, ilumina por três rodadas com uma **cor sem nome**, e tudo que é do Umbral brilha, mesmo escondido. *Cobra:* Quem olha direto para a chama perde 1 PD.\n- **Vidro Trincado** (Médio). Uma vez por cena, arremesse: causa RB+5 em área e o chão vira **cristal cortante** até o fim da cena. *Cobra:* Ele volta inteiro para você no fim da cena, com uma trinca a mais. Na quinta, estoura na sua mão: RA+5.\n- **Arco de Corda Viva** (Maior). arma à distância, dano RA+4, perfuração. Uma vez por cena, o que o alvo segura vira **cristal** e fica inútil. *Cobra:* A cada crítico, um dedo seu endurece: Crime desce um passo até o descanso.\n\n## Vetor\n- **Rádio Sem Pilha** (Menor). Uma vez por cena, ligue: você fala por qualquer aparelho ligado em até um quilômetro, como se estivesse lá. *Cobra:* Ele não desliga. Até o fim da cena, o que for de Vetor sabe onde você está.\n- **Câmera do Quadro Seguinte** (Médio). Uma vez por cena, fotografe: a foto mostra a **próxima ação** de uma pessoa ou criatura. O grupo soma +d4 contra ela. *Cobra:* Sempre aparece alguém a mais na foto. Quem revela perde 1 PD.\n- **Luva de Circuito** (Maior). Uma vez por cena, toque em um aparelho e ele **obedece**, sem teste. Em alguém, atordoa por uma rodada se falhar em Vigor (DT 9). *Cobra:* Enquanto usa, você só fala por dados: Enganação e Persuasão descem um passo.\n\n## Parallax\n- **Espelho de Bolso Atrasado** (Menor). Uma vez por cena, veja nele **o que aconteceu** naquele lugar há um minuto. *Cobra:* O seu reflexo demora a voltar: Percepção desce um passo até o fim da cena.\n- **Óculos de Outro Rosto** (Médio). Enquanto usa, você percebe **ilusão e disfarce** sem teste. *Cobra:* Tudo fica meio metro fora do lugar: Pontaria e Luta descem um passo.\n- **Fita da Versão Errada** (Maior). Uma vez por cena, rebobine depois de uma rolagem: vire **um dado** para o lado oposto. Em um d8, o 2 vira 7. *Cobra:* Alguma coisa pequena no mundo muda junto, e só você percebe.\n\n## Sangue\n- **Coleira de Caça** (Menor). Uma vez por cena, amarre em um objeto de alguém: ela **puxa** na direção do dono até o fim da cena. *Cobra:* Dá fome. Se não comer antes do descanso, você recupera só metade dos PV.\n- **Dente Emprestado** (Médio). Uma vez por cena, morda: **Luta** sobe um passo até o fim da cena. *Cobra:* Até lá, você não consegue recuar nem se esconder.\n- **Machado que Ri** (Maior). arma corpo a corpo, dano RA+5, corte. No crítico, o alvo fica **sangrando**. *Cobra:* Com alguém ferido por perto, passe em Disciplina (DT 7) ou gaste a ação atacando essa pessoa.\n\n## Morte\n- **Ampulheta Parada** (Menor). Uma vez por cena, vire: algo pequeno que cai, queima ou vaza **para** por uma rodada. *Cobra:* O tempo sai de você: recupera 1 PD a menos no próximo descanso.\n- **Véu de Viúva** (Médio). Enquanto usa, mortos e criaturas de Morte **não notam você** até você atacar. *Cobra:* Os vivos também quase não notam: Persuasão e Intimidar descem um passo.\n- **Moeda na Língua** (Maior). Uma vez por missão, ponha na boca de quem chegou a 0 PV: a pessoa levanta com a **RB** em PV. *Cobra:* Alguém que ama essa pessoa sonha com o enterro. Quem pôs a moeda perde 3 PD.\n\n## Conhecimento\n- **Caderno que Responde** (Menor). Uma vez por missão, escreva uma pergunta de **sim ou não**. Ele responde a verdade. *Cobra:* Na página seguinte, aparece um segredo seu, para qualquer um ler.\n- **Monóculo do Escriba** (Médio). Enquanto usa, você lê **qualquer língua e sigilo**. *Cobra:* Cada cena usando custa 1 PD, e os símbolos continuam lá quando fecha o olho.\n- **Língua de Ouro** (Maior). Uma vez por cena, dê uma ordem de **uma palavra**. Um alvo que ouça obedece por uma rodada, se falhar em Disciplina (DT 9). *Cobra:* Você perde a palavra: não pode dizer ela na mesa até o fim da missão. Se disser, perde 2 PD.\n\n## Energia\n- **Lâmpada Teimosa** (Menor). Acende sem tomada, e pisca quando algo paranormal chega em **alcance médio**. *Cobra:* O que ela percebe também enxerga a luz.\n- **Isqueiro do Improvável** (Médio). Uma vez por cena, acenda antes de um teste e jogue uma moeda. **Cara:** soma +d8. *Cobra:* **Coroa:** tira 2 do resultado, e alguma coisa pega fogo.\n- **Pistola Sem Bala** (Maior). arma de fogo, dano RA+4, elétrico. **Nunca** precisa recarregar. *Cobra:* Se um dos dados do ataque cair em 1, o choque volta: você perde 3 PV.\n\n## Medo\n- **Caixinha de Música** (Menor). Uma vez por missão, dê corda: por **três rodadas**, quem estiver perto não faz teste de medo. *Cobra:* Quando ela para, algo que ouviu aprende a melodia.\n- **Vela de Olhos Fechados** (Médio). Só uma. Acesa, por uma cena, o que está na escuridão **não entra na luz**. *Cobra:* Quem olhar para fora da luz perde 2 PD.\n- **Nome Riscado** (Maior). Uma vez por missão, escreva o nome de uma criatura e risque: ela **esquece você** até o fim da cena. *Cobra:* Alguém do grupo esquece o seu nome até o próximo descanso."
+    },
+    {
+      "id": "mestre-escala-de-perigo",
+      "title": "Escala de Perigo",
+      "category": "Mestre",
+      "body": "## I. Incidente\nSurge em fissuras e lugares contaminados. Ainda tem limite físico claro, e dá para enfrentar de frente.\n\n**O grupo:** Um grupo iniciante vence, com ferimento.\n\n**Na mesa:** Uma cena. Um truque só, que a mesa entende rápido.\n\n## II. Ameaça\nCaça, manipula, contamina e marca território. Muda o ambiente em volta.\n\n**O grupo:** Um grupo despreparado não sobrevive. Quem investigou antes, sim.\n\n**Na mesa:** A missão inteira gira em volta dela. Tem uma fraqueza para achar.\n\n## III. Colapso\nDeforma espaço, percepção, matéria, sanidade e tempo. Pode acabar com uma cidade pequena.\n\n**O grupo:** Um grupo de elite, com plano. Bater não basta.\n\n**Na mesa:** Vale ter fases, e uma regra do lugar que muda enquanto ela estiver lá.\n\n## IV. Ruína\nDeixa de ser criatura e vira fenômeno. Quebra lei natural e espalha o Umbral.\n\n**O grupo:** Sobreviver já é vitória. Eliminar pede ritual, artefato ou sacrifício.\n\n**Na mesa:** O PV só importa depois que a condição for cumprida.\n\n## V. Cataclismo\nA manifestação absoluta de um elemento. Causa eventos no mundo todo.\n\n**O grupo:** Ninguém vence. Dá para adiar, fechar ou expulsar.\n\n**Na mesa:** Final de campanha. Lute contra os sinais dela, não contra ela.\n\n## VI. Apocalipse\nNão destrói: substitui. O mundo é reescrito.\n\n**O grupo:** A humanidade perde. A história é sobre o que dá para salvar.\n\n**Na mesa:** Não precisa de ficha. Use como cenário, com um relógio.",
+      "gmOnly": true
+    },
+    {
+      "id": "mestre-os-elementos-na-historia",
+      "title": "Os elementos na história",
+      "category": "Mestre",
+      "body": "## Sangue\nSentir.\n- **Aparece como.** Carne, órgãos, lâminas, metal enferrujado, corpo que cresce, violência e descontrole.\n- **Vence.** Conhecimento. A emoção extrema passa por cima da razão.\n- **Perde para.** Morte. O tempo estraga o que é de carne.\n\n## Morte\nO tempo.\n- **Aparece como.** Preto, espiral, lodo, cinza, osso, poeira, coisa antiga, envelhecer, repetir, ficar só.\n- **Vence.** Sangue. A distorção do tempo desfaz a carne.\n- **Perde para.** Energia. A mudança sem parar sobrecarrega o tempo.\n\n## Conhecimento\nA consciência.\n- **Aparece como.** Dourado, sigilo, pergaminho, máscara, corda, sussurro, sombra, sonho, memória, regra e silêncio.\n- **Vence.** Energia. A razão põe o caos em ordem.\n- **Perde para.** Sangue. A calma não aguenta um sentimento extremo.\n\n## Energia\nO caos.\n- **Aparece como.** Eletricidade, fogo, frio, vento, neon, aparelho, internet, fantasma, risada, sorte e azar.\n- **Vence.** Morte. A transformação não deixa nada acabar em paz.\n- **Perde para.** Conhecimento. A lógica segura o caos.\n\n## Medo\nO desconhecido.\n- **Aparece como.** O impossível, o infinito e o que ninguém consegue classificar.\n- **Vence e perde.** Ninguém. Não oprime nenhum elemento, e nenhum oprime ele.\n\n## Hemogeia\nA continuidade.\n- **A pressão.** O sangue parece grosso, e o batimento soa nas têmporas.\n- **Horror corporal.** A ferida vira um canal que pulsa, em vez de cicatrizar.\n- **Sangue autônomo.** O sangue anda sozinho, atrás de outro corpo.\n\n## Talasso\nA submersão.\n- **A compressão.** Fica difícil respirar, como se o ar virasse água.\n- **O olhar de volta.** Algo que não pisca observa das poças e dos espelhos.\n- **Adaptação grotesca.** A pele fica fria e úmida, e nascem membranas entre os dedos.\n\n## Entropia\nA inutilidade.\n- **Déjà vu.** A certeza de que cada palavra já foi dita mil vezes.\n- **Degradação.** O metal enferruja em segundos, e o papel vira pó.\n- **O reset.** A ferida tratada volta a abrir. O morto levanta e repete o último grito.\n\n## Abscôndito\nA inexistência.\n- **Lapso.** Você entra na sala e esquece o motivo. Por um segundo, não reconhece um amigo.\n- **Invisível à vista de todos.** A pista está ali, e o cérebro se recusa a enxergar.\n- **Cidade fantasma.** Ruas que só existem quando ninguém olha direto para elas.\n\n## Catáclise\nA reconfiguração.\n- **Vertigem cromática.** Cores que não existem dão enjoo e fazem o olho sangrar.\n- **Pulso mutagênico.** A parede amolece feito carne, e a planta endurece feito vidro.\n- **Petrificação viva.** O que era vivo seca e vira cristal, brilhando no escuro.\n\n## Vetor\nA mecanização.\n- **Cinética absoluta.** Coisas mudam de direção na hora, sem inércia.\n- **Linhas de propagação.** Trilhas de luz correm pela parede, pelo chão e pela pele.\n- **Frio metálico.** Cheiro de ozônio, e um zumbido que frita os nervos.\n\n## Parallax\nA inconsistência.\n- **Deslocamento.** O objeto está em dois lugares. A parede perto fica a quilômetros.\n- **Matéria pixelada.** Superfícies travam em blocos verde musgo, sem calor nem sombra.\n- **Bala que não acerta.** O tiro à queima-roupa atravessa, e o golpe vem de onde não há ninguém.",
+      "gmOnly": true
+    }
+  ],
+  "fields": [
+    {
+      "id": "jogador",
+      "key": "jogador",
+      "label": "Jogador",
+      "type": "text"
+    },
+    {
+      "id": "perfil",
+      "key": "perfil",
+      "label": "Perfil",
+      "type": "text",
+      "default": "Executor"
+    },
+    {
+      "id": "ocupacao",
+      "key": "ocupacao",
+      "label": "Ocupação",
+      "type": "text"
+    },
+    {
+      "id": "vocacao",
+      "key": "vocacao",
+      "label": "Vocação",
+      "type": "text"
+    },
+    {
+      "id": "idade",
+      "key": "idade",
+      "label": "Idade",
+      "type": "text"
+    },
+    {
+      "id": "nivel",
+      "key": "nivel",
+      "label": "Nível",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "max": 99,
+      "default": 1
+    },
+    {
+      "id": "natureza",
+      "key": "natureza",
+      "label": "Natureza",
+      "type": "select",
+      "default": "q",
+      "options": [
+        {
+          "value": "f",
+          "label": "Física"
+        },
+        {
+          "value": "e",
+          "label": "Emocional"
+        },
+        {
+          "value": "q",
+          "label": "Equilibrada"
+        },
+        {
+          "value": "l",
+          "label": "Livre"
+        }
+      ]
+    },
+    {
+      "id": "riqueza",
+      "key": "riqueza",
+      "label": "Riqueza",
+      "type": "select",
+      "default": "r2",
+      "options": [
+        {
+          "value": "r0",
+          "label": "Pé-rapado",
+          "number": 0
+        },
+        {
+          "value": "r1",
+          "label": "Humilde",
+          "number": 1
+        },
+        {
+          "value": "r2",
+          "label": "Classe média",
+          "number": 2
+        },
+        {
+          "value": "r3",
+          "label": "Confortável",
+          "number": 3
+        },
+        {
+          "value": "r4",
+          "label": "Abastado",
+          "number": 4
+        },
+        {
+          "value": "r5",
+          "label": "Rico",
+          "number": 5
+        },
+        {
+          "value": "r6",
+          "label": "Magnata",
+          "number": 6
+        }
+      ]
+    },
+    {
+      "id": "resumo",
+      "key": "resumo",
+      "label": "Resumo",
+      "type": "longtext"
+    },
+    {
+      "id": "pv",
+      "key": "pv",
+      "label": "PV",
+      "type": "resource",
+      "default": 10,
+      "color": "vermelho"
+    },
+    {
+      "id": "pd",
+      "key": "pd",
+      "label": "PD",
+      "type": "resource",
+      "default": 12,
+      "color": "violeta"
+    },
+    {
+      "id": "impeto",
+      "key": "impeto",
+      "label": "Ímpeto",
+      "type": "resource",
+      "default": 3,
+      "color": "ambar"
+    },
+    {
+      "id": "armadura",
+      "key": "armadura",
+      "label": "Pontos de armadura",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "max": 99,
+      "default": 0
+    },
+    {
+      "id": "pavor",
+      "key": "pavor",
+      "label": "Dado de Pavor",
+      "type": "boolean"
+    },
+    {
+      "id": "fisico",
+      "key": "fisico",
+      "label": "Físico",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        },
+        {
+          "value": "d20",
+          "label": "d20",
+          "number": 20
+        }
+      ],
+      "default": "d6"
+    },
+    {
+      "id": "mente",
+      "key": "mente",
+      "label": "Mente",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        },
+        {
+          "value": "d20",
+          "label": "d20",
+          "number": 20
+        }
+      ],
+      "default": "d6"
+    },
+    {
+      "id": "emocao",
+      "key": "emocao",
+      "label": "Emoção",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        },
+        {
+          "value": "d20",
+          "label": "d20",
+          "number": 20
+        }
+      ],
+      "default": "d6"
+    },
+    {
+      "id": "acrobacia_dado",
+      "key": "acrobacia_dado",
+      "label": "Acrobacia — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        },
+        {
+          "value": "d20",
+          "label": "d20",
+          "number": 20
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "acrobacia",
+      "key": "acrobacia",
+      "label": "Acrobacia",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": ["fisico", "acrobacia_dado"]
+    },
+    {
+      "id": "aptidao_dado",
+      "key": "aptidao_dado",
+      "label": "Aptidão — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        },
+        {
+          "value": "d20",
+          "label": "d20",
+          "number": 20
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "aptidao",
+      "key": "aptidao",
+      "label": "Aptidão",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": ["mente", "aptidao_dado"]
+    },
+    {
+      "id": "atletismo_dado",
+      "key": "atletismo_dado",
+      "label": "Atletismo — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        },
+        {
+          "value": "d20",
+          "label": "d20",
+          "number": 20
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "atletismo",
+      "key": "atletismo",
+      "label": "Atletismo",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": ["fisico", "atletismo_dado"]
+    },
+    {
+      "id": "crime_dado",
+      "key": "crime_dado",
+      "label": "Crime — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        },
+        {
+          "value": "d20",
+          "label": "d20",
+          "number": 20
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "crime",
+      "key": "crime",
+      "label": "Crime",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": ["fisico", "crime_dado"]
+    },
+    {
+      "id": "disciplina_dado",
+      "key": "disciplina_dado",
+      "label": "Disciplina — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        },
+        {
+          "value": "d20",
+          "label": "d20",
+          "number": 20
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "disciplina",
+      "key": "disciplina",
+      "label": "Disciplina",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": ["emocao", "disciplina_dado"]
+    },
+    {
+      "id": "enganacao_dado",
+      "key": "enganacao_dado",
+      "label": "Enganação — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        },
+        {
+          "value": "d20",
+          "label": "d20",
+          "number": 20
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "enganacao",
+      "key": "enganacao",
+      "label": "Enganação",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": ["emocao", "enganacao_dado"]
+    },
+    {
+      "id": "furtividade_dado",
+      "key": "furtividade_dado",
+      "label": "Furtividade — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        },
+        {
+          "value": "d20",
+          "label": "d20",
+          "number": 20
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "furtividade",
+      "key": "furtividade",
+      "label": "Furtividade",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": ["fisico", "furtividade_dado"]
+    },
+    {
+      "id": "intimidar_dado",
+      "key": "intimidar_dado",
+      "label": "Intimidar — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        },
+        {
+          "value": "d20",
+          "label": "d20",
+          "number": 20
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "intimidar",
+      "key": "intimidar",
+      "label": "Intimidar",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": ["emocao", "intimidar_dado"]
+    },
+    {
+      "id": "intuicao_dado",
+      "key": "intuicao_dado",
+      "label": "Intuição — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        },
+        {
+          "value": "d20",
+          "label": "d20",
+          "number": 20
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "intuicao",
+      "key": "intuicao",
+      "label": "Intuição",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": ["emocao", "intuicao_dado"]
+    },
+    {
+      "id": "luta_dado",
+      "key": "luta_dado",
+      "label": "Luta — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        },
+        {
+          "value": "d20",
+          "label": "d20",
+          "number": 20
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "luta",
+      "key": "luta",
+      "label": "Luta",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": ["fisico", "luta_dado"]
+    },
+    {
+      "id": "maquinas_dado",
+      "key": "maquinas_dado",
+      "label": "Máquinas — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        },
+        {
+          "value": "d20",
+          "label": "d20",
+          "number": 20
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "maquinas",
+      "key": "maquinas",
+      "label": "Máquinas",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": ["mente", "maquinas_dado"]
+    },
+    {
+      "id": "medicina_dado",
+      "key": "medicina_dado",
+      "label": "Medicina — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        },
+        {
+          "value": "d20",
+          "label": "d20",
+          "number": 20
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "medicina",
+      "key": "medicina",
+      "label": "Medicina",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": ["mente", "medicina_dado"]
+    },
+    {
+      "id": "ocultismo_dado",
+      "key": "ocultismo_dado",
+      "label": "Ocultismo — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        },
+        {
+          "value": "d20",
+          "label": "d20",
+          "number": 20
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "ocultismo",
+      "key": "ocultismo",
+      "label": "Ocultismo",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": ["mente", "ocultismo_dado"]
+    },
+    {
+      "id": "percepcao_dado",
+      "key": "percepcao_dado",
+      "label": "Percepção — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        },
+        {
+          "value": "d20",
+          "label": "d20",
+          "number": 20
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "percepcao",
+      "key": "percepcao",
+      "label": "Percepção",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": ["mente", "percepcao_dado"]
+    },
+    {
+      "id": "persuasao_dado",
+      "key": "persuasao_dado",
+      "label": "Persuasão ou Carisma — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        },
+        {
+          "value": "d20",
+          "label": "d20",
+          "number": 20
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "persuasao",
+      "key": "persuasao",
+      "label": "Persuasão ou Carisma",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": ["emocao", "persuasao_dado"]
+    },
+    {
+      "id": "pesquisar_dado",
+      "key": "pesquisar_dado",
+      "label": "Pesquisar ou Inspecionar — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        },
+        {
+          "value": "d20",
+          "label": "d20",
+          "number": 20
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "pesquisar",
+      "key": "pesquisar",
+      "label": "Pesquisar ou Inspecionar",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": ["mente", "pesquisar_dado"]
+    },
+    {
+      "id": "pontaria_dado",
+      "key": "pontaria_dado",
+      "label": "Pontaria — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        },
+        {
+          "value": "d20",
+          "label": "d20",
+          "number": 20
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "pontaria",
+      "key": "pontaria",
+      "label": "Pontaria",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": ["fisico", "pontaria_dado"]
+    },
+    {
+      "id": "sobrevivencia_dado",
+      "key": "sobrevivencia_dado",
+      "label": "Sobrevivência — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        },
+        {
+          "value": "d20",
+          "label": "d20",
+          "number": 20
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "sobrevivencia",
+      "key": "sobrevivencia",
+      "label": "Sobrevivência",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": ["mente", "sobrevivencia_dado"]
+    },
+    {
+      "id": "tecnologia_dado",
+      "key": "tecnologia_dado",
+      "label": "Tecnologia — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        },
+        {
+          "value": "d20",
+          "label": "d20",
+          "number": 20
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "tecnologia",
+      "key": "tecnologia",
+      "label": "Tecnologia",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": ["mente", "tecnologia_dado"]
+    },
+    {
+      "id": "vigor_dado",
+      "key": "vigor_dado",
+      "label": "Vigor — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        },
+        {
+          "value": "d20",
+          "label": "d20",
+          "number": 20
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "vigor",
+      "key": "vigor",
+      "label": "Vigor",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": ["fisico", "vigor_dado"]
+    },
+    {
+      "id": "animais_dado",
+      "key": "animais_dado",
+      "label": "Animais — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        },
+        {
+          "value": "d20",
+          "label": "d20",
+          "number": 20
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "animais",
+      "key": "animais",
+      "label": "Animais",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": ["emocao", "animais_dado"]
+    },
+    {
+      "id": "oficio_dado",
+      "key": "oficio_dado",
+      "label": "Ofício — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        },
+        {
+          "value": "d20",
+          "label": "d20",
+          "number": 20
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "oficio",
+      "key": "oficio",
+      "label": "Ofício",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": ["mente", "oficio_dado"]
+    },
+    {
+      "id": "bruxaria_dado",
+      "key": "bruxaria_dado",
+      "label": "Bruxaria — dado",
+      "type": "select",
+      "display": "dado",
+      "options": [
+        {
+          "value": "d4",
+          "label": "d4",
+          "number": 4
+        },
+        {
+          "value": "d6",
+          "label": "d6",
+          "number": 6
+        },
+        {
+          "value": "d8",
+          "label": "d8",
+          "number": 8
+        },
+        {
+          "value": "d10",
+          "label": "d10",
+          "number": 10
+        },
+        {
+          "value": "d12",
+          "label": "d12",
+          "number": 12
+        },
+        {
+          "value": "d20",
+          "label": "d20",
+          "number": 20
+        }
+      ],
+      "default": "d4"
+    },
+    {
+      "id": "bruxaria",
+      "key": "bruxaria",
+      "label": "Bruxaria",
+      "type": "computed",
+      "formula": "0",
+      "rollDiceFrom": ["mente", "bruxaria_dado"]
+    },
+    {
+      "id": "area_aptidao",
+      "key": "area_aptidao",
+      "label": "Área da Aptidão",
+      "type": "text"
+    },
+    {
+      "id": "pericias_extras",
+      "key": "pericias_extras",
+      "label": "Outras perícias",
+      "type": "list",
+      "itemFields": [
+        {
+          "id": "nome",
+          "key": "nome",
+          "label": "Perícia",
+          "type": "text"
+        },
+        {
+          "id": "teste",
+          "key": "teste",
+          "label": "Teste",
+          "type": "dice"
+        }
+      ],
+      "attack": {
+        "roll": "teste"
+      }
+    },
+    {
+      "id": "ataques",
+      "key": "ataques",
+      "label": "Ataques",
+      "type": "list",
+      "itemFields": [
+        {
+          "id": "nome",
+          "key": "nome",
+          "label": "Arma",
+          "type": "text"
+        },
+        {
+          "id": "teste",
+          "key": "teste",
+          "label": "Teste",
+          "type": "dice"
+        },
+        {
+          "id": "dano",
+          "key": "dano",
+          "label": "Dano",
+          "type": "text"
+        },
+        {
+          "id": "notas",
+          "key": "notas",
+          "label": "Notas",
+          "type": "longtext"
+        }
+      ],
+      "attack": {
+        "roll": "teste"
+      }
+    },
+    {
+      "id": "habilidades",
+      "key": "habilidades",
+      "label": "Habilidades",
+      "type": "list",
+      "itemFields": [
+        {
+          "id": "nome",
+          "key": "nome",
+          "label": "Nome",
+          "type": "text"
+        },
+        {
+          "id": "tipo",
+          "key": "tipo",
+          "label": "Tipo",
+          "type": "text"
+        },
+        {
+          "id": "texto",
+          "key": "texto",
+          "label": "O que faz",
+          "type": "longtext"
+        }
+      ],
+      "display": "cartoes"
+    },
+    {
+      "id": "rituais",
+      "key": "rituais",
+      "label": "Rituais",
+      "type": "list",
+      "itemFields": [
+        {
+          "id": "nome",
+          "key": "nome",
+          "label": "Nome",
+          "type": "text"
+        },
+        {
+          "id": "elemento",
+          "key": "elemento",
+          "label": "Elemento",
+          "type": "text"
+        },
+        {
+          "id": "circulo",
+          "key": "circulo",
+          "label": "Círculo",
+          "type": "number",
+          "integer": true,
+          "min": 1,
+          "max": 4,
+          "default": 1
+        },
+        {
+          "id": "custo",
+          "key": "custo",
+          "label": "PD",
+          "type": "number",
+          "integer": true,
+          "min": 0,
+          "default": 2
+        },
+        {
+          "id": "alcance",
+          "key": "alcance",
+          "label": "Alcance",
+          "type": "text"
+        },
+        {
+          "id": "duracao",
+          "key": "duracao",
+          "label": "Duração",
+          "type": "text"
+        },
+        {
+          "id": "dados",
+          "key": "dados",
+          "label": "Dano ou cura",
+          "type": "text"
+        },
+        {
+          "id": "texto",
+          "key": "texto",
+          "label": "O que faz",
+          "type": "longtext"
+        }
+      ],
+      "display": "cartoes"
+    },
+    {
+      "id": "capacidade",
+      "key": "capacidade",
+      "label": "Espaços que leva",
+      "type": "number",
+      "integer": true,
+      "min": 0,
+      "max": 99,
+      "default": 6
+    },
+    {
+      "id": "carga",
+      "key": "carga",
+      "label": "Espaços usados",
+      "type": "computed",
+      "formula": "sum(@itens.espacos)"
+    },
+    {
+      "id": "itens",
+      "key": "itens",
+      "label": "Itens",
+      "type": "list",
+      "itemFields": [
+        {
+          "id": "nome",
+          "key": "nome",
+          "label": "Item",
+          "type": "text"
+        },
+        {
+          "id": "espacos",
+          "key": "espacos",
+          "label": "Espaços",
+          "type": "number",
+          "integer": true,
+          "min": 0,
+          "default": 1
+        },
+        {
+          "id": "texto",
+          "key": "texto",
+          "label": "O que faz",
+          "type": "longtext"
+        }
+      ]
+    },
+    {
+      "id": "relacoes",
+      "key": "relacoes",
+      "label": "Relações",
+      "type": "list",
+      "itemFields": [
+        {
+          "id": "nome",
+          "key": "nome",
+          "label": "Pessoa",
+          "type": "text"
+        },
+        {
+          "id": "pontos",
+          "key": "pontos",
+          "label": "Pontos",
+          "type": "number",
+          "integer": true,
+          "min": -3,
+          "max": 3,
+          "default": 0
+        },
+        {
+          "id": "usada",
+          "key": "usada",
+          "label": "Usada nesta missão",
+          "type": "boolean"
+        },
+        {
+          "id": "texto",
+          "key": "texto",
+          "label": "Como é",
+          "type": "longtext"
+        }
+      ]
+    },
+    {
+      "id": "lesoes",
+      "key": "lesoes",
+      "label": "Lesões",
+      "type": "longtext"
+    },
+    {
+      "id": "traumas",
+      "key": "traumas",
+      "label": "Traumas",
+      "type": "longtext"
+    },
+    {
+      "id": "historia",
+      "key": "historia",
+      "label": "História",
+      "type": "longtext"
+    },
+    {
+      "id": "notas",
+      "key": "anotacoes",
+      "label": "Anotações",
+      "type": "longtext"
+    },
+    {
+      "id": "folha",
+      "key": "folha",
+      "label": "Dados da folha",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_2",
+      "key": "folha_2",
+      "label": "Dados da folha, parte 2",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_3",
+      "key": "folha_3",
+      "label": "Dados da folha, parte 3",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_4",
+      "key": "folha_4",
+      "label": "Dados da folha, parte 4",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_5",
+      "key": "folha_5",
+      "label": "Dados da folha, parte 5",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_6",
+      "key": "folha_6",
+      "label": "Dados da folha, parte 6",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_7",
+      "key": "folha_7",
+      "label": "Dados da folha, parte 7",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_8",
+      "key": "folha_8",
+      "label": "Dados da folha, parte 8",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_9",
+      "key": "folha_9",
+      "label": "Dados da folha, parte 9",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_10",
+      "key": "folha_10",
+      "label": "Dados da folha, parte 10",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_11",
+      "key": "folha_11",
+      "label": "Dados da folha, parte 11",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_12",
+      "key": "folha_12",
+      "label": "Dados da folha, parte 12",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_13",
+      "key": "folha_13",
+      "label": "Dados da folha, parte 13",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_14",
+      "key": "folha_14",
+      "label": "Dados da folha, parte 14",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_15",
+      "key": "folha_15",
+      "label": "Dados da folha, parte 15",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_16",
+      "key": "folha_16",
+      "label": "Dados da folha, parte 16",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_17",
+      "key": "folha_17",
+      "label": "Dados da folha, parte 17",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_18",
+      "key": "folha_18",
+      "label": "Dados da folha, parte 18",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_19",
+      "key": "folha_19",
+      "label": "Dados da folha, parte 19",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_20",
+      "key": "folha_20",
+      "label": "Dados da folha, parte 20",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_21",
+      "key": "folha_21",
+      "label": "Dados da folha, parte 21",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_22",
+      "key": "folha_22",
+      "label": "Dados da folha, parte 22",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_23",
+      "key": "folha_23",
+      "label": "Dados da folha, parte 23",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_24",
+      "key": "folha_24",
+      "label": "Dados da folha, parte 24",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_25",
+      "key": "folha_25",
+      "label": "Dados da folha, parte 25",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_26",
+      "key": "folha_26",
+      "label": "Dados da folha, parte 26",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_27",
+      "key": "folha_27",
+      "label": "Dados da folha, parte 27",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_28",
+      "key": "folha_28",
+      "label": "Dados da folha, parte 28",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_29",
+      "key": "folha_29",
+      "label": "Dados da folha, parte 29",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    },
+    {
+      "id": "folha_30",
+      "key": "folha_30",
+      "label": "Dados da folha, parte 30",
+      "type": "longtext",
+      "description": "Guardado pela folha própria. Não mude à mão."
+    }
+  ],
+  "layouts": {
+    "full": [
+      {
+        "kind": "section",
+        "title": "Atributos",
+        "columns": 3,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "fisico"
+          },
+          {
+            "kind": "field",
+            "fieldId": "mente"
+          },
+          {
+            "kind": "field",
+            "fieldId": "emocao"
+          }
+        ],
+        "display": "compacto"
+      },
+      {
+        "kind": "section",
+        "title": "Vida e mente",
+        "columns": 3,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "pv"
+          },
+          {
+            "kind": "field",
+            "fieldId": "pd"
+          },
+          {
+            "kind": "field",
+            "fieldId": "impeto"
+          },
+          {
+            "kind": "field",
+            "fieldId": "armadura"
+          },
+          {
+            "kind": "field",
+            "fieldId": "pavor"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "title": "Quem é",
+        "columns": 3,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "jogador"
+          },
+          {
+            "kind": "field",
+            "fieldId": "perfil"
+          },
+          {
+            "kind": "field",
+            "fieldId": "ocupacao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "vocacao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "idade"
+          },
+          {
+            "kind": "field",
+            "fieldId": "nivel"
+          },
+          {
+            "kind": "field",
+            "fieldId": "natureza"
+          },
+          {
+            "kind": "field",
+            "fieldId": "riqueza"
+          },
+          {
+            "kind": "field",
+            "fieldId": "resumo",
+            "span": 3
+          }
+        ],
+        "tab": "Ficha"
+      },
+      {
+        "kind": "section",
+        "title": "Perícias",
+        "columns": 2,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "acrobacia_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "acrobacia"
+          },
+          {
+            "kind": "field",
+            "fieldId": "aptidao_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "aptidao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "atletismo_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "atletismo"
+          },
+          {
+            "kind": "field",
+            "fieldId": "crime_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "crime"
+          },
+          {
+            "kind": "field",
+            "fieldId": "disciplina_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "disciplina"
+          },
+          {
+            "kind": "field",
+            "fieldId": "enganacao_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "enganacao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "furtividade_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "furtividade"
+          },
+          {
+            "kind": "field",
+            "fieldId": "intimidar_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "intimidar"
+          },
+          {
+            "kind": "field",
+            "fieldId": "intuicao_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "intuicao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "luta_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "luta"
+          },
+          {
+            "kind": "field",
+            "fieldId": "maquinas_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "maquinas"
+          },
+          {
+            "kind": "field",
+            "fieldId": "medicina_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "medicina"
+          },
+          {
+            "kind": "field",
+            "fieldId": "ocultismo_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "ocultismo"
+          },
+          {
+            "kind": "field",
+            "fieldId": "percepcao_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "percepcao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "persuasao_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "persuasao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "pesquisar_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "pesquisar"
+          },
+          {
+            "kind": "field",
+            "fieldId": "pontaria_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "pontaria"
+          },
+          {
+            "kind": "field",
+            "fieldId": "sobrevivencia_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "sobrevivencia"
+          },
+          {
+            "kind": "field",
+            "fieldId": "tecnologia_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "tecnologia"
+          },
+          {
+            "kind": "field",
+            "fieldId": "vigor_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "vigor"
+          }
+        ],
+        "display": "linhas",
+        "tab": "Ficha"
+      },
+      {
+        "kind": "section",
+        "title": "Perícias da Vigília",
+        "columns": 2,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "animais_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "animais"
+          },
+          {
+            "kind": "field",
+            "fieldId": "oficio_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "oficio"
+          },
+          {
+            "kind": "field",
+            "fieldId": "bruxaria_dado"
+          },
+          {
+            "kind": "field",
+            "fieldId": "bruxaria"
+          }
+        ],
+        "display": "linhas",
+        "tab": "Ficha"
+      },
+      {
+        "kind": "section",
+        "title": "Aptidão e outras",
+        "columns": 1,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "area_aptidao"
+          },
+          {
+            "kind": "field",
+            "fieldId": "pericias_extras"
+          }
+        ],
+        "tab": "Ficha"
+      },
+      {
+        "kind": "section",
+        "title": "Ataques",
+        "columns": 1,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "ataques"
+          }
+        ],
+        "tab": "Combate"
+      },
+      {
+        "kind": "section",
+        "title": "Lesões e traumas",
+        "columns": 2,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "lesoes"
+          },
+          {
+            "kind": "field",
+            "fieldId": "traumas"
+          }
+        ],
+        "tab": "Combate"
+      },
+      {
+        "kind": "section",
+        "title": "Habilidades",
+        "columns": 1,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "habilidades"
+          }
+        ],
+        "tab": "Habilidades"
+      },
+      {
+        "kind": "section",
+        "title": "Rituais",
+        "columns": 1,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "rituais"
+          }
+        ],
+        "tab": "Habilidades"
+      },
+      {
+        "kind": "section",
+        "title": "Itens",
+        "columns": 2,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "capacidade"
+          },
+          {
+            "kind": "field",
+            "fieldId": "carga"
+          },
+          {
+            "kind": "field",
+            "fieldId": "itens",
+            "span": 2
+          }
+        ],
+        "tab": "Itens"
+      },
+      {
+        "kind": "section",
+        "title": "Relações",
+        "columns": 1,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "relacoes"
+          }
+        ],
+        "tab": "Pessoa"
+      },
+      {
+        "kind": "section",
+        "title": "História",
+        "columns": 1,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "historia"
+          },
+          {
+            "kind": "field",
+            "fieldId": "notas"
+          }
+        ],
+        "tab": "Pessoa"
+      },
+      {
+        "kind": "section",
+        "title": "Dados guardados pela folha",
+        "columns": 1,
+        "collapsible": true,
+        "collapsed": true,
+        "children": [
+          {
+            "kind": "field",
+            "fieldId": "folha"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_2"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_3"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_4"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_5"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_6"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_7"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_8"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_9"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_10"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_11"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_12"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_13"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_14"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_15"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_16"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_17"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_18"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_19"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_20"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_21"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_22"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_23"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_24"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_25"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_26"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_27"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_28"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_29"
+          },
+          {
+            "kind": "field",
+            "fieldId": "folha_30"
+          }
+        ],
+        "tab": "Pessoa"
+      }
+    ],
+    "gmSummary": ["pv", "pd", "impeto", "armadura", "nivel"],
+    "side": ["Atributos", "Vida e mente"]
+  },
+  "creatureStats": ["Físico", "Mente", "Emoção", "Escala de Perigo", "Redução de dano"],
+  "bestiaryForPlayers": false,
+  "bestiary": [
+    {
+      "id": "hemoforo",
+      "name": "Hemóforo",
+      "kind": "Criatura de Hemogeia, nível 1",
+      "hp": 20,
+      "initiative": "0",
+      "stats": [
+        {
+          "label": "Físico",
+          "value": "d8"
+        },
+        {
+          "label": "Mente",
+          "value": "d4"
+        },
+        {
+          "label": "Emoção",
+          "value": "d6"
+        },
+        {
+          "label": "Escala de Perigo",
+          "value": "1"
+        },
+        {
+          "label": "Atletismo",
+          "value": "d6+d8"
+        },
+        {
+          "label": "Furtividade",
+          "value": "d6+d8"
+        },
+        {
+          "label": "Luta",
+          "value": "d6+d8"
+        },
+        {
+          "label": "Percepção",
+          "value": "d6+d4"
+        }
+      ],
+      "attacks": [
+        {
+          "id": "h1",
+          "name": "Garra Pulsante",
+          "roll": "1d6+1d8",
+          "notes": "Corpo a corpo, Luta. Dano RA+2, corte."
+        },
+        {
+          "id": "h2",
+          "name": "Sede",
+          "type": "passiva",
+          "notes": "Quando acerta alguém que já está ferido, causa +2 de dano e recupera 2 PV."
+        },
+        {
+          "id": "h3",
+          "name": "Sangue Ácido",
+          "type": "reacao",
+          "notes": "O sangue dele corrói. A arma que o fere de perto causa 1 a menos de dano até ser limpa, e soco ou chute custa 1 PV. Limpar gasta uma ação."
+        }
+      ],
+      "text": "Vai atrás de quem já sangra.\n\nCorpo retorcido e sem pele, sustentado por veias expostas e coberto de sangue escuro, que se mexe por vontade própria. Não tem rosto nem mente.\n\n## Estratégia\nAvança em linha reta em quem está **mais ferido**. Se ninguém está, vai no mais próximo.\n\n## Ponto fraco\n**Fogo**. Na rodada em que se queima, ele não recupera PV e perde a ação."
+    }
+  ]
+}
